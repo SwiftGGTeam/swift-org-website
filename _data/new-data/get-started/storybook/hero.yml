@@ -1,12 +1,12 @@
-headline: Get Started Components
-body: A look book of components to use on get started pages. This is the hero component.
+headline: 入门页面组件
+body: 用于入门页面的组件样例集。这是主视觉（hero）组件。
 link:
   url: /
-  text: A CTA
+  text: 一个行动号召按钮
 boxes:
-  - title: Box 1
+  - title: 方框 1
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  - title: Box 2
+  - title: 方框 2
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  - title: Box 3
+  - title: 方框 3
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

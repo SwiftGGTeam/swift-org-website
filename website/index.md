@@ -13,7 +13,7 @@ Swift.org 网站的目标包括：
 * 推广社区内发生的各类活动。
 * 支持 Swift 生态系统建设和发展方面的协作。
 
-## 社区参与
+## 社区参与 {#community-participation}
 
 我们欢迎所有人通过以下方式为 Swift.org 网站做出贡献：
 
@@ -29,7 +29,7 @@ Swift.org 网站的目标包括：
 
 有关网站贡献指南的更多信息，请参阅 [`CONTRIBUTING.md`](https://github.com/swiftlang/swift-org-website/blob/main/CONTRIBUTING.md)。
 
-## 治理
+## 治理 {#governance}
 
 网站有一个小规模的*维护者*名单，他们拥有*写入*权限，负责审查和合并*贡献者*的拉取请求。*维护者*组由 Swift 核心团队和 [Swift 网站工作组成员](/website-workgroup)的一小部分成员组成。
 
@@ -44,7 +44,7 @@ Swift.org 网站源代码包含几个不同的部分：
 
 有关网站治理的更多信息，请参阅 [Swift.org 治理](/website-governance)。
 
-## 网站工作组
+## 网站工作组 {#website-workgroup}
 
 Swift 网站工作组是一个指导团队，帮助引导 Swift.org 网站的发展。Swift 网站工作组将：
 

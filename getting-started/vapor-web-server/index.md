@@ -7,14 +7,13 @@ title: 使用 Vapor 构建 Web 服务
 
 {% include getting-started/_installing.md %}
 
-## 选择 Web 框架
+## 选择 Web 框架 {#choosing-a-web-framework}
 
 多年来，Swift 社区创建了几个用于构建 Web 服务的框架。本指南重点介绍 [Vapor](https://vapor.codes) Web 框架，这是社区中的一个流行选择。
 
-## 安装 Vapor
+## 安装 Vapor {#installing-vapor}
 
-首先，你需要安装 Vapor 工具箱。
-如果你已经在 macOS 上安装了 Homebrew，运行：
+首先，你需要安装 Vapor 工具箱。如果你已经在 macOS 上安装了 Homebrew，运行：
 
 ```bash
 brew install vapor
@@ -22,7 +21,7 @@ brew install vapor
 
 如果你使用其他操作系统或想从源代码安装工具箱，请参阅 [Vapor 文档](https://docs.vapor.codes/install/linux/#install-toolbox) 了解具体方法。
 
-## 创建项目
+## 创建项目 {#creating-a-project}
 
 然后，在终端中进入你想创建新项目的目录，运行：
 
@@ -30,9 +29,9 @@ brew install vapor
 vapor new HelloVapor
 ```
 
-这会下载一个模板并询问你一系列问题来创建一个包含所有必需内容的简单项目。本指南将创建一个简单的 REST API，你可以向其发送和接收 JSON 数据。所以对其他问题都回答"否"。你会看到项目成功创建：
+这会下载一个模板并询问你一系列问题来创建一个包含所有必需内容的简单项目。本指南将创建一个简单的 REST API，你可以向其发送和接收 JSON 数据。所以对其他问题都回答“否”。你会看到项目成功创建：
 
-![新建 Vapor 项目]({{site.url}}/assets/images/getting-started-guides/vapor-web-server/new-project.png)
+![新建 Vapor 项目](/assets/images/getting-started-guides/vapor-web-server/new-project.png)
 
 进入创建的目录并在你选择的 IDE 中打开项目。例如，要使用 VSCode，运行：
 
@@ -50,9 +49,9 @@ open Package.swift
 
 Vapor 的模板已经为你设置了许多文件和函数。**configure.swift** 包含配置应用程序的代码，**routes.swift** 包含路由处理代码。
 
-## 创建路由
+## 创建路由 {#creating-routes}
 
-首先，打开 **routes.swift** 并在 `app.get("hello") { ... }` 下面创建一个新路由，向访问你网站的任何人说hello：
+首先，打开 **routes.swift** 并在 `app.get("hello") { ... }` 下面创建一个新路由，向访问你网站的任何人说 hello：
 
 ```swift
 // 1
@@ -67,7 +66,7 @@ app.get("hello", ":name") { req async throws -> String in
 代码说明：
 
 1. 声明一个新的路由处理程序，注册为对 `/hello/<NAME>` 的 **GET** 请求。`:` 表示 Vapor 中的动态路径参数，它会匹配任何值并允许你在路由处理程序中检索它。`app.get(...)` 的最后一个参数是一个闭包，可以是异步的，必须返回 `Response` 或符合 `ResponseEncodable` 的类型，如 `String`。
-2. 从参数中获取名字。默认情况下，这返回一个 `String`。如果你想提取其他类型，比如 `Int` 或 `UUID`，你可以写 `req.parameters.require("id", as: UUID.self)`，Vapor 会尝试将其转换为该类型，如果无法转换则自动抛出错误。
+2. 从参数中获取名字。默认情况下，这返回一个 `String`。如果你想提取其他类型，比如 `Int` 或 `UUID`，你可以写 `req.parameters.require("id", as: UUID.self)`，Vapor 会尝试将其转换为该类型，如果无法转换则自动抛出错误。如果路由没有使用正确的参数名注册，这里会抛出错误。
 3. 返回 `Response`，在这个例子中是一个 `String`。注意，你不需要设置状态码、响应体或任何头部信息。Vapor 会为你处理这些，同时也允许你在需要时控制返回的 `Response`。
 
 保存文件并构建运行应用：
@@ -89,7 +88,7 @@ Hello, Tim!
 
 试试用不同的名字，看看它是如何自动改变的！
 
-## 返回 JSON
+## 返回 JSON {#returning-json}
 
 Vapor 在底层使用 [`Codable`](https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types)，通过一个名为 `Content` 的包装协议来添加一些额外功能，使发送和接收 JSON 变得容易。接下来，你将在 Hello! 路由中返回带有消息的 JSON 主体。首先，在 **routes.swift** 底部创建一个新类型：
 
@@ -129,7 +128,7 @@ $ curl http://localhost:8080/json/tim
 
 这次，你得到了 JSON 响应！
 
-## 处理 JSON
+## 处理 JSON {#handling-json}
 
 最后，我们将介绍如何接收 JSON。在 **routes.swift** 底部，创建一个新类型来模型化你将发送到服务器应用的 JSON：
 

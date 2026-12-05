@@ -1,6 +1,6 @@
 <a name="evolution-process"></a>
 
-## Swift 演进
+## Swift 演进 {#swift-evolution}
 
 塑造 Swift 的未来是一项社区努力，任何人都可以通过 [Swift 论坛的演进版块][swift-evolution-forums]参与其中。
 [Swift 演进流程][swift-evolution-process]涵盖了 Swift 语言和 Swift 标准库公共接口的所有变更，包括新的语言特性和 API、对现有语言特性或 API 的修改、移除现有特性等。

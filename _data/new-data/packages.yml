@@ -1,15 +1,15 @@
-- title: Package 1
-  description: This is the first package.
+- title: 软件包 1
+  description: 这是第一个软件包。
   link: /packages/package-1
-- title: Package 2
-  description: This is the second package.
+- title: 软件包 2
+  description: 这是第二个软件包。
   link: /packages/package-2
-- title: Package 3
-  description: This is the third package.
+- title: 软件包 3
+  description: 这是第三个软件包。
   link: /packages/package-3
-- title: Package 4
-  description: This is the fourth package.
+- title: 软件包 4
+  description: 这是第四个软件包。
   link: /packages/package-4
-- title: Package 5
-  description: This is the fifth package.
+- title: 软件包 5
+  description: 这是第五个软件包。
   link: /packages/package-5

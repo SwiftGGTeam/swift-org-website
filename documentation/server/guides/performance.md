@@ -1,48 +1,48 @@
 ---
 redirect_from: "server/guides/performance"
 layout: page
-title: Debugging Performance Issues
+title: 调试性能问题
 ---
 
-## Overview
+## 概述 {#overview}
 
-This document aims to help you debug performance issues in Swift by identifying and resolving any bottlenecks or inefficiencies in the code that may cause the application to run slow or consume excessive system resources. By debugging performance issues, you can optimize your code and improve the overall speed and efficiency of your Swift application.
+本文档旨在帮助你调试 Swift 中的性能问题，找出并解决代码中可能导致应用程序运行缓慢或消耗过多系统资源的瓶颈或低效之处。通过调试性能问题，你可以优化代码，提升 Swift 应用程序的整体速度和效率。
 
-Here are some basic methods and tools to debug performance issues in Swift:
+以下是一些调试 Swift 性能问题的基本方法和工具：
 
-1. **Measure performance**: [Xcode’s Instruments](https://help.apple.com/instruments/mac/current/) and [Linux perf](https://www.swift.org/documentation/server/guides/linux-perf.html) provide profiling tools to track the performance of your application and help identify areas that consume excessive CPU, memory, or energy. For example, profiling and flame graphs show the consumption of CPU, and memory graphs the consumption of memory. It’s important to note that each platform manages the measuring of your application’s performance differently.
+1. **测量性能**：[Xcode 的 Instruments](https://help.apple.com/instruments/mac/current/) 和 [Linux perf](/documentation/server/guides/linux-perf.html) 提供了性能分析工具，用于跟踪应用程序的性能，帮助识别消耗过多 CPU、内存或能耗的部分。例如，性能剖析和火焰图展示 CPU 的消耗情况，内存图则展示内存的消耗情况。需要注意的是，各个平台测量应用程序性能的方式各不相同。
 
-    - For macOS, see [Getting Started with Instruments](https://developer.apple.com/videos/play/wwdc2019/411/).
-    - For Linux, see [perf: Linux profiling with performance counters](https://perf.wiki.kernel.org/index.php/Main_Page).
+    - 对于 macOS，请参阅 [Getting Started with Instruments](https://developer.apple.com/videos/play/wwdc2019/411/)。
+    - 对于 Linux，请参阅 [perf: Linux profiling with performance counters](https://perf.wiki.kernel.org/index.php/Main_Page)。
     
-2. **Profile memory usage**: Use Xcode’s [Memory Graph Debugger](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use) to identify and fix memory-related issues.
+2. **分析内存使用情况**：使用 Xcode 的[内存图调试器（Memory Graph Debugger）](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use)来识别并修复与内存相关的问题。
 
-3. **Benchmark and measure improvements**: Continue to iterate and optimize until the desired performance is achieved.
+3. **基准测试并衡量改进效果**：持续迭代和优化，直到达到预期的性能。
 
-> Tip: We recommend compiling your Swift code in `release` mode to ensure optimal performance. The performance difference between debug and release builds is significant. You can do this by running the command `swift build -c release` before configuring your code to collect data.
+> 提示：我们建议以 `release` 模式编译 Swift 代码，以确保最佳性能。debug 构建与 release 构建之间的性能差异非常显著。你可以在配置代码以收集数据之前，运行 `swift build -c release` 命令来完成此操作。
 
-## Tools
+## 工具 {#tools}
 
-Debugging performance issues can sometimes be a complex and iterative process. It requires a combination of techniques, tools, and analysis. We’ve compiled some tools and methods to help you identify and resolve bottlenecks effectively, such as:
+调试性能问题有时可能是一个复杂且需要反复迭代的过程，需要综合运用多种技术、工具和分析手段。我们整理了一些工具和方法，帮助你有效地识别并解决瓶颈，例如：
 
-- **Flame graphs**
-- **Malloc libraries**
+- **火焰图**
+- **Malloc 库**
     
-### Flame graphs
+### 火焰图 {#flame-graphs}
 
-[Flame graphs](https://www.brendangregg.com/flamegraphs.html) are a helpful tool for analyzing program performance. They show which parts of your program are taking up the most time which can help you find areas that need improvement. 
+[火焰图](https://www.brendangregg.com/flamegraphs.html)是分析程序性能的有用工具。它展示程序中哪些部分占用了最多的时间，从而帮助你找到需要改进的地方。 
 
-#### Flame graphs in Xcode
+#### Xcode 中的火焰图 {#flame-graphs-in-xcode}
 
-While there isn’t a built-in tool in Xcode specifically designed for creating flame graphs like Linux `perf`, you can use external tools to generate flame graphs for some apps developed using Xcode. 
+虽然 Xcode 中没有像 Linux `perf` 那样专门用于创建火焰图的内置工具，但你可以使用外部工具为一些使用 Xcode 开发的应用生成火焰图。 
 
-One commonly used tool for creating flame graphs is Instruments, which is part of Xcode. You can use the Time Profiler instrument in Instruments to capture stacks and convert the captured data into a flame graph using tools like [flamegraph.pl](https://github.com/brendangregg/FlameGraph/blob/master/flamegraph.pl). Running the app with Instruments using the Time Profiler and then converting the collected data into a flame graph can give you insights into your application's performance profile.
+创建火焰图的一个常用工具是 Instruments，它是 Xcode 的一部分。你可以使用 Instruments 中的 Time Profiler 工具捕获调用栈，并借助 [flamegraph.pl](https://github.com/brendangregg/FlameGraph/blob/master/flamegraph.pl) 等工具将捕获的数据转换为火焰图。使用 Time Profiler 在 Instruments 中运行应用，再将收集到的数据转换为火焰图，可以帮助你深入了解应用程序的性能概况。
 
-#### Flame graphs in Linux
+#### Linux 中的火焰图 {#flame-graphs-in-linux}
 
-Flame graphs can be created on most platforms, including Swift on Linux. In this section, we will focus on Linux.
+火焰图可以在大多数平台上创建，包括 Linux 上的 Swift。本节将重点介绍 Linux。
 
-For discussion, here’s an *example flame graph program* on Linux that utilizes the `TerribleArray` data structure, leading to inefficient *O(n)* appends instead of the expected *O(1)* amortized time complexity for `Array`. This can cause performance issues and impact the overall efficiency of the program.
+为便于讨论，下面是一个 Linux 上的*火焰图示例程序*，它使用了 `TerribleArray` 数据结构，导致追加操作的时间复杂度为低效的 *O(n)*，而不是 `Array` 预期的均摊 *O(1)* 时间复杂度。这会引发性能问题，并影响程序的整体效率。
 
 ```swift
 /* a terrible data structure which has a subset of the operations that Swift's
@@ -129,84 +129,84 @@ for f in 0..<2_000 {
 }
 ```
 
-**Generating a flame graph**
+**生成火焰图**
 
-To generate flame graphs in Swift on Linux, you can use various tools such as `perf` combined with `FlameGraph` scripts to collect data on CPU utilization and stack traces. They can then be visualized using flame graph tools to gain insights into the performance characteristics of the application as follows:
+要在 Linux 上为 Swift 程序生成火焰图，你可以使用多种工具，例如将 `perf` 与 `FlameGraph` 脚本结合使用，收集 CPU 使用率和调用栈数据。然后可以使用火焰图工具将这些数据可视化，从而深入了解应用程序的性能特征，步骤如下：
 
-1. [Install and configure](https://www.swift.org/server/guides/linux-perf.html) `perf` for Linux to collect performance data.
-2. Compile the code using `swift build -c release` into a binary called `./slow` by using these steps:
+1. 在 Linux 上[安装并配置](/server/guides/linux-perf.html) `perf`，用于收集性能数据。
+2. 按照以下步骤，使用 `swift build -c release` 将代码编译为名为 `./slow` 的二进制文件：
 
-   a. Open your Terminal and navigate to the directory containing your Swift code, typically the root directory of your Swift package.
+   a. 打开终端，进入包含 Swift 代码的目录，通常是 Swift 包的根目录。
 
-   b. Run the following command to compile the code in release mode, optimizing the build for performance:
+   b. 运行以下命令，以 release 模式编译代码，针对性能优化构建：
     ```
     swift build -c release
     ```
         
-    After the build process completes successfully, you can find the compiled binary in the `.build/release/` directory within your Swift package’s directory.
+    构建过程成功完成后，你可以在 Swift 包目录下的 `.build/release/` 目录中找到编译好的二进制文件。
 
-    c. Copy the compiled binary to the current directory and rename it to `slow` using the following command:
+    c. 使用以下命令将编译好的二进制文件复制到当前目录，并重命名为 `slow`：
     ```
     cp .build/release/YourExecutableName ./slow
     ```
     
-    Replace `YourExecutableName` with the actual name of your compiled binary.
+    将 `YourExecutableName` 替换为编译出的二进制文件的实际名称。
     
-3. Clone the repository in the `~/FlameGraph` directory using this command:
+3. 使用以下命令将仓库克隆到 `~/FlameGraph` 目录：
     ```
     git clone https://github.com/brendangregg/FlameGraph
     ```
 
-4. Run this command to record the stack frames with a 99 Hz sampling frequency:
+4. 运行以下命令，以 99 Hz 的采样频率记录栈帧：
     ```
     sudo perf record -F 99 --call-graph dwarf -- ./slow
     ```
 
-Alternatively, to attach to an existing process use:
+或者，使用以下命令附加到已有进程：
     ```
     sudo perf record -F 99 --call-graph dwarf -p PID_OF_SLOW
     ```
 
-5. Export the recording into `out.perf` by running this command:
+5. 运行以下命令，将记录导出到 `out.perf`：
     ```
     sudo perf script > out.perf
     ```
 
-6. Aggregate the recorded stacks and demangle the symbols using this command:
+6. 使用以下命令聚合记录的调用栈并对符号进行还原（demangle）：
     ```
     ~/FlameGraph/stackcollapse-perf.pl out.perf | swift demangle > out.folded
     ```
 
-7. Export the result into an SVG file to visually represent the functions and their relative CPU usage using the following command:
+7. 使用以下命令将结果导出为 SVG 文件，以直观地展示各个函数及其相对 CPU 使用情况：
     ```
     ~/FlameGraph/flamegraph.pl out.folded > out.svg # Produce
     ```
 
-The resulting Flamegraph file should look similar to the one below:
+生成的火焰图文件应与下图类似：
 
-![Flame graph](/assets/images/server-guides/perf-issues-flamegraph.svg)
+![火焰图](/assets/images/server-guides/perf-issues-flamegraph.svg)
 
-We can see in the flame graph that `isFavouriteNumber` consumes most of the runtime, invoked from `addFavouriteNumber`. This outcome indicates where to look for improvements.
+从火焰图中可以看出，由 `addFavouriteNumber` 调用的 `isFavouriteNumber` 消耗了大部分运行时间。这一结果指明了应该在哪里寻求改进。
 
-> Note: If you use `Set<Int>` to store the `FavouriteNumber`, the by-product should indicate if a number is a `FavouriteNumber` in constant time *(O(1)*).
+> 注意：如果使用 `Set<Int>` 来存储 `FavouriteNumber`，就能以常数时间 *(O(1)*) 判断一个数字是否为 `FavouriteNumber`。
 
-### Malloc libraries
+### Malloc 库 {#malloc-libraries}
 
-In Swift, memory allocation and deallocation are primarily managed by the [automatic reference counting (ARC)](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/) mechanism. In certain cases, you may need to interface with C or other languages using *malloc* libraries or if you require finer control over memory management. For example, you can use a custom malloc library for workloads that put significant pressure on the memory allocation subsystem. Although no changes are required to the code, interposing it with an environment variable is necessary before running your server.
+在 Swift 中，内存的分配和释放主要由[自动引用计数（ARC）](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)机制管理。在某些情况下，你可能需要使用 *malloc* 库与 C 或其他语言交互，或者需要对内存管理进行更精细的控制。例如，对于给内存分配子系统带来巨大压力的工作负载，你可以使用自定义的 malloc 库。虽然无需修改代码，但需要在运行服务器之前通过环境变量将其插入（interpose）。
 
-> Tip: You may want to benchmark the default and a custom memory allocator to see how much it helps for the specified workload.
+> 提示：你可以对默认内存分配器和自定义内存分配器进行基准测试，看看后者对特定工作负载有多大帮助。
 
-Here are some specialized memory allocation libraries designed to address performance concerns, especially in multi-threaded environments:
+以下是一些专门为解决性能问题而设计的内存分配库，尤其适用于多线程环境：
 
-- [TCMalloc](https://github.com/google/tcmalloc) is tailored for speed and scalability within Google’s environments.
-- [Jemalloc](https://jemalloc.net/) emphasizes fragmentation reduction and efficiency for a wider range of applications.
+- [TCMalloc](https://github.com/google/tcmalloc) 专为 Google 环境中的速度和可扩展性而定制。
+- [Jemalloc](https://jemalloc.net/) 注重减少内存碎片，并在更广泛的应用中保持高效。
 
-Other `malloc` implementations exist and can typically be enabled using LD_PRELOAD:
+还有其他 `malloc` 实现，通常可以通过 LD_PRELOAD 启用：
 
 ```bash
 > LD_PRELOAD=/usr/bin/libjemalloc.so  myprogram
 ```
 
-The choice between these libraries depends on the specific performance needs and characteristics of the application or system. 
+这些库之间的选择取决于应用程序或系统的具体性能需求和特性。 
 
-In summary, using performance tools for debugging Swift server applications helps optimize performance, enhance user experience, plan for scalability, and ensure the efficient operation of server applications in production environments.
+总之，使用性能工具调试 Swift 服务器应用程序，有助于优化性能、提升用户体验、规划可扩展性，并确保服务器应用程序在生产环境中高效运行。

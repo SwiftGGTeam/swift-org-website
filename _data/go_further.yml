@@ -2,7 +2,7 @@
   description: "本文介绍了值类型和引用类型之间的行为差异—这是学习 Swift 和在结构体与类之间做选择时的基础知识。"
   content_type: article
   content_url: /documentation/articles/value-and-reference-types.html
-  thumbnail_url: #TBD
+  thumbnail_url:
   release_date: 2023-04-29
   external: false
 - title: "泛型"
@@ -30,7 +30,6 @@
   description: "本文介绍如何在 Swift 中封装 C 或 C++ 库。"
   content_type: article
   content_url: /documentation/articles/wrapping-c-cpp-library-in-swift.html
-  thumbnail_url: #TBD
+  thumbnail_url:
   release_date: 2023-11-08
   external: false
-  

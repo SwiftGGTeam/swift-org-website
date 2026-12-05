@@ -3,16 +3,16 @@ columns:
   - headline: 文档
     links:
       - text: '使用 Vapor 构建 Web 服务'
-        url: '/getting-started/vapor-web-server/'
+        url: 'https://docs.swift.org/getting-started-swift-server/tutorials/getting-started-swift-server/'
       - text: 'Swift 服务器开发指南'
         url: '/documentation/server/guides/'
-      - text: 'Swift on AWS 文档'
-        url: 'https://aws.amazon.com/developer/language/swift/'
+      - text: '面向 Swift 的 AWS 工具与资源'
+        url: 'https://builder.aws.com/content/2zZDg8mkuC499M1xYP0t76WDAcz/aws-tools-and-resources-swift'
   - headline: 演讲
     links:
       - text: '探索 Swift 服务器生态系统'
         url: 'https://www.youtube.com/watch?v=OWNjtWUb9bs'
-      - text: '使用 Swift OpenAPI 从零开始构建流式 ChatGPT 代理！'
+      - text: '使用 Swift OpenAPI 从零开始现场编写流式 ChatGPT 代理！'
         url: 'https://www.youtube.com/watch?v=yK__6GF_tvM'
       - text: 'Swift、服务器端、无服务器'
         url: 'https://www.youtube.com/watch?v=M1POAEPATFo'

@@ -14,8 +14,7 @@ article pre {
 </style>
 
 <!-- {% comment %}
-定义一些变量来帮助我们构建可展开的详细部分，而不需要太多样板代码。
-我们使用复选框而不是 <details>...</details>，因为这样可以：
+定义一些变量来帮助我们构建可展开的详细部分，而不需要太多样板代码。我们使用复选框而不是 <details>...</details>，因为这样可以：
 
   * 编写 CSS 确保打印时详细信息不会被隐藏。
   * 添加一个按钮，可以一次性展开或折叠所有部分。
@@ -31,17 +30,17 @@ article pre {
 <input type="button" id="toggle" value="立即展开所有详细内容" onClick="show_or_hide_all()" />
 </div>
 
-## 目录
+## 目录 {#table-of-contents}
 {:.no_toc}
 
 * TOC
 {:toc}
 
-## 简介
+## 简介 {#introduction}
 
 在编写 Swift 代码时，清晰一致的开发者体验很大程度上取决于 API 中出现的命名和用法习惯。这些设计指南旨在确保你的代码能够成为更大的 Swift 生态系统中的一部分。
 
-## 基本原则
+## 基本原则 {#fundamentals}
 
 * **使用时的清晰性**是你最重要的目标。方法和属性只声明一次但会被*多次使用*。设计 API 时要确保这些使用清晰简洁。在评估设计时，仅阅读声明往往是不够的；一定要检查使用场景，确保在上下文中看起来清晰。
   {:#clarity-at-the-point-of-use}
@@ -159,9 +158,9 @@ article pre {
 
   {{enddetail}}
 
-## 命名
+## 命名 {#naming}
 
-### 促进清晰使用
+### 促进清晰使用 {#promote-clear-usage}
 
 * **包含所有必要的词以避免歧义**。在代码中使用名称时，要确保阅读者能够理解其含义。
   {:#include-words-to-avoid-ambiguity}
@@ -275,7 +274,7 @@ article pre {
   {:.good}
   {{enddetail}}
 
-### 追求流畅的使用
+### 追求流畅的使用 {#strive-for-fluent-usage}
 
 * **优先使用能在使用时形成语法正确的英语短语的方法和函数名称**。
   {:#methods-and-functions-read-as-phrases}
@@ -305,12 +304,10 @@ article pre {
   ~~~
   {{enddetail}}
 
-* **工厂方法的名称应以 "`make`" 开头**，
-  例如 `x.makeIterator()`。
+* **工厂方法的名称应以 "`make`" 开头**，例如 `x.makeIterator()`。
   {:#begin-factory-name-with-make}
 
-* **初始化器和[工厂方法](https://en.wikipedia.org/wiki/Factory_method_pattern)调用**的第一个参数不应该与基本名称形成短语，
-  例如 `x.makeWidget(cogCount: 47)`
+* **初始化器和[工厂方法](https://en.wikipedia.org/wiki/Factory_method_pattern)调用**的第一个参数不应该与基本名称形成短语，例如 `x.makeWidget(cogCount: 47)`
   {:#init-factory-phrase-ends-with-basename}
 
   {{expand}}
@@ -343,14 +340,11 @@ article pre {
 * **根据副作用来命名函数和方法**
   {:#name-according-to-side-effects}
 
-  * 没有副作用的应该读起来像名词短语，
-    例如 `x.distance(to: y)`，`i.successor()`。
+  * 没有副作用的应该读起来像名词短语，例如 `x.distance(to: y)`，`i.successor()`。
 
-  * 有副作用的应该读起来像祈使动词短语，
-    例如 `print(x)`，`x.sort()`，`x.append(y)`。
+  * 有副作用的应该读起来像祈使动词短语，例如 `print(x)`，`x.sort()`，`x.append(y)`。
 
-  * **一致地命名可变/不可变方法对**。
-    可变方法通常会有一个不可变的变体，具有相似的语义，但返回新值而不是就地更新实例。
+  * **一致地命名可变/不可变方法对**。可变方法通常会有一个不可变的变体，具有相似的语义，但返回新值而不是就地更新实例。
 
     * 当操作**自然地用动词描述**时，使用动词的祈使语气来命名可变方法，并添加"ed"或"ing"后缀来命名其不可变的对应方法。
 
@@ -410,7 +404,7 @@ article pre {
 * 其他**类型、属性、变量和常量的名称应该读起来像名词**。
   {:#name-of-others-should-read-as-nouns}
 
-### 正确使用术语
+### 正确使用术语 {#use-terminology-well}
 
 **专业术语**
 : *名词* - 在特定领域或专业中具有精确、专门含义的词或短语。
@@ -447,9 +441,9 @@ article pre {
   在特定的编程*领域*中，比如数学，广泛使用的先例术语如 `sin(x)` 比解释性短语如 `verticalPositionOnUnitCircleAtOriginOfEndOfRadiusWithAngle(x)` 更可取。注意在这种情况下，先例优先于避免缩写的指导原则：虽然完整的词是 `sine`，但 “sin(*x*)” 在程序员中已使用了几十年，在数学家中已使用了几个世纪。
   {{enddetail}}
 
-## 约定
+## 约定 {#conventions}
 
-### 一般约定
+### 一般约定 {#general-conventions}
 
 * **给任何非 O(1) 的计算属性的复杂度写文档注释**。人们经常假设属性访问不涉及重要的计算，因为他们以存储属性为心智模型。当这个假设可能被违反时，一定要提醒他们。
   {:#document-computed-property-complexity}
@@ -567,7 +561,7 @@ article pre {
 
   {{enddetail}}
 
-### 参数
+### 参数 {#parameters}
 {:#parameter-names}
 
 ~~~swift
@@ -663,7 +657,7 @@ func move(from **start**: Point, to **end**: Point)
 
 * **如果你的 API 将在生产环境中运行，优先使用 `#fileID`**。`#fileID` 节省空间并保护开发者的隐私。在永远不会被最终用户运行的 API（如测试助手和脚本）中，如果完整路径能简化开发工作流程或用于文件 I/O，则使用 `#filePath`。使用 `#file` 以保持与 Swift 5.2 或更早版本的源代码兼容性。
 
-### 参数标签
+### 参数标签 {#argument-labels}
 
 ~~~swift
 func move(**from** start: Point, **to** end: Point)
@@ -714,8 +708,7 @@ x.move(**from:** x, **to:** y)
 
   {{enddetail}}
 
-* **当第一个参数构成[介词短语](https://en.wikipedia.org/wiki/Adpositional_phrase#Prepositional_phrases)的一部分时，给它一个参数标签**。参数标签通常应该从[介词](https://en.wikipedia.org/wiki/Preposition)开始，
-  例如 `x.removeBoxes(havingLength: 12)`。
+* **当第一个参数构成[介词短语](https://en.wikipedia.org/wiki/Adpositional_phrase#Prepositional_phrases)的一部分时，给它一个参数标签**。参数标签通常应该从[介词](https://en.wikipedia.org/wiki/Preposition)开始，例如 `x.removeBoxes(havingLength: 12)`。
   {:#give-prepositional-phrase-argument-label}
 
   {{expand}}
@@ -737,8 +730,7 @@ x.move(**from:** x, **to:** y)
   {:.good}
   {{enddetail}}
 
-* **否则，如果第一个参数构成语法短语的一部分，则省略其标签**，将任何前置词附加到基本名称上，
-  例如 `x.addSubview(y)`
+* **否则，如果第一个参数构成语法短语的一部分，则省略其标签**，将任何前置词附加到基本名称上，例如 `x.addSubview(y)`
   {:#omit-first-argument-if-partial-phrase}
 
   {{expand}}
@@ -765,7 +757,7 @@ x.move(**from:** x, **to:** y)
 
 * **为所有其他参数添加标签**。
 
-## 特殊说明
+## 特殊说明 {#special-instructions}
 
 * **标记元组成员并命名闭包参数**，当它们出现在你的 API 中时。
   {:#label-closure-parameters}

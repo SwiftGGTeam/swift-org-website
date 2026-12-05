@@ -1,0 +1,58 @@
+title: "加入工作组"
+description: "工作组是由社区主导、得到 Swift 项目正式认可的组织，专注于推动特定领域的工作。工作组会定期召开会议，是参与 Swift 项目的绝佳途径。"
+cards:
+  - title: "Android"
+    content: "维护 Android 作为 Swift 语言官方支持平台的地位。"
+    links:
+      - text: "阅读更多"
+        url: "/android-workgroup"
+  - title: "构建与打包"
+    content: "专注于为 Swift 社区打造出色的构建与打包体验。"
+    links:
+      - text: "阅读更多"
+        url: "/build-and-packaging-workgroup/"
+  - title: "C++ 互操作性"
+    content: "为 Swift 与 C++ 之间的双向互操作性添加支持。"
+    links:
+      - text: "阅读更多"
+        url: "/cxx-interop-workgroup"
+  - title: "贡献者体验"
+    content: "让 Swift 更加平易近人，降低为项目做贡献的门槛。"
+    links:
+      - text: "阅读更多"
+        url: "/contributor-experience-workgroup"
+  - title: "文档工具"
+    content: "通过开发 Swift-DocC 等工具来引导 Swift 文档的体验。"
+    links:
+      - text: "阅读更多"
+        url: "/documentation-workgroup"
+  - title: "Foundation"
+    content: "管理 Swift Foundation 项目，并负责社区 API 提案的审查。"
+    links:
+      - text: "阅读更多"
+        url: "/foundation-workgroup"
+  - title: "网络"
+    content: "指导 Swift 生态系统中网络库、协议和 API 的演进。"
+    links:
+      - text: "阅读更多"
+        url: "/networking-workgroup"
+  - title: "服务器"
+    content: "通过为库和工具制定标准，支持在服务器上使用 Swift。"
+    links:
+      - text: "阅读更多"
+        url: "/sswg"
+  - title: "测试"
+    content: "指导用于测试 Swift 代码的体验、库和工具。"
+    links:
+      - text: "阅读更多"
+        url: "/testing-workgroup"
+  - title: "Swift.org 网站"
+    content: "指导 Swift.org 网站的演进，包括开发和内容。"
+    links:
+      - text: "阅读更多"
+        url: "/website-workgroup"
+  - title: "Windows"
+    content: "维护 Swift 对 Windows 的支持，并推进相关工具的支持。"
+    links:
+      - text: "阅读更多"
+        url: "/windows-workgroup"

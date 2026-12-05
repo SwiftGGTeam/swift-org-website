@@ -1,15 +1,15 @@
 image: /assets/images/placeholders/image_placeholder_large@2x.png
-image_alt: An alt description
-title: Secondary Content Cards
+image_alt: 一段替代描述
+title: 次要内容卡片
 secondary_cards:
   - name: Lorem
     logo: /assets/images/placeholders/image_placeholder_large@2x.png
-    logo_alt: Lorem logo
+    logo_alt: Lorem 标志
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem
     link: /
   - name: Ipsum
-    logo_alt: Ipsum logo
+    logo_alt: Ipsum 标志
     logo: /assets/images/placeholders/image_placeholder_large@2x.png
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Ipsum

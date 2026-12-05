@@ -9,9 +9,9 @@
   <p>
     Swift 软件包社区展示栏目展示了来自 Swift 社区的各类软件包，这些包通过
     <a href="https://forums.swift.org/t/68168">Swift 论坛上的这个帖子</a>提名，并由
-    <a href="https://swift.org/website-workgroup/">Swift 网站工作组</a>投票选出。
+    <a href="/website-workgroup/">Swift 网站工作组</a>投票选出。
   </p>
-  <p><strong>这是 {{ year.year }}年{{ month.month }} Swift 社区展示的存档列表</strong>。</p>
+  <p><strong>这是 {{ year.year }} 年 {{ month.month }} 社区展示的存档列表</strong>.</p>
 
   <ul>
     {%- for package in month.packages %} {% include_relative _package.html package=package %} {%- endfor %}

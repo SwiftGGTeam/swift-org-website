@@ -1,6 +1,6 @@
 image:
   src: /assets/images/get-started/swift-performance-graph@2x.png
-  alt:
+  alt: "对比 Things Cloud 迁移到 Swift 前后内存占用与响应时间的图表"
 copy:
   headline: 低内存占用，卓越性能表现。
   paragraphs:

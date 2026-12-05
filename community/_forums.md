@@ -1,4 +1,4 @@
-## 论坛
+## 论坛 {#forums}
 
 社区成员之间交流的主要方式是通过 [Swift 论坛](https://forums.swift.org)。在论坛中,我们有多个类别和子类别来帮助组织讨论。论坛主题可以通过标签进行进一步组织。
 
@@ -16,15 +16,15 @@ Swift 项目的一个核心原则是社区应该开放和包容。在论坛上�
 
 - 帖子不应使用表情图片,如表情包;违规内容可能会被删除。更多信息请参见[介绍此政策的论坛帖子](https://forums.swift.org/t/forums-policy-on-memes-and-other-expressive-images/75714)。
 
-### 公告
+### 公告 {#announcements}
 [公告]: #announcements
 **[公告](https://forums.swift.org/c/general-announce)** - 面向所有对 Swift 项目重要公告感兴趣的人。这是一个低流量类别。
 
-### Swift 用户
+### Swift 用户 {#swift-users}
 [使用 Swift]: #using-swift
 **[使用 Swift](https://forums.swift.org/c/swift-users)** - 对于新手或主要对使用 Swift 语言感兴趣的人,最好从"使用 Swift"类别开始参与。该区域旨在帮助用户获取关于 Swift 或其相关工具的帮助和提问,而不是讨论语言本身的开发工作。此类别接受发送至以下邮箱的邮件: swift+swift-users@forums.swift.org。
 
-### 开发
+### 开发 {#development}
 [开发]: #development
 
 **[编译器](https://forums.swift.org/c/development/compiler)** - 供开发者讨论 Swift 编译器、底层运行时和 SourceKit 的开发和实现。此类别接受发送至: swift+compiler@forums.swift.org 的邮件。
@@ -43,7 +43,7 @@ Swift 项目的一个核心原则是社区应该开放和包容。在论坛上�
 
 **[CI 通知](http://forums.swift.org/c/development/ci-notifications)** - 来自 ci.swift.org 的构建和测试失败的自动通知。
 
-### Swift 演进
+### Swift 演进 {#swift-evolution}
 [演进]: #evolution
 
 请查看 [Swift 演进仓库](https://github.com/swiftlang/swift-evolution) 了解 Swift 的演进过程以及当前正在讨论的提案。
@@ -56,7 +56,7 @@ Swift 项目的一个核心原则是社区应该开放和包容。在论坛上�
 
 **[讨论](https://forums.swift.org/c/evolution/discuss)** - 关于 Swift 演进的一般性讨论。此类别接受发送至: swift+evolution-discuss@forums.swift.org 的邮件。
 
-### 服务器
+### 服务器 {#server}
 [服务器]: #server
 
 供开发者讨论 Swift.org 和服务器工作组支持的服务器端功能。
@@ -65,7 +65,7 @@ Swift 项目的一个核心原则是社区应该开放和包容。在论坛上�
 
 **[Docker](https://forums.swift.org/c/server/docker)** - 供开发者讨论 Swift 的官方 Docker 镜像支持。
 
-### 相关项目
+### 相关项目 {#related-projects}
 [相关项目]: #related-projects
 
 **[相关项目](https://forums.swift.org/c/related-projects)** - 相关项目类别包括专门用于 Swift 社区中独立于 Swift 语言本身的开源项目的子类别。

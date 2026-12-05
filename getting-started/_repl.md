@@ -1,4 +1,4 @@
-## 使用 REPL
+## 使用 REPL {#using-the-repl}
 
 如果你不带任何参数运行 `swift repl` 命令，
 将会启动 REPL（交互式命令行环境），
@@ -104,7 +104,7 @@ Swift 的所有功能都可以在 REPL 中使用，
 你还可以导入任何可用的系统模块，
 比如 macOS 上的 `Darwin` 和 Linux 上的 `Glibc`：
 
-### 在 macOS 上
+### 在 macOS 上 {#on-macos}
 
 ~~~ swift
 1> import Darwin
@@ -112,7 +112,7 @@ Swift 的所有功能都可以在 REPL 中使用，
 $R0: UInt32 = 4
 ~~~
 
-### 在 Linux 上
+### 在 Linux 上 {#on-linux}
 
 ~~~ swift
 1> import Glibc
@@ -120,7 +120,7 @@ $R0: UInt32 = 4
 $R0: Int32 = 4
 ~~~
 
-### 在 Windows 上
+### 在 Windows 上 {#on-windows}
 
 REPL 依赖于 Python 绑定。你必须确保 Python 3.7 在系统路径中可用。
 以下命令将 Visual Studio 中的 Python 3.7 添加到 `%PATH%` 中，

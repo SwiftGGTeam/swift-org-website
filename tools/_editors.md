@@ -1,4 +1,4 @@
-## 编辑器
+## 编辑器 {#editors}
 
 <ul class="grid-level-0 grid-layout-2-column">
   {%- for editor in site.data.tools.editors %}

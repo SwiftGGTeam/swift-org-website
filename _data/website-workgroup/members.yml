@@ -1,7 +1,3 @@
-- name: Alexander Sandberg
-  github: alexandersandberg
-  affiliation:
-
 - name: Dave Lester
   github: davelester
   affiliation: Apple
@@ -20,7 +16,7 @@
 
 - name: Mishal Shah
   github: shahmishal
-  affiliation: Apple, Core team rep
+  affiliation: Apple，核心团队代表
 
 - name: Reda Lemeden
   github: kaishin
@@ -29,3 +25,23 @@
 - name: Tim Condon
   github: 0xTim
   affiliation: Vapor
+
+- name: Joseph Heck
+  github: heckj
+  affiliation: Apple
+
+- name: Jesse Borden
+  github: jesseaborden
+  affiliation: Apple
+
+- name: Jerimiah Brown
+  github: jerimiahbbrown
+  affiliation: Apple
+
+- name: Nicholas Krambousanos
+  github: nkrambo
+  affiliation: Apple
+
+- name: Angelica Bato
+  github: aabato
+  affiliation: Apple

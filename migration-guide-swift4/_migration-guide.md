@@ -1,108 +1,108 @@
-**This is a legacy document for Xcode 9 and migrating from Swift 3.**
+**这是一份适用于 Xcode 9 以及从 Swift 3 迁移的旧版文档。**
 
-Xcode 9.0 comes with a Swift Migrator tool that helps you migrate your project to Swift 4.
+Xcode 9.0 附带了一个 Swift 迁移工具（Swift Migrator），可帮助你将项目迁移到 Swift 4。
 
-## Pre-Migration Preparation
+## 迁移前的准备 {#pre-migration-preparation}
 
-Make sure that the project that you intend to migrate builds successfully in Swift 3.2 mode, and all its tests pass. Keep in mind that Swift 3.2 does have significant changes from 3.1, as well as the SDKs against which you built, so you may need to resolve errors initially.
+请确保你打算迁移的项目能在 Swift 3.2 模式下成功构建，并且所有测试都能通过。请注意，Swift 3.2 相比 3.1 确实有重大变化，你构建时所依赖的 SDK 也是如此，因此一开始你可能需要先解决一些错误。
 
-It's highly recommended to have your project managed under source control. This will allow you to easily review the changes that were applied via the migration assistant and to discard them and re-try the migration if needed.
+强烈建议使用源代码控制来管理你的项目。这样你就可以轻松地查看迁移助手所应用的更改，并在需要时丢弃这些更改、重新尝试迁移。
 
-Different from last year, the Migrator is built directly into the compiler and not a separate tool, so it can understand both Swift 3.2 and Swift 4 code equally and compile them together, just like the Swift 4 compiler can. That means you decide when and if you'd like to migrate on a per-target basis when it makes sense for your project. While migrating to Swift 4 is definitely encouraged, it's not an all-or-nothing process, as Swift 3.2 and Swift 4 targets can coexist and link together.
+与去年不同，迁移工具直接内置在编译器中，而不是一个单独的工具，因此它能够同等地理解 Swift 3.2 和 Swift 4 代码并将它们一起编译，就像 Swift 4 编译器一样。这意味着你可以根据项目的实际情况，以 target 为单位决定是否迁移以及何时迁移。虽然我们明确鼓励迁移到 Swift 4，但这并不是一个非此即彼的过程，因为 Swift 3.2 和 Swift 4 的 target 可以共存并链接在一起。
 
-The migration assistant does a *migrator build* to gather the changes, using the scheme you have selected, so the targets that will get processed are the ones that are included in the scheme. To review and modify what is included in the scheme, invoke the *Edit Scheme...* sheet and select the *Build* tab from the column on the left, and make sure all your targets and their unit tests are included.
+迁移助手会使用你所选择的 scheme 执行一次*迁移构建*（migrator build）来收集更改，因此会被处理的 target 就是该 scheme 中包含的 target。要查看和修改 scheme 中包含的内容，请打开 *Edit Scheme...* 面板，在左侧栏中选择 *Build* 标签页，并确保你所有的 target 及其单元测试都已包含在内。
 
-> If your project depends on other open-source projects that are provided by Carthage or CocoaPods, consult the [Using Carthage/CocoaPods Projects](#using-carthagecocoapods-projects) section.
+> 如果你的项目依赖通过 Carthage 或 CocoaPods 提供的其他开源项目，请参阅[使用 Carthage/CocoaPods 项目](#using-carthagecocoapods-projects)一节。
 
-## Swift Migration Assistant
+## Swift 迁移助手 {#swift-migration-assistant}
 
-When you open your project with Xcode 9 for the first time, you will see a migration opportunity item in the Issue Navigator: click it to activate a sheet asking you if you'd like to migrate. You can be reminded later or invoke the Migrator manually from the menu *Edit -> Convert -> To Current Swift Syntax...*
+当你第一次用 Xcode 9 打开项目时，会在 Issue Navigator 中看到一个迁移提示项：点击它会弹出一个面板，询问你是否要进行迁移。你可以选择稍后提醒，也可以通过菜单 *Edit -> Convert -> To Current Swift Syntax...* 手动调用迁移工具。
 
-You will be presented with a list of targets to migrate. Targets that do not contain any Swift code will not be selected.
+随后你会看到一个待迁移的 target 列表。不包含任何 Swift 代码的 target 不会被选中。
 
-There is only one migration workflow this year, although there is a choice between two kinds of *`@objc` Inference*:
+今年只有一种迁移工作流，不过你可以在两种 *`@objc` 推断*方式之间进行选择：
 
-- **Minimize Inference**: Add an @objc attribute to your code only where it is needed based on static inference. After using this option you need to follow the manual steps detailed in Completing a Swift 4 minimize inference migration to complete the conversion.
-- **Match Swift 3 Behavior**: Add an @objc attribute to your code anywhere it would be implicitly inferred by the compiler. This option does not change the size of your binary as it adds explicit @objc attributes everywhere they were implicitly added by Swift 3.
+- **Minimize Inference（最小化推断）**：仅在基于静态推断确实需要的地方为代码添加 @objc 特性。使用此选项后，你需要按照“Completing a Swift 4 minimize inference migration”中详述的手动步骤来完成转换。
+- **Match Swift 3 Behavior（匹配 Swift 3 行为）**：在编译器会隐式推断的所有地方为代码添加 @objc 特性。此选项不会改变二进制文件的大小，因为它只是在 Swift 3 原本隐式添加 @objc 特性的所有地方显式地添加了这些特性。
 
-> For more information and implications of these two choices, see the Xcode Help article [Migrate to Swift 4 `@objc` inference](https://help.apple.com/xcode/mac/current/#/deve838b19a1).
+> 有关这两种选择的更多信息及其影响，请参阅 Xcode 帮助文章 [Migrate to Swift 4 `@objc` inference](https://help.apple.com/xcode/mac/current/#/deve838b19a1)。
 
-Clicking *Next* will bring up the *Generate Preview* sheet and the assistant will initiate a *migration build* to get source changes. When this is done, you will be presented with all the changes that will be applied once you click on 'Save'. This will also change the *Swift Language Version* build setting for the migrated targets to *Swift 4*.
+点击 *Next* 会打开 *Generate Preview* 面板，迁移助手将启动一次*迁移构建*来获取源代码更改。完成后，你会看到点击“Save”后将要应用的所有更改。这也会将已迁移 target 的 *Swift Language Version* 构建设置更改为 *Swift 4*。
 
-There may have been issues with processing the targets that will negatively impact the migration process. Switch to the *Report Navigator* and select the *Convert* entry that was added; this is the conversion build log. Check the log for errors that may have showed up.
+处理 target 时可能出现了一些问题，这些问题会对迁移过程产生不利影响。请切换到 *Report Navigator*，并选择新添加的 *Convert* 条目，这就是转换构建日志。请检查日志中可能出现的错误。
 
-If you see errors about not being able to code-sign the target, try disabling code-signing from the build settings of the target. If you see other errors, please [file a bug report](https://bugreport.apple.com) and include the details. You are strongly encouraged to attach a project that illustrates the faulty migration if possible.
+如果你看到无法为 target 进行代码签名的错误，请尝试在该 target 的构建设置中禁用代码签名。如果你看到其他错误，请[提交 bug 报告](https://bugreport.apple.com)并附上详细信息。如果可能，强烈建议你附上一个能够重现错误迁移的项目。
 
-## Swift 4 Migration Changes Overview
+## Swift 4 迁移变更概览 {#swift-4-migration-changes-overview}
 
-The vast majority of changes that the Migrator suggests comes from data generated by a comparison of the previous SDK and the current SDK, which may drive renaming of identifiers and types, for example; and from normal *compiler fix-its*. There are a few special provisions where the Migrator can safely perform straightforward mechanical changes.
+迁移工具建议的绝大多数更改来自两个方面：一是通过比较旧版 SDK 与当前 SDK 所生成的数据，例如这些数据可能会促使标识符和类型被重命名；二是常规的*编译器修复建议*（compiler fix-its）。此外还有少数特殊规则，迁移工具可以据此安全地执行简单直接的机械性更改。
 
-### SDK Changes
+### SDK 变更 {#sdk-changes}
 
-The two most prevalent SDK changes are moving global constants into static type properties and transforming string constants into Swift enumeration cases. These are handled automatically by the Migrator. You'll also see various type signature changes.
+最常见的两种 SDK 变更是：将全局常量移入静态类型属性，以及将字符串常量转换为 Swift 枚举成员。迁移工具会自动处理这些变更。你还会看到各种类型签名的变化。
 
-### Notable Special Cases
+### 值得注意的特殊情况 {#notable-special-cases}
 
-#### New String
+#### 新的 String {#new-string}
 
-`String` has new APIs in Swift 4, some of which now return `Substring` or `String`. To ease this transition, the Migrator will insert explicit initializer conversions when an API now expects a different type.
+`String` 在 Swift 4 中有了新的 API，其中一些现在会返回 `Substring` 或 `String`。为了简化这一过渡，当某个 API 现在期望不同的类型时，迁移工具会插入显式的构造器转换。
 
-> For more information about the new `String` and `Substring` APIs, see the [Swift Evolution Document for SE-0163](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0163-string-revision-1.md).
+> 有关新的 `String` 和 `Substring` API 的更多信息，请参阅 [SE-0163 的 Swift 演进文档](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0163-string-revision-1.md)。
 
-#### SE-0110: Distinguish between single-tuple and multiple-argument function types
+#### SE-0110：区分单元组参数与多参数函数类型 {#se-0110-distinguish-between-single-tuple-and-multiple-argument-function-types}
 
 **`f: (Void) -> ()`**
 
-When using `f: (Void) -> ()` for the type of a function argument, it is generally meant to be `f: () -> ()`, so the Migrator will suggest you use this type instead. Otherwise, with the new rules in SE-0110 for Swift 4, you would need to call the function `f` as `f(())`.
+当使用 `f: (Void) -> ()` 作为函数参数的类型时，其本意通常是 `f: () -> ()`，因此迁移工具会建议你改用这个类型。否则，根据 Swift 4 中 SE-0110 的新规则，你需要以 `f(())` 的形式调用函数 `f`。
 
-**Adding tuple destructuring**
+**添加元组解构**
 
-For code such as:
+对于如下代码：
 
 ```swift
 func foo(_: ((Int, Int) -> ()) {}
 foo { (x, y) in print(x + y) }
 ```
 
-The Migrator must add explicit tuple destructuring to continue building in Swift 4, such as:
+迁移工具必须添加显式的元组解构，才能在 Swift 4 中继续构建，例如：
 
 ```swift
 func foo(_: ((Int, Int) -> ()) {}
 foo { let (x, y) = $0; print(x + y) }
 ```
 
-> For more information about this language change, see the [Swift Evolution Document for SE-0110](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0110-distinguish-single-tuple-arg.md).
+> 有关此语言变更的更多信息，请参阅 [SE-0110 的 Swift 演进文档](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0110-distinguish-single-tuple-arg.md)。
 
-#### Default parameter values must be public
+#### 默认参数值必须是 public 的 {#default-parameter-values-must-be-public}
 
-The compiler is now more strict about the accessibility of referenced, non-literal values used as default arguments for your public functions; they must be also be `public`. Among other things, this exposes an opportunity for optimizing access to the value at the call site. Because this may involve API design, the Migrator does not suggest fixes, although there are some possibilities for you to consider as an API author:
+对于在 public 函数中用作默认实参的、被引用的非字面量值，编译器现在对其访问级别要求更加严格：它们也必须是 `public` 的。这样做的好处之一是，为在调用处优化对该值的访问提供了机会。由于这可能涉及 API 设计，迁移工具不会给出修复建议，不过作为 API 作者，你可以考虑以下几种做法：
 
-- Make the referenced default values `public`.
-- Provide `public` functions which return a sensible default value.
+- 将被引用的默认值设为 `public`。
+- 提供返回合理默认值的 `public` 函数。
 
-> In both cases, consider the impact of exposing new API, making sure to document your public symbols.
+> 无论采用哪种做法，都要考虑暴露新 API 所带来的影响，并确保为你的公开符号编写文档。
 
-## After Migration
+## 迁移之后 {#after-migration}
 
-While the migrator will take care of many mechanical changes for you, it is likely that you will need to make more manual changes to be able to build the project after applying the migrator changes.
+虽然迁移工具会为你处理许多机械性的更改，但在应用迁移工具的更改之后，你很可能还需要进行更多手动修改，才能成功构建项目。
 
-You may see compiler errors that have associated fixits; while the migrator is designed to incorporate fixits that the Swift 4 compiler provides, some fixits may not be applied if they are not applicable 100% of the time.
+你可能会看到带有相应修复建议（fixit）的编译器错误；虽然迁移工具的设计会采纳 Swift 4 编译器提供的修复建议，但如果某些修复建议并非在所有情况下都适用，它们可能就不会被应用。
 
-Even if it compiles fine, the code that the migrator provided may not be ideal. Use your best judgement and check that the changes are appropriate for your project.
+即使能够顺利编译，迁移工具生成的代码也未必是最理想的。请运用你的最佳判断，检查这些更改是否适合你的项目。
 
-## Known Migration Issues
+## 已知的迁移问题 {#known-migration-issues}
 
-> For information on the latest known issues for migration in Xcode 9, see the *Swift Migration* section of the Release Notes for Xcode 9 on the [Developer Downloads](https://developer.apple.com/download/) page.
+> 有关 Xcode 9 中迁移的最新已知问题，请参阅 [Developer Downloads](https://developer.apple.com/download/) 页面上 Xcode 9 发行说明中的 *Swift Migration* 部分。
 
-## Using Carthage/CocoaPods Projects
+## 使用 Carthage/CocoaPods 项目 {#using-carthagecocoapods-projects}
 
-Here are some important points to consider when migrating a project with external dependencies using package managers like Carthage, CocoaPods, or the Swift Package Manager.
+在迁移使用 Carthage、CocoaPods 或 Swift 包管理器等包管理器管理外部依赖的项目时，需要考虑以下几个要点。
 
-- It is recommended to use source dependencies rather than binary Swift modules, because Swift 3.1 modules will not be compatible with Swift 3.2/4 modules, unless you can get distributions that were built in Swift 3.2 or Swift 4 mode.
-- Make sure your source dependencies build successfully in Swift 3.2 mode as well as your own targets.
-- If you have setup framework search paths for finding the binary Swift modules inside Carthage's build folder, either remove the search paths or clean the build folder, so that you are sure that you are only using the Swift modules that are built from your Xcode workspace.
-- It is not necessary to migrate your source dependencies as long as they can build in Swift 3.2 mode.
+- 建议使用源代码依赖，而不是二进制 Swift 模块，因为 Swift 3.1 模块与 Swift 3.2/4 模块不兼容，除非你能获得以 Swift 3.2 或 Swift 4 模式构建的发行版本。
+- 确保你的源代码依赖和你自己的 target 都能在 Swift 3.2 模式下成功构建。
+- 如果你设置了框架搜索路径，用于在 Carthage 的构建文件夹中查找二进制 Swift 模块，请移除这些搜索路径或清理构建文件夹，以确保你只使用从 Xcode 工作区构建出的 Swift 模块。
+- 只要你的源代码依赖能在 Swift 3.2 模式下构建，就不必对它们进行迁移。
 
-## Miscellaneous
+## 其他 {#miscellaneous}
 
-- If you have multiple schemes in your project that cover different targets, you will only get notified that you need to migrate one of them.  You will need to manually select the new scheme, then run *Edit -> Convert -> To Current Swift Syntax* to migrate the remaining schemes. Or you can create a scheme that includes all the targets from your project, and have it selected before running the migration assistant.
+- 如果你的项目中有多个 scheme，分别涵盖不同的 target，那么你只会收到其中一个需要迁移的通知。你需要手动选择新的 scheme，然后运行 *Edit -> Convert -> To Current Swift Syntax* 来迁移其余的 scheme。或者，你也可以创建一个包含项目中所有 target 的 scheme，并在运行迁移助手之前选中它。

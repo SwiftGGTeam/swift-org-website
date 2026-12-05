@@ -1,0 +1,15 @@
+latest-dev:
+  swiftly:
+    pre-code-text: |
+      Swiftly 支持安装开发快照工具链。例如，你可以使用 "main-snapshot" 选择器安装下一个主要版本的最新可用快照，提前为它的到来准备好你的代码。
+    headline: Swiftly
+    tabs:
+      - label: main
+        code: |-
+          swiftly install main-snapshot
+      - label: release/6.4.x
+        code: |-
+          swiftly install 6.4.x-snapshot
+    links:
+      - href: '/install/macos/swiftly'
+        copy: '安装说明'

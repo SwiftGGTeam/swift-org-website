@@ -1,0 +1,48 @@
+title: "历年参与情况"
+description: "Swift 参与 Google Summer of Code 的每一年中入选项目和项目想法。"
+cards:
+  - title: "GSoC 2026"
+    content: "3 个入选项目，聚焦于 DocC、Swift 并发和 swift-syntax。"
+    links:
+      - text: "查看 GSoC 2026"
+        url: "/community/gsoc/2026/"
+  - title: "GSoC 2025"
+    content: "4 个入选项目，聚焦于 SourceKit-LSP、Swift Testing 和 VS Code。"
+    links:
+      - text: "查看 GSoC 2025"
+        url: "/community/gsoc/2025/"
+  - title: "GSoC 2024"
+    content: "4 个入选项目，聚焦于服务器客户端、宏和 swift-syntax。"
+    links:
+      - text: "查看 GSoC 2024"
+        url: "/community/gsoc/2024/"
+  - title: "GSoC 2023"
+    content: "3 个入选项目，聚焦于解析、类型推断和服务器客户端。"
+    links:
+      - text: "查看 GSoC 2023"
+        url: "/community/gsoc/2023/"
+  - title: "GSoC 2022"
+    content: "5 个入选项目，聚焦于 DocC、SwiftSyntax 和服务器包。"
+    links:
+      - text: "查看 GSoC 2022"
+        url: "/community/gsoc/2022/"
+  - title: "GSoC 2021"
+    content: "5 个入选项目，聚焦于工具、脚本和属性包装器。"
+    links:
+      - text: "查看 GSoC 2021"
+        url: "/community/gsoc/2021/"
+  - title: "GSoC 2020"
+    content: "4 个入选项目，聚焦于追踪、调试、LTO 和诊断。"
+    links:
+      - text: "查看 GSoC 2020"
+        url: "/community/gsoc/2020/"
+  - title: "GSoC 2019"
+    content: "1 个入选项目，聚焦于将 libSyntax 集成到编译器中。"
+    links:
+      - text: "查看 GSoC 2019"
+        url: "/community/gsoc/2019/"
+  - title: "GSoC 2018"
+    content: "Swift 参与的第一年，共有 8 个项目想法，没有入选项目。"
+    links:
+      - text: "查看 GSoC 2018"
+        url: "/community/gsoc/2018/"

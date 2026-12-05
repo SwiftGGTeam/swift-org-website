@@ -15,14 +15,19 @@
   --site-tabs-active-background: #ffffff;
   --site-navigation-menu-toggle-invert: invert(0);
   --site-navigation-item-border: 1px solid #051416;
+  --site-navigation-selected-background: rgba(230, 150, 80, 0.9);
   --site-code-box-text: #3d3d3d;
   --site-link-with-right-arrow-color: #384fea;
   --site-link-with-right-arrow-icon-filter: none;
   --site-content-link-with-right-arrow-icon-filter: brightness(0);
+  --site-border-color: #051416;
 
   --page-bg: #fff;
 
   --exception-page-bg: #fac685;
+
+  --icon-filter: none;
+  --icon-filter-hover: invert(1);
 
   --install-page-bg: linear-gradient(0deg, #f6b391 0%, #f8ce6e 92%);
   --install-site-code-box-bg: #ffffff;
@@ -32,12 +37,23 @@
   --install-release-box-tr-border-bottom: 1px solid #f2f2f2;
   --install-release-box-tr-bg: #ffffff;
 
+  --blog-page-time-text-color: #8d8d8d;
+  --blog-page-code-bg: #f2f2f2;
+  --blog-divider-border: #979797;
+  --blog-table-border-color: #e2e2e2;
+  --blog-table-header-bg: #f2f2f2;
+
   --get-started-page-bg: #fafafa;
   --get-started-card-primary-bg: rgba(255, 255, 255, 0.9);
   --get-started-card-secondary-bg: rgba(236, 236, 236, 1);
   --get-started-boxes-bg: rgba(255, 255, 255, 0.5);
   --get-started-code-box-pre-bg: #fff;
   --get-started-code-box-pre-border: 1px solid #d5d5d5;
+  
+  --governance-card-bg: #ECECEC;
+  --governance-card-text-color: #051416;
+  --governance-hero-bg: none;
+  --governance-swoop-image: url('/assets/images/governance/governance-swoop-light.png');
 
   --homepage-hero-bg: linear-gradient(
     179deg,
@@ -105,6 +121,22 @@
   --color-syntax-strings: rgb(209, 47, 27);
   --color-syntax-type-declarations: rgb(3, 99, 140);
   --color-syntax-urls: rgb(19, 55, 255);
+
+  --blog-dropdown-arrow: url('/assets/images/icon-arrow-dark.svg');
+  --blog-muted-color: #8d8d8d;
+  --blog-card-bg: #ffffff;
+  --blog-category-pill-copy-color: #4d4d4d;
+  --blog-category-pill-bg: #e2e2e2;
+  --blog-dropdown-bg: #ffffff;
+  --blog-dropdown-toggle-outline-color: #e8e8e8;
+  --blog-dropdown-toggle-outset-outline-color-active: #384ff0;
+  --blog-dropdown-toggle-inset-outline-color-active: #e4e4e4;
+  --dropdown-close-icon: url('/assets/images/icon-dropdown-close.svg');
+  --dropdown-check-icon: url('/assets/images/icon-check-dark.svg');
+  --dropdown-check-icon-inverse: url('/assets/images/icon-check-light.svg');
+  --dropdown-all-background: #384ff0;
+
+  --community-featured-image-1: url('/assets/images/community/community-bg-hero@2x.png');
 }
 
 @mixin dark-theme() {
@@ -113,20 +145,26 @@
   --site-navigation-box-shadow: none;
   --site-navigation-background: rgba(0, 0, 0, 0.3);
   --site-navigation-text-color: #ffffff;
+  --site-navigation-text-color-selected: #1e162e;
   --site-navigation-item-background: rgba(0, 0, 0, 0.4);
   --site-tabs-background: rgba(35, 52, 74, 1);
   --site-tabs-active-background: #505f83;
   --site-navigation-menu-toggle-invert: invert(1);
   --site-navigation-item-border: 1px solid #ffffff;
+  --site-navigation-selected-background: rgb(221, 93, 67);
   --site-code-box-text: #ffffff;
   --site-link-with-right-arrow-color: #1ec1fd;
   --site-link-with-right-arrow-icon-filter: invert(66%) sepia(89%)
     saturate(602%) hue-rotate(172deg) brightness(102%) contrast(101%);
   --site-content-link-with-right-arrow-icon-filter: brightness(0) invert(1);
+  --site-border-color: #ffffff;
 
-  --page-bg: #fff;
+  --page-bg: #000;
 
   --exception-page-bg: #23344a;
+
+  --icon-filter: invert(1);
+  --icon-filter-hover: none;
 
   --install-page-bg: linear-gradient(0deg, #ff8115 0%, #b7451b 92%);
   --install-site-code-box-bg: #23344a;
@@ -136,12 +174,28 @@
   --install-release-box-tr-border-bottom: 1px solid #051416;
   --install-release-box-tr-bg: #384461;
 
+  --blog-page-time-text-color: #8d8d8d;
+  --blog-page-code-bg: #111727;
+  --blog-divider-border: #979797;
+  --blog-table-border-color: #384461;
+  --blog-table-header-bg: #111727;
+
   --get-started-page-bg: rgb(5, 20, 35);
   --get-started-card-primary-bg: rgba(35, 52, 74, 0.9);
   --get-started-card-secondary-bg: rgba(56, 68, 97, 1);
   --get-started-boxes-bg: rgba(25, 52, 74, 0.5);
   --get-started-code-box-pre-bg: #111727;
   --get-started-code-box-pre-border: 1px solid #575757;
+  
+  --governance-card-bg: #384461;
+  --governance-card-text-color: #ffffff;
+  --governance-hero-bg: linear-gradient(
+    179deg,
+    #144173 1%,
+    #000000 90%,
+    #000000 100%
+  );
+  --governance-swoop-image: url('/assets/images/governance/governance-swoop-dark.png');
 
   --homepage-install-text: #dedede;
   --homepage-hero-bg: linear-gradient(
@@ -205,4 +259,20 @@
   --color-syntax-strings: rgb(255, 129, 112);
   --color-syntax-type-declarations: rgb(107, 223, 255);
   --color-syntax-urls: rgb(102, 153, 255);
+
+  --blog-dropdown-arrow: url('/assets/images/icon-arrow-light.svg');
+  --blog-muted-color: #c4c4c4;
+  --blog-category-pill-copy-color: #c4c4c4;
+  --blog-category-pill-bg: #172538;
+  --blog-card-bg: #23344a;
+  --blog-dropdown-bg: #111727;
+  --blog-dropdown-toggle-outline-color: #384461;
+  --blog-dropdown-toggle-outset-outline-color-active: #384461;
+  --blog-dropdown-toggle-inset-outline-color-active: #727272;
+  --dropdown-close-icon: url('/assets/images/icon-dropdown-close-dark.svg');
+  --dropdown-check-icon: url('/assets/images/icon-check-light.svg');
+  --dropdown-check-icon-inverse: url('/assets/images/icon-check-dark.svg');
+  --dropdown-all-background: #1dc2fe;
+
+  --community-featured-image-1: url('/assets/images/community/community-bg-hero-dark@2x.png');
 }

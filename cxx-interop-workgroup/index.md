@@ -5,7 +5,7 @@ title: C++ 互操作性工作组
 
 C++ 互操作性工作组是一个致力于为 Swift 和 C++ 之间添加双向互操作性支持的团队。
 
-## 章程
+## 章程 {#charter}
 
 C++ 互操作性工作组致力于构建和推进 Swift 与 C++ 之间的互操作性支持，目标是将与 C++ 的双向互操作作为一个完整的 Swift 语言特性。
 
@@ -21,12 +21,12 @@ C++ 互操作性工作组主要通过以下三种方式与更广泛的 Swift 社
 
 * 在 Swift 每个主要和次要版本发布后，工作组都会在 [Swift.org 网站论坛的 C++ 互操作性版块](https://forums.swift.org/c/development/c-interoperability/82)发布关于其最近工作（无论该工作是否已纳入发布版本）和即将发布版本计划的报告。
 
-## 成员资格
+## 成员资格 {#membership}
 
 C++ 互操作性工作组的成员资格对任何希望做出贡献的人开放。成员通过定期视频通话和 Swift 论坛相互交流。有兴趣参与工作组的社区成员应联系工作组的现有成员，或直接请求加入 [C++ 互操作性工作组](https://forums.swift.org/g/cxx-interop-workgroup)。
 
 C++ 互操作性工作组遵守 Swift 行为准则。如果社区成员对工作组或其成员是否遵守行为准则有任何疑虑，他们应该联系 Swift 核心团队的成员。
 
-## 沟通方式
+## 沟通方式 {#communication}
 
 C++ 互操作性工作组使用 [Swift.org 网站论坛的 C++ 互操作性版块](https://forums.swift.org/c/development/c-interoperability/82)进行一般性讨论。也可以通过在 Swift 论坛上私信 [@cxx-interop-workgroup](https://forums.swift.org/g/cxx-interop-workgroup) 进行私下联系。

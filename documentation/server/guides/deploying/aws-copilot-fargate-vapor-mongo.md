@@ -6,30 +6,30 @@ title: 使用 Fargate Vapor 和 MongoDB Atlas 部署到 AWS
 
 本指南说明了如何在 AWS 上部署 Server-Side Swift 工作负载。该工作负载是一个用于跟踪待办事项列表的 REST API。它使用 [Vapor](https://vapor.codes/) 框架来编写 API 方法，这些方法将数据存储到 [MongoDB Atlas](https://www.mongodb.com/atlas/database) 云数据库中，并支持数据的检索。 Vapor 应用被容器化并通过 [AWS Copilot](https://aws.github.io/copilot-cli/) 工具部署到 AWS 的 AWS Fargate 服务上。
 
-## 架构
+## 架构 {#architecture}
 
 ![Architecture](/assets/images/server-guides/aws/aws-fargate-vapor-mongo.png)
 
 - Amazon API Gateway 接收 API 请求
-- API Gateway 通过 AWS Cloud Map 内部管理的域名系统（DNS）在 AWS Fargate 中定位您的应用程序容器
+- API Gateway 通过 AWS Cloud Map 内部管理的域名系统（DNS）在 AWS Fargate 中定位你的应用程序容器
 - API Gateway 将请求转发到容器
 - 容器运行 Vapor 框架，并提供 GET 和 POST 项目的方法
 - Vapor 将项目存储到 MongoDB Atlas 云数据库，并从中检索数据，数据库运行在由 MongoDB 管理的 AWS 账户中
 
-## 先决条件
+## 先决条件 {#prerequisites}
 
-要构建此示例应用程序，您需要：
+要构建此示例应用程序，你需要：
 
 - [AWS 账户](https://console.aws.amazon.com/)
 - [MongoDB Atlas 数据库](https://www.mongodb.com/atlas/database)
 - [AWS Copilot](https://aws.github.io/copilot-cli/) - 用于在 AWS 上创建容器化工作负载的命令行工具
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) - 将 Swift 代码编译为 Docker 镜像
 - [Vapor](https://vapor.codes/) - 用于编写 REST 服务
-- [AWS Command Line Interface (AWS CLI)](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) - 安装 CLI 并 [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html) 将其与您的 AWS 账户凭证关联
+- [AWS Command Line Interface (AWS CLI)](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) - 安装 CLI 并 [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html) 将其与你的 AWS 账户凭证关联
 
-## 步骤 1：创建您的数据库
+## 步骤 1：创建你的数据库 {#step-1-create-your-database}
 
-如果您是 MongoDB Atlas 的新用户，请按照以下步骤操作 [Getting Started Guide](https://www.mongodb.com/docs/atlas/getting-started/)。您需要创建以下内容：
+如果你是 MongoDB Atlas 的新用户，请按照以下步骤操作 [Getting Started Guide](https://www.mongodb.com/docs/atlas/getting-started/)。你需要创建以下内容：
 
 - Atlas 账户
 - 集群
@@ -37,11 +37,11 @@ title: 使用 Fargate Vapor 和 MongoDB Atlas 部署到 AWS
 - 数据库
 - 集合
 
-在后续步骤中，您将为这些项提供值以配置应用程序。
+在后续步骤中，你将为这些项提供值以配置应用程序。
 
-## 步骤 2：初始化一个新的 Vapor 项目
+## 步骤 2：初始化一个新的 Vapor 项目 {#step-2-initialize-a-new-vapor-project}
 
-为您的项目创建一个文件夹。
+为你的项目创建一个文件夹。
 
 ```
 mkdir todo-app && cd todo-app
@@ -53,9 +53,9 @@ Initialize a Vapor project named *api*.
 vapor new api -n
 ```
 
-## 步骤 3：添加项目依赖项
+## 步骤 3：添加项目依赖项 {#step-3-add-project-dependencies}
 
-Vapor 为项目依赖项初始化一个 *Package.swift* 文件。您的项目需要一个额外的库，  [MongoDBVapor](https://github.com/mongodb/mongodb-vapor)。将 MongoDBVapor 库添加到 *Package.swift* 文件的项目和目标依赖项中。
+Vapor 为项目依赖项初始化一个 *Package.swift* 文件。你的项目需要一个额外的库，  [MongoDBVapor](https://github.com/mongodb/mongodb-vapor)。将 MongoDBVapor 库添加到 *Package.swift* 文件的项目和目标依赖项中。
 
 更新后的文件应如下所示：
 
@@ -93,9 +93,9 @@ let package = Package(
 )
 ```
 
-## Step 4: 更新 Dockerfile
+## Step 4: 更新 Dockerfile {#step-4-update-the-dockerfile}
 
-您将 Swift 服务端代码作为 Docker 镜像部署到 AWS Fargate。Vapor 为您的应用程序生成了一个初始 Dockerfile。您的应用程序需要对该 Dockerfile 进行以下几项修改：
+你将 Swift 服务端代码作为 Docker 镜像部署到 AWS Fargate。Vapor 为你的应用程序生成了一个初始 Dockerfile。你的应用程序需要对该 Dockerfile 进行以下几项修改：
 
 - 从以下来源拉取 *build* 和 *run* 镜像： [Amazon ECR Public Gallery](https://gallery.ecr.aws)  容器存储库
 - 安装 *libssl-dev* 在构建镜像中
@@ -183,9 +183,9 @@ ENTRYPOINT ["./Run"]
 CMD ["serve", "--env", "production", "--hostname", "0.0.0.0", "--port", "8080"]
 ```
 
-## 步骤 5：更新 Vapor 源代码
+## 步骤 5：更新 Vapor 源代码 {#step-5-update-the-vapor-source-code}
 
-Vapor 还会生成编写 API 所需的示例文件。您需要使用代码自定义这些文件，以公开您的待办事项列表 API 方法并与 MongoDB 数据库交互。
+Vapor 还会生成编写 API 所需的示例文件。你需要使用代码自定义这些文件，以公开你的待办事项列表 API 方法并与 MongoDB 数据库交互。
 
 *configure.swift* 文件用于初始化一个面向整个应用的 MongoDB 数据库连接池。它在运行时从环境变量中获取 MongoDB 数据库的连接字符串。
 
@@ -209,7 +209,7 @@ public func configure(_ app: Application) throws {
 }
 ```
 
-*routes.swift* 文件定义了您的 API 方法。这些方法包括一个 *POST Item* 方法，用于插入新项，以及一个 *GET Items* 方法，用于检索所有现有项的列表。请参阅代码中的注释以理解每个部分的功能。
+*routes.swift* 文件定义了你的 API 方法。这些方法包括一个 *POST Item* 方法，用于插入新项，以及一个 *GET Items* 方法，用于检索所有现有项的列表。请参阅代码中的注释以理解每个部分的功能。
 
 将该文件的内容替换为以下代码：
 
@@ -289,9 +289,9 @@ defer {
 try app.run()
 ```
 
-## 步骤 6：初始化 AWS Copilot
+## 步骤 6：初始化 AWS Copilot {#step-6-initialize-aws-copilot}
 
-[AWS Copilot](https://aws.github.io/copilot-cli/) Copilot 是一个命令行工具，用于在 AWS 中生成容器化应用程序。您使用 Copilot 来构建和部署您的 Vapor 代码作为 Fargate 中的容器。Copilot 还会为您的 MongoDB 连接字符串的值创建并跟踪一个 AWS Systems Manager 秘密参数。您将此值储存储为秘密，加密参数和该值包含数据库的用户名和密码，因此可以加密存储。最后，Copilot 会创建一个 API Gateway，公开您的 API 的公共端点。
+[AWS Copilot](https://aws.github.io/copilot-cli/) Copilot 是一个命令行工具，用于在 AWS 中生成容器化应用程序。你使用 Copilot 来构建和部署你的 Vapor 代码作为 Fargate 中的容器。Copilot 还会为你的 MongoDB 连接字符串的值创建并跟踪一个 AWS Systems Manager 秘密参数。你将此值储存储为秘密，加密参数和该值包含数据库的用户名和密码，因此可以加密存储。最后，Copilot 会创建一个 API Gateway，公开你的 API 的公共端点。
 
 初始化一个新的 Copilot 应用程序。
 
@@ -299,13 +299,13 @@ try app.run()
 copilot app init todo
 ```
 
-添加一个新的 Copilot *后台服务*。该服务引用您 Vapor 项目的 Dockerfile，以获取如何构建容器的指令。
+添加一个新的 Copilot *后台服务*。该服务引用你 Vapor 项目的 Dockerfile，以获取如何构建容器的指令。
 
 ```bash
 copilot svc init --name api --svc-type "Backend Service" --dockerfile ./api/Dockerfile
 ```
 
-为您的应用程序创建一个 Copilot 环境。一个环境通常与一个阶段对应，例如开发（dev）、测试（test）或生产（prod）。当提示时，选择您通过 AWS CLI 配置的 AWS 凭证配置文件。
+为你的应用程序创建一个 Copilot 环境。一个环境通常与一个阶段对应，例如开发（dev）、测试（test）或生产（prod）。当提示时，选择你通过 AWS CLI 配置的 AWS 凭证配置文件。
 
 ```bash
 copilot env init --name dev --app todo --default-config
@@ -317,9 +317,9 @@ Deploy the *dev* environment:
 copilot env deploy --name dev
 ```
 
-## 步骤 7：为数据库凭证创建一个 Copilot 密钥
+## 步骤 7：为数据库凭证创建一个 Copilot 密钥 {#step-7-create-a-copilot-secret-for-database-credentials}
 
-您的应用程序需要凭证来验证 MongoDB Atlas 数据库的身份。您绝不应将这些敏感信息存储在源代码中。创建一个 Copilot *secret* 来存储这些凭证。这会将您的 MongoDB 集群的连接字符串存储在 AWS Systems Manager 密钥中。
+你的应用程序需要凭证来验证 MongoDB Atlas 数据库的身份。你绝不应将这些敏感信息存储在源代码中。创建一个 Copilot *secret* 来存储这些凭证。这会将你的 MongoDB 集群的连接字符串存储在 AWS Systems Manager 密钥中。
 
 从 MongoDB Atlas 网站获取连接字符串。在集群页面上选择 Connect 按钮，然后选择 *Connect your application*.
 
@@ -331,26 +331,26 @@ copilot env deploy --name dev
 mongodb+srv://username:<password>@mycluster.mongodb.net/?retryWrites=true&w=majority
 ```
 
-连接字符串包含您的数据库用户名和密码的占位符。将 *\<password\>**  部分替换为您的数据库密码。然后，创建一个新的 Copilot 秘密参数，命名为 MONGODB_URI，并在提示输入值时保存您的连接字符串。
+连接字符串包含你的数据库用户名和密码的占位符。将 *\<password\>**  部分替换为你的数据库密码。然后，创建一个新的 Copilot 秘密参数，命名为 MONGODB_URI，并在提示输入值时保存你的连接字符串。
 
 ```bash
 copilot secret init --app todo --name MONGODB_URI
 ```
 
-Fargate 会在运行时将秘密值作为环境变量注入到您的容器中。在上面的步骤 5 中，您在*api/Sources/App/configure.swift* 文件中提取了该值，并用它来配置您的 MongoDB 连接。
+Fargate 会在运行时将秘密值作为环境变量注入到你的容器中。在上面的步骤 5 中，你在*api/Sources/App/configure.swift* 文件中提取了该值，并用它来配置你的 MongoDB 连接。
 
-## 步骤 8：配置后台服务
+## 步骤 8：配置后台服务 {#step-8-configure-the-backend-service}
 
-Copilot 为您的应用程序生成了一个 *manifest.yml* 文件，该文件定义了服务的属性，例如 Docker 镜像、网络、秘密参数和环境变量。修改 Copilot 生成的清单文件以添加以下属性：
+Copilot 为你的应用程序生成了一个 *manifest.yml* 文件，该文件定义了服务的属性，例如 Docker 镜像、网络、秘密参数和环境变量。修改 Copilot 生成的清单文件以添加以下属性：
 
 - 配置容器镜像的健康检查
 - 添加对 MONGODB_URI 秘密参数的引用
 - 将服务网络配置为 private（私有）
 - 添加用于 MONGODB_DATABASE 和 MONGODB_COLLECTION 的环境变量
 
-要实现这些更改，请将 *manifest.yml* 文件的内容替换为以下代码。根据您在 MongoDB Atlas 中为此应用程序创建的数据库和集合的名称，更新 MONGODB_DATABASE 和 MONGODB_COLLECTION 的值。
+要实现这些更改，请将 *manifest.yml* 文件的内容替换为以下代码。根据你在 MongoDB Atlas 中为此应用程序创建的数据库和集合的名称，更新 MONGODB_DATABASE 和 MONGODB_COLLECTION 的值。
 
-如果您在 **Mac M1/M2** 机器上构建此解决方案，请取消注释 *manifest.yml* 文件中的 **platform** 属性，以指定 ARM 构建。默认值为 *linux/x86_64*。
+如果你在 **Mac M1/M2** 机器上构建此解决方案，请取消注释 *manifest.yml* 文件中的 **platform** 属性，以指定 ARM 构建。默认值为 *linux/x86_64*。
 
 **copilot/api/manifest.yml**
 ```yaml
@@ -411,11 +411,11 @@ secrets:
 #       rolling: 'recreate' # Stops existing tasks before new ones are started for faster deployments.
 ```
 
-## 步骤 9：为您的 API Gateway 创建一个 Copilot 附加服务
+## 步骤 9：为你的 API Gateway 创建一个 Copilot 附加服务 {#step-9-create-a-copilot-addon-service-for-your-api-gateway}
 
-Copilot 无法直接为您的应用程序添加 API Gateway。然而，您可以使用 addons 功能为应用程序添加其他 AWS 资源。 [Copilot "Addons"](https://aws.github.io/copilot-cli/docs/developing/additional-aws-resources/#how-to-do-i-add-other-resources).
+Copilot 无法直接为你的应用程序添加 API Gateway。然而，你可以使用 addons 功能为应用程序添加其他 AWS 资源。 [Copilot "Addons"](https://aws.github.io/copilot-cli/docs/developing/additional-aws-resources/#how-to-do-i-add-other-resources).
 
-通过在您的 Copilot 服务文件夹下创建一个 *addons* 文件夹，并编写一个 CloudFormation YAML 模板来定义您希望创建的服务，从而定义一个附加组件。
+通过在你的 Copilot 服务文件夹下创建一个 *addons* 文件夹，并编写一个 CloudFormation YAML 模板来定义你希望创建的服务，从而定义一个附加组件。
 
 为附加组件创建文件夹：
 
@@ -443,7 +443,7 @@ Parameters:
    DiscoveryServiceARN:  !GetAtt DiscoveryService.Arn
 ```
 
-将以下代码复制到 *addons/apigateway.yml* 文件中。它使用 DiscoveryServiceARN 创建一个 API Gateway，并与 Copilot 为您的 Fargate 容器创建的 Cloud Map 服务集成：
+将以下代码复制到 *addons/apigateway.yml* 文件中。它使用 DiscoveryServiceARN 创建一个 API Gateway，并与 Copilot 为你的 Fargate 容器创建的 Cloud Map 服务集成：
 
 **copilot/api/addons/apigateway.yml**
 ```yaml
@@ -511,21 +511,21 @@ Resources:
       Target: !Sub "integrations/${ApiGatewayV2Integration}"
 ```
 
-## 步骤 10：部署 Copilot 服务
+## 步骤 10：部署 Copilot 服务 {#step-10-deploy-the-copilot-service}
 
-在部署您的服务时，Copilot 执行以下操作：
+在部署你的服务时，Copilot 执行以下操作：
 
-- 构建您的 Vapor Docker 镜像
-- 将该镜像部署到您 AWS 账户中的 Amazon Elastic Container Registry (ECR)
-- 创建并部署一个 AWS CloudFormation 模板到您的 AWS 账户中。CloudFormation 会创建应用程序中定义的所有服务。
+- 构建你的 Vapor Docker 镜像
+- 将该镜像部署到你 AWS 账户中的 Amazon Elastic Container Registry (ECR)
+- 创建并部署一个 AWS CloudFormation 模板到你的 AWS 账户中。CloudFormation 会创建应用程序中定义的所有服务。
 
 ```bash
 copilot svc deploy --name api --app todo --env dev
 ```
 
-## 步骤 11：配置 MongoDB Atlas 网络访问
+## 步骤 11：配置 MongoDB Atlas 网络访问 {#step-11-configure-mongodb-atlas-network-access}
 
-MongoDB Atlas 使用 IP 访问列表来限制访问数据库的源 IP 地址。在您的应用程序中，来自容器的流量来源于应用程序网络中 NAT 网关的公共 IP 地址。您必须配置 MongoDB Atlas 以允许来自这些 IP 地址的流量。
+MongoDB Atlas 使用 IP 访问列表来限制访问数据库的源 IP 地址。在你的应用程序中，来自容器的流量来源于应用程序网络中 NAT 网关的公共 IP 地址。你必须配置 MongoDB Atlas 以允许来自这些 IP 地址的流量。
 
 要获取 NAT 网关的 IP 地址，请运行以下 AWS CLI 命令：
 
@@ -544,13 +544,13 @@ Output:
 +-------------------+
 ```
 
-使用这些 IP 地址在您的 MongoDB Atlas 账户中为每个地址创建一个网络访问规则。
+使用这些 IP 地址在你的 MongoDB Atlas 账户中为每个地址创建一个网络访问规则。
 
 ![Architecture](/assets/images/server-guides/aws/aws-fargate-vapor-mongo-atlas-network-address.png)
 
-## 步骤 12：使用您的 API
+## 步骤 12：使用你的 API {#step-12-use-your-api}
 
-要获取您的 API 的端点，请使用以下 AWS CLI 命令：
+要获取你的 API 的端点，请使用以下 AWS CLI 命令：
 
 ```bash
 aws apigatewayv2 get-apis --query 'Items[?Name==`api.dev.todo.api`].ApiEndpoint' --output table
@@ -566,7 +566,7 @@ Output:
 +----------------------------------------------------------+
 ```
 
-使用 cURL 或类似的工具，如 [Postman](https://www.postman.com/) 与您的 API 交互：
+使用 cURL 或类似的工具，如 [Postman](https://www.postman.com/) 与你的 API 交互：
 
 添加一个待办事项列表项
 
@@ -580,9 +580,9 @@ curl --request POST 'https://[your-api-endpoint]/item' --header 'Content-Type: a
 curl https://[your-api-endpoint]/items
 ```
 
-## 清理
+## 清理 {#cleanup}
 
-完成应用程序后，使用 Copilot 删除它。这将删除您 AWS 账户中创建的所有服务。
+完成应用程序后，使用 Copilot 删除它。这将删除你 AWS 账户中创建的所有服务。
 
 ```bash
 copilot app delete --name todo

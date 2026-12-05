@@ -49,7 +49,7 @@ $ docker build . -t <my-app>:<my-app-version>
 $ docker run <my-app>:<my-app-version>
 ```
 
-最后，使用 `docker push` 命令将应用程序的 Docker 镜像发布到您选择的 Docker 仓库，例如：
+最后，使用 `docker push` 命令将应用程序的 Docker 镜像发布到你选择的 Docker 仓库，例如：
 
 ```bash
 $ docker tag <my-app>:<my-app-version> <docker-hub-user>/<my-app>:<my-app-version>
@@ -63,7 +63,7 @@ $ docker push <docker-hub-user>/<my-app>:<my-app-version>
 
 ### Distroless
 
-[Distroless](https://github.com/GoogleContainerTools/distroless) 是 Google 的一个项目，旨在创建仅包含应用程序及其运行时依赖项的最小镜像。它们不包含包管理器、shell 或任何其他您期望在标准 Linux 发行版中找到的程序。
+[Distroless](https://github.com/GoogleContainerTools/distroless) 是 Google 的一个项目，旨在创建仅包含应用程序及其运行时依赖项的最小镜像。它们不包含包管理器、shell 或任何其他你期望在标准 Linux 发行版中找到的程序。
 
 
 由于 distroless 支持 Docker 并基于 Debian，将 Swift 应用程序打包到其中的过程与上述 Docker 过程十分相似。下面是一个在 distroless 的 C++ 基础镜像上构建和打包应用程序的 `Dockerfile` 示例：
@@ -96,7 +96,7 @@ CMD ["<executable-name>"]
 注意，上述使用 `gcr.io/distroless/cc-debian10` 作为运行时镜像，这对于不使用 `FoundationNetworking` 或 `FoundationXML` 的 Swift 程序应该有效。为了提供更完整的支持，我们（社区）可以向 distroless 提交 PR，引入一个包含 `libcurl` 和 `libxml` 的 Swift 基础镜像，分别用于 `FoundationNetworking` 和 `FoundationXML`。
 
 
-## 归档（Tarball、 ZIP 文件等）
+## 归档（Tarball、 ZIP 文件等） {#archive-tarball-zip-file-etc}
 
 由于在 Mac 或 Windows 上不（尚未）支持交叉编译 Swift 到 Linux，我们需要使用虚拟化技术（如 Docker）来编译我们目标运行在 Linux 上的应用程序。
 
@@ -147,11 +147,11 @@ $ docker run -v "$PWD:/app" -w /app bionic ./<executable-name>
 可以使用 `scp` 等工具将应用程序的 tarball 部署到目标服务器，或者在更复杂的设置中使用配置管理系统（如 `chef`、`puppet`、`ansible` 等）。
 
 
-## 源代码分发
+## 源代码分发 {#source-distribution}
 
 另一种在动态语言（如 Ruby 或 Javascript）中流行的分发技术是将源代码分发到服务器，然后在服务器上编译。
 
-要直接在服务器上构建 Swift 应用程序，服务器必须安装正确的 Swift 工具链。[Swift.org](https://www.swift.org/download/#linux) 发布了适用于各种 Linux 发行版的工具链，请确保使用与您的服务器 Linux 版本和所需 Swift 版本匹配的工具链。
+要直接在服务器上构建 Swift 应用程序，服务器必须安装正确的 Swift 工具链。[Swift.org](/download/#linux) 发布了适用于各种 Linux 发行版的工具链，请确保使用与你的服务器 Linux 版本和所需 Swift 版本匹配的工具链。
 
 这种方法的主要优点是简单。额外的优点是服务器具有完整的工具链（例如调试器），可以帮助在服务器上“实时”排除问题。
 
@@ -159,6 +159,6 @@ $ docker run -v "$PWD:/app" -w /app bionic ./<executable-name>
 
 在大多数情况下，由于这些安全问题，不建议使用源代码分发。
 
-## 静态链接和 Curl/XML
+## 静态链接和 Curl/XML {#static-linking-and-curlxml}
 
-**注意：** 如果您使用 `-static-stdlib` 编译并使用 Curl 与 FoundationNetworking 或 XML 与 FoundationXML，您必须在目标系统上安装 libcurl 和/或 libxml2 才能使其工作。
+**注意：** 如果你使用 `-static-stdlib` 编译并使用 Curl 与 FoundationNetworking 或 XML 与 FoundationXML，你必须在目标系统上安装 libcurl 和/或 libxml2 才能使其工作。

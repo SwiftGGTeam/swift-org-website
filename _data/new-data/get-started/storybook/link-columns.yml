@@ -1,24 +1,24 @@
-headline: Resource
+headline: 资源
 columns:
-  - headline: Community Groups
+  - headline: 社区小组
     links:
-      - text: Embedded Forums
+      - text: 嵌入式论坛
         url: '#'
-      - text: Embedded Forums
+      - text: 嵌入式论坛
         url: '#'
-  - headline: Talks
+  - headline: 演讲
     links:
-      - text: Embedded Forums
+      - text: 嵌入式论坛
         url: '#'
-      - text: Embedded Forums
+      - text: 嵌入式论坛
         url: '#'
-  - headline: Documentation
+  - headline: 文档
     links:
-      - text: Vision Documentation
+      - text: 愿景文档
         url: '#'
-      - text: Toolchain Installation
+      - text: 工具链安装
         url: '#'
-      - text: Example Projects
+      - text: 示例项目
         url: '#'
-      - text: Getting Started Guide
+      - text: 入门指南
         url: '#'

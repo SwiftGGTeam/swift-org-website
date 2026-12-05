@@ -1,0 +1,16 @@
+title: "提议和实施变更"
+description: ""
+columns: 2
+cards:
+  - title: "为 Swift 做贡献"
+    content: "欢迎每个人为 Swift 做贡献。了解贡献代码的最佳实践，以及 Bug 报告和博客文章等非代码贡献。"
+    links:
+      - text: "贡献指南"
+        url: "/contributing"
+  - title: "Swift 演进"
+    content: "塑造这门语言未来的特性和发展方向。为了找到问题的最佳解决方案，我们在公开论坛上讨论并迭代各种想法。"
+    links:
+      - text: "演进流程"
+        url: "https://github.com/swiftlang/swift-evolution/blob/main/process.md#swift-evolution-process"
+      - text: "提案仪表盘"
+        url: "/swift-evolution"

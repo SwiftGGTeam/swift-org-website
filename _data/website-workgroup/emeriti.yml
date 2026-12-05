@@ -1,14 +1,18 @@
+- name: Alexander Sandberg
+  github: alexandersandberg
+  affiliation:
+
 - name: Christopher Thielen
   github: cthielen
   affiliation: Apple
-  
+
 - name: Kristina Fox
   github: krstnfx
   affiliation: Apple
 
 - name: Paris Pittman
   github: parispittman
-  affiliation: Apple, Core Team rep
+  affiliation: Apple，核心团队代表
 
 - name: Paul Hudson
   github: twostraws

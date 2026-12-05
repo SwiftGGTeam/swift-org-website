@@ -1,7 +1,7 @@
 headline: 使用 Swift 创建云服务
 body: 在 Linux 上运行高性能服务并部署到云端
 link:
-  url: "https://docs.swift.org/getting-started-swift-server/tutorials/getting-started-swift-server/"
+  url: "https://docs.swift.org/latest/tutorials/getting-started-swift-server/"
   text: 开始使用
 boxes:
   - title: 高性能

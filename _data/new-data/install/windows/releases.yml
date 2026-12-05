@@ -2,16 +2,37 @@ latest-release:
   winget:
     pre-code-text: |
       通过 Windows 包管理器（也称为 WinGet）安装 Swift。
-    headline: WinGet
     after-code-text: |
       首先，安装 Windows 平台依赖项：
-      <pre><code>winget install --id Microsoft.VisualStudio.2022.Community --exact --force --custom "--add Microsoft.VisualStudio.Component.Windows11SDK.22000 --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64"</code></pre>
+      <pre><code>winget install --id Microsoft.VisualStudio.2022.Community --exact --force --custom "--add Microsoft.VisualStudio.Component.Windows11SDK.22621 --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64" --source winget</code></pre>
       <br />
       接下来，安装 Swift 和其他依赖项：
       <br /><br />
-      <pre><code>winget install --id Swift.Toolchain -e</code></pre>
+      <pre><code>winget install --id Swift.Toolchain -e --source winget</code></pre>
     links:
       - href: "/install/windows/winget/"
         copy: "详细说明请查看安装指南"
-      - href: "https://www.swift.org/tools/#editors"
-        copy: "编辑器"
+  vscode:
+    pre-code-text: Visual Studio Code 是一款跨平台、可扩展的编辑器，它通过 Swift 扩展支持 Swift，提供智能编辑功能以及调试和测试支持。
+    headline: Visual Studio Code
+    links:
+      - href: 'https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode'
+        copy: '安装 Swift 扩展'
+      - href: 'https://code.visualstudio.com/docs/languages/swift'
+        copy: '文档'
+  build-a-package:
+    pre-code-text: "让我们用你新搭建的 Swift 开发环境编写一个小应用。"
+    headline:
+    after-code-text: |
+      创建一个目录：
+      <pre><code>mkdir MyCLI</code></pre>
+      切换到该目录：
+      <pre><code>cd MyCLI</code></pre>
+      创建一个新项目：
+      <pre><code>swift package init --name MyCLI --type executable</code></pre>
+      使用以下命令运行程序：
+      <pre><code>swift run MyCLI</code></pre>
+      你可以继续为程序添加更多功能。请查看命令行工具入门指南。
+    links:
+      - href: '/getting-started/cli-swiftpm/'
+        copy: '构建命令行工具指南'

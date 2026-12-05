@@ -1,21 +1,21 @@
-title: Card Grid Mixed with Hero
+title: 混合主视觉的卡片网格
 hero_card:
   url: /assets/images/placeholders/image_placeholder_large@2x.png
-  alt: An alt description
+  alt: 一段替代描述
 tertiary_cards:
-  - name: A title
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
-    link: #
-  - name: A title
+    link: "#"
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
-    link: #
-  - name: A title
+    link: "#"
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
-    link: #
-  - name: A title
+    link: "#"
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
-    link: #
+    link: "#"

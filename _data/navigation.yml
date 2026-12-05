@@ -61,8 +61,6 @@
           name: contributing-code
         - title: 添加外部依赖库
           name: adding-external-library-dependencies
-        - title: LLVM 与 Swift
-          name: llvm-and-swift
     - section: 指导小组
     - title: 生态系统
       url: /ecosystem-steering-group/
@@ -141,15 +139,21 @@
           name: community-participation
     - title: Foundation
       url: /foundation-workgroup/
+    - title: 网络
+      url: /networking-workgroup/
     - title: 测试
       url: /testing-workgroup/
+    - title: Android
+      url: /android-workgroup/
+    - title: Windows
+      url: /windows-workgroup/
     - section: 管理
     - title: 行为准则
       url: /code-of-conduct/
     - title: 许可协议
       url: /legal/license.html
     - title: 安全
-      url: /support/security.html
+      url: /security/
       sections:
         - title: 安全流程
           name: security-process

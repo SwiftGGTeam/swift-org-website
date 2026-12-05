@@ -7,7 +7,6 @@ Swift 服务器工作组和服务器上的 Swift 社区已经开发了许多在�
 
 这些指南侧重于如何编译、测试、部署和调试此类应用程序，并在这些领域提供提示。
 
-- [设置和代码编辑](/documentation/server/guides/setup-and-ide-alternatives.html)
 - [构建](/documentation/server/guides/building.html)
 - [测试](/documentation/server/guides/testing.html)
 - [调试内存泄漏](/documentation/server/guides/memory-leaks-and-usage.html)

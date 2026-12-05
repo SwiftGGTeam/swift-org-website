@@ -3,9 +3,9 @@ layout: page
 title: SSWG 孵化项目
 ---
 
-Swift 服务器工作组（[SSWG](/sswg/））有一个[流程](/sswg/incubation-process.html)，允许项目经过孵化阶段，直到毕业成为推荐项目。
+Swift 服务器工作组（[SSWG](/sswg/)）有一个[流程](/sswg/incubation-process.html)，允许项目经过孵化阶段，直到毕业成为推荐项目。
 
-## 已毕业项目
+## 已毕业项目 {#graduated-projects}
 
 <table>
   <thead>
@@ -31,7 +31,7 @@ Swift 服务器工作组（[SSWG](/sswg/））有一个[流程](/sswg/incubation
   </tbody>
 </table>
 
-## 孵化中项目
+## 孵化中项目 {#incubating-projects}
 
 <table>
   <thead>
@@ -57,7 +57,7 @@ Swift 服务器工作组（[SSWG](/sswg/））有一个[流程](/sswg/incubation
   </tbody>
 </table>
 
-## 沙盒项目
+## 沙盒项目 {#sandbox-projects}
 
 <table>
   <thead>

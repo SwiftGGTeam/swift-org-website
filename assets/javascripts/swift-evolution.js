@@ -245,8 +245,8 @@ function renderSearchBar () {
     var className = states[state].className
 
     return html('li', null, [
-      html('input', { type: 'checkbox', className: 'filtered-by-status', id: 'filter-by-' + className, value: className }),
-      html('label', { className: className, tabindex: '0', role: 'button', 'for': 'filter-by-' + className, 'data-state-key': state }, [
+      html('input', { type: 'checkbox', className: 'filtered-by-status', id: 'filter-by-' + className, 'data-state-key': state, value: className }),
+      html('label', { className: className, tabindex: '0', role: 'button', 'for': 'filter-by-' + className }, [
         addNumberToState(states[state].name, states[state].count)
       ])
     ])
@@ -279,7 +279,7 @@ function renderSearchBar () {
           type: 'checkbox',
           id: 'filter-by-swift-' + _idSafeName(version),
           className: 'filter-by-swift-version',
-          value: 'swift-' + _idSafeName(version)
+          value: version
         }),
         html('label', {
           tabindex: '0',
@@ -354,12 +354,12 @@ function renderProposals() {
       if (state === State.acceptedWithRevisions) detailNodes.push(renderStatus(proposal.status))
 
       if (state === State.activeReview || state === State.scheduledForReview) {
-        detailNodes.push(renderStatus(proposal.status))
+        detailNodes.push(renderStatus(proposal.status, latestReviewDiscussionLink(proposal)))
         detailNodes.push(renderReviewPeriod(proposal.status))
       }
 
       if (state === State.returnedForRevision) {
-        detailNodes.push(renderStatus(proposal.status))
+        detailNodes.push(renderStatus(proposal.status, latestRevisionDiscussionLink(proposal)))
       }
 
       var details = html('div', { className: 'proposal-details' }, detailNodes)
@@ -490,15 +490,23 @@ function renderVersion(version) {
 }
 
 /** For some proposal states like `.activeReview`, it helps to see the status in the same details list. */
-function renderStatus(status) {
+function renderStatus (status, link = null) {
   return html('div', { className: 'proposal-detail' }, [
     html('div', { className: 'proposal-detail-label' }, [
       '状态: '
     ]),
     html('div', { className: 'proposal-detail-value' }, [
-      states[status.state].name
+       renderStatusValue(status, link)
     ])
   ])
+}
+
+/** Some proposal states like `.activeReview` link to the appropriate discussion thread */
+function renderStatusValue(status, link) {
+  if (link) {
+    return html('a', { href: link, target: '_blank' }, states[status.state].name)
+  }
+  return document.createTextNode(states[status.state].name)
 }
 
 /**
@@ -559,11 +567,7 @@ function addEventListeners() {
   // Typing in the search field causes the filter to be reapplied.
   searchInput.addEventListener('input', filterProposals)
 
-  // Each of the individual statuses needs to trigger filtering as well
-  ;[].forEach.call(document.querySelectorAll('.filter-list input'), function (element) {
-    element.addEventListener('change', filterProposals)
-  })
-
+  // Register this event listener first, so version filter state is updated before filterProposals() is called
   var expandableArea = document.querySelector('.filter-options')
   var implementedToggle = document.querySelector('#filter-by-implemented')
   implementedToggle.addEventListener('change', function () {
@@ -580,6 +584,11 @@ function addEventListeners() {
     // Update the 'Hide Filters' / 'Show Filters' / 'n Filters' text
     var allCheckedStateCheckboxes = document.querySelectorAll('.filter-list input:checked')
     updateStatusFilterToggleText(allCheckedStateCheckboxes.length)
+  })
+
+  // Each of the individual statuses needs to trigger filtering as well
+  ;[].forEach.call(document.querySelectorAll('.filter-list input'), function (element) {
+    element.addEventListener('change', filterProposals)
   })
 
   document.querySelector('#status-filter-button').addEventListener('click', toggleStatusFiltering)
@@ -824,46 +833,29 @@ function _applyFlagFilter(matchingProposals) {
  * @returns {Proposal[]} The results of applying the status filter.
  */
 function _applyStatusFilter(matchingProposals) {
-  // Get all checked state checkboxes, both status and version as an array
-  var allCheckedStateCheckboxes = Array.from(document.querySelectorAll('.filter-list input:checked'))
-  
-  // Get checkbox values for all checked state checkboxes, both status and version
-  var selectedStates = allCheckedStateCheckboxes.map(function (checkbox) { return checkbox.value })
 
-  updateStatusFilterToggleText(selectedStates.length)
+  // Get selected status state keys (e.g. 'activeReview', 'returnedForRevision', 'accepted')
+  const selectedStateKeys = Array.from(document.querySelectorAll('.filtered-by-status:checked')).map(checkbox => checkbox.dataset.stateKey)
 
-  // Get array of keys for only selected *statuses* to update the status filter subheading
-  var selectedStatusNames = allCheckedStateCheckboxes.reduce(function(array, checkbox) {
-    let value = checkbox.nextElementSibling.getAttribute("data-state-key")
-    if (value) { array.push(value) }
-    return array
-  }, [])
+  // Get selected version strings (e.g. '3.0', '5.9.2', 'Next')
+  const selectedVersions = Array.from(document.querySelectorAll('.filter-by-swift-version:checked')).map(checkbox => checkbox.value)
 
-  updateStatusFilterSubheading(selectedStatusNames)
+  const filterCount = selectedStateKeys.length + selectedVersions.length
+
+  updateStatusFilterToggleText(filterCount)
+  updateStatusFilterSubheading(selectedStateKeys, selectedVersions)
 
   // Use all selected states, status and version to filter out proposals based on the grouping checkboxes
-  if (selectedStates.length) {
+  if (filterCount) {
     matchingProposals = matchingProposals
-      .filter(function (proposal) {
-        return selectedStates.some(function (state) {
-          return proposal.status.state.toLowerCase().indexOf(state.split('-')[0]) >= 0
-        })
-      })
+      .filter(proposal => selectedStateKeys.includes(proposal.status.state))
 
     // Handle version-specific filtering options
-    if (selectedStates.some(function (state) { return state.match(/swift/i) })) {
+    if (selectedVersions.length) {
       matchingProposals = matchingProposals
         .filter(function (proposal) {
-          return selectedStates.some(function (state) {
-            if (!(proposal.status.state === State.implemented)) return true // only filter among Implemented (N.N.N)
-            if (state === 'swift-swift-Next' && proposal.status.version === 'Next') return true // special case
-
-            var version = state.split(/\D+/).filter(function (s) { return s.length }).join('.')
-
-            if (!version.length) return false // it's not a state that represents a version number
-            if (proposal.status.version === version) return true
-            return false
-          })
+          // Return proposals with state != implemented and proposals matching selected implementation versions
+          return (!(proposal.status.state === State.implemented)) || (selectedVersions.includes(proposal.status.version))
         })
     }
   }
@@ -1047,10 +1039,8 @@ function _updateURIFragment() {
     actions.search = search.value
   }
 
-  var selectedVersions = document.querySelectorAll('.filter-by-swift-version:checked')
-  var versions = [].map.call(selectedVersions, function (checkbox) {
-    return checkbox.value.split('swift-swift-')[1].split('-').join('.')
-  })
+  var selectedVersions = Array.from(document.querySelectorAll('.filter-by-swift-version:checked'))
+  var versions = selectedVersions.map(checkbox => checkbox.value)
 
   actions.version = versions
 
@@ -1104,11 +1094,12 @@ function _idSafeName (name) {
 /**
   * Updates the status filter subheading
   *
-  * @param {string[]} selectedStates - each element is a key in the states objects. For example: '.accepted'.
+  * @param {string[]} selectedStateKeys - each element is a key in the states objects. For example: 'accepted'.
+  * @param {string[]} selectedVersions - each element is a version string. For example: '5.4', 'Next'.
   */
-function updateStatusFilterSubheading(selectedStates) {
+function updateStatusFilterSubheading(selectedStateKeys, selectedVersions) {
   var statusFilterSubheading = document.querySelector('#status-filter-description')
-  statusFilterSubheading.innerText = descriptionForSelectedStatuses(selectedStates)
+  statusFilterSubheading.innerText = descriptionForSelectedFilters(selectedStateKeys, selectedVersions)
 }
 
 /**
@@ -1154,16 +1145,10 @@ function updateProposalsCount (count) {
 }
 
 function updateFilterStatus () {
-  var labels = [].concat.apply([], document.querySelectorAll('#status-options label'))
-  labels.forEach(function (label) {
-    var count = states[label.getAttribute('data-state-key')].count
-    var cleanedLabel = cleanNumberFromState(label.innerText)
-    label.innerText = addNumberToState(cleanedLabel, count)
+  document.querySelectorAll('#status-options label').forEach(function (label) {
+    const stateKey = label.control.dataset.stateKey
+    label.innerText = addNumberToState(states[stateKey].name, states[stateKey].count)
   })
-}
-
-function cleanNumberFromState (state) {
-  return state.replace(/ *\([^)]*\) */g, '')
 }
 
 function addNumberToState (state, count) {
@@ -1175,28 +1160,93 @@ function addNumberToState (state, count) {
 * To prevent listing more than five statuses, when more than five are selected
 * the generated string uses the form "All Statuses Except" followed by unselected statuses.
 *
-* @param {string[]} selectedOptions - each element is a key in the states objects. For example: '.accepted'.
+* @param {string[]} selectedStateKeys - each element is a key in the states objects. For example: 'accepted'.
+* @param {string[]} selectedVersions - each element is a version string. For example: '5.4', 'Next'.
 */
-function descriptionForSelectedStatuses(selectedOptions) {
-  let allStateOptions = [
+function descriptionForSelectedFilters(selectedStateKeys, selectedVersions) {
+  const allStateOptions = [
     State.awaitingReview, State.scheduledForReview, State.activeReview, State.accepted,
     State.previewing, State.implemented, State.returnedForRevision, State.rejected, State.withdrawn
   ]
-  let selectedCount = selectedOptions.length
-  let totalCount = allStateOptions.length
-  let ALL_EXCEPT_MAX_COUNT = 3
-  let allExceptThreshold = totalCount - ALL_EXCEPT_MAX_COUNT
+  const selectedCount = selectedStateKeys.length
+  const totalCount = allStateOptions.length
+  const ALL_EXCEPT_MAX_COUNT = 3
+  const allExceptThreshold = totalCount - ALL_EXCEPT_MAX_COUNT
+  
+  // Early exit for selected status state filters
+  if (selectedCount === 0) { return "所有状态" }
 
-  if (selectedCount === 0 || selectedCount === totalCount) {
-    return "所有状态"
-  } else if (selectedCount >= allExceptThreshold) {
-    let unselectedOptions = allStateOptions.filter(function (option) {
-      return selectedOptions.indexOf(option) === -1
-    })
-    return "除了" + listStringForStatuses(unselectedOptions, "和", false) + "的所有状态"
+  if (selectedVersions.length === 0) {
+    if (selectedCount === totalCount) {
+      return "所有状态"
+    } else if (selectedCount >= allExceptThreshold) {
+      let unselectedOptions = allStateOptions.filter(stateKey => !selectedStateKeys.includes(stateKey) )
+      return "除了" + listStringForStatuses(unselectedOptions, "和", false) + "的所有状态"
+    } else {
+      return listStringForStatuses(selectedStateKeys, "或", true)
+    }
   } else {
-    return listStringForStatuses(selectedOptions, "或", true)
+      if (selectedCount === totalCount) {
+        return implementedStateDescription(selectedVersions) + "和所有其他状态"
+      } else if (selectedCount >= allExceptThreshold) {
+        let unselectedOptions = allStateOptions.filter(stateKey => !selectedStateKeys.includes(stateKey) )
+        selectedStateKeys = _omitOrMoveStateKey(selectedStateKeys, State.implemented, false)
+        return implementedStateDescription(selectedVersions) + "，以及\n除了" + listStringForStatuses(unselectedOptions, "和", false) + "的所有其他状态"
+      } else {
+        selectedStateKeys = _omitOrMoveStateKey(selectedStateKeys, State.implemented, true)
+        return listStringForStatuses(selectedStateKeys, "或", true, selectedVersions)
+    }
   }
+}
+
+/**
+* Utility function to adjust an array of state keys for display purposes. 
+* The provided state key is removed from the provided array of state keys if present.
+* If the 'moveToEnd' parameter is true, the specified state key will be moved to the end of the list
+*
+* @param {string[]} stateKeys - each element is a key in the states objects. For example: 'accepted'.
+* @param {string} stateKey - a key in the states object to be removed or moved. For example: 'implemented'.
+* @param {boolean} moveToEnd - if true, removed state key will be appended to the end of the provided list.
+*/
+function _omitOrMoveStateKey(stateKeys, stateKey, moveToEnd) {
+  const foundIndex = stateKeys.indexOf(stateKey)
+  if (foundIndex > -1) {
+    stateKeys.splice(foundIndex, 1)
+    if (moveToEnd) { stateKeys.push(stateKey) }
+  }
+  return stateKeys
+}
+
+function implementedStateDescription(selectedVersions) {
+  return states[State.implemented].shortName + (selectedVersions ? ('于 Swift ' + versionListDescription(selectedVersions)) : '')
+}
+
+/**
+* Generates the user-presentable description for an array of version strings. 
+* This assumes the version list is sorted in semantic versioning order with 'Next' as a possible last element. 
+* Consecutive versions are displayed as a range ('4.0-4.3'). 
+*
+* @param {string[]} versionList - Array of version strings. For example: '5.4', 'Next'.
+*/
+function versionListDescription(versionList) {
+  var currentRange = null
+  var rangeArray = []
+  const lastItemIndex = languageVersions.length - 1
+  for (const [i, version] of languageVersions.entries() ) {
+    let isVersionSelected = versionList.includes(version)
+    if (isVersionSelected) {
+      if (currentRange) { currentRange.end = version }
+      else { currentRange = {start: version } }
+    }
+    
+    if (!isVersionSelected || i === lastItemIndex) {
+      if (currentRange) {
+        rangeArray.push(currentRange)
+        currentRange = null
+      }
+    }
+  }
+  return rangeArray.map(range => range.start + (range.end ? "-" + range.end : "")).join(', ')
 }
 
 /**
@@ -1208,19 +1258,56 @@ function descriptionForSelectedStatuses(selectedOptions) {
 * For a list of exact status names, Use false for useStatusPrefix.
 * For a list of status names that reads like a sentence, Use true for useStatusPrefix. 
 *
-* @param {string[]} options - each element is a key in the states objects. For example: '.accepted'.
+* @param {string[]} options - each element is a key in the states objects. For example: 'accepted'.
 * @param {string} conjunction - Used to join the last element if two or more elements are present.
 * @param {boolean} useStatusPrefix - Uses prepends statusPrefix, if defined, on the status name.
+* @param {string[]} implementationVersions - optional array of version strings. For example '6.4', 'Next'.
 */
-function listStringForStatuses(options, conjunction, useStatusPrefix) {
+function listStringForStatuses(options, conjunction, useStatusPrefix, implementationVersions) {
   let optionNames = options.map( function (option) {
     let state = states[option]
     let prefix = useStatusPrefix ? (state.statusPrefix ?? '') : ''
-     return prefix + state.shortName
+     let statusName = prefix + state.shortName
+     if (option === State.implemented && implementationVersions) {
+       statusName = implementedStateDescription(implementationVersions)
+     }
+      return statusName
   })
   if (optionNames.length === 1){
     return optionNames[0]
   } else {
     return optionNames.slice(0, -1).join(", ") + " " + conjunction + " " + optionNames.slice(-1)[0]
   }
+}
+
+/**
+* Returns link to the most recent proposal review discussion if present.
+* @param {object} proposal - Proposal object.
+* @returns {?string} URL string
+*/
+function latestReviewDiscussionLink(proposal) {
+  return latestDiscussionLinkForName(proposal, "review")
+}
+
+/**
+* Returns link to the most recent proposal revision discussion if present.
+* @param {object} proposal - Proposal object.
+* @returns {?string} URL string
+*/
+function latestRevisionDiscussionLink(proposal) {
+  return latestDiscussionLinkForName(proposal, "revision")
+}
+
+/**
+* Returns link to the latest proposal review discussion ending with the specified name if present.
+* Handles multiple discussions of the same name (e.g. 'first review' 'second review').
+* Also handles discussions about proposal amendments (e.g. 'amendment review').
+* @param {object} proposal - Proposal object.
+* @param {string} name - Suffix of discussion name.
+* @returns {?string} URL string
+*/
+function latestDiscussionLinkForName(proposal, name) {
+  let lastReviewDiscussion = proposal.discussions.findLast(e => e.name.endsWith(name))
+  if (lastReviewDiscussion) { return lastReviewDiscussion.link }
+  else { return null }
 }

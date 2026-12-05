@@ -15,7 +15,7 @@
 
 - title: 富有表现力
   subtitle: 简洁的代码，强大的结果。
-  text: Swift 让您能够用简洁、易读的语法编写高级代码，即使是初学者也能理解。Swift 支持面向对象、函数式和泛型编程模式，这些模式都是经验丰富的开发者所熟悉的。它的渐进式特性让您可以快速掌握语言，在需要时利用高级用户功能。
+  text: Swift 让你能够用简洁、易读的语法编写高级代码，即使是初学者也能理解。Swift 支持面向对象、函数式和泛型编程模式，这些模式都是经验丰富的开发者所熟悉的。它的渐进式特性让你可以快速掌握语言，在需要时利用高级用户功能。
   code: |-
     import ArgumentParser
 
@@ -39,7 +39,7 @@
 
 - title: 安全
   subtitle: 保护内存安全。
-  text: Swift 优先考虑安全性，通过其设计消除整类错误和漏洞。内存安全和数据竞争安全是语言的核心特性，使它们能够轻松集成到您的代码库中。安全性在编译时就被要求，在应用程序运行之前就得到保证。
+  text: Swift 优先考虑安全性，通过其设计消除整类错误和漏洞。内存安全和数据竞争安全是语言的核心特性，使它们能够轻松集成到你的代码库中。安全性在编译时就被要求，在应用程序运行之前就得到保证。
   code: |-
     let transform = Affine2DTransformBuilder()
         .translate([10.0, 20.0].span)
@@ -54,8 +54,8 @@
     let uMagnitude = vec_mag(u.span)
 
 - title: 互操作性
-  subtitle: 在现有代码中逐步采用。
-  text: Swift 提供了无与伦比的互操作性，它原生理解 C 和 C++ 类型，无需外部函数接口，并提供双向访问的桥接。Swift 的互操作性特性允许您在现有代码库中逐步采用该语言，而无需完全重写代码。
+  subtitle: 在现有代码中逐步采用 Swift。
+  text: Swift 提供了无与伦比的互操作性，它原生理解 C 和 C++ 类型，无需外部函数接口，并提供双向访问的桥接。Swift 的互操作性特性允许你在现有代码库中逐步采用该语言，而无需完全重写代码。
   code: |-
     import CxxStdlib
 
@@ -71,9 +71,9 @@
 
 - title: 适应性
   subtitle: 从微控制器到服务器。
-  text: "唯一能够从嵌入式系统和内核扩展到服务器和应用程序的语言。无论在哪里使用，Swift 都能表现出色：从每个字节都很重要的固件等受限环境，到每天处理数十亿请求的云服务。"
+  text: "从嵌入式和内核到服务器和应用，无论在哪里使用，Swift 都能表现出色：从每个字节都至关重要的固件等受限环境，到每天处理数十亿请求的云服务。"
   code: |-
-    // Configure UART by direct register manipulation 
+    // Configure UART by direct register manipulation
     // using Swift MMIO. Enables RX and TX, and sets
     // baud rate to 115,200. Compiles down to an
     // optimal assembly sequence with no overhead.

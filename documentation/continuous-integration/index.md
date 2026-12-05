@@ -1,60 +1,60 @@
 ---
 redirect_from: "/continuous-integration/"
 layout: page
-title: Swift Continuous Integration
+title: Swift 持续集成
 ---
 
-The Swift project follows an [incremental development model](/contributing/#contributing-code), and utilizes continuous integration (CI) testing of changes in pull requests before merging as a core tool for maintaining project stability.  The system produces the snapshot builds posted on swift.org, and runs tests against active branches.  It is also used as part of the review process to run tests against pull requests before committing them.
+Swift 项目遵循[增量开发模型](/contributing/#contributing-code)，并将合并前对拉取请求中的更改进行持续集成（CI）测试作为维护项目稳定性的核心工具。该系统会生成发布在 swift.org 上的快照构建，并针对活跃分支运行测试。它也是审查流程的一部分，用于在提交拉取请求之前对其运行测试。
 
-## Configuration
+## 配置 {#configuration}
 
-Our [continuous integration system](https://ci.swift.org) is powered by [Jenkins](https://jenkins.io) and currently supports building and testing on macOS, Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04, CentOS 7, and Amazon Linux 2. Testing on the iOS, tvOS, and watchOS simulator is also supported.
+我们的[持续集成系统](https://ci.swift.org)由 [Jenkins](https://jenkins.io) 驱动，目前支持在 macOS、Ubuntu 18.04 和 Ubuntu 22.04 上进行构建和测试，还支持在 iOS、tvOS 和 watchOS 模拟器上进行测试。
 
-### Job organization
+### 任务组织 {#job-organization}
 
-Continuous integration jobs are organized within the [CI system](https://ci.swift.org) in the following categories:
+持续集成任务在 [CI 系统](https://ci.swift.org)中按以下类别进行组织：
 
-* Development - All jobs that are configured to build with main branch
-* Swift 5.6 - All jobs that are configured to build with release/5.6
-* Packages - Jobs which create toolchains for the main and release/5.6 branches
-* Pull Request - Jobs which verify pull requests from GitHub before merging into main.
+* Development - 所有配置为基于 main 分支构建的任务
+* Swift 5.6 - 所有配置为基于 release/5.6 构建的任务
+* Packages - 为 main 和 release/5.6 分支创建工具链的任务
+* Pull Request - 在合并到 main 之前验证来自 GitHub 的拉取请求的任务。
 
-## Usage
+## 使用 {#usage}
 
-There are several ways in which you can interact with the swift.org CI system:
+你可以通过以下几种方式与 swift.org CI 系统交互：
 
-* Integration job status - you can view the build and test status of all integration jobs at  [https://ci.swift.org](https://ci.swift.org).
-* Tests on pull requests - when making a change via pull request, your changes will be tested before being integrated, and results will be posted back inline to the pull request.
+* 集成任务状态 - 你可以在 [https://ci.swift.org](https://ci.swift.org) 查看所有集成任务的构建和测试状态。
+* 拉取请求测试 - 通过拉取请求提交更改时，你的更改会在集成之前接受测试，测试结果会直接回贴到拉取请求中。
 
-More usage documentation can be found [here](https://github.com/swiftlang/swift/blob/main/docs/ContinuousIntegration.md).
+更多使用文档请见[这里](https://github.com/swiftlang/swift/blob/main/docs/ContinuousIntegration.md)。
 
-### Pull Request Testing
+### 拉取请求测试 {#pull-request-testing}
 
-When a change is reviewed on a pull request, a member of the Swift team will trigger testing by the CI system.  Tests can be triggered to run on macOS, Linux, or both platforms.
+当某个更改在拉取请求中接受审查时，Swift 团队的成员会触发 CI 系统进行测试。测试可以在 macOS、Linux 或这两个平台上运行。
 
-![pull request CI trigger](../continuous-integration/images/ci_pull_command.png)
+![拉取请求 CI 触发](../continuous-integration/images/ci_pull_command.png)
 
-Testing status is then posted inline with the pull request, showing that a test is in progress.  You can click the "details" link to go directly to the status page for the test in progress.
+随后，测试状态会直接显示在拉取请求中，表明测试正在进行。你可以点击“details”链接，直接跳转到正在进行的测试的状态页面。
 
-![CI Progress](../continuous-integration/images/ci_pending.png)
+![CI 进行中](../continuous-integration/images/ci_pending.png)
 
-When tests complete, that result is also updated in the pull request
+测试完成后，结果也会更新到拉取请求中
 
-![CI Pass](../continuous-integration/images/ci_pass.png)
+![CI 通过](../continuous-integration/images/ci_pass.png)
 
-If there are issues found during testing, you will get a link to the details of the failure.
+如果测试过程中发现问题，你会收到一个指向失败详情的链接。
 
-![CI Pass](../continuous-integration/images/ci_failure.png)
+![CI 通过](../continuous-integration/images/ci_failure.png)
 
-It is expected that changes meet the [quality standards](/contributing/#quality) for the Swift project before they are committed to the development branch, and you are responsible for fixing problems found by your changes.  If your changes break builds or tests on the development or release branches, you will receive email notification.
+更改在提交到开发分支之前，应当满足 Swift 项目的[质量标准](/contributing/#quality)，并且你有责任修复由你的更改引发的问题。如果你的更改破坏了开发分支或发布分支上的构建或测试，你会收到电子邮件通知。
 
 
-## Community Involvement
+## 社区参与 {#community-involvement}
 
-The Swift project welcomes proposals from the community for adding support for other configurations.
+Swift 项目欢迎社区提出添加其他配置支持的提案。
 
-### Swift Community-Hosted Continuous Integration
+### Swift 社区托管的持续集成 {#swift-community-hosted-continuous-integration}
 
-Community members can volunteer to host nodes for additional platforms on [Swift Community-Hosted Continuous Integration](https://ci-external.swift.org), and are responsible for maintaining the host system.  New nodes can be initiated by creating a pull request at: [Swift Community-Hosted CI Repository](https://github.com/swiftlang/swift-community-hosted-continuous-integration).  Further information about the process is documented in the [README.md](https://github.com/swiftlang/swift-community-hosted-continuous-integration/blob/main/README.md).
+社区成员可以自愿在 [Swift 社区托管的持续集成](https://ci-external.swift.org)上为其他平台托管节点，并负责维护宿主系统。可以通过在 [Swift 社区托管 CI 仓库](https://github.com/swiftlang/swift-community-hosted-continuous-integration)创建拉取请求来启动新节点。有关该流程的更多信息记录在 [README.md](https://github.com/swiftlang/swift-community-hosted-continuous-integration/blob/main/README.md) 中。
 
-The Swift community-hosted CI allows un-supported platforms to be moved over to a supported platform on a case by case basis. Depending on the number of nodes provided, @swift-ci pull request testing can be integrated with the community-hosted CI as well.
+Swift 社区托管的 CI 允许根据具体情况将不受支持的平台转为受支持的平台。根据所提供节点的数量，@swift-ci 拉取请求测试也可以与社区托管的 CI 集成。

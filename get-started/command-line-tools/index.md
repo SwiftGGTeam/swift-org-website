@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: Command Line
+title: 命令行
 ---
 
 <div class="get-started">

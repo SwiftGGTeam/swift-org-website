@@ -1,31 +1,29 @@
 ---
 layout: page
-title: UnsafeRawPointer Migration
+title: UnsafeRawPointer 迁移
 ---
 
-### Contents:
+### 目录： {#contents}
 
-- [Introduction](#introduction)
-- [API for binding memory types and pointer conversion](#api-for-binding-memory-types-and-pointer-conversion)
-- [Common use cases](#common-use-cases)
-- [Automatic migration cases](#automatic-migration-cases)
+- [简介](#introduction)
+- [用于绑定内存类型和指针转换的 API](#api-for-binding-memory-types-and-pointer-conversion)
+- [常见用例](#common-use-cases)
+- [自动迁移的情况](#automatic-migration-cases)
 
-## Introduction
+## 简介 {#introduction}
 
-Swift 3 introduces an `UnsafeRawPointer` type and enforces type safety with respect to unsafe pointer conversion.
+Swift 3 引入了 `UnsafeRawPointer` 类型，并在不安全指针转换方面强制保证类型安全。
 
-[Proposal SE-0107](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md) made the following change:
+[提案 SE-0107](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md) 做出了以下更改：
 
-  An `Unsafe[Mutable]RawPointer` type has been introduced. It
-  replaces `Unsafe[Mutable]Pointer<Void>`. Conversion from
-  `UnsafePointer<T>` to `UnsafePointer<U>` has been
-  disallowed. `Unsafe[Mutable]RawPointer` provides an API for untyped
-  memory access and an API for binding memory to a type. Binding
-  memory allows for safe conversion between pointer types.
+  引入了 `Unsafe[Mutable]RawPointer` 类型，它取代了
+  `Unsafe[Mutable]Pointer<Void>`。从 `UnsafePointer<T>` 到
+  `UnsafePointer<U>` 的转换已被禁止。`Unsafe[Mutable]RawPointer`
+  提供了用于无类型内存访问的 API，以及用于将内存绑定到某个类型的 API。绑定内存使得指针类型之间可以进行安全的转换。
 
-To understand the language rules codified by this change, see the [Swift memory model](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md#memory-model-explanation) section of the proposal.
+要理解这项更改所确立的语言规则，请参阅该提案中的 [Swift 内存模型](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md#memory-model-explanation)一节。
 
-Some Swift 2 code contains UnsafePointer initialization such as:
+某些 Swift 2 代码包含如下 UnsafePointer 初始化：
 
 ~~~
 func getCStr(ptr: UnsafePointer<UInt8>) -> UnsafePointer<CChar> {
@@ -33,7 +31,7 @@ func getCStr(ptr: UnsafePointer<UInt8>) -> UnsafePointer<CChar> {
 }
 ~~~
 
-or
+或
 
 ~~~
 func getElementPtr(ptr: UnsafePointer<Void>) -> UnsafePointer<Element> {
@@ -41,49 +39,44 @@ func getElementPtr(ptr: UnsafePointer<Void>) -> UnsafePointer<Element> {
 }
 ~~~
 
-In Swift 3, these initialization statements produce the error message:
+在 Swift 3 中，这些初始化语句会产生以下错误信息：
 
 ~~~
 error: 'init' is unavailable: use 'withMemoryRebound(to:capacity:_)' to temporarily view memory as another layout-compatible type.
 ~~~
 
-The first step in migrating is to convert `UnsafePointer<Void>` to
-`UnsafeRawPointer`. This makes Swift code consistent with the way Swift
-3 imports `void *` declarations from C headers.
+迁移的第一步是将 `UnsafePointer<Void>` 转换为
+`UnsafeRawPointer`。这让 Swift 代码与 Swift 3 从 C 头文件导入 `void *` 声明的方式保持一致。
 
-Now the `getElementPtr` code above produces this error instead:
+现在，上面的 `getElementPtr` 代码会产生以下错误：
 
 ~~~
 error: cannot invoke initializer for type 'UnsafePointer<_>' with an argument list of type '(UnsafeRawPointer)'
 note: Pointer conversion restricted: use '.assumingMemoryBound(to:)' or '.bindMemory(to:capacity:)' to view memory as a type.
 ~~~
 
-These error messages refer to three new methods introduced in Swift 3:
+这些错误信息提到了 Swift 3 中引入的三个新方法：
 
 - `UnsafePointer.withMemoryRebound(to:capacity:_)`
 - `UnsafeRawPointer.assumingMemoryBound(to:)`
 - `UnsafeRawPointer.bindMemory(to:capacity:)`
 
-For information on using this API, see [API for binding memory types and pointer conversion](#api-for-binding-memory-types-and-pointer-conversion).
+有关如何使用这些 API 的信息，请参阅[用于绑定内存类型和指针转换的 API](#api-for-binding-memory-types-and-pointer-conversion)。
 <!---
 Copy the above Introduction into the main document and update this link
 --->
 
-## API for binding memory types and pointer conversion
+## 用于绑定内存类型和指针转换的 API {#api-for-binding-memory-types-and-pointer-conversion}
 
 ### UnsafePointer.withMemoryRebound(to:capacity:_)
 
-This method takes a closure in which the memory at `self` is viewed as
-a different type through the closure argument. This is the safest way
-to fix an `UnsafePointer` conversion that no longer compiled in
-Swift 3. Three caveats are:
+这个方法接受一个闭包，在闭包中，`self` 处的内存会通过闭包参数被视为另一种类型。这是修复在 Swift 3 中不再能编译的 `UnsafePointer` 转换的最安全方式。需要注意以下三点：
 
-- At the point of conversion, the developer must know the number of elements
-  that may be accessed at this memory location (`capacity`).
-- `self` must not be accessed within the closure.
-- The closure argument (`$0`) must not escape the closure.
+- 在转换时，开发者必须知道在该内存位置可能被访问的元素数量（`capacity`）。
+- 在闭包内不得访问 `self`。
+- 闭包参数（`$0`）不得逃逸出闭包。
 
-The full signature is:
+完整的签名如下：
 
 ~~~
 struct UnsafePointer<Pointee> {
@@ -92,26 +85,13 @@ struct UnsafePointer<Pointee> {
 }
 ~~~
 
-It first binds the memory at `self` such that it is now expected to
-hold `capacity` values of type `T`. Presumably, the memory was
-previously bound to `Pointee`, which `T` must be layout compatible
-with. i.e. `T` has the same number, size and alignment of stored
-properties as `Pointee`. Any class references must also be at the same
-locations. `T`s stored properties may be a prefix of `Pointee`s if
-`capacity == 1`.
+它首先绑定 `self` 处的内存，使该内存现在应当存放 `capacity` 个 `T` 类型的值。可以推定，该内存之前被绑定到 `Pointee`，而 `T` 必须与 `Pointee` 布局兼容，即 `T` 的存储属性在数量、大小和对齐方式上与 `Pointee` 相同。所有类引用也必须位于相同的位置。如果 `capacity == 1`，`T` 的存储属性可以是 `Pointee` 存储属性的前缀。
 
-The memory has now temporarily been "rebound" from `Pointee` to
-`T`. The closure `body` then executes with an argument of
-`UnsafePointer<T>`. This pointer to rebound memory should not escape
-from this closure.
+此时，内存已被临时从 `Pointee`“重新绑定”到 `T`。然后，闭包 `body` 会以一个 `UnsafePointer<T>` 参数执行。这个指向重新绑定内存的指针不应逃逸出该闭包。
 
-Upon returning from the closure, memory is again rebound back to
-`Pointee` so that the memory's bound type is the same before and after
-executing the closure.
+从闭包返回时，内存会再次被重新绑定回 `Pointee`，这样在执行闭包前后，内存的绑定类型保持不变。
 
-Interacting with an external API may make it necessary to rebind
-memory. In Swift 2, type inconsistencies may have been masked by a
-simple initializer as follows:
+与外部 API 交互时，可能需要重新绑定内存。在 Swift 2 中，类型不一致的问题可能会被一个简单的构造器所掩盖，如下所示：
 
 ~~~
 var addr = sockaddr_in()
@@ -122,7 +102,7 @@ let result = withUnsafePointer(to: &addr) {
 }
 ~~~
 
-In Swift 3, the user should explicitly rebind memory to a different type:
+在 Swift 3 中，用户应该显式地将内存重新绑定到另一种类型：
 
 ~~~
 let result = withUnsafePointer(to: &addr) {
@@ -133,21 +113,13 @@ let result = withUnsafePointer(to: &addr) {
 }
 ~~~
 
-Ideally, developers will not need to bind memory to interoperate with
-well-designed APIs. The BSD socket API is inherently difficult to use
-from Swift because different API entry points used the same memory as
-unrelated types. Swift code using Sockets should hide this complexity
-behind a helper API. See [Socket API helper](#socket-api-helper).
+理想情况下，开发者在与设计良好的 API 交互时不需要绑定内存。BSD socket API 本质上就很难在 Swift 中使用，因为不同的 API 入口会将同一块内存作为不相关的类型使用。使用 Socket 的 Swift 代码应当将这种复杂性隐藏在辅助 API 之后。请参阅 [Socket API 辅助工具](#socket-api-helper)。
 
 ### UnsafeRawPointer.assumingMemoryBound(to:)
 
-This API allows raw memory to viewed as the type that it was bound to
-earlier. It returns a typed `UnsafePointer<T>` where `T.self` is the
-`to` argument. It is the user's responsiblity to guarantee that the
-memory is already bound to that type or to a related type.
+这个 API 允许将原始内存视为它之前所绑定的类型。它返回一个有类型的 `UnsafePointer<T>`，其中 `T.self` 是 `to` 参数。用户有责任保证该内存已经绑定到该类型或相关类型。
 
-This is useful if the memory's bound type has been "erased" by an API
-with a raw pointer interface. For example:
+如果内存的绑定类型被某个使用原始指针接口的 API“擦除”了，这个方法就很有用。例如：
 
 ~~~
   var threadResultRawPtr: UnsafeMutableRawPointer? = nil
@@ -155,14 +127,7 @@ with a raw pointer interface. For example:
   let threadResultPtr = threadResultRawPtr!.assumingMemoryBound(to: ThreadResult.self)
 ~~~
 
-This is also useful when the user needs to view memory as another type
-that is related to the original type. It is legal to do this in Swift
-without rebinding memory. It allows, for example, viewing memory as
-elements that are nested within a struct or tuple. Calling `withUnsafePointer(to:)` on a tuple passes its closure
-argument as `UnsafePointer<(Element, Element, ...)>`. Normally the
-closure body wants a pointer to the tuple elements instead. This
-should be done by upcasting the tuple pointer to a raw pointer, then
-assuming that raw pointer is bound to the tuple elements:
+当用户需要将内存视为与原始类型相关的另一种类型时，这个方法也很有用。在 Swift 中，无需重新绑定内存就可以合法地这样做。例如，它允许将内存视为嵌套在结构体或元组中的元素。在元组上调用 `withUnsafePointer(to:)` 时，传给闭包的参数类型是 `UnsafePointer<(Element, Element, ...)>`。而闭包体通常需要的是指向元组元素的指针。这时应当将元组指针向上转换为原始指针，然后假定该原始指针绑定到元组元素类型：
 
 ~~~
 var bytes: (CChar, CChar, CChar, CChar) = (0x61, 0x62, 0x63, 0)
@@ -171,33 +136,17 @@ let name: String = withUnsafePointer(to: &bytes) { ptr -> String in
 }
 ~~~
 
-In general, developer's should not make layout assumptions. However,
-some "obvious" cases can be safely assumed, including homogeneous
-arrays and tuples, and structs with homogeneous stored
-properties. Imported C structs naturally follow the layout rules of
-the platform's C ABI.
+一般来说，开发者不应对内存布局做任何假设。不过，某些“显而易见”的情况可以安全地假定，包括同构的数组和元组，以及具有同构存储属性的结构体。导入的 C 结构体自然遵循平台 C ABI 的布局规则。
 
-For more information, see this [discussion on related and layout compatible types](https://github.com/atrick/swift/blob/type-safe-mem-docs/docs/TypeSafeMemory.rst).
+更多信息，请参阅这篇[关于相关类型和布局兼容类型的讨论](https://github.com/atrick/swift/blob/type-safe-mem-docs/docs/TypeSafeMemory.rst)。
 
 ### UnsafeRawPointer.bindMemory(to:capacity:)
 
-This API allows a region of memory to hold unrelated types at
-different points in the program. Binding uninitialized memory to a
-type prepares the memory to store values of that type. Binding memory
-that is already initialized reinterprets the in-memory values
-as the new type. If the old values are either nontrivial (require
-destruction) or if they are ever read from memory before being
-overwritten, then the new type must be mutually layout compatible with
-the old type.
+这个 API 允许一块内存区域在程序的不同位置存放不相关的类型。将未初始化的内存绑定到某个类型，会让该内存做好存储该类型值的准备。绑定已初始化的内存，则会将内存中的值重新解释为新类型。如果旧值是非平凡的（需要析构），或者旧值在被覆盖之前曾从内存中被读取，那么新类型必须与旧类型相互布局兼容。
 
-Like `assumingMemoryBound(to:)`, it returns a typed `UnsafePointer<T>`
-where `T.self` is the `to` argument. However, this also requires the
-`capacity` to be specified because it changes the type of the memory
-itself rather than simply providing a typed pointer. One caveat is
-that a typed pointer should never be used again after rebinding its
-memory to another type.
+与 `assumingMemoryBound(to:)` 一样，它返回一个有类型的 `UnsafePointer<T>`，其中 `T.self` 是 `to` 参数。不过，它还要求指定 `capacity`，因为它会改变内存本身的类型，而不仅仅是提供一个有类型的指针。需要注意的一点是，在将内存重新绑定到另一种类型之后，就不应再使用原来的有类型指针。
 
-This is useful for manual layout of newly allocated memory. For example:
+这对于手动布局新分配的内存很有用。例如：
 
 ~~~
 // Data header followed in memory by a sequence of Floats.
@@ -221,66 +170,40 @@ for index in 0..<numValues {
 }
 ~~~
 
-`bindMemory` is also useful for converting an externally allocated `void*`
-into a Swift typed pointer:
+`bindMemory` 也可以用来将外部分配的 `void*` 转换为 Swift 有类型指针：
 
 ~~~
 let rawPtr = mmap(nil, numFloats * MemoryLayout<Float>.stride, ...);
 let floatPtr = rawPtr.bindMemory(to: Float.self, capacity: numFloats)
 ~~~
 
-`bindMemory` even supports implementing custom allocators, as described in [SE-0107](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md#custom-memory-allocation)
+`bindMemory` 甚至支持实现自定义分配器，如 [SE-0107](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md#custom-memory-allocation) 中所述
 
-### unsafeBitCast of pointers
+### 指针的 unsafeBitCast {#unsafebitcast-of-pointers}
 
-It may be tempting to workaround compiler errors with an
-unsafeBitCast. Note that the following substitution will always
-compile. In fact, it is equivalent to (just as safe or unsafe as) the
-code before UnsafeRawPointer was introduced:
+你可能会想用 unsafeBitCast 来绕过编译器错误。请注意，下面的替换总是能够通过编译。实际上，它等同于引入 UnsafeRawPointer 之前的代码（安全性或不安全性完全相同）：
 
-Replace `Unsafe[Mutable]Pointer[<Pointee>](<expr>)`
+将 `Unsafe[Mutable]Pointer[<Pointee>](<expr>)`
 
-with `unsafeBitCast(<expr>, to: Unsafe[Mutable]Pointer<Pointee>.self)`.
+替换为 `unsafeBitCast(<expr>, to: Unsafe[Mutable]Pointer<Pointee>.self)`。
 
-However, `unsafeBitCast`ing a pointer is one of the most dangerous
-things Swift a developer can do and is strongly discouraged. That is
-precisely why UnsafePointer conversion was eliminated in Swift 3.
+然而，对指针使用 `unsafeBitCast` 是 Swift 开发者能做的最危险的事情之一，强烈不建议这样做。这也正是 Swift 3 取消 UnsafePointer 转换的原因。
 
-The `unsafeBitCast` workaround does often work in practice. The common
-case of wrapping arguments passed directly to an external function
-call tends to work. If the Swift compiler cannot see the function body
-it cannot see the memory access to the same memory with an unrelated
-type. Any such workaround should be accompanied by a severe warning
-comment because it sets a very dangerous precedent for other
-developers reading or maintaining the code.
+`unsafeBitCast` 这种变通方法在实践中通常确实可行。常见的将直接传递给外部函数调用的参数进行包装的情况往往能正常工作。如果 Swift 编译器看不到函数体，它就看不到以不相关类型对同一块内存进行的访问。任何此类变通方法都应附上严肃的警告注释，因为它为阅读或维护代码的其他开发者开了一个非常危险的先例。
 
-Remember that incorrect use of the Swift memory model can result in
-code that works in one release to be miscompiled in subsequent releases
-of the compiler.
+请记住，错误地使用 Swift 内存模型，可能会导致在某个版本中正常工作的代码，在后续版本的编译器中被错误编译。
 
-## Common use cases
+## 常见用例 {#common-use-cases}
 
-Part of the difficulty in using Swift UnsafePointer is the impedance
-mismatch with existing API's. The two common issues that developer
-will encounter are with APIs that represent strings as
-`UnsafePointer<CChar>` or untyped memory as `UnsafePointer<UInt8>` as
-discussed below.
+使用 Swift UnsafePointer 的困难之一，在于它与现有 API 之间的阻抗不匹配。开发者会遇到的两个常见问题，分别出现在将字符串表示为 `UnsafePointer<CChar>` 的 API，以及将无类型内存表示为 `UnsafePointer<UInt8>` 的 API 上，下文将分别讨论。
 
-### CStrings
+### C 字符串 {#cstrings}
 
-Some Swift code operates directly on UTF8 Strings via a buffer of type
-`UnsafePointer<UInt8>`. This is incompatible with libc APIs that
-expect `const char *`, which is imported as
-`UnsafePointer<CChar>`. Before `UnsafePointer` conversion was
-restricted, it was common practice to move between these pointer
-representations via the `UnsafePointer`
-initializer. e.g. `strlen(UnsafePointer(utf8Buffer))`.
+某些 Swift 代码通过 `UnsafePointer<UInt8>` 类型的缓冲区直接操作 UTF8 字符串。这与期望 `const char *` 的 libc API 不兼容，后者会被导入为 `UnsafePointer<CChar>`。在 `UnsafePointer` 转换受到限制之前，通常的做法是通过 `UnsafePointer` 构造器在这两种指针表示之间进行转换，例如 `strlen(UnsafePointer(utf8Buffer))`。
 
-Most Swift code should avoid this problem by working with the proper
-String or UTF8View abstractions.
+大多数 Swift 代码应当通过使用恰当的 String 或 UTF8View 抽象来避免这个问题。
 
-If the goal is to invoke libc routines, then the Swift String can be
-passed directly, and it will automatically be copied into a C string:
+如果目标是调用 libc 例程，那么可以直接传递 Swift String，它会被自动复制为 C 字符串：
 
 ~~~
 import Darwin
@@ -288,8 +211,7 @@ let s1 = "pointers"
 print(strlen(s1))
 ~~~
 
-This works in general for passing any Swift String as an
-`UnsafePointer<CChar>`:
+一般来说，这种方式适用于将任何 Swift String 作为 `UnsafePointer<CChar>` 传递：
 
 ~~~
 import Darwin
@@ -300,20 +222,14 @@ let s1 = "pointers"
 takesCString(cstr: s1)
 ~~~
 
-This transformation can be performed directly via the
-`String.utf8CString` property. Accessing this property copies memory
-out of String's buffer into a null-terminated C string.
+这种转换可以直接通过 `String.utf8CString` 属性完成。访问这个属性会将内存从 String 的缓冲区复制到一个以 null 结尾的 C 字符串中。
 
-If the goal is to convert back from a null-terminated C strings into a
-Swift Strings, use the `String.init(cstring:)` initializer. It can
-take either `UnsafePointer<UInt8>` or `UnsafePointer<CChar>` and
-copies null-terminated C string into String's internal buffer.
+如果目标是将以 null 结尾的 C 字符串转换回 Swift String，请使用 `String.init(cstring:)` 构造器。它可以接受 `UnsafePointer<UInt8>` 或 `UnsafePointer<CChar>`，并将以 null 结尾的 C 字符串复制到 String 的内部缓冲区中。
 
-A similar failing initializer handles potentially invalid UTF8 C strings:
+一个类似的可失败构造器用于处理可能无效的 UTF8 C 字符串：
 `public init?(validatingUTF8 cString: UnsafePointer<CChar>)`
 
-A String can be initialized from a validated UTF8 C string of `UInt8`
-by directly calling: `decodeCString` as follows:
+可以通过直接调用 `decodeCString`，从一个经过验证的、由 `UInt8` 构成的 UTF8 C 字符串初始化 String，如下所示：
 
 ~~~
 let cstr: UnsafePointer<UInt8>
@@ -324,9 +240,7 @@ if let (str, _) = String.decodeCString(cstr, as: UTF8.self,
 }
 ~~~
 
-Unfortunately, a `validatingUTF8` initializer is not available for
-`UnsafePointer<UInt8>` because of it's affect on overload
-resolution. However, it could be implemented within one's own project:
+遗憾的是，由于会影响重载决议，`UnsafePointer<UInt8>` 没有提供 `validatingUTF8` 构造器。不过，你可以在自己的项目中实现它：
 
 ~~~
 extension String {
@@ -342,23 +256,13 @@ extension String {
 }
 ~~~
 
-The above techniques all copy the string representation. If the goal
-is interoperability between the two types of C strings without copying
-the String, then it is necessary to bind memory to the correct type
-each time the String is accessed, as described in [UnsafeRawPointer.bindMemory(to:capacity:)](unsafeRawPointer.bindMemory(to:capacity:)).
+以上这些技术都会复制字符串的表示。如果目标是在两种 C 字符串类型之间实现互操作而不复制 String，那么每次访问该 String 时都需要将内存绑定到正确的类型，如 [UnsafeRawPointer.bindMemory(to:capacity:)](unsafeRawPointer.bindMemory(to:capacity:)) 中所述。
 
-### Untyped Buffers ("raw" vs. UInt8)
+### 无类型缓冲区（“原始”与 UInt8） {#untyped-buffers-raw-vs-uint8}
 
-Memory of any type may be legally accessed with
-`UnsafeRawPointer`. Naturally than, an API that views a chunk of raw
-memory and doesn't care about the type of values that it holds should
-represent addresses into the memory via `UnsafeRawPointer`. However,
-either for historical reasons or convenience, many APIs that work with
-raw memory expect view each byte as a `UInt8` value and communicate
-memory addresses via `UnsafePointer<UInt8>`.
+任何类型的内存都可以通过 `UnsafeRawPointer` 合法地访问。因此很自然地，一个查看一块原始内存、并不关心其中所存储值的类型的 API，应当通过 `UnsafeRawPointer` 来表示指向该内存的地址。然而，出于历史原因或便利性，许多处理原始内存的 API 会将每个字节视为一个 `UInt8` 值，并通过 `UnsafePointer<UInt8>` 传递内存地址。
 
-For example, some legacy C APIs accept `char*` or `unsigned char *`
-arguments when operating on raw bytes:
+例如，某些旧版 C API 在操作原始字节时接受 `char*` 或 `unsigned char *` 参数：
 
 ~~~
 var x = 23
@@ -372,29 +276,17 @@ let data = withUnsafePointer(to: &x) {
 }
 ~~~
 
-Ideally, these APIs should be replaced by Swift-side APIs that work
-with raw pointers instead. In the meantime, users are encouraged to
-write their own wrappers that take the correct raw pointer type.
+理想情况下，这些 API 应当被改用原始指针的 Swift 端 API 所取代。在此期间，我们鼓励用户自行编写接受正确原始指针类型的包装器。
 
-### UnsafeRawBufferPointer API proposal
+### UnsafeRawBufferPointer API 提案 {#unsaferawbufferpointer-api-proposal}
 
-The [UnsafeRawBufferPointer proposal](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0138-unsaferawbufferpointer.md) describes a data type that adds convenience in some typical
-UnsafePointer migration scenarios. Although this proposed API is not currently
-included with the language, it is possible for developers to copy all
-or part of the proposed implementation into their own project, or at
-least to take inspiration from it.
+[UnsafeRawBufferPointer 提案](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0138-unsaferawbufferpointer.md)描述了一种数据类型，它在一些典型的 UnsafePointer 迁移场景中提供了便利。尽管这个提议的 API 目前尚未包含在语言中，但开发者可以将提议实现的全部或部分复制到自己的项目中，或者至少从中获得启发。
 
-### Type punning without rebinding
+### 不重新绑定内存的类型双关 {#type-punning-without-rebinding}
 
-Rebinding memory allows the same region of memory to be viewed as
-unrelated types in different parts of the program. However, it is
-possible to type pun without rebinding memory as long as all typed
-access to that memory is consistent, and all access to unrelated types
-are done via an `UnsafeRawPointer` API such as `load` or `storeBytes`.
+重新绑定内存允许同一块内存区域在程序的不同部分被视为不相关的类型。不过，只要对该内存的所有有类型访问都是一致的，并且对不相关类型的所有访问都通过 `UnsafeRawPointer` API（例如 `load` 或 `storeBytes`）完成，就可以在不重新绑定内存的情况下进行类型双关（type punning）。
 
-As a simple example consider the following case that arose during 3.0
-migration. A 16-bit emulated register is typed as UInt16 but the high
-and low bytes can be accessed as UInt8 via raw pointers:
+举一个简单的例子，来看下面这个在 3.0 迁移过程中出现的情况。一个 16 位的模拟寄存器的类型为 UInt16，但其高字节和低字节可以通过原始指针作为 UInt8 访问：
 
 ~~~
 struct WordBytePair {
@@ -443,11 +335,9 @@ R0.h = 0x02
 R0.l = 0x04
 ~~~
 
-### Socket API Helper
+### Socket API 辅助工具 {#socket-api-helper}
 
-BSD sockets are a common pain point for Swift interoperability. Swift
-3.0 exposes the difficultly in doing this correctly. Fortunately, Quinn
-"The Eskimo!" has provided these helpful wrappers:
+BSD socket 是 Swift 互操作中一个常见的痛点。Swift 3.0 暴露出了正确实现这一点的难度。幸运的是，Quinn“The Eskimo!”提供了这些实用的包装器：
 
 ~~~
 import Darwin
@@ -592,14 +482,11 @@ extension sockaddr_storage {
 }
 ~~~
 
-## Automatic migration cases
+## 自动迁移的情况 {#automatic-migration-cases}
 
-The following cases are not handled by compiler fix-its, but are
-patterns that can be automatically, or almost automatically,
-migrated. Running the Swift 3.0 migrator ("Convert to current Swift
-syntax") already handles most of these cases.
+以下情况不会由编译器的修复建议（fix-it）处理，但它们属于可以自动或几乎自动迁移的模式。运行 Swift 3.0 迁移工具（“Convert to current Swift syntax”）已经可以处理其中的大部分情况。
 
-The following examples assume these declarations:
+以下示例假定有如下声明：
 
 ~~~
 struct A {}
@@ -616,24 +503,26 @@ func takesConstDPtr(_ p: UnsafePointer<D>) {}
 func takesDPtr(_ p: UnsafeMutablePointer<D>) {}
 ~~~
 
-### 1. `UnsafePointer<Void>` type should be renamed `UnsafeRawPointer`
+<a id="1-unsafepointervoid-type-should-be-renamed-unsaferawpointer"></a>
 
-*Handled by the 3.0 migrator*
+### 1. `UnsafePointer<Void>` 类型应重命名为 `UnsafeRawPointer` {#1-unsafepointervoid-type-should-be-renamed-unsaferawpointer}
 
-This is a textual find/replace operation with these substitutions:
+*已由 3.0 迁移工具处理*
 
-Original                    | Substitution
+这是一个文本查找/替换操作，替换规则如下：
+
+原始写法                    | 替换为
 --------------------------- | -------------------------
 `UnsafePointer<Void>`       | `UnsafeRawPointer`
 `UnsafePointer<()>  `       | `UnsafeRawPointer`
 `UnsafeMutablePointer<Void>`| `UnsafeMutableRawPointer`
 `UnsafeMutablePointer<()>`  | `UnsafeMutableRawPointer`
 
-Diagnostic string:
+诊断信息：
 
 `error: cannot invoke initializer for type 'UnsafePointer<Void>' with an argument list of type '(UnsafeRawPointer)'`
 
-Example:
+示例：
 
 ~~~
 // Case #1: Search and replace:
@@ -645,22 +534,22 @@ func case1(ptr: UnsafeMutablePointer<Void>) -> UnsafePointer<Void> {
 }
 ~~~
 
-### 2. Remove redundant initializers.
+<a id="2-remove-redundant-initializers"></a>
 
-*Handled by the 3.0 migrator*
+### 2. 移除多余的构造器。 {#2-remove-redundant-initializers}
 
-When the type of `<expr>` is the same as the type being initialized
-(e.g. both `Unsafe[Mutable]Pointer<Void>` with the same mutability), simply
-remove the initialization:
+*已由 3.0 迁移工具处理*
 
-Original                      | Substitution
+当 `<expr>` 的类型与被初始化的类型相同时（例如两者都是具有相同可变性的 `Unsafe[Mutable]Pointer<Void>`），只需移除初始化即可：
+
+原始写法                      | 替换为
 ---------------------------   | -------------------------
 `UnsafePointer(<expr>)`       | `<expr>`
 `UnsafeMutablePointer(<expr>)`| `<expr>`
 
-No diagnostic string.
+无诊断信息。
 
-Example:
+示例：
 
 ~~~
 // Case #2: redundant initializer:
@@ -691,22 +580,22 @@ func case2_4(ptr: UnsafeMutablePointer<Void>) -> UnsafeMutablePointer<Void> {
 }
 ~~~
 
-### 3. Convert to a raw pointer initializer.
+<a id="3-convert-to-a-raw-pointer-initializer"></a>
 
-*Handled by the 3.0 migrator*
+### 3. 转换为原始指针构造器。 {#3-convert-to-a-raw-pointer-initializer}
 
-When initializing an inferred `Unsafe[Mutable]Pointer<Void>`, substitute:
+*已由 3.0 迁移工具处理*
 
-Original                      | Substitution
+在初始化一个推断出的 `Unsafe[Mutable]Pointer<Void>` 时，进行如下替换：
+
+原始写法                      | 替换为
 ---------------------------   | -------------------------
 `UnsafePointer(<expr>)`       | `UnsafeRawPointer(<expr>)`
 `UnsafeMutablePointer(<expr>)`| `UnsafeMutableRawPointer(<expr>)`
 
-This is the same substitution as case #1, but with an inferred generic
-parameter in the original code. If the Pointee type were explicit,
-then case #1 would already have handled it.
+这与情况 #1 的替换相同，只不过原始代码中的泛型参数是推断出来的。如果 Pointee 类型是显式写出的，那么情况 #1 就已经处理了它。
 
-Diagnostic strings:
+诊断信息：
 
 `error: cannot convert value of type 'UnsafePointer<...>' to expected argument type 'UnsafePointer<_>'`
 
@@ -731,30 +620,29 @@ func case3_2(ptr: UnsafeMutablePointer<A>) -> UnsafeMutablePointer<Void> {
 }
 ~~~
 
-### 4. Update Unsafe[Mutable]Pointer<Pointee> initializer calls, where Pointee ==> tuple
+<a id="4-update-unsafemutablepointer-initializer-calls-where-pointee--tuple"></a>
 
-*Handled by the 3.0 migrator*
+### 4. 更新 Pointee 为元组时的 Unsafe[Mutable]Pointer<Pointee> 构造器调用 {#4-update-unsafemutablepointer-initializer-calls-where-pointee--tuple}
 
-Find occurrences of `Unsafe[Mutable]Pointer<Pointee>` initializer calls
-of this form:
+*已由 3.0 迁移工具处理*
+
+查找以下形式的 `Unsafe[Mutable]Pointer<Pointee>` 构造器调用：
 
 `Unsafe[Mutable]Pointer[<Pointee>](<expr>)`
 
-where <expr> type is resolved to an `Unsafe[Mutable]Pointer` with a
-tuple element type, `(Pointee, Pointee, ...)`, such that the tuple
-type is the same as the initializer's generic argument.
+其中 <expr> 的类型被解析为元素类型为元组 `(Pointee, Pointee, ...)` 的 `Unsafe[Mutable]Pointer`，且该元组类型与构造器的泛型参数相同。
 
-Substitute with:
+替换为：
 
 `(<expr>).assumingMemoryBound(to: Pointee.self)`
 
-Diagnostic strings:
+诊断信息：
 
 `error: cannot convert value of type 'UnsafePointer<...>' (aka 'UnsafePointer<(..., ...)>') to expected argument type 'UnsafePointer<_>'`
 
 `error: cannot convert value of type 'UnsafeMutablePointer<...>' (aka 'UnsafeMutablePointer<(..., ...)>') to expected argument type 'UnsafeMutablePointer<_>'`
 
-Example:
+示例：
 
 ~~~
 // Case #4: assumingBound to tuple element:
@@ -779,23 +667,19 @@ func case4_3(ptr: UnsafeMutablePointer<Tuple>) -> UnsafePointer<A> {
 }
 ~~~
 
-### 5. Update UnsafePointer<Pointee> initializer calls, where Pointee ==> class
+<a id="5-update-unsafepointer-initializer-calls-where-pointee--class"></a>
 
-Find occurrences of `UnsafePointer<Pointee>` (non-mutable) initializer
-calls of this form:
+### 5. 更新 Pointee 为类时的 UnsafePointer<Pointee> 构造器调用 {#5-update-unsafepointer-initializer-calls-where-pointee--class}
+
+查找以下形式的 `UnsafePointer<Pointee>`（不可变）构造器调用：
 
 `UnsafePointer[<Pointee>](<expr>)`
 
-where <expr> type is resolved to an `Unsafe[Mutable]Pointer` with a
-class type. Check whether the initializer's `Pointee` type is a base
-class or class-constrained protocol (similar to C++ static_cast).  If
-the two types both have class representation and the expressions type is
-a subclass or conformance of the initializer's class or
-class-constrained protocol, then perform this substitution:
+其中 <expr> 的类型被解析为元素类型为类类型的 `Unsafe[Mutable]Pointer`。检查构造器的 `Pointee` 类型是否为基类或类约束协议（类似于 C++ 的 static_cast）。如果两个类型都具有类表示，并且表达式的类型是构造器所指定的类的子类，或遵循构造器所指定的类约束协议，则执行以下替换：
 
 `(<expr>).assumingMemoryBound(to: Pointee.self)`
 
-Example:
+示例：
 
 ~~~
 // Case #5: assumingBound to related class.
@@ -820,25 +704,27 @@ func case5_3(ptr: UnsafeMutablePointer<C>) -> UnsafePointer<B> {
 }
 ~~~
 
-### 5a. Update UnsafePointer<Pointee> initializer calls, where Pointee ==> AnyObject
+<a id="5a-update-unsafepointer-initializer-calls-where-pointee--anyobject"></a>
 
-*Handled by the 3.0 migrator*
+### 5a. 更新 Pointee 为 AnyObject 时的 UnsafePointer<Pointee> 构造器调用 {#5a-update-unsafepointer-initializer-calls-where-pointee--anyobject}
 
-We catch one of the most likely cases above simply by allowing any pointer-to-class to be cast to a pointer to AnyObject. This doesn't require anysophisticated type system support.
+*已由 3.0 迁移工具处理*
 
-Occurrences of this form:
+我们只需允许将任何指向类的指针转换为指向 AnyObject 的指针，就能覆盖上述最可能出现的情况之一。这不需要任何复杂的类型系统支持。
+
+以下形式的代码：
 
 `UnsafePointer[<AnyObject>](<expr>)`
 
-are converted to:
+会被转换为：
 
 `(<expr>).assumingMemoryBound(to: AnyObject.self)`
 
-Diagnostic string:
+诊断信息：
 
 `error: cannot convert value of type 'UnsafeMutablePointer<...>' to expected argument type 'UnsafeMutablePointer<_>'`
 
-Example:
+示例：
 
 ~~~
 // Simplified version of case #5 that handled AnyObject casts.
@@ -853,13 +739,15 @@ func case5a_3(ptr: UnsafeMutablePointer<C>) -> UnsafePointer<AnyObject> {
 }
 ~~~
 
-### 6. Use `withMemoryRebound` for UnsafePointer initializers that feed arguments.
+<a id="6-use-withmemoryrebound-for-unsafepointer-initializers-that-feed-arguments"></a>
 
-Find occurrences of `UnsafePointer<Pointee>` initializers in which the initializer's expression is an argument to a function call:
+### 6. 对作为参数传入的 UnsafePointer 构造器使用 `withMemoryRebound`。 {#6-use-withmemoryrebound-for-unsafepointer-initializers-that-feed-arguments}
+
+查找 `UnsafePointer<Pointee>` 构造器的表达式作为函数调用参数的情况：
 
 `takesPtr(Unsafe[Mutable]Pointer[<T>](ptr))`
 
-These can be replaced with the pattern:
+这些可以替换为以下模式：
 
 ~~~
 // Replace <<capacity>> with the number of `T` values in memory
@@ -869,11 +757,11 @@ ptr.withMemoryRebound(to: D.self, capacity: <<capacity>>) {
 }
 ~~~
 
-Diagnostic string:
+诊断信息：
 
 `error: 'init' is unavailable: use 'withMemoryRebound(to:capacity:_)' to temporarily view memory as another layout-compatible type.`
 
-Example:
+示例：
 
 ~~~
 // Case #6: Unsafe[Mutable]Pointer argument cast.
@@ -902,26 +790,27 @@ func case6_2(ptr: UnsafeMutablePointer<C>) {
 }
 ~~~
 
-### 7. Use `UnsafeRawPointer.load(as:)` for Unsafe[Mutable]Pointer<T>.pointee getters.
+<a id="7-use-unsaferawpointerloadas-for-unsafemutablepointerpointee-getters"></a>
 
-Find occurrences of `Unsafe[Mutable]Pointer<Pointee>` initializers in
-which the initialized expression is only used to access the `pointee`.
+### 7. 对 Unsafe[Mutable]Pointer<T>.pointee 的读取使用 `UnsafeRawPointer.load(as:)`。 {#7-use-unsaferawpointerloadas-for-unsafemutablepointerpointee-getters}
+
+查找初始化得到的表达式仅用于访问 `pointee` 的 `Unsafe[Mutable]Pointer<Pointee>` 构造器。
 
 `Unsafe[Mutable]Pointer[<T>](ptr).pointee`
 
-These can be replaced with the pattern:
+这些可以替换为以下模式：
 
 `UnsafeRawPointer(ptr).load(as: T.self)`
 
-Occasionally, the `advanced(by:)` method is invoked on the expression prior to accessing the `pointee`:
+有时，在访问 `pointee` 之前，会先在表达式上调用 `advanced(by:)` 方法：
 
 `Unsafe[Mutable]Pointer[<T>](ptr).advanced(by: n).pointee`
 
-This can be replaced with:
+这可以替换为：
 
 `UnsafeRawPointer(ptr).load(fromByteOffset: n * MemoryLayout<T>.stride, as: T.self)`
 
-Example:
+示例：
 
 ~~~
 // Case #7: Unsafe[Mutable]Pointer pointee load.
@@ -953,9 +842,4 @@ func case7_4(ptr: UnsafeMutablePointer<C>, n: Int) -> D {
 }
 ~~~
 
-Note that, as with accessing `UnsafePointer.pointee`, calling
-`UnsafeRawPointer.load(as:)` requires the underlying pointer to be
-properly aligned for the specified type. Reading misaligned data can
-currently only be done by using an API that copies a byte buffer, such
-as `UnsafeRawPointer.copyBytes`. Directly loading misaligned data will
-likely be a future addition to the `UnsafeRawPointer` API.
+请注意，与访问 `UnsafePointer.pointee` 一样，调用 `UnsafeRawPointer.load(as:)` 要求底层指针按指定类型正确对齐。目前只能通过复制字节缓冲区的 API（例如 `UnsafeRawPointer.copyBytes`）来读取未对齐的数据。直接加载未对齐的数据很可能会在将来添加到 `UnsafeRawPointer` API 中。

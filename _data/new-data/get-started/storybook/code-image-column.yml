@@ -1,11 +1,11 @@
-headline: Code Image Row
+headline: 代码图片行
 body: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 link:
   url: https://github.com/apple/swift-mmio
-  text: Optional Link
+  text: 可选链接
 image:
   url: /assets/images/placeholders/image_placeholder_large@2x.png
-  alt: A place holder image
+  alt: 一张占位图片
 code: |-
   let vegetable = "red pepper"
   switch vegetable {

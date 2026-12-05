@@ -22,9 +22,9 @@ code: |-
         byte = 0
         bitPosition = 0x80
       }
-    } 
+    }
   }
-body: 仅用 788 字节的编译后代码，Embedded Swift 就能在 Playdate 掌机上运行康威生命游戏——将高级抽象与低级位操作完美结合，实现实时动画效果。
+body: 仅用 788 字节的编译后代码，嵌入式 Swift 就能在 Playdate 掌机上运行康威生命游戏——将高级抽象与底层位操作融为一体，实现实时动画效果。
 link:
-  url: https://www.swift.org/blog/byte-sized-swift-tiny-games-playdate/
+  url: /blog/byte-sized-swift-tiny-games-playdate/
   text: 了解更多

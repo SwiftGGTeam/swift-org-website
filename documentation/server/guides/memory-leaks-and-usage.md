@@ -1,53 +1,53 @@
 ---
 redirect_from: "server/guides/memory-leaks-and-usage"
 layout: page
-title: 调试内存泄漏
+title: 调试内存泄漏与内存使用
 ---
 
-# Overview
+# 概述 {#overview}
 
-Debugging memory leaks and usage helps you identify and resolve issues related to memory management in an application. Memory leaks occur when memory is allocated but not properly deallocated, leading to a gradual increase in memory usage over time. This can severely impact an application's performance and stability.
+调试内存泄漏和内存使用可以帮助你识别并解决应用程序中与内存管理相关的问题。当内存被分配但没有被正确释放时，就会发生内存泄漏，导致内存使用量随时间逐渐增加。这可能会严重影响应用程序的性能和稳定性。
 
-It’s important to note, however, that a gradual increase in memory usage over time doesn’t always indicate a leak. Instead, it may be the memory profile of the application. For example, when an application’s cache gradually fills over time it shows the same gradual increase in memory. Accordingly, configuring the cache so it doesn’t expand beyond a designated limit will cause the memory usage to plateau. Additionally, allocator libraries don't always immediately return memory feedback to the system due to performance or other reasons. But it will stabilize over time.
+但需要注意的是，内存使用量随时间逐渐增加并不总是意味着存在泄漏，它也可能只是应用程序本身的内存特征。例如，当应用程序的缓存随时间逐渐填满时，内存也会呈现同样的逐渐增长。相应地，只要对缓存进行配置，使其不会超出指定的上限，内存使用量就会趋于平稳。此外，出于性能或其他原因，分配器库并不总是会立即将内存归还给系统，但内存使用最终会随时间趋于稳定。
 
-## Tools and techniques
+## 工具和技术 {#tools-and-techniques}
 
-Debugging memory leaks in Swift on macOS and Linux environments can be done using different tools and techniques, each with distinct strengths and usability. 
+在 macOS 和 Linux 环境中调试 Swift 内存泄漏可以使用不同的工具和技术，它们各有不同的优势和易用性。
 
-### Basic troubleshooting includes:
+### 基本的排查方法包括： {#basic-troubleshooting-includes}
 
-* Using profiling tools.
-* Reviewing code and identifying potential leaks.
-* Enabling debug memory allocation features.
+* 使用性能分析工具。
+* 审查代码并识别潜在的泄漏。
+* 启用调试内存分配功能。
 
-**1. Using profiling tools** provided by the respective operating systems and development environments to identify and analyze memory usage.
+**1. 使用性能分析工具**：使用各操作系统和开发环境提供的性能分析工具来识别和分析内存使用情况。
 
-*For macOS*: [Memory Graph Debugger](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Inspect-the-debug-memory-graph) and this [Detect and diagnose memory issues](https://developer.apple.com/videos/play/wwdc2021/10180/) video are helpful. You can also use the [Xcode Instruments](https://help.apple.com/instruments/mac/10.0/#/dev022f987b) tool for various profiling instruments including the [Allocations instrument](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Profile-your-app-using-the-Allocations-instrument) to track memory allocation and deallocation in your Swift code. 
+*对于 macOS*：[内存图调试器（Memory Graph Debugger）](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Inspect-the-debug-memory-graph)和 [Detect and diagnose memory issues](https://developer.apple.com/videos/play/wwdc2021/10180/) 这个视频会很有帮助。你还可以使用 [Xcode Instruments](https://help.apple.com/instruments/mac/10.0/#/dev022f987b) 工具中的各种分析工具，包括 [Allocations instrument](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Profile-your-app-using-the-Allocations-instrument)，来跟踪 Swift 代码中的内存分配和释放。
     
-*For Linux*: You can use tools like [Valgrind](https://valgrind.org/) or [Heaptrack](https://github.com/KDE/heaptrack) to profile your application as shown in the examples below. Although these tools are primarily used for C/C++ code, they can also work with Swift.
+*对于 Linux*：你可以使用 [Valgrind](https://valgrind.org/) 或 [Heaptrack](https://github.com/KDE/heaptrack) 等工具来分析你的应用程序，如下面的示例所示。尽管这些工具主要用于 C/C++ 代码，但它们也可以用于 Swift。
 
-**2. Reviewing code and identifying potential leaks** to examine your code for any potential areas where memory leaks may occur. Common sources of leaks include retained references or unbalanced retain-release cycles, which rarely apply to Swift since it performs [automatic reference counting (ARC)](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/).
+**2. 审查代码并识别潜在的泄漏**：检查代码中任何可能发生内存泄漏的地方。常见的泄漏来源包括被保留的引用或不平衡的 retain-release 循环，不过这些在 Swift 中很少出现，因为 Swift 会执行[自动引用计数（ARC）](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)。
 
-> Note: Memory leaks can occur in Swift if there are substantial reference cycles between objects that involve closures or if objects hold references to external resources that are not released properly. However, the likelihood of such issues is significantly reduced through the automatic memory management's ability to add and remove references, making sources of leaks like retained references and unbalanced retain-release cycles less common in Swift code.
+> 注意：如果对象之间存在涉及闭包的大量循环引用，或者对象持有未被正确释放的外部资源的引用，那么 Swift 中也可能发生内存泄漏。不过，自动内存管理能够自动添加和移除引用，大大降低了此类问题出现的可能性，使得被保留的引用和不平衡的 retain-release 循环等泄漏来源在 Swift 代码中较少出现。
 
-**3. Enabling debug memory allocation features** allows you to get additional information about objects and their memory allocations.
+**3. 启用调试内存分配功能**：可以让你获得有关对象及其内存分配的更多信息。
     
-*On macOS*: You can enable Zombie Objects using Xcode or use [MallocStackLogging](https://developer.apple.com/videos/play/wwdc2022/10106/) to detect over-released or accessed deallocated objects.
+*在 macOS 上*：你可以使用 Xcode 启用僵尸对象（Zombie Objects），或使用 [MallocStackLogging](https://developer.apple.com/videos/play/wwdc2022/10106/) 来检测被过度释放或在释放后被访问的对象。
     
-To enable Zombie Objects: 
-1. Open your Xcode project.
-2. Go to the **Edit Scheme** menu by clicking on the scheme dropdown in the toolbar. 
-3. In the scheme editor window, select the **Run** tab.
-4. Choose the **Diagnostics** tab.
-5. Under **Memory Management**, check the box next to **Enable Zombie Objects**.
+启用僵尸对象的步骤：
+1. 打开你的 Xcode 项目。
+2. 点击工具栏中的 scheme 下拉菜单，进入 **Edit Scheme** 菜单。
+3. 在 scheme 编辑器窗口中，选择 **Run** 标签页。
+4. 选择 **Diagnostics** 标签页。
+5. 在 **Memory Management** 下，勾选 **Enable Zombie Objects** 旁边的复选框。
     
-*在 Linux 上*：Swift 内置了 LeakSanitizer 支持，可以通过地址消毒器（Address Sanitizer）启用。更多信息，请阅读[使用 LeakSanitizer 调试内存泄漏](#debugging-leaks-with-leaksanitizer)部分。
+*在 Linux 上*：Swift 内置了 LeakSanitizer 支持，可以通过 Address Sanitizer 启用。更多信息，请阅读[使用 LeakSanitizer 调试内存泄漏](#debugging-leaks-with-leaksanitizer)一节。
 
-## Troubleshooting
+## 问题排查 {#troubleshooting}
 
-This section aims to provide you with helpful server-side troubleshooting techniques to debug leaks and usage using **Valgrind**, **LeakSanitizer**, and **Heaptrack**.
+本节旨在为你提供实用的服务端问题排查技术，使用 **Valgrind**、**LeakSanitizer** 和 **Heaptrack** 调试内存泄漏和内存使用。
 
-The following **example program** leaks memory. We are using it as an *example only* to illustrate the various troubleshooting methods mentioned below.
+下面的**示例程序**存在内存泄漏。我们*仅将其作为示例*，用来说明下文提到的各种排查方法。
 
 ```
 public class MemoryLeaker {
@@ -75,14 +75,13 @@ func myFunctionDoingTheAllocation() {
 myFunctionDoingTheAllocation()
 ```
 
-### 使用 Valgrind 调试内存泄漏
+### 使用 Valgrind 调试内存泄漏 {#debugging-leaks-with-valgrind}
 Valgrind 是一个用于调试和分析 Linux 应用程序的开源框架。它提供了多个工具，包括 Memcheck，可以检测内存泄漏、无效内存访问和其他内存错误。尽管 Valgrind 主要针对 C/C++ 应用程序，但它也可以在 Linux 上与 Swift 一起使用。
 
-要使用 Valgrind 调试 Linux 上的 Swift 内存泄漏，请在系统上安装它。
+要使用 Valgrind 调试 Linux 上的 Swift 内存泄漏，请先在系统上安装它。
 
-1. 在您的 Linux 系统上安装 Swift。您可以从 [official website](https://swift.org/download/) 下载并安装 Swift。
-2. 使用包管理器在您的 Linux 系统上安装 Valgrind。例如，如果您使用的是 Ubuntu，可以运行以下命令：
-
+1. 在你的 Linux 系统上安装 Swift。你可以从[官方网站](/download/)下载并安装 Swift。
+2. 使用包管理器在你的 Linux 系统上安装 Valgrind。例如，如果你使用的是 Ubuntu，可以运行以下命令：
 ```
 sudo apt-get install valgrind
 ```
@@ -92,7 +91,7 @@ sudo apt-get install valgrind
 valgrind --leak-check=full swift run
 ```
 
-`valgrind` 命令会分析程序中的任何内存泄漏，并显示有关泄漏的相关信息，包括分配发生的堆栈跟踪，如下所示：
+`valgrind` 命令会分析程序中的任何内存泄漏，并显示有关泄漏的相关信息，包括发生分配时的栈跟踪，如下所示：
 ```
 ==1== Memcheck, a memory error detector
 ==1== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
@@ -125,7 +124,7 @@ valgrind --leak-check=full swift run
 ==1== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 ```
 
-以下跟踪块（来自上面）表示内存泄漏。
+以下跟踪块（来自上面的输出）表明存在内存泄漏。
 ```
 ==1== 32 bytes in 1 blocks are definitely lost in loss record 1 of 4
 ==1==    at 0x4C2FB0F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
@@ -136,21 +135,20 @@ valgrind --leak-check=full swift run
 ==1==    by 0x108CA3: main (in /tmp/test)
 ```
 
-然而，由于 Swift 使用名称重整（name mangling）来处理函数和符号名称，堆栈跟踪可能不容易理解。
+然而，由于 Swift 对函数和符号名称使用了名称重整（name mangling），栈跟踪可能不容易理解。
 
-要在堆栈跟踪中解码 Swift 符号，请运行 `swift demangle` 命令：
-
+要还原栈跟踪中的 Swift 符号，请运行 `swift demangle` 命令：
 ```
 swift demangle <mangled_symbol>
 ```
 
-将 `<mangled_symbol>` 替换为堆栈跟踪中显示的重整符号名称。例如：
+将 `<mangled_symbol>` 替换为栈跟踪中显示的重整后的符号名称。例如：
 
 `swift demangle $s4test12MemoryLeakerCACycfC`
 
-**注意**：`swift demangle` 是一个 Swift 命令行工具，如果您安装了 Swift 工具链，它应该是可用的。
+**注意：**`swift demangle` 是一个 Swift 命令行工具，如果你安装了 Swift 工具链，它应该是可用的。
 
-该工具将解码符号并显示人类可读的版本，如下所示：
+该工具将还原符号并显示人类可读的版本，如下所示：
 ```
 ==1== 32 bytes in 1 blocks are definitely lost in loss record 1 of 4
 ==1==    at 0x4C2FB0F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
@@ -161,33 +159,33 @@ swift demangle <mangled_symbol>
 ==1==    by 0x108CA3: main (in /tmp/test)
 ```
 
-通过分析解码后的符号，我们可以了解代码的哪个部分导致了内存泄漏。在此示例中，`valgrind` 命令指示泄漏的分配来自：
+通过分析还原后的符号，我们可以了解代码的哪个部分导致了内存泄漏。在此示例中，`valgrind` 命令表明泄漏的分配来自：
 
-`test.myFunctionDoingTheAllocation` calling `test.MemoryLeaker.__allocating_init()`
+`test.myFunctionDoingTheAllocation` 调用 `test.MemoryLeaker.__allocating_init()`
 
-#### 限制
+#### 限制 {#limitations}
 
-* `valgrind` 命令不理解许多 Swift 数据类型（如 `String`）中使用的位打包，或者当创建带有关联值的 `enums` 时。因此，使用 `valgrind` 命令有时会报告不存在的内存错误或泄漏，并且在未能检测到实际问题时会出现假阴性。
-* `valgrind` 命令会使您的程序运行异常缓慢（可能慢 100 倍），这可能会阻碍您重现问题和分析性能。
-* Valgrind 主要在 Linux 上受支持。它对其他平台（如 macOS 或 iOS）的支持可能有限或不存在。
+* `valgrind` 命令无法理解许多 Swift 数据类型（如 `String`）中使用的位打包，也无法理解创建带有关联值的 `enums` 时的位打包。因此，使用 `valgrind` 命令有时会报告并不存在的内存错误或泄漏，而在未能检测到实际问题时又会出现漏报。
+* `valgrind` 命令会使你的程序运行得异常缓慢（可能慢 100 倍），这可能会妨碍你重现问题和分析性能。
+* Valgrind 主要在 Linux 上受支持。它对其他平台（如 macOS 或 iOS）的支持可能有限或根本不存在。
 
-### 使用 LeakSanitizer 调试内存泄漏
-LeakSanitizer 是一个内存泄漏检测器，集成在 [AddressSanitizer](https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early) 中。要使用 LeakSanitizer 调试启用了 Address Sanitizer 的 Swift 内存泄漏，您需要设置适当的环境变量，使用必要的选项编译您的 Swift 包，然后运行您的应用程序。
+### 使用 LeakSanitizer 调试内存泄漏 {#debugging-leaks-with-leaksanitizer}
+LeakSanitizer 是一个集成在 [AddressSanitizer](https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early) 中的内存泄漏检测器。要在 Swift 中启用 Address Sanitizer 并使用 LeakSanitizer 调试内存泄漏，你需要设置适当的环境变量，使用必要的选项编译你的 Swift 包，然后运行你的应用程序。
 
-以下是步骤：
+以下是具体步骤：
 
-1. 打开终端会话并导航到您的 Swift 包目录。
-2. 设置 `ASAN_OPTIONS` 环境变量以启用 AddressSanitizer 并配置其行为。您可以通过运行以下命令来执行此操作：
+1. 打开终端会话并进入你的 Swift 包目录。
+2. 设置 `ASAN_OPTIONS` 环境变量以启用 AddressSanitizer 并配置其行为。你可以通过运行以下命令来完成：
 ```
 export ASAN_OPTIONS=detect_leaks=1
 ```
 
-3. 使用附加选项运行 `swift build` 以启用 [Address Sanitizer](https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early):
+3. 运行 `swift build` 并添加额外选项以启用 [Address Sanitizer](https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early)：
 ```
 swift build --sanitize=address
 ```
 
-构建过程将启用 AddressSanitizer 编译您的代码，该工具会自动查找泄漏的内存块。如果在构建期间检测到任何内存泄漏，它将输出信息（类似于 Valgrind），如下所示：
+构建过程会在启用 AddressSanitizer 的情况下编译你的代码，它会自动查找泄漏的内存块。如果检测到任何内存泄漏，它将输出相关信息（与 Valgrind 类似），如下例所示：
 ```
 =================================================================
 ==478==ERROR: LeakSanitizer: detected memory leaks
@@ -202,14 +200,13 @@ Direct leak of 32 byte(s) in 1 object(s) allocated from:
 SUMMARY: AddressSanitizer: 32 byte(s) leaked in 1 allocation(s).
 ```
 
-目前，输出不提供函数名称的可读表示，因为 [LeakSanitizer 在 Linux 上不符号化堆栈跟踪](https://github.com/swiftlang/swift/issues/55046)。但是，如果您安装了 `binutils`，可以使用 `llvm-symbolizer` 或 `addr2line` 进行符号化。
-
+目前，输出不提供人类可读的函数名称，因为 [LeakSanitizer 在 Linux 上不会对栈跟踪进行符号化](https://github.com/swiftlang/swift/issues/55046)。但是，如果你安装了 `binutils`，可以使用 `llvm-symbolizer` 或 `addr2line` 进行符号化。
 
 要在运行 Linux 的服务器上为 Swift 安装 `binutils`，请按照以下步骤操作：
 
-步骤 1：使用终端通过 SSH 连接到您的 Swift 服务器。
+步骤 1：使用终端通过 SSH 连接到你的 Swift 服务器。
 
-步骤 2：运行以下命令更新包列表：
+步骤 2：运行以下命令更新软件包列表：
 ```
 sudo apt update
 ```
@@ -221,7 +218,7 @@ sudo apt install binutils
 
 这将安装 `binutils` 及其相关工具，用于处理二进制文件、目标文件和库，这对于在 Linux 上开发和调试 Swift 应用程序非常有用。
 
-您现在可以运行以下命令来解码堆栈跟踪中的符号：
+现在你可以运行以下命令来还原栈跟踪中的符号：
 ```
 # /tmp/test+0xc62ce
 addr2line -e /tmp/test -a 0xc62ce -ipf | swift demangle
@@ -232,19 +229,19 @@ addr2line -e /tmp/test -a 0xc62ce -ipf | swift demangle
 0x00000000000c62ce: test.myFunctionDoingTheAllocation() -> () at crtstuff.c:?
 ```
 
-#### 限制
+#### 限制 {#limitations-1}
 
-* 与 C 或 C++ 等语言相比，LeakSanitizer 在检测和报告 Swift 代码中的所有类型内存泄漏方面可能不如有效。
-* 当 LeakSanitizer 报告不存在的内存泄漏时，会出现误报。
-* LeakSanitizer 主要在 macOS 和 Linux 上受支持。虽然可以在支持 Swift 的 iOS 或其他平台上使用 LeakSanitizer，但可能需要考虑平台特定的问题或限制。
+* 与 C 或 C++ 等语言相比，LeakSanitizer 在检测和报告 Swift 代码中所有类型的内存泄漏方面可能不那么有效。
+* 当 LeakSanitizer 报告了并不存在的内存泄漏时，就会出现误报。
+* LeakSanitizer 主要在 macOS 和 Linux 上受支持。虽然可以在 iOS 或其他支持 Swift 的平台上使用 LeakSanitizer，但可能存在需要考虑的限制或平台特定问题。
 * 在 Swift 项目中启用 Address Sanitizer 和 LeakSanitizer 会对性能产生影响。建议将 LeakSanitizer 用于有针对性的分析和调试，而不是在生产环境中持续运行。
 
-### 使用 Heaptrack 调试瞬态内存使用
-[Heaptrack](https://github.com/KDE/heaptrack) 是一个开源堆内存分析工具，有助于发现和分析内存泄漏和使用情况，其开销比 Valgrind 小。它还允许分析和调试应用程序中的瞬态内存使用情况。然而，它可能会通过过载分配器显著影响性能。
+### 使用 Heaptrack 调试瞬态内存使用 {#debugging-transient-memory-usage-with-heaptrack}
+[Heaptrack](https://github.com/KDE/heaptrack) 是一个开源的堆内存分析工具，可以帮助查找和分析内存泄漏和内存使用情况，其开销比 Valgrind 更小。它还可以分析和调试应用程序中的瞬态内存使用。然而，由于它会给分配器增加负担，可能会显著影响性能。
 
-除了命令行访问外，还提供了一个 GUI 前端分析器 `heaptrack_gui`。该分析器允许在应用程序的两次不同运行之间进行差异分析，以排除 `feature branch` 和 `main` 之间 `malloc` 行为的差异。
+除了命令行方式外，还提供了一个 GUI 前端分析器 `heaptrack_gui`。该分析器可以对应用程序的两次不同运行进行差异比较，以排查 `feature branch` 和 `main` 之间 `malloc` 行为的差异。
 
-使用不同的示例，以下是在 [Ubuntu](https://www.swift.org/download/) 上分析瞬态使用情况的简短指南。
+下面换一个示例，简要介绍如何在 [Ubuntu](/download/) 上分析瞬态内存使用。
 
 步骤 1：运行以下命令安装 `heaptrack`：
 ```
@@ -267,7 +264,7 @@ Heaptrack finished! Now run the following to investigate the data:
   heaptrack --analyze "/tmp/.nio_alloc_counter_tests_GRusAy/heaptrack.test_1000_autoReadGetAndSet.84341.gz"
 ```
 
-步骤 3：然后通过更改分支并重新编译来为 `feature branch` 运行第二次。
+步骤 3：然后切换分支并重新编译，为 `feature branch` 进行第二次运行。
 
 ```
 heaptrack .build/x86_64-unknown-linux-gnu/release/test_1000_autoReadGetAndSet
@@ -284,16 +281,16 @@ Heaptrack finished! Now run the following to investigate the data:
 ubuntu@ip-172-31-25-161 /t/.nio_alloc_counter_tests_GRusAy>
 ```
 
-输出显示 `feature branch` 版本中的分配为 `673989`，而 `main` 中为 `319347`，表明存在回归。
+输出显示 `feature branch` 版本中有 `673989` 次分配，而 `main` 中为 `319347` 次，表明存在性能回退。
 
-步骤 4：运行以下命令以使用 `heaptrack_print` 分析输出作为这些运行的差异，并通过 `swift demangle` 进行可读性处理：
+步骤 4：运行以下命令，使用 `heaptrack_print` 将这两次运行的输出作为差异进行分析，并通过管道传给 `swift demangle` 以提高可读性：
 ```
 heaptrack_print -T -d heaptrack.test_1000_autoReadGetAndSet.84341.gz heaptrack.test_1000_autoReadGetAndSet.84372.gz | swift demangle
 ```
 
-**注意**：`-T` 输出临时分配，提供瞬态分配而不是泄漏。如果检测到泄漏，请删除 `-T`。
+**注意：**`-T` 会输出临时分配，即提供瞬态分配而不是泄漏。如果要检测泄漏，请去掉 `-T`。
 
-向下滚动以查看瞬态分配（输出可能很长）：
+向下滚动查看瞬态分配（输出可能很长）：
 ```
 MOST TEMPORARY ALLOCATIONS
 307740 temporary allocations of 290324 allocations in total (106.00%) from
@@ -329,10 +326,9 @@ swift_slowAlloc
       at /home/ubuntu/swiftnio/swift-nio/Sources/NIO/LinuxURing.swift:297
 ...
 22196 temporary allocations of 22276 allocations in total (99.64%) from:
-
 ```
 
-查看上面的输出，我们可以看到额外的瞬态分配是由于额外的调试打印和查询环境变量，如下所示：
+从上面的输出中可以看到，额外的瞬态分配是由额外的调试打印和查询环境变量导致的，如下所示：
 ```
 NIO.URing.getEnvironmentVar(Swift.String) -> Swift.String?
   at /home/ubuntu/swiftnio/swift-nio/Sources/NIO/LinuxURing.swift:291
@@ -340,6 +336,11 @@ NIO.URing.getEnvironmentVar(Swift.String) -> Swift.String?
 NIO.URing._debugPrint(@autoclosure () -> Swift.String) -> ()
 ```
 
-在这个例子中，调试打印仅用于测试，并将在分支合并前从代码中移除。
+在这个例子中，调试打印仅用于测试，在分支合并之前会从代码中移除。
 
-**提示：** Heaptrack 也可以 [installed on an RPM-based distribution](https://rhel.pkgs.org/8/epel-x86_64/heaptrack-1.2.0-7.el8.x86_64.rpm.html) 以调试瞬态内存使用。您可能需要查阅发行版的文档以获取特定的存储库设置步骤。当 Heaptrack 正确安装时，它应该显示其版本和使用信息。
+**提示：**Heaptrack 也可以[安装在基于 RPM 的发行版上](https://rhel.pkgs.org/8/epel-x86_64/heaptrack-1.2.0-7.el8.x86_64.rpm.html)来调试瞬态内存使用。你可能需要查阅发行版的文档以了解具体的软件源设置步骤。正确安装 Heaptrack 后，它应该会显示其版本和使用信息。
+
+#### 限制 {#limitations-2}
+
+* 需要注意的是，Heaptrack 主要是为 C 和 C++ 应用程序设计的，因此它对 Swift 应用程序的支持有限。
+* 虽然 Heaptrack 可以帮助你深入了解 Swift 应用程序中的内存分配和释放，但它可能无法像 Swift 内置的 Instruments 分析器那样捕获某些 Swift 特有的内存管理机制。

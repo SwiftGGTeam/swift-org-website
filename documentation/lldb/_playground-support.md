@@ -1,25 +1,9 @@
-## Xcode Playground Support
+## Xcode Playground 支持 {#xcode-playground-support}
 
-Swift developers can approach the language in many different ways. In
-addition to the traditional command-line compiler and interactive REPL
-one of the earliest experiences for many developers was through the
-introduction of playgrounds in Xcode. Prior to Swift 3.0 and Xcode 8
-this was only possible with the version of Swift included with Xcode.
-The Xcode Playground Support project enables building a Swift toolchain
-that includes everything necessary to integrate with the Xcode 8
-playground experience. Playground Support will be included in
-corresponding snapshots. Download a snapshot, install it, and select the
-toolchain to work with the latest Swift features in Xcode playgrounds.
+Swift 开发者可以通过多种不同的方式接触这门语言。除了传统的命令行编译器和交互式 REPL 之外，许多开发者最早的体验之一来自 Xcode 中引入的 playground。在 Swift 3.0 和 Xcode 8 之前，这只能通过 Xcode 自带的 Swift 版本实现。Xcode Playground Support 项目让你能够构建一个 Swift 工具链，其中包含与 Xcode 8 playground 体验集成所需的一切。Playground Support 将包含在相应的快照中。下载快照并安装，然后选择该工具链，即可在 Xcode playground 中使用最新的 Swift 功能。
 
-The project builds two frameworks:
+该项目会构建两个框架：
 
-* **PlaygroundSupport.** This framework defines API that may be
-explicitly referred to by playground code to communicate with Xcode. For
-example: this is typical for playgrounds that identify a particular
-view to display live for animation or interaction, and when playgrounds
-automatically move between pages when defined criteria are met.
+* **PlaygroundSupport。** 该框架定义了 playground 代码可以显式引用的 API，用于与 Xcode 通信。例如，当 playground 需要指定某个视图来实时显示动画或进行交互时，或者当 playground 在满足既定条件后自动在页面之间切换时，通常会用到它。
 
-* **PlaygroundLogger.** This project is used implicitly to record values
-of interest on a line-by-line basis and communicate them to Xcode. Calls
-are automatically injected into playground code so no explicit reference
-is required.
+* **PlaygroundLogger。** 该项目以隐式的方式逐行记录值得关注的值，并将其传递给 Xcode。相关调用会被自动注入到 playground 代码中，因此无需显式引用。
