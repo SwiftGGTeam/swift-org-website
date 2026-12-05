@@ -2,4 +2,4 @@
 
     // TODO
 
-[创建模块映射](https://docs.swift.org/latest/documentation/packagemanagerdocs/modulemaps)
+[创建模块映射](https://docs.swiftgg.team/documentation/packagemanagerdocs/modulemaps)

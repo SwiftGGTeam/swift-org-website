@@ -13,11 +13,11 @@ category: "Digest"
 
 > 你好！我是 Owen，Apple Core Build 团队的首席工程师。去年我们[分享了我们的目标](/blog/the-next-chapter-in-swift-build-technologies/)：将 Swift Build 引入 Swift Package Manager，以消除 Swift 生态系统中重复的构建技术，并在 Swift 支持的所有平台上提供一致的构建体验。
 > 
-> 自宣布以来，我们一直在公开开发，合入了数百个补丁，以改进 Swift Build 在 Linux 和 Windows 等多个平台上的支持，并将其深度集成到 Swift Package Manager 中。在 Swift 6.3 中，开发者可以[选择](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/swiftbuildpreview/)启用这一集成，并在自己的包上进行试用。为了验证与之前构建系统的一致性，我们使用了 swiftpackageindex.com 上的包列表，用 Swift Build 测试了数千个开源包。
+> 自宣布以来，我们一直在公开开发，合入了数百个补丁，以改进 Swift Build 在 Linux 和 Windows 等多个平台上的支持，并将其深度集成到 Swift Package Manager 中。在 Swift 6.3 中，开发者可以[选择](https://docs.swiftgg.team/documentation/packagemanagerdocs/swiftbuildpreview/)启用这一集成，并在自己的包上进行试用。为了验证与之前构建系统的一致性，我们使用了 swiftpackageindex.com 上的包列表，用 Swift Build 测试了数千个开源包。
 > 
 > 最近，[Swift 的 main 分支已开始使用 Swift Build 作为默认构建系统](https://github.com/swiftlang/swift-package-manager/pull/9661)，这为 Swift Build 在未来的 Swift 版本中成为 Swift 开发者开箱即用的选项铺平了道路。
 > 
-> 在接下来的几个月里，我们将继续分享进展，并持续修复剩余的 bug，使该构建系统达到功能对等。我们鼓励你[试用一下](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/swiftbuildpreview/)，并[提交你遇到的 bug](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/swiftbuildpreview/#Reporting-issues)。我们对这些进展感到兴奋，并期待在所有平台和项目模型上构建未来的工具改进，让它们都能从这个构建系统中受益。
+> 在接下来的几个月里，我们将继续分享进展，并持续修复剩余的 bug，使该构建系统达到功能对等。我们鼓励你[试用一下](https://docs.swiftgg.team/documentation/packagemanagerdocs/swiftbuildpreview/)，并[提交你遇到的 bug](https://docs.swiftgg.team/documentation/packagemanagerdocs/swiftbuildpreview/#报告问题)。我们对这些进展感到兴奋，并期待在所有平台和项目模型上构建未来的工具改进，让它们都能从这个构建系统中受益。
 
 接下来是关于 Swift 的其他新闻：
 
