@@ -33,7 +33,7 @@
     {% endfor %}
   </div>
   {%- for year in site.data.packages.showcase-history.years %}
-    <ul class="content {% if forloop.index == 1 %}active{% endif %}" data-tab="{{ year.year }}">
+    <ul class="content {% if forloop.index == 1 %}active{% endif %}" data-tab="{{ year.year }}年">
       {%- for month in year.months %}
         {%- assign url = "packages/showcase-" | append: month.slug | append: "-" | append: year.year | append: ".md" %}
         <li>
