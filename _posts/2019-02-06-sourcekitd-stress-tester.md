@@ -1,8 +1,9 @@
 ---
-layout: post
+layout: new-layouts/post
 date: 2019-02-06 12:00:00
 title: Introducing the sourcekitd Stress Tester
 author: nathawes
+category: "Developer Tools"
 ---
 
 Sourcekitd provides the data backing key editor features like code completion, semantic highlighting, and refactoring for Swift files in both Xcode and the recently announced [SourceKit-LSP](https://forums.swift.org/t/introducing-sourcekit-lsp/17964). To help improve its robustness, we're introducing a new tool, the sourcekitd stress tester, that over the past few months has helped find 91 reproducible sourcekitd crashes, assertion failures, and hangs. This post covers the stress tester's implementation, its deployment in Swift's CI and PR testing, and how Swift developers can run it over their own projects to help improve the Swift editing experience for everyone.
@@ -177,14 +178,14 @@ If the stress tester detects an unexpected failure like the above when running o
 2. In the form that appears, include the type of failure detected and the request type that triggered it in the Summary field. For the example above this would be something like “Sourcekitd crashed making a CursorInfo request”.
 3. Copy and paste the stress tester output from the 'Detected unexpected failure' line to the 'end file content' line into the Description field.
 4. For Component, enter “Tooling”.
-5. For Environment, be sure to include the [swift.org](http://swift.org/) toolchain version and (if applicable) Xcode version you used. If you can, please also include details on how to access the project you ran the stress tester over (e.g. by providing a Git url to clone, or attaching the Xcode project) and any steps to take to reproduce the issue (e.g. the swift build invocation or the target and run destination you used when running the stress tester).
+5. For Environment, be sure to include the [swift.org](/) toolchain version and (if applicable) Xcode version you used. If you can, please also include details on how to access the project you ran the stress tester over (e.g. by providing a Git url to clone, or attaching the Xcode project) and any steps to take to reproduce the issue (e.g. the swift build invocation or the target and run destination you used when running the stress tester).
 6. In the attachment field, include the project if you can, as mentioned above, but if the failure was a crash, please also attach any recent crash logs under `~/Library/Logs/DiagnosticReports/SourceKitService*`
 7. Click the "Create" button to finish filing the issue, and navigate to it via the notification that appears or under "Recent Issues" in the "Issues" menu.
 8. In the "Details" section please add the label "FoundByStressTester" to help us track the quantity and kinds of issues the stress tester is finding.
 
 ### Conclusion
 
-The sourcekitd stress tester is a relatively simple new testing tool for sourcekitd, but based on the issues found running over the Swift source compatibility suite and its inclusion as part of Swift's CI testing, we expect it to have a big impact on the reliability of the Swift editing experience in Xcode and SourceKit-LSP going forward. Knowing that code completion, local refactorings, and many other sourcekitd features work reliably on every token of every file of every project in the Swift source compatibility suite provides much greater confidence that changes to sourcekitd and the compiler aren't regressing this functionality. The stress tester's inclusion in the [swift.org](http://swift.org/) toolchains provides an avenue for yet further coverage too, as Swift developers now have a simple way to find and report sourcekitd failures in their own projects.
+The sourcekitd stress tester is a relatively simple new testing tool for sourcekitd, but based on the issues found running over the Swift source compatibility suite and its inclusion as part of Swift's CI testing, we expect it to have a big impact on the reliability of the Swift editing experience in Xcode and SourceKit-LSP going forward. Knowing that code completion, local refactorings, and many other sourcekitd features work reliably on every token of every file of every project in the Swift source compatibility suite provides much greater confidence that changes to sourcekitd and the compiler aren't regressing this functionality. The stress tester's inclusion in the [swift.org](/) toolchains provides an avenue for yet further coverage too, as Swift developers now have a simple way to find and report sourcekitd failures in their own projects.
 
 # Questions?
 

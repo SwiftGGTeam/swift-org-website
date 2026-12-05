@@ -1,9 +1,10 @@
 ---
-layout: post
+layout: new-layouts/post
 published: true
 date: 2024-06-10 10:00:00
 title: "New GitHub Organization for the Swift Project"
 author: [tkremenek]
+category: "Community"
 ---
 
 Today, we are announcing an exciting development for the Swift programming language: its migration to a dedicated GitHub organization at [GitHub.com/swiftlang](http://github.com/swiftlang).
@@ -17,7 +18,7 @@ The migration to the `swiftlang` organization will be phased over the coming wee
 * Compiler and core tools
 * Standard libraries and core APIs
 * Samples
-* The [Swift.org](http://swift.org/) website
+* The [Swift.org](/) website
 * Official clients, drivers, and other packages (*coming soon*)
 
 As we move forward, we will address several key governance aspects:
@@ -28,7 +29,7 @@ As we move forward, we will address several key governance aspects:
 
 ## A Community Journey
 
-[Various groups within our community](https://www.swift.org/community/#community-structure) will spearhead this migration, including the Core Team, the Contributor Experience Workgroup, the Swift Server Workgroup, and the Website Workgroup. This initiative represents a community-wide effort, with full transparency as changes progressively unfold.
+[Various groups within our community](/community/#community-structure) will spearhead this migration, including the Core Team, the Contributor Experience Workgroup, the Swift Server Workgroup, and the Website Workgroup. This initiative represents a community-wide effort, with full transparency as changes progressively unfold.
 
 As a first step, we will move the `swift-evolution` repository today, with other repositories transitioning over the coming weeks. We will post updates to the accompanying forum posts as the migration unfurls.
 

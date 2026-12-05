@@ -1,98 +1,125 @@
 categories:
-  - name: 社区展示
+  - name: Community Showcase
     slug: showcase
-    brief: "精心挑选的新颖有趣的包集合,这些包正在被 Swift 社区讨论。浏览列表以了解最新动态,以及如何提名包加入此版块。"
-    description: 这个展示区展示了 Swift 社区正在讨论的新颖有趣的包。此版块的包选择是一个编辑过程,通过[Swift 论坛的这个主题](https://forums.swift.org/t/68168)组织,并由 [Swift 网站工作组](https://www.swift.org/website-workgroup/)策划。
+    brief: "A hand-curated selection of new and interesting packages being discussed
+      by the Swift community. Browse the list to find out what\u2019s new and how to
+      nominate packages for consideration in this section."
+    description: This showcase celebrates new and interesting packages discussed by
+      the Swift community. Package selection in this section is an editorial process
+      organised via [this thread in the Swift Forums](https://forums.swift.org/t/68168)
+      and curated by the [Swift Website Workgroup](/website-workgroup/).
     packages:
-      - name: Anodize
-        description: Adds type safety to Metal shaders, enabling Swift to interact with
-          Metal kernels without managing binding indices. Enhances code safety and simplifies
-          GPU kernel integration.
-        owner: Audulus LLC
-        swift_compatibility: 6.0+
-        platform_compatibility:
-          - Apple
-        platform_compatibility_tooltip: Apple (macOS)
-        license: MIT
-        url: https://swiftpackageindex.com/audulus/Anodize
-        note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/123){:target='_blank'}.
-      - name: Noora
-        description: Enhances terminal aesthetics for Swift CLIs with a customizable design
-          system, improving consistency and readability in command-line interfaces.
-        owner: Tuist
-        swift_compatibility: 6.0+
+      - name: swift-configuration
+        description: swift-configuration enables applications and libraries to read configuration
+          data via a consistent API. It uses multiple providers like JSON, YAML, and environment
+          variables, and supports hierarchical and hot-reloading configurations.
+        owner: Apple
+        swift_compatibility: 6.1+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (macOS, visionOS) and Linux
-        license: MIT
-        url: https://swiftpackageindex.com/tuist/Noora
-        note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/120){:target='_blank'}.
-      - name: swift-aws-lambda-runtime
-        description: Facilitates building serverless functions in Swift for AWS Lambda,
-          offering features like JSON handling, response streaming, and background tasks,
-          while emphasizing performance, safety, and developer control.
-        owner: Swift on Server
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-          - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
         license: Apache 2.0
-        url: https://swiftpackageindex.com/swift-server/swift-aws-lambda-runtime
-        note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}.
-      - name: swift-package-registry-service
-        description: An implementation of the Swift Package Registry Service which proxies
-          the Github API.
-        owner: CrowdStrike
+        url: https://swiftpackageindex.com/apple/swift-configuration
+        note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/156){:target='_blank'}.
+      - name: swift-otel
+        description: swift-otel is a client for server-side Swift, implementing OpenTelemetry
+          for tracing and metrics. Demonstrates usage with examples like a counter service
+          and HTTP server for distributed tracing.
+        owner: Swift OTel
+        swift_compatibility: 6.1+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
+        license: Apache 2.0
+        url: https://swiftpackageindex.com/swift-otel/swift-otel
+        note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/156){:target='_blank'}.
+      - name: swift-complexity
+        description: Analyzes Swift code complexity and quality metrics using `swift-syntax`.
+          Supports cyclomatic and cognitive complexity, integrates with Xcode, and provides
+          various output formats for CI/CD pipelines and code quality enforcement.
+        owner: Fumiya Tanaka
+        swift_compatibility: 6.2+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
+        license: MIT
+        url: https://swiftpackageindex.com/fummicc1/swift-complexity
+        note: Discussed on [Episode 61 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/61-people-have-been-working-on-it-for-ten-years){:target='_blank'}.
+      - name: VisualizeTouches
+        description: Visualizes touch interactions in SwiftUI screen recordings or mirroring
+          sessions, including in the Simulator, using a View modifier.
+        owner: "Robb B\xF6hnke"
         swift_compatibility: 6.0+
         platform_compatibility:
           - Apple
-        platform_compatibility_tooltip: Apple (macOS, visionOS)
+        platform_compatibility_tooltip: Apple (iOS)
         license: MIT
-        url: https://swiftpackageindex.com/CrowdStrike/swift-package-registry-service
-        note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/128){:target='_blank'}.
+        url: https://swiftpackageindex.com/robb/visualizeTouches
+        note: Discussed on [Episode 55 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/55-the-solution-is-always-to-write-more-tests){:target='_blank'}.
   - name: Packages with Macros
     slug: macros
-    brief: Swift 5.9 新增功能，Swift 包可以包含宏目标。浏览展示此功能的包选择。
-    description: 宏是 Swift 5.9 中的新功能，在编译时转换源代码，让你避免编写重复代码。[了解更多关于创建宏的信息](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/macros/){:target='_blank'}或查看这些包含宏目标的包。
+    brief: New in Swift 5.9, Swift packages can include macro targets. Browse a selection
+      of packages that showcase this feature.
+    description: Macros are new in Swift 5.9 and transform your source code when you
+      compile it, letting you avoid writing repetitive code. [Read more about creating
+      macros](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/macros/){:target='_blank'}
+      or check out these packages that include macro targets.
     more:
-      title: 更多包含宏的包
+      title: More packages that include macros
       url: https://swiftpackageindex.com/search?query=product:macro
     packages:
       - name: SwiftLint
-        description: SwiftLint 是一个强制执行 Swift 风格和约定的工具。它使用源文件的 AST 表示来提供准确的结果，并且可以集成到 Xcode 项目和 Swift 包中。
+        description: SwiftLint is a tool that enforces Swift style and conventions. It
+          uses the AST representation of source files to provide accurate results and
+          can be integrated into both Xcode projects and Swift packages.
         owner: Realm
-        swift_compatibility: 5.10+
-        platform_compatibility:
-          - Apple
-          - Linux
-        platform_compatibility_tooltip: Apple (macOS) 和 Linux
-        license: MIT
-        url: https://swiftpackageindex.com/realm/SwiftLint
-      - name: swift-composable-architecture
-        description: Composable Architecture 是一个用于构建应用程序的库，考虑了状态管理、组合、副作用和测试。它可以与 SwiftUI、UIKit 等一起使用。
-        owner: Point-Free
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-        platform_compatibility_tooltip: Apple (iOS, macOS, watchOS, tvOS)
-        license: MIT
-        url: https://swiftpackageindex.com/pointfreeco/swift-composable-architecture
-      - name: swift-testing
-        description: 通过表达性 API、自定义行为、灵活组织、可扩展执行和跨平台支持增强 Swift 代码测试。与 XCTest 兼容，便于迁移。
-        owner: The Swift Programming Language
         swift_compatibility: 6.0+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+        platform_compatibility_tooltip: Apple (macOS) and Linux
+        license: MIT
+        url: https://swiftpackageindex.com/realm/SwiftLint
+      - name: swift-composable-architecture
+        description: The Composable Architecture is a library for building applications
+          with state management, composition, side effects, and testing in mind. It can
+          be used with SwiftUI, UIKit, and more.
+        owner: Point-Free
+        swift_compatibility: 6.0+
+        platform_compatibility:
+          - Apple
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+        license: MIT
+        url: https://swiftpackageindex.com/pointfreeco/swift-composable-architecture
+      - name: swift-testing
+        description: Enhances Swift code testing with expressive APIs, custom behaviors,
+          flexible organization, scalable execution, and cross-platform support. Compatible
+          with XCTest for easy migration.
+        owner: The Swift Programming Language
+        swift_compatibility: 6.1+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
         license: Apache 2.0
         url: https://swiftpackageindex.com/swiftlang/swift-testing
       - name: Defaults
-        description: Defaults 是 UserDefaults 的类型安全包装器，支持 Codable、NSSecureCoding、变更观察和 SwiftUI 集成。它提供 iCloud 同步和自定义序列化。
+        description: Defaults is a type-safe wrapper around UserDefaults and supports
+          Codable, NSSecureCoding, change observation, and SwiftUI integration. It offers
+          iCloud synchronization and custom serialization.
         owner: Sindre Sorhus
         swift_compatibility: 6.0+
         platform_compatibility:
@@ -101,137 +128,188 @@ categories:
         license: MIT
         url: https://swiftpackageindex.com/sindresorhus/Defaults
       - name: swift-dependencies
-        description: 一个用于控制和覆盖 Swift 应用程序中依赖项的依赖管理库。有助于测试、SwiftUI 预览和编译时性能。
+        description: A dependency management library for controlling and overriding dependencies
+          in Swift applications. Helps with testing, SwiftUI previews, and compile-time
+          performance.
         owner: Point-Free
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
         license: MIT
         url: https://swiftpackageindex.com/pointfreeco/swift-dependencies
-      - name: swift-case-paths
-        description: CasePaths extends the functionality of key paths to enum cases, allowing
-          for the extraction, modification, and testing of associated values in enums.
+      - name: swift-perception
+        description: Offers observation tools for earlier versions of Swift, mimicking
+          `@Observable` and providing compatibility with newer Swift observation features.
         owner: Point-Free
-        swift_compatibility: 5.9+
+        swift_compatibility: 6.0+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
         license: MIT
-        url: https://swiftpackageindex.com/pointfreeco/swift-case-paths
+        url: https://swiftpackageindex.com/pointfreeco/swift-perception
   - name: Server
     slug: server
-    brief: 需要帮助构建服务器端 Swift 应用程序吗？浏览这些可以帮你入门的包。
-    description: 哪些包可以帮助你为你的应用或使用 HTML 构建的网站搭建一个一流的后端服务器？Swift 有多个成熟的后端框架、ORM、数据库连接包等。
+    brief: Do you need a hand putting together a Swift app for the server? Browse some
+      packages that get you started.
+    description: What packages can help you build a top-class back-end server for your
+      app or a website built with HTML? Swift has several mature back-end frameworks,
+      ORM, database connection packages, and more.
     more:
-      title: 更多服务器包
+      title: More server packages
       url: https://swiftpackageindex.com/keywords/server-side-swift
     packages:
       - name: vapor
-        description: Vapor 是一个用 Swift 编写的 HTTP Web 框架，为网站、API 和云项目提供表达性强且易于使用的基础。
+        description: Vapor is an HTTP web framework for Swift, providing an expressive
+          and easy-to-use foundation for websites, APIs, and cloud projects.
         owner: Vapor
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
         license: MIT
         url: https://swiftpackageindex.com/vapor/vapor
       - name: swift-openapi-generator
-        description: 从 OpenAPI 文档生成 Swift 客户端和服务器代码。包括多个用于扩展的仓库，并支持各种传输。
+        description: Generate Swift client and server code from an OpenAPI document. Includes
+          multiple repositories for extensibility and supports various transports.
         owner: Apple
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (macOS) 和 Linux
+          - Android
+        platform_compatibility_tooltip: Apple (macOS), Linux, and Android
         license: Apache 2.0
         url: https://swiftpackageindex.com/apple/swift-openapi-generator
       - name: hummingbird
-        description: Hummingbird 是一个用 Swift 编写的轻量级、灵活的服务器框架。它由 HTTP 服务器、Web 应用程序框架和扩展模块组成。
+        description: Hummingbird is a lightweight, flexible server framework written in
+          Swift. It consists of an HTTP server, a web application framework, and extension
+          modules.
         owner: Hummingbird
-        swift_compatibility: 5.10+
+        swift_compatibility: 6.0+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS) 和 Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS), Linux, and
+          Android
         license: Apache 2.0
         url: https://swiftpackageindex.com/hummingbird-project/hummingbird
       - name: fluent
-        description: Fluent 帮助你处理数据库，为 Vapor 应用程序中的查询和操作数据提供高级、类型安全的 API。
+        description: Fluent helps you work with databases, providing a high-level, type-safe
+          API for querying and manipulating data in Vapor apps.
         owner: Vapor
-        swift_compatibility: 5.9+
+        swift_compatibility: 6.0+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
         license: MIT
         url: https://swiftpackageindex.com/vapor/fluent
-      - name: MongoKitten
-        description: MongoKitten 是一个为服务器端 Swift 构建的快速、纯 Swift MongoDB 驱动程序。它支持服务器和嵌入式环境中的 MongoDB，可以与 Vapor 或 Hummingbird 一起使用。
-        owner: Orlandos
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-          - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS) 和 Linux
-        license: MIT
-        url: https://swiftpackageindex.com/orlandos-nl/MongoKitten
-      - name: routing-kit
-        description: RoutingKit provides a high-performance router and routing types for
-          applications and libraries, such as Vapor.
+      - name: console-kit
+        description: ConsoleKit provides a set of tools and utilities for working with
+          the command-line interface (CLI) in Swift applications. It includes features
+          such as input handling, output formatting, and command execution.
         owner: Vapor
         swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
         license: MIT
-        url: https://swiftpackageindex.com/vapor/routing-kit
+        url: https://swiftpackageindex.com/vapor/console-kit
+      - name: MongoKitten
+        description: MongoKitten is a fast, pure Swift MongoDB driver built for Server
+          Side Swift. It supports both MongoDB in server and embedded environments and
+          can be used with Vapor or Hummingbird.
+        owner: Orlandos
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+          - Linux
+        platform_compatibility_tooltip: Apple (iOS, macOS) and Linux
+        license: MIT
+        url: https://swiftpackageindex.com/orlandos-nl/MongoKitten
   - name: Networking
     slug: networking
-    brief: 浏览可以扩展和增强 Swift 核心网络库的包集合。
-    description: "涵盖从核心网络库的抽象到功能齐全的 HTTP 客户端再到底层网络库的所有内容。如果你需要在 URLSession 之上添加一点或很多功能,你都可以在这里找到。"
+    brief: Browse a selection of packages that can extend and enhance the Swift core
+      networking libraries.
+    description: "Covering everything from abstractions on top of core networking libraries
+      to full-featured HTTP clients to low-level networking libraries. If you need a
+      little more on top of URLSession, or a lot more, you\u2019ll find it here."
     more:
-      title: 更多网络包
+      title: More networking packages
       url: https://swiftpackageindex.com/keywords/networking
     packages:
       - name: Alamofire
-        description: Alamofire 是一个用 Swift 编写的 HTTP 网络库。它提供请求/响应处理、参数编码、身份验证、进度跟踪等功能。
+        description: Alamofire is an HTTP networking library written in Swift. It provides
+          features such as request/response handling, parameter encoding, authentication,
+          progress tracking, and more.
         owner: Alamofire
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-          - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
-        license: MIT
-        url: https://swiftpackageindex.com/Alamofire/Alamofire
-      - name: swift-nio
-        description: SwiftNIO 是一个用于构建高性能协议服务器和客户端的跨平台网络框架。它使用非阻塞 I/O 高效处理多个连接。
-        owner: Apple
         swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
+        license: MIT
+        url: https://swiftpackageindex.com/Alamofire/Alamofire
+      - name: swift-nio
+        description: SwiftNIO is a cross-platform networking framework for building high-performance
+          protocol servers and clients. It uses non-blocking I/O for efficient handling
+          of multiple connections.
+        owner: Apple
+        swift_compatibility: 6.0+
+        platform_compatibility:
+          - Apple
+          - Linux
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
+          Linux
         license: Apache 2.0
         url: https://swiftpackageindex.com/apple/swift-nio
+      - name: FlyingFox
+        description: FlyingFox enables the creation of lightweight, concurrent HTTP servers
+          with support for WebSockets and static file serving. It uses non blocking BSD
+          sockets to handle each connection with Swift concurrency.
+        owner: Simon Whitty
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
+        license: MIT
+        url: https://swiftpackageindex.com/swhitty/FlyingFox
       - name: Moya
         description: Moya is a network abstraction layer for Alamofire. It simplifies
           network calls and provides compile-time checking for API endpoints.
         owner: Moya
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+        platform_compatibility_tooltip: Apple (iOS, macOS, watchOS, tvOS)
         license: MIT
         url: https://swiftpackageindex.com/Moya/Moya
       - name: Pulse
-        description: Pulse 是一个强大的 Apple 平台日志系统。它记录和检查日志和网络请求，并允许实时查看和共享。
+        description: Pulse is a powerful logging system for Apple platforms. It records
+          and inspects logs and network requests, and allows for real-time viewing and
+          sharing.
         owner: Alex Grebenyuk
         swift_compatibility: 5.10+
         platform_compatibility:
@@ -239,22 +317,12 @@ categories:
         platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
         license: MIT
         url: https://swiftpackageindex.com/kean/Pulse
-      - name: FlyingFox
-        description: FlyingFox 支持创建轻量级、并发的 HTTP 服务器，支持 WebSockets 和静态文件服务。它使用非阻塞 BSD 套接字，通过 Swift 并发处理每个连接。
-        owner: Simon Whitty
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-          - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
-        license: MIT
-        url: https://swiftpackageindex.com/swhitty/FlyingFox
       - name: Networking
         description: Networking is a Swift library for making network requests with a
           straightforward API. It supports faking requests, caching images, and various
           types of authentication.
         owner: Elvis Nunez
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
         platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
@@ -262,21 +330,27 @@ categories:
         url: https://swiftpackageindex.com/3lvis/Networking
   - name: Testing
     slug: testing
-    brief: "如果你想提升项目的测试水平,看看这些可能有用的包。"
-    description: "无论你是在寻找 XCTest 的扩展还是完全不同的测试方法,这些包都能帮到你。"
+    brief: "If you want to level up your project\u2019s tests, take a look at a selection
+      of packages that might come in useful."
+    description: "Whether you\u2019re looking for an extension on top of XCTest or a
+      completely different way to approach testing, these packages are here to help."
     more:
-      title: 更多测试包
+      title: More testing packages
       url: https://swiftpackageindex.com/keywords/testing
     packages:
       - name: swift-testing
-        description: 通过表达性 API、自定义行为、灵活组织、可扩展执行和跨平台支持增强 Swift 代码测试。与 XCTest 兼容，便于迁移。
+        description: Enhances Swift code testing with expressive APIs, custom behaviors,
+          flexible organization, scalable execution, and cross-platform support. Compatible
+          with XCTest for easy migration.
         owner: The Swift Programming Language
-        swift_compatibility: 6.0+
+        swift_compatibility: 6.1+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
         license: Apache 2.0
         url: https://swiftpackageindex.com/swiftlang/swift-testing
       - name: swift-snapshot-testing
@@ -285,12 +359,13 @@ categories:
           and encodable values. It supports a wide range of snapshot strategies and is
           highly configurable.
         owner: Point-Free
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
         license: MIT
         url: https://swiftpackageindex.com/pointfreeco/swift-snapshot-testing
       - name: swift-custom-dump
@@ -298,80 +373,115 @@ categories:
           in Swift. Includes `customDump` for refined output, `diff` for textual diffs,
           and `XCTAssertNoDifference` for test assertions.
         owner: Point-Free
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) and
-          Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
         license: MIT
         url: https://swiftpackageindex.com/pointfreeco/swift-custom-dump
       - name: Quick
-        description: Quick 是一个用于 Swift 和 Objective-C 的行为驱动开发框架。它受到 RSpec、Specta 和 Ginkgo 的启发。它附带 Nimble，一个用于测试的匹配器框架。
+        description: Quick is a behavior-driven development framework for Swift and Objective-C.
+          It is inspired by RSpec, Specta, and Ginkgo. It comes with Nimble, a matcher
+          framework for tests.
         owner: Quick
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS) 和 Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS), Linux, and
+          Android
         license: Apache 2.0
         url: https://swiftpackageindex.com/Quick/Quick
+      - name: Nimble
+        description: Nimble is a testing library for Swift and Objective-C. It provides
+          a more expressive way to write assertions and supports operator overloads and
+          asynchronous testing.
+        owner: Quick
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
+        license: Apache 2.0
+        url: https://swiftpackageindex.com/Quick/Nimble
       - name: OCMockito
-        description: OCMockito 是 Mockito 的 Objective-C 实现，允许你创建、验证和存根模拟对象。它与其他模拟框架有一些关键区别，使测试不那么脆弱，更易于阅读。
+        description: OCMockito is an Objective-C implementation of Mockito, allowing you
+          to create, verify, and stub mock objects. It has some key differences from other
+          mocking frameworks, making tests less fragile and more readable.
         owner: Jon Reid
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
         platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
         license: MIT
         url: https://swiftpackageindex.com/jonreid/OCMockito
-      - name: OCHamcrest
-        description: OCHamcrest 是一个 Objective-C 模块，提供用于创建灵活测试断言和用户输入验证的匹配器库。
-        owner: Hamcrest
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
-        license: BSD 2-Clause
-        url: https://swiftpackageindex.com/hamcrest/OCHamcrest
-  - name: 调试日志
+  - name: Debug logging
     slug: logging
-    brief: "在寻找比 Swift 内置日志更多的功能？从这个日志相关包列表开始。"
-    description: Swift 有[出色的内置日志功能](https://developer.apple.com/documentation/os/logging)，但如果你想要扩展或找到特定于你需求的功能，请从这个包列表开始。
+    brief: "Are you looking for something more than Swift\u2019s built-in logging? Start
+      with this list of logging-related packages."
+    description: Swift has [great logging built-in](https://developer.apple.com/documentation/os/logging),
+      but start with this list of packages if you want to extend or find something specific
+      to your needs.
     more:
-      title: 更多调试日志包
+      title: More debug logging packages
       url: https://swiftpackageindex.com/keywords/logging
     packages:
-      - name: swift-log
-        description: SwiftLog 是一个社区驱动的服务器端 Swift 应用程序日志 API 包。它提供将消息轻松记录到共享目标的功能，并支持各种日志后端以进行自定义和集成。
-        owner: Apple
-        swift_compatibility: 5.9+
-        platform_compatibility:
-          - Apple
-          - Linux
-        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux
-        license: Apache 2.0
-        url: https://swiftpackageindex.com/apple/swift-log
       - name: CocoaLumberjack
-        description: CocoaLumberjack 是一个快速、简单、功能强大且灵活的日志框架，允许同时记录到多个目标。
+        description: CocoaLumberjack is a fast, simple, powerful, and flexible, logging
+          framework that allows logging to multiple destinations simultaneously.
         owner: CocoaLumberjack
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
         platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
         license: BSD 3-Clause
         url: https://swiftpackageindex.com/CocoaLumberjack/CocoaLumberjack
+      - name: swift-log
+        description: SwiftLog is a community-driven logging API package for server-side
+          Swift applications. It provides easy logging of messages to a shared destination
+          and supports various logging backends for customization and integration.
+        owner: Apple
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Wasm
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          Wasm, and Android
+        license: Apache 2.0
+        url: https://swiftpackageindex.com/apple/swift-log
       - name: Datadog
-        description: 这个库提供 Swift 和 Objective-C SDK 来与 Datadog 交互。它包括日志收集、跟踪收集和 RUM 事件收集的功能。
+        description: This library provides Swift and Objective-C SDKs to interact with
+          Datadog. It includes features for log collection, trace collection, and RUM
+          events collection.
         owner: Datadog, Inc.
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
         platform_compatibility_tooltip: Apple (iOS, visionOS, tvOS)
         license: Apache 2.0
         url: https://swiftpackageindex.com/DataDog/dd-sdk-ios
+      - name: Wormholy
+        description: Wormholy is a debugging tool for iOS network calls. It records app
+          traffic, reveals request and response content, and helps with debugging and
+          bug fixing. It works with NSURLSession and external libraries like Alamofire
+          and AFNetworking.
+        owner: Paolo Musolino
+        license: MIT
+        url: https://swiftpackageindex.com/pmusolino/Wormholy
       - name: Pulse
-        description: Pulse 是一个强大的 Apple 平台日志系统。它记录和检查日志和网络请求，并允许实时查看和共享。
+        description: Pulse is a powerful logging system for Apple platforms. It records
+          and inspects logs and network requests, and allows for real-time viewing and
+          sharing.
         owner: Alex Grebenyuk
         swift_compatibility: 5.10+
         platform_compatibility:
@@ -384,15 +494,95 @@ categories:
           for Swift. It supports console, file, and cloud destinations and is ideal for
           server-side Swift.
         owner: SwiftyBeaver
-        swift_compatibility: 5.9+
+        swift_compatibility: 5.10+
         platform_compatibility:
           - Apple
           - Linux
         platform_compatibility_tooltip: Apple (iOS, macOS, watchOS, tvOS) and Linux
         license: MIT
         url: https://swiftpackageindex.com/SwiftyBeaver/SwiftyBeaver
-      - name: Wormholy
-        description: Wormholy 是一个用于 iOS 网络调用的调试工具。它记录应用程序流量，显示请求和响应内容，并帮助调试和修复错误。它与 NSURLSession 和外部库（如 Alamofire 和 AFNetworking）一起工作。
-        owner: Paolo Musolino
+  - name: Databases and Persistence
+    slug: database
+    brief: Database access packages and related libraries for data storage, retrieval,
+      and persistence.
+    description: "[Core Data](https://developer.apple.com/documentation/coredata) and
+      [SwiftData](https://developer.apple.com/documentation/swiftdata) are built-in
+      options, but if you need additional functionality or want to connect to a remote
+      database, you\u2019ll find plenty of quality packages."
+    more:
+      title: More database and persistence packages
+      url: https://swiftpackageindex.com/keywords/database
+    packages:
+      - name: GRDB
+        description: "GRDB is a SQLite toolkit for application development. It provides
+          SQL generation, database observation, robust concurrency, migrations, and raw
+          SQL access. Use it to save your app\u2019s data into SQLite databases."
+        owner: "Gwendal Rou\xE9"
+        swift_compatibility: 6.0+
+        platform_compatibility:
+          - Apple
+          - Linux
+        platform_compatibility_tooltip: Apple (iOS, macOS, watchOS, tvOS) and Linux
         license: MIT
-        url: https://swiftpackageindex.com/pmusolino/Wormholy
+        url: https://swiftpackageindex.com/groue/GRDB.swift
+      - name: Firebase
+        description: Firebase provides app development tools including authentication,
+          database, cloud messaging, analytics, and storage for building, growing, and
+          monetizing mobile applications.
+        owner: Firebase
+        swift_compatibility: 6.0+
+        platform_compatibility:
+          - Apple
+        platform_compatibility_tooltip: Apple (iOS, macOS, tvOS)
+        license: Apache 2.0
+        url: https://swiftpackageindex.com/firebase/firebase-ios-sdk
+      - name: fluent
+        description: Fluent helps you work with databases, providing a high-level, type-safe
+          API for querying and manipulating data in Vapor apps.
+        owner: Vapor
+        swift_compatibility: 6.0+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
+        license: MIT
+        url: https://swiftpackageindex.com/vapor/fluent
+      - name: Supabase
+        description: Supabase client for Swift, mirroring the design of supabase-js, offering
+          database interaction, authentication, storage, and real-time capabilities. Supports
+          custom options for configuration and connection.
+        owner: Supabase
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+          - Linux
+          - Android
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux,
+          and Android
+        license: MIT
+        url: https://swiftpackageindex.com/supabase/supabase-swift
+      - name: Realm
+        description: Realm is a mobile database for iOS, macOS, tvOS, and watchOS. It
+          offers an object-oriented data model, real-time syncing, and encryption. It
+          integrates with SwiftUI and supports various installation methods.
+        owner: Realm
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+        platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+        license: Apache 2.0
+        url: https://swiftpackageindex.com/realm/realm-swift
+      - name: MongoKitten
+        description: MongoKitten is a fast, pure Swift MongoDB driver built for Server
+          Side Swift. It supports both MongoDB in server and embedded environments and
+          can be used with Vapor or Hummingbird.
+        owner: Orlandos
+        swift_compatibility: 5.10+
+        platform_compatibility:
+          - Apple
+          - Linux
+        platform_compatibility_tooltip: Apple (iOS, macOS) and Linux
+        license: MIT
+        url: https://swiftpackageindex.com/orlandos-nl/MongoKitten

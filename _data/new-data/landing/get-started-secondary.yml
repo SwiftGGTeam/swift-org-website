@@ -1,15 +1,15 @@
-- title: iOS 应用
-  data-text: iOS 应用
+- title: iOS apps
+  data-text: iOS apps
   link: /getting-started/swiftui/
 
-- title: Windows 应用
-  data-text: Windows 应用
+- title: Windows apps
+  data-text: Windows apps
   link: /blog/swift-everywhere-windows-interop/
 
-- title: 机器学习与人工智能
-  data-text: 机器学习与人工智能
+- title: Machine Learning &amp; AI
+  data-text: Machine learning and AI
   link: /blog/mlx-swift/
 
-- title: 软件包
-  data-text: 软件包
+- title: Packages
+  data-text: Packages
   link: /getting-started/library-swiftpm/

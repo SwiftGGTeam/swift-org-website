@@ -1,26 +1,26 @@
-headline: 了解更多
+headline: Learn more
 columns:
-  - headline: 文档
+  - headline: Documentation
     links:
-      - text: '使用 Vapor 构建 Web 服务'
-        url: '/getting-started/vapor-web-server/'
-      - text: 'Swift 服务器开发指南'
+      - text: 'Build a web service with Vapor'
+        url: 'https://docs.swift.org/getting-started-swift-server/tutorials/getting-started-swift-server/'
+      - text: 'Swift server development guides'
         url: '/documentation/server/guides/'
-      - text: 'Swift on AWS 文档'
-        url: 'https://aws.amazon.com/developer/language/swift/'
-  - headline: 演讲
+      - text: 'AWS Tools & Resources for Swift'
+        url: 'https://builder.aws.com/content/2zZDg8mkuC499M1xYP0t76WDAcz/aws-tools-and-resources-swift'
+  - headline: Talks
     links:
-      - text: '探索 Swift 服务器生态系统'
+      - text: 'Explore the Swift on Server ecosystem'
         url: 'https://www.youtube.com/watch?v=OWNjtWUb9bs'
-      - text: '使用 Swift OpenAPI 从零开始构建流式 ChatGPT 代理！'
+      - text: 'Live coding a streaming ChatGPT proxy with Swift OpenAPI—from scratch!'
         url: 'https://www.youtube.com/watch?v=yK__6GF_tvM'
-      - text: 'Swift、服务器端、无服务器'
+      - text: 'Swift, Server-Side, Serverless'
         url: 'https://www.youtube.com/watch?v=M1POAEPATFo'
-  - headline: 社区
+  - headline: Community
     links:
-      - text: 'Swift 论坛服务器分类'
+      - text: 'Server category on Swift forums'
         url: 'https://forums.swift.org/c/server/43'
-      - text: 'Swift 服务器聚会'
+      - text: 'Swift server meetup'
         url: 'https://forums.swift.org/tag/meetup'
-      - text: 'Swift 服务器工作组'
+      - text: 'Swift server workgroup'
         url: '/sswg/'

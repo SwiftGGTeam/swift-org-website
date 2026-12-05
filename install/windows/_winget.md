@@ -9,7 +9,7 @@
    所需的C++工具链和Windows SDK都包含在Visual Studio 2022中。以下说明是针对社区版的，但根据你的使用情况和团队规模，你可能想要[使用不同的Visual Studio版本](https://visualstudio.microsoft.com/vs/compare/)。
 
    ~~~ batch
-   winget install --id Microsoft.VisualStudio.2022.Community --exact --force --custom "--add Microsoft.VisualStudio.Component.Windows11SDK.22000 --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64"
+   winget install --id Microsoft.VisualStudio.2022.Community --exact --force --custom "--add Microsoft.VisualStudio.Component.Windows11SDK.22000 --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64" --source winget
    ~~~
 
 0. 安装Swift和其他依赖：
@@ -17,5 +17,5 @@
    安装最新的Swift开发者包，如有必要，还需安装兼容的Git和Python工具。
 
    ~~~ batch
-   winget install --id Swift.Toolchain -e
+   winget install --id Swift.Toolchain -e --source winget
    ~~~

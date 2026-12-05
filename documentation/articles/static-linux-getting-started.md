@@ -2,7 +2,7 @@
 layout: page
 date: 2024-06-04 12:00:00
 title: Getting Started with the Static Linux SDK
-author: [al45tair]
+author: [al45tair, incertum, etcwilde]
 ---
 
 It's well known that Swift can be used to build software for Apple
@@ -24,11 +24,29 @@ with no external dependencies at all (not even the C library), which
 means that it will run on _any_ Linux distribution as the only thing
 it depends on is the Linux system call interface.
 
+This portability comes at a cost, namely that everything your program
+depends on must be statically linked. There is no support for dynamic
+linking whatsoever — even the `dlopen()` function will not work.
+
+A result of this design choice is that the Static Linux SDK uses a
+“bring your own dependencies” model, similar to that you might be used
+to with the Swift Package Manager. You cannot use system libraries,
+but must either rely on the handful of common libraries supplied with
+the Static SDK (see below), or build any extras yourself.
+
 Additionally, the Static Linux SDK can be used from any platform
 supported by the Swift compiler and package manager; this means that
 you can develop and test your program on macOS before building and
 deploying it to a Linux-based server, whether running locally or
 somewhere in the cloud.
+
+Finally, for those wondering about an equivalent for Apple platforms,
+no such static SDK exists. Building a fully static executable is not
+possible on Apple's operating systems because, unlike Linux, the
+Darwin kernel's system call table is not part of the ABI. This design
+requires all system calls to be routed through the dynamic library
+`libsystem.dylib`, fundamentally preventing a 100% statically linked
+binary.
 
 ### Static vs Dynamic Linking
 
@@ -90,55 +108,90 @@ and can be installed by simply copying.
 
 ### Installing the SDK
 
-Before you start, it's important to note:
+#### (1) Prerequisites
 
-* You will need to [install an Open Source toolchain from
-  swift.org](/install/).
+Before starting, please note the following requirements:
 
-* You cannot use the toolchain provided with Xcode to build programs
-  using the SDK.
+* You need to install an open-source [Swift toolchain](/install/) from
+  swift.org.
 
-* If you are using macOS, you will also need to ensure that you use
-  the Swift compiler from this toolchain by [following the
-  instructions
-  here](/install/macos/package_installer/).
+* If you are using macOS, note that you cannot use the toolchain
+  provided with Xcode to build programs using the SDK. Instead, you
+  must use the Swift compiler from the open-source toolchain (see
+  above).
 
-* The toolchain must match the version of the Static Linux SDK that
-  you install.  The Static Linux SDK includes the corresponding Swift
-  version in its filename to help identify the correct version of the
-  SDK.
+#### (2) Pre-Installation Notes
 
-* When installing Swift SDKs from remote URLs, you have to pass a
-  `--checksum` option with the corresponding checksum provided by the
-  author of the Swift SDK.
+Please be aware of:
 
-Once that is out of the way, actually installing the Static Linux SDK
-is easy; at a prompt, enter
+* Version compatibility: The Swift toolchain must match the version of
+  the Static Linux SDK that you install.
+
+* Clean installation: If you previously installed an SDK for a
+  different Swift toolchain version, remove the old one before
+  installing the new one (see management commands below).
+
+* Checksum verification: When installing Swift SDKs from remote URLs,
+  you must pass a `--checksum` option with the corresponding checksum
+  provided by the SDK author.
+
+* Command pattern: The installation follows the pattern described in
+  the next sections.
+
+#### (3) Download and Install the Static Linux SDK
+
+To obtain the Static Linux SDK:
+
+* Visit the swift.org [installation
+  page](/install) for complete Static Linux SDK
+  installation instructions, where you can download directly or click
+  "Copy install command".
+
+* For previous releases, navigate to "Previous Releases" on the
+  installation page.
+
+
+#### (4) Installation Commands Pattern
+
+The basic installation command follows this pattern:
 
 ```console
 $ swift sdk install <URL-or-filename-here> [--checksum <checksum-for-archive-URL>]
 ```
 
-giving the URL (and a corresponding checksum) or filename at which the SDK can be found.
+You can provide either a URL (with corresponding checksum) or a local
+filename where the SDK can be found.
 
-For instance, assuming you have installed the
-`swift-6.0-DEVELOPMENT-SNAPSHOT-2024-07-02-a` toolchain, you would
-need to enter
+<!--
+{% assign platform = site.data.builds.swift_releases.last.platforms | where: 'name', 'Static SDK'| first %}
+{% assign tag = site.data.builds.swift_releases.last.tag %}
+{% assign tag_downcase = site.data.builds.swift_releases.last.tag | downcase %}
+{% assign base_url = "https://download.swift.org/" | append: tag_downcase | append: "/static-sdk/" | append: tag | append: "/" | append: tag %}
+{% assign command = "swift sdk install " | append: base_url | append: "_static-linux-" | append: platform.version | append: ".artifactbundle.tar.gz --checksum " | append: platform.checksum %}
+
+{% comment %} Generate branch information - ONLY major.minor {% endcomment %}
+-->
+
+For example, if you have installed the {{ tag }} toolchain, you would enter:
 
 ```console
-$ swift sdk install https://download.swift.org/swift-6.0-branch/static-sdk/swift-6.0-DEVELOPMENT-SNAPSHOT-2024-07-02-a/swift-6.0-DEVELOPMENT-SNAPSHOT-2024-07-02-a_static-linux-0.0.1.artifactbundle.tar.gz --checksum 42a361e1a240e97e4bb3a388f2f947409011dcd3d3f20b396c28999e9736df36
+$ {{ command }}
 ```
 
-to install the corresponding Static Linux SDK.
+This will download and install the corresponding Static Linux SDK on
+your system.
 
-Swift will download and install the SDK on your system.  You can get a
-list of installed SDKs with
+#### (5) Managing Installed SDKs
+
+After installation, you can manage your SDKs using these commands:
+
+List all installed SDKs:
 
 ```console
 $ swift sdk list
 ```
 
-and it's also possible to remove them using
+Remove an SDK:
 
 ```console
 $ swift sdk remove <name-of-SDK>
@@ -201,7 +254,7 @@ Hello, world!
 
 ### What about package dependencies?
 
-Swift packages that make use of Foundation or Swift NIO should just
+Swift packages that make use of Foundation or SwiftNIO should just
 work.  If you try to use a package that uses the C library, however,
 you may have a little work to do.  Such packages often contain files
 with code like the following:
@@ -214,7 +267,7 @@ import Glibc
 #elseif os(Windows)
 import ucrt
 #else
-#error(Unknown platform)
+#error("Unknown platform")
 #endif
 ```
 
@@ -241,7 +294,7 @@ import Musl
 #elseif os(Windows)
 import ucrt
 #else
-#error(Unknown platform)
+#error("Unknown platform")
 #endif
 ```
 
@@ -255,7 +308,7 @@ in another, or a pointer type will be imported as `OpaquePointer`
 rather than `UnsafePointer<FOO>`.
 
 If you do find yourself needing to make these kinds of adjustments,
-you can make your local copy of the package dependency editable by
+you can make your [local copy](https://developer.apple.com/documentation/xcode/editing-a-package-dependency-as-a-local-package) of the package dependency editable by
 doing
 
 ```console
@@ -265,3 +318,69 @@ $ swift package edit SomePackage
 and then editing the files in the `Packages` directory that appears in
 your program's source directory.  You may wish to consider raising PRs
 upstream with any fixes you may have.
+
+If your project makes use of C or C++ language libraries, you may need
+to take additional steps. The Static SDK for Linux includes a small
+handful of very common dependencies (e.g.
+[libxml2](https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home),
+[zlib](https://www.zlib.net/) and [curl](https://curl.se/)). There is
+a high bar for adding dependencies to the SDK itself, because it makes
+the SDK image larger, and means the SDK must be updated to track the
+versions of those dependencies.
+
+The Static SDK includes an SBOM, in [SPDX format](https://spdx.dev/),
+that you can use to determine exactly what is present in any given
+release of the Static SDK for Linux. For instance, using the `bom`
+tool, you can display the SBOM using a command like:
+
+```console
+$ bom document outline ~/.swiftpm/swift-sdks/swift-6.1.2-RELEASE-static-linux-0.0.1.artifactbundle/sbom.spdx.json
+              _      
+ ___ _ __   __| |_  __
+/ __| '_ \ / _` \ \/ /
+\__ \ |_) | (_| |>  < 
+|___/ .__/ \__,_/_/\_\
+    |_|               
+
+ 📂 SPDX Document SBOM-SPDX-648fa59a-9d9d-476f-9183-78d57d847c31
+  │ 
+  │ 📦 DESCRIBES 1 Packages
+  │ 
+  ├ Swift statically linked SDK for Linux@0.0.1
+  │  │ 🔗 7 Relationships
+  │  ├ GENERATED_FROM PACKAGE swift@6.1.2-RELEASE
+  │  ├ GENERATED_FROM PACKAGE musl@1.2.5
+  │  ├ GENERATED_FROM PACKAGE musl-fts@1.2.7
+  │  ├ GENERATED_FROM PACKAGE libxml2@2.12.7
+  │  ├ GENERATED_FROM PACKAGE curl@8.7.1
+  │  ├ GENERATED_FROM PACKAGE boringssl@fips-20220613
+  │  └ GENERATED_FROM PACKAGE zlib@1.3.1
+  │ 
+  └ 📄 DESCRIBES 0 Files
+```
+
+If your project has additional C/C++ dependencies, the process is the
+same as using any static library you’ve built yourself in any other
+context. You must ensure the static library (`.a` file) is in the
+linker’s search path. Additionally, if you intend to call the
+library's functions directly from your Swift code, you must also add
+its header files to the compiler's include path. The only
+Swift-specific part is that you will need a module map for the
+library, but this is also true outside of the Static SDK for Linux
+(see [Mixing Swift and
+C++](/documentation/cxx-interop/)).
+
+Some of the dependencies bundled in the Static SDK may be pulled in by
+Swift’s runtime libraries, if you use the functionality that requires
+them — for instance, Foundation Networking uses `libcurl` and
+`libcurl` uses `libz` — but because of the way static linking works,
+you will generally only “pay for what you use”.
+
+You may be able to override the versions of libraries that ship with
+the Static SDK by placing a newer build of the library earlier in the
+linker’s search path. Note however that where other libraries that
+ship with the Static SDK have been built against the library in
+question, your new build will need to be ABI compatible with the
+version that shipped in the Static SDK, since the other libraries in
+the Static SDK will have been built against the headers from the
+version that they ship with.

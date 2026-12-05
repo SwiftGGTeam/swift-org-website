@@ -1,8 +1,9 @@
 ---
-layout: post
+layout: new-layouts/post
 date: 2021-10-28 9:00:00
 title: Introducing Swift Distributed Actors
 author: ktoso
+category: "Developer Tools"
 ---
 
 We're thrilled to announce a new open-source package for the Swift on Server ecosystem, [Swift Distributed Actors](https://github.com/apple/swift-distributed-actors/), a complete server-oriented cluster library for the upcoming `distributed actor` language feature!
@@ -256,7 +257,7 @@ watchTermination(of: other) { terminatedIdentity in
 }
 ~~~
 
-It is important that the watch API does not retain the actor, and thus won’t keep it alive - otherwise the the termination would never be observed after all.
+It is important that the watch API does not retain the actor, and thus won’t keep it alive - otherwise the termination would never be observed after all.
 
 Distributed actors may need to keep themselves alive by storing strong references to them in some kind of "manager" actor, some registry, or having the receptionist retain them (e.g. until they unregister, or some other condition happens).
 

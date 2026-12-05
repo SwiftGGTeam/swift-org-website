@@ -1,9 +1,10 @@
 ---
-layout: post
+layout: new-layouts/post
 published: true
 date: 2023-05-18 10:30:00
 title: Evolving the Swift Workgroups
 author: [tkremenek]
+category: "Community"
 ---
 
 Today, the Swift Core Team is announcing forward-looking changes to the structure of Swift, the work, and the people around it. These changes include new groups, names, organization, as well as inclusion as a first-class concept for each group:
@@ -49,7 +50,7 @@ The workgroup has helped [incubate](/sswg/incubation-process.html) more than twe
 
 * The **Documentation Workgroup** helps guide the documentation experience for Swift.  The workgroup shepherds the development of [Swift-DocC](https://github.com/swiftlang/swift-docc) features that bring exciting ways to customize and enhance the experience of authored API documentation.  The group also published a revamped version of _[The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)_ book written using DocC and maintained by the open source community.
 
-* The **Website Workgroup** helps guide the evolution on the [Swift.org](http://swift.org/) website. Since its inception, the website workgroup has helped review and integrate community-driven improvements to the website, including the introduction of server development guides in collaboration with the server workgroup, integration of the Swift Evolution dashboard, and numerous documentation and language fixes. The workgroup has also established a process for community-driven blog posts (initially piloted by the Diversity in Swift workgroup) designed to provide opportunities for community members to showcase their journey with Swift.
+* The **Website Workgroup** helps guide the evolution on the [Swift.org](/) website. Since its inception, the website workgroup has helped review and integrate community-driven improvements to the website, including the introduction of server development guides in collaboration with the server workgroup, integration of the Swift Evolution dashboard, and numerous documentation and language fixes. The workgroup has also established a process for community-driven blog posts (initially piloted by the Diversity in Swift workgroup) designed to provide opportunities for community members to showcase their journey with Swift.
 
 * The **C++ Interoperability Workgroup** works to build and advance the interoperability support between Swift and C++, prototyping and proposing changes to Swift that go through the Swift Evolution process.
 

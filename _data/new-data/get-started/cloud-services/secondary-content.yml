@@ -1,7 +1,7 @@
 title: 利用 Web 框架
 secondary_cards:
   - name: Vapor
-    logo: /assets/images/getting-started/cloud-services/secondary-card-vapor-logo.png
+    logo: /assets/images/getting-started/cloud-services/vapor-logo-dark-background.png
     logo_alt: Vapor logo
     text: Vapor 提供了一个安全、高性能且易于使用的基础框架，用于在 Swift 中构建 HTTP 服务器、后端和 API。
     link_text: Vapor

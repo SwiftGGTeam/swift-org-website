@@ -1,15 +1,16 @@
 ---
-layout: post
+layout: new-layouts/post
 published: true
 date: 2024-03-12 10:00:00
 title: "Byte-sized Swift: Building Tiny Games for the Playdate"
 author: [rauhul]
+category: "Adopters"
 ---
 
 I'm excited to share [swift-playdate-examples](https://github.com/swiftlang/swift-playdate-examples), a technical demonstration of using Swift to build games for [Playdate](https://play.date/), a handheld game system by [Panic](https://panic.com).
 
 <video title="A screencapture of Swift Break running on Playdate hardware mirrored to a Mac." autoplay loop muted style="width: 100%; border-radius: 15px;">
-  <source src="{{site.url}}/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/playdate-mirror-video-swiftbreak.mp4" type="video/mp4">
+  <source src="/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/playdate-mirror-video-swiftbreak.mp4" type="video/mp4">
 </video>
 
 ## Why Swift?
@@ -32,7 +33,7 @@ Regardless, I still wanted to create a game in Swift and I had a good idea for t
 
 Recently, the Swift project began developing a new embedded language mode to support highly constrained platforms. This mode utilizes generic specialization, inlining, and dead code stripping to produce tiny binaries, while retaining the core features of Swift.
 
-> Note: The embedded language mode is actively evolving and is helping drive the development of language features such as: [non-copyable types](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0390-noncopyable-structs-and-enums.md), [typed throws](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0413-typed-throws.md), etc. It is available now in [nightly toolchains](https://www.swift.org/download/) and if you're curious to learn more, check out the [Vision for Embedded Swift](https://github.com/swiftlang/swift-evolution/blob/main/visions/embedded-swift.md).
+> Note: The embedded language mode is actively evolving and is helping drive the development of language features such as: [non-copyable types](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0390-noncopyable-structs-and-enums.md), [typed throws](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0413-typed-throws.md), etc. It is available now in [nightly toolchains](/download/) and if you're curious to learn more, check out the [Vision for Embedded Swift](https://github.com/swiftlang/swift-evolution/blob/main/visions/embedded-swift.md).
 
 These defining characteristics make the embedded language mode a great solution for shrinking Swift to fit the Playdate's constraints.
 
@@ -299,7 +300,7 @@ For some reason, when the frame-update function pointer was called, the game wou
 Once again, I deployed my game to the Playdate and ... it actually worked! You can see the game in action below:
 
 <video title="A video of Conway's Game of Life running on Playdate hardware mirrored to a Mac." autoplay loop muted style="width: 100%; border-radius: 15px;">
-  <source src="{{site.url}}/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/playdate-mirror-video-life.mp4" type="video/mp4">
+  <source src="/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/playdate-mirror-video-life.mp4" type="video/mp4">
 </video>
 
 I then integrated my manual compilation steps into the Makefiles found in the Playdate SDK, going through a number of options before landing on the final solution found in `swift-playdate-examples`. The result of this effort was a single `make` command to build a `pdx` compatible with both the simulator and hardware!
@@ -370,7 +371,7 @@ I nailed down the basics pretty quickly, but couldn't resist adding extra featur
 This feature required calculating a normal vector relative to a hypothetical curve representing a rounded paddle and then reflecting the ball's velocity about the normal. Here's a visualization of the intended behavior:
 
 <video title="A Desmos geometric animation of Swift Break ball bouncing logic." autoplay loop muted style="width: 100%; border-radius: 15px;">
-  <source src="{{site.url}}/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/desmos-ball-bounce.mp4" type="video/mp4">
+  <source src="/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/desmos-ball-bounce.mp4" type="video/mp4">
 </video>
 
 > Note: Making the animation for this post ironically helped me root cause a bug in the bouncing logic. Under some combinations of entry angle and normal angle, the current design can cause the ball to bounce _down_ into the paddle instead of up.
@@ -379,7 +380,7 @@ To turn the math into an algorithm, I had to perform the following steps:
 
 1. Check if the object the ball collided with is the paddle
 2. Compute the location of the collision along the paddle from -1 to +1
-3. Map the location into a deflection angle from from -π/6 to +π/6
+3. Map the location into a deflection angle from -π/6 to +π/6
 4. Rotate the collision normal vector by the deflection angle
 5. Reflect the ball's velocity along the rotated normal
 
@@ -431,7 +432,7 @@ $ swiftc \
 With these adjustments, I attempted once more, and _finally_ "Swift Break" successfully ran on the Playdate hardware! I've included a brief video showcasing the game below:
 
 <video title="A screencapture of Swift Break running on Playdate hardware mirrored to a Mac." autoplay loop muted style="width: 100%; border-radius: 15px;">
-  <source src="{{site.url}}/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/playdate-mirror-video-swiftbreak.mp4" type="video/mp4">
+  <source src="/assets/images/2024-03-12-byte-sized-swift-tiny-games-playdate/playdate-mirror-video-swiftbreak.mp4" type="video/mp4">
 </video>
 
 ## Wrapping Up

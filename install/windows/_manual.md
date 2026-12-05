@@ -16,7 +16,7 @@ Swift 在 Windows 上运行时依赖多个开发工具，包括 C++ 工具链和
 
 您还需要安装以下依赖：
 
-- [Python 3.9._x_](https://www.python.org/downloads/windows/) [^3]
+- [Python 3.10._x_](https://www.python.org/downloads/windows/) [^3]
 - [Git for Windows](https://git-scm.com/downloads/win)
 
 [^3]: 您可以安装最新的 `.x` 补丁版本，但请确保使用指定的 Python `major.minor` 版本以获得最佳兼容性。

@@ -1,3 +1,279 @@
+- checksum: 1583a6b6309f61944b7e983fadc5ee892d467f835ef3612fffc03dab214f0c69
+  date: 2026-12-01 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-01-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-12-01-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-12-01-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 48ef33c3063bb34674f7854aa718046ce4836f1dcabe68d041c76fa0820b184b
+  date: 2026-11-30 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-11-30-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-11-30-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-11-30-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 503e4e428e12f5f0763815b0258f2ba2a613835e8ca258671678478fa2faee51
+  date: 2026-11-29 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-11-29-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-11-29-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-11-29-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 4bc091e735fd3a54a2b71a4304b364f66443ceb473fc5b31a7e4a829115cac7e
+  date: 2026-11-26 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 7cd5b81f96e2e44d0220420026704ecc411984a520028dba25b3687e79ce4a0d
+  date: 2026-11-25 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-11-25-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-11-25-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-11-25-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 110f044ab7a8f3707de3a7b2104adce4fd7b137de19116721295942c3b75d3d7
+  date: 2026-11-01 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-11-01-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-11-01-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-11-01-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: b5ea734646d60e80b594bd4701fa5d239a76de7dbcac964c0b2eb0810caa1561
+  date: 2026-10-27 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-27-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-27-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-27-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: f4d0c4f4b5deb4eca255273efec2abe5db8f3cf933669688108645bbd1ce3a74
+  date: 2026-10-17 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-17-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-17-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-17-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 8e4cbe71c886eae50882c0d416b40b64dba08cfc64e120bc09eff25e152a84da
+  date: 2026-10-15 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-15-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-15-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-15-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 20c81134369c6bd5e0a10a07fd1e5dd1cd3b01e174715a4074b6e260c5759f83
+  date: 2026-10-11 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-11-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-11-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-11-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 8033238630b1b69ea0699eedd4fe2ffa1d0d5d5fbd134521257b5b9bcada5179
+  date: 2026-10-10 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-10-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-10-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-10-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 9a40222636a12d2f8c07b1f6087774261ccef4881688c6e43e65f03f91cb3acf
+  date: 2026-10-06 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-06-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-06-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-06-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 0fe0a68b34321b6fde680bf919559e126cb274d44670a92e8a6c5d41eefa94bf
+  date: 2026-10-02 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-02-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-02-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-02-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 59ca80c14f5ccddb0a24df076bc409704026b8c6c220126e82c29a495392a9f1
+  date: 2026-10-01 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-10-01-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-10-01-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-10-01-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 74f2e8cf0e0aa245334f92b0cbdd7cbe189e20e585536c27b951f5c9a98f3339
+  date: 2026-09-21 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-09-21-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-09-21-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-09-21-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: c472c03641eac049d23d8087568d0a38fa0a17bc377280947ce5fccdf53b4252
+  date: 2026-09-10 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-09-10-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-09-10-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-09-10-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 59f5859fd5f1f154ca40468ca77e89eff8d83ba2d7d28b8bf7984c095277ce44
+  date: 2026-09-05 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-09-05-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-09-05-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-09-05-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 705f7953884dba05a65a41575d8a4ddda8ff7c10d079039fa7d20e58c6497845
+  date: 2026-08-30 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-08-30-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-08-30-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-08-30-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 1c91679aa96ccf51c8d46d1393de8061ac66d45c5899bc6a70068e9f50e6609d
+  date: 2026-08-21 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-08-21-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-08-21-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-08-21-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: efa1a57650ff2668b5ae3183252491bf09f7212e2f0f630a12d65f91f1193d2c
+  date: 2026-08-11 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 1cb08e5f7b5d77c6231416cdc9445de4b58fc29645df69cbf5a6db4028b96920
+  date: 2026-08-08 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-08-08-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-08-08-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-08-08-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: f7e7547ef50af975259d6500f481d5b6fe02cdfcc5982040a1b64181a2595550
+  date: 2026-06-24 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-06-24-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-06-24-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-06-24-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 7df80209b1d0b646e2cd7f82877db281d2821213d8d2215ecfbc940f6bae5905
+  date: 2026-05-27 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-27-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-27-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-27-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 79e263592d007ae57cd44326bc1f6cbf9691f69d7d2a2ea70b30e51bcfa9c8f6
+  date: 2026-05-20 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-20-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-20-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-20-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 102ebbb984cdf7cd7bf240606eb17fad4f579b87fc699563457404546e39021c
+  date: 2026-05-18 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-18-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-18-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-18-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: fb3452dbda3c7e8e492b0464daaf3144901e7109e6d41d04cdcd9eec9347595d
+  date: 2026-05-17 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-17-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-17-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-17-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 0d0589db7a693f742d52f6a2335f1d2a1ee8528e425690d50ebe6b026b5893c4
+  date: 2026-05-16 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-16-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-16-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-16-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 34f7403f22d9507fe205975301a5bece041210fc7e6e537e07d5d66702972906
+  date: 2026-05-15 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-15-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-15-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-15-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: b1781203887375d153dd5e0d7ad2020f93ac2d1274211e0964cec06eb3d1ff1a
+  date: 2026-05-12 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-12-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-12-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-12-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 6c72b9356ba56d0f8e5cf4dbdf3f89cf42d2ecbafb9ef12335e2b9e5947b47a9
+  date: 2026-05-07 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-07-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-07-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-07-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 058ba1d836bd68e5e3d585cdd089243453e02e0c496d12533c5167702f31c7eb
+  date: 2026-05-04 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-05-04-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-05-04-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-05-04-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: c28124759ef3fe8a805721c8dbaff1e398b0a8f06705880114bd5b7abb97b3a0
+  date: 2026-04-30 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-30-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-30-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-30-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 80ba817d9a7c02ab4c753d1daa6946150b4605d6f3a83b1790c5f6ed29ec2623
+  date: 2026-04-28 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-28-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-28-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-28-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 49d10170761249c2ffc9988e71cf124ff00fcdd2d13f7a8872246388200c9722
+  date: 2026-04-27 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-27-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-27-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-27-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 990dd4415601929cecaa2ced7c3f806278a209ff3ea2d2c524ca8f4c61f7e347
+  date: 2026-04-24 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-24-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-24-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-24-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 44691f2359b5c8b3e032e60766793262a72747bf2b6f953d82578b05668ccfb0
+  date: 2026-04-22 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-22-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-22-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-22-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 844cf766db5dbd6991c21ea45b314926b6abf04ad034b6ff488d9c85329f2231
+  date: 2026-04-17 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-17-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-17-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-17-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: daa28c02b3ce0ae6d28b34680849add4a1a4e6d085eeb65266737c9a6b665e0a
+  date: 2026-04-01 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-04-01-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-04-01-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-04-01-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 061094bbb9fc471b04d908bc16be0bd50b380b670b482324902d18f19dc9e16e
+  date: 2026-03-16 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-03-16-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-03-16-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-03-16-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 74696bdc7dc623fa25b08cfac7248e974ea664ea9eb7561cfcbcd9ce460dc85b
+  date: 2026-03-14 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-03-14-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-03-14-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-03-14-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 404a95fd5d280038fade1c0ad5748c57e6125328a59457660f919f5589913a4b
+  date: 2026-03-09 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-03-09-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-03-09-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-03-09-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: f5b1751d94f7cb68366319c50432c5e524076600b4b31ada312389aef4605571
+  date: 2026-03-02 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-03-02-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-03-02-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-03-02-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: d5ed303dcbe8fcae94d531c98276b6715c746c6d0a6c1fbb71a0cac5c6da6973
+  date: 2026-03-01 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-03-01-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-03-01-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-03-01-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: a6aecdbba9f089215443534217581a7cdf5dd678a1d34c536c6a85c75336d855
+  date: 2026-02-24 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-02-24-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-02-24-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-02-24-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: 8d3be260536c72e954a0f94e3cb1cda268ffd5c33e591bef8a125e027583800b
+  date: 2026-02-23 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-02-23-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-02-23-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-02-23-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
+- checksum: cba00b181a708df7cc2c92c102b74b1da22ff4076eaa9271cecf7a812d92d9c9
+  date: 2026-02-19 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-02-19-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-02-19-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-02-19-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
 - checksum: 29c170ecbe5da2f7544fb2f95e39226575f88bc287abcebbc155ddc1d7456f9e
   date: 2026-02-06 10:10:00-06:00
   dir: swift-DEVELOPMENT-SNAPSHOT-2026-02-06-a

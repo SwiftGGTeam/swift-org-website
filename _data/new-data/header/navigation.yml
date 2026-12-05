@@ -1,10 +1,8 @@
-- header: 文档
-  url: /documentation/
-- header: 社区
+- header: Docs
+  url: https://docs.swift.org/latest/documentation/
+- header: Community
   url: /community/
-- header: 软件包
+- header: Packages
   url: /packages/
-- header: 博客
+- header: Blog
   url: /blog/
-- header: 翻译组
-  url: https://swiftgg.team/

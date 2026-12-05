@@ -1,9 +1,10 @@
 ---
-layout: post
+layout: new-layouts/post
 published: true
 date: 2022-08-30 13:00:00
 title: Announcing SwiftNIO IMAP
 author: [danieleggert, corybenfield]
+category: "Developer Tools"
 ---
 
 As part of expanding the Swift on Server ecosystem, we're thrilled to announce the release of a new IMAPv4 parser and encoder, SwiftNIO IMAP.
@@ -33,7 +34,7 @@ IMAP uses a text-based “human readable” wire format, and SwiftNIO IMAP bridg
 
 ### Example Exchange
 
-As a quick example, here’s part of the the exchange listed in RFC 3501 section 8, where lines starting with `S:` and `C:` are from the server and client respectively:
+As a quick example, here’s part of the exchange listed in RFC 3501 section 8, where lines starting with `S:` and `C:` are from the server and client respectively:
 
 ```text
 S:   * OK IMAP4rev1 Service Ready

@@ -1,161 +1,163 @@
-- header: 快速入门
+- header: Get Started
   url: /getting-started/
 # ------------------------------------------------------------------------------
-- header: 博客
+- header: Blog
   url: /blog/
 # ------------------------------------------------------------------------------
-- header: 文档
+- header: Documentation
   url: /documentation/
 # ------------------------------------------------------------------------------
-- header: 软件包
+- header: Packages
   url: /packages/
 # ------------------------------------------------------------------------------
-- header: 工具
+- header: Tools
   url: /tools/
 # ------------------------------------------------------------------------------
-- header: 社区
+- header: Community
   url: /community/
   pages:
-    - title: 概览
+    - title: Overview
       url: /community/
-    - title: Swift 演进
+    - title: Swift Evolution
       url: /swift-evolution/
-    - title: 多元化
+    - title: Diversity
       url: /diversity/
       sections:
-        - title: 使命
+        - title: Mission
           name: mission
-        - title: 工作组
+        - title: Workgroup
           name: workgroup
-        - title: 社区小组
+        - title: Community Groups
           name: community-groups
-        - title: 活动
+        - title: Events
           name: events
-        - title: Swift.org 社区博客
+        - title: Community-focused blog on Swift.org
           name: community-focused-blog-on-swiftorg
-        - title: 社区参与
+        - title: Community Participation
           name: community-participation
-    - title: 导师计划
+    - title: Mentorship
       url: /mentorship/
       sections:
-        - title: 当前项目
+        - title: Current Program
           name: current-program
-        - title: 常见问题
+        - title: Frequently Asked Questions
           name: frequently-asked-questions
-    - title: 贡献指南
+    - title: Contributing
       url: /contributing/
       sections:
-        - title: 解答问题
+        - title: Answering Questions
           name: answering-questions
-        - title: 报告 Bug
+        - title: Reporting Bugs
           name: reporting-bugs
-        - title: Bug 分类
+        - title: Triaging Bugs
           name: triaging-bugs
-        - title: 博客贡献
+        - title: Blog Post Contributions
           name: website-and-blog-post-contributions
-        - title: Swift 演进
+        - title: Swift Evolution
           name: evolution-process
-        - title: 适合新手的议题
+        - title: Good First Issues
           name: good-first-issues
-        - title: 代码贡献
+        - title: Contributing Code
           name: contributing-code
-        - title: 添加外部依赖库
+        - title: Adding External Library Dependencies
           name: adding-external-library-dependencies
-        - title: LLVM 与 Swift
-          name: llvm-and-swift
-    - section: 指导小组
-    - title: 生态系统
+    - section: Steering Groups
+    - title: Ecosystem
       url: /ecosystem-steering-group/
-    - title: 语言组
+    - title: Language
       url: /language-steering-group/
       sections:
-        - title: 章程
+        - title: Charter
           name: charter
-        - title: 成员构成
+        - title: Membership
           name: membership
-        - title: 决策机制
+        - title: Decision making
           name: decision-making
-        - title: 交流方式
+        - title: Communication
           name: communication
-        - title: 演进流程
+        - title: Evolution process
           name: evolution-process
-        - title: 社区参与
+        - title: Community participation
           name: community-participation
-    - title: 平台组
+    - title: Platform
       url: /platform-steering-group/
       sections:
-        - title: 章程
+        - title: Charter
           name: charter
-        - title: 成员构成
+        - title: Membership
           name: membership
-        - title: 演进
+        - title: Evolution
           name: evolution
-        - title: 交流方式
+        - title: Communication
           name: communication
-        - title: 平台演进流程
+        - title: Platform Evolution process
           name: platform-evolution-process
-        - title: 社区参与
+        - title: Community participation
           name: community-participation
-    - section: 工作组
-    - title: SwiftGG 翻译组
-      url: https://swiftgg.team/
-    - title: 贡献者体验
+    - section: Workgroups
+    - title: Contributor Experience
       url: /contributor-experience-workgroup/
-    - title: 服务器
+    - title: Server
       url: /sswg/
       sections:
-        - title: 社区参与
+        - title: Community Participation
           name: community-participation
-        - title: 治理
+        - title: Governance
           name: governance
-        - title: 网站工作组
+        - title: Website workgroup
           name: website-workgroup
-    - title: 网站
+    - title: Website
       url: /website/
       sections:
-        - title: 社区参与
+        - title: Community Participation
           name: community-participation
-        - title: 治理
+        - title: Governance
           name: governance
-        - title: 网站工作组
+        - title: Website workgroup
           name: website-workgroup
-    - title: C++ 互操作性
+    - title: C++ Interoperability
       url: /cxx-interop-workgroup/
       sections:
-        - title: 章程
+        - title: Charter
           name: charter
-        - title: 成员构成
+        - title: Membership
           name: membership
-        - title: 交流方式
+        - title: Communication
           name: communication
-    - title: 文档
+    - title: Documentation
       url: /documentation-workgroup/
       sections:
-        - title: 章程
+        - title: Charter
           name: charter
-        - title: 成员构成
+        - title: Membership
           name: membership
-        - title: 交流方式
+        - title: Communication
           name: communication
-        - title: 社区参与
+        - title: Community Participation
           name: community-participation
     - title: Foundation
       url: /foundation-workgroup/
-    - title: 测试
+    - title: Networking
+      url: /networking-workgroup/
+    - title: Testing
       url: /testing-workgroup/
-    - section: 管理
-    - title: 行为准则
+    - title: Android
+      url: /android-workgroup/
+    - title: Windows
+      url: /windows-workgroup/
+    - section: Governance
+    - title: Code of Conduct
       url: /code-of-conduct/
-    - title: 许可协议
+    - title: License
       url: /legal/license.html
-    - title: 安全
-      url: /support/security.html
+    - title: Security
+      url: /security/
       sections:
-        - title: 安全流程
+        - title: Security Process
           name: security-process
-        - title: 安全更新
+        - title: Security Updates
           name: security-updates
 # ------------------------------------------------------------------------------
-- header: 安装
+- header: Install
   url: /install/
   isCta: true

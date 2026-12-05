@@ -1,110 +1,131 @@
 ---
 layout: page
-title: 构建命令行工具
+title: Build a Command-line Tool
 ---
 
-> 本指南的源代码可以在 [GitHub](https://github.com/apple/swift-getting-started-cli) 上找到
+> The source code for this guide can be found [on GitHub](https://github.com/swiftlang/swift-getting-started-cli)
+
+In this guide we'll build `mycli`, a small tool that prints messages as ASCII art. Along the way we'll parse command-line arguments, add a package dependency, write tests, and build a single static binary that runs on Linux without installing Swift. The same code works on macOS, Linux, and Windows.
 
 {% include getting-started/_installing.md %}
 
-## 初始化项目
+## Create a package
 
-让我们用我们的新 Swift 开发环境写一个小应用程序。
-首先，我们将使用 SwiftPM 为我们创建一个新项目。在你选择的终端中运行:
+SwiftPM can create a new command-line tool package for us. In your terminal of choice run:
 
 ~~~bash
 $ mkdir MyCLI
 $ cd MyCLI
-$ swift package init --name MyCLI --type executable
+$ swift package init --type tool --name MyCLI
 ~~~
 
-这将生成一个名为 MyCLI 的新目录，包含以下文件:
+This creates the following files:
 
 ~~~no-highlight
 .
 ├── Package.swift
-└── Sources
-    └── main.swift
+├── Sources
+│   └── MyCLI
+│       └── MyCLI.swift
+└── Tests
+    └── MyCLITests
+        └── MyCLITests.swift
 ~~~
 
-`Package.swift` 是 Swift 的配置清单文件。它用于保存项目的元数据和依赖项。
+`Package.swift` is the package manifest, which describes the package's targets and dependencies. The `tool` template already depends on [Swift Argument Parser](https://github.com/apple/swift-argument-parser), an open source library for parsing command-line arguments.
 
-`Sources/main.swift` 是应用程序的入口点，也是我们将要编写应用程序代码的地方。
+`Sources/MyCLI/MyCLI.swift` is the entry point of the tool, and `Tests/MyCLITests/MyCLITests.swift` is where its tests live.
 
-实际上，SwiftPM 已经为我们生成了一个 "Hello, world!" 项目！
+Let's run it:
 
-我们可以在终端中运行 `swift run` 来运行程序。
-
-~~~bash
+~~~no-highlight
 $ swift run MyCLI
 Building for debugging...
-[3/3] Linking MyCLI
-Build complete! (0.68s)
+Build complete! (3.39 sec)
 Hello, world!
 ~~~
 
-## 添加依赖
+## Add a dependency
 
-Swift 应用程序通常由提供有用功能的库组成。
+Swift tools are usually built from packages that provide useful functionality. We'll use [example-package-figlet](https://github.com/swiftlang/example-package-figlet), which renders text as ASCII art. You can find many more packages on the [Swift Package Index](https://swiftpackageindex.com).
 
-在这个项目中，我们将使用一个名为 [example-package-figlet](https://github.com/apple/example-package-figlet) 的包，它将帮助我们制作 ASCII 艺术字。
+Add the package to the manifest, then make it available to the `MyCLI` target:
 
-你可以在 [Swift Package Index](https://swiftpackageindex.com) - Swift 的非官方包索引 - 上找到更多有趣的库。
-
-为此，我们需要在 `Package.swift` 文件中添加以下信息:
-
-~~~swift
-// swift-tools-version: 5.8
-// The swift-tools-version declares the minimum version of Swift required to build this package.
-
-import PackageDescription
-
-let package = Package(
-    name: "MyCLI",
-    dependencies: [
-      .package(url: "https://github.com/apple/example-package-figlet", branch: "main"),
-    ],
-    targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .executableTarget(
-            name: "MyCLI",
-            dependencies: [
-                .product(name: "Figlet", package: "example-package-figlet"),
-            ],
-            path: "Sources"),
-    ]
-)
+~~~bash
+$ swift package add-dependency https://github.com/swiftlang/example-package-figlet --from 1.0.0
+$ swift package add-target-dependency Figlet MyCLI --package example-package-figlet
 ~~~
 
-运行 `swift build` 将指示 SwiftPM 下载新的依赖项，然后继续构建代码。
-
-运行此命令还会为我们创建一个新文件 `Package.resolved`。
-这个文件是我们本地使用的依赖项的确切版本的快照。
-
-## 一个小应用程序
-
-首先删除 `main.swift`。我们将用一个名为 `MyCLI.swift` 的新文件替换它。在其中添加以下代码:
+`Package.swift` now includes both dependencies:
 
 ~~~swift
+dependencies: [
+    .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.2.0"),
+    .package(url: "https://github.com/swiftlang/example-package-figlet", from: "1.0.0"),
+],
+targets: [
+    .executableTarget(
+        name: "MyCLI",
+        dependencies: [
+            .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            .product(name: "Figlet", package: "example-package-figlet"),
+        ],
+        // ...
+~~~
+
+`from: "1.0.0"` accepts any release up to the next major version, so you get bug fixes without breaking changes. The next time we build, SwiftPM records the exact versions it used in `Package.resolved`, so every build of the package uses the same dependencies.
+
+## Define the command
+
+Replace the contents of `Sources/MyCLI/MyCLI.swift` with the following code:
+
+~~~swift
+import ArgumentParser
 import Figlet
 
 @main
-struct FigletTool {
-  static func main() {
-    Figlet.say("Hello, Swift!")
-  }
+struct MyCLI: ParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "mycli",
+        abstract: "Print a message as ASCII art."
+    )
+
+    @Argument(help: "The message to print.")
+    var message: String
+
+    @Option(name: .shortAndLong, help: "The number of times to print the message.")
+    var count = 1
+
+    @Flag(help: "Convert the message to uppercase.")
+    var uppercase = false
+
+    func validate() throws {
+        guard count >= 1 else {
+            throw ValidationError("Please specify a count of at least 1.")
+        }
+    }
+
+    func run() {
+        let text = uppercase ? message.uppercased() : message
+        for _ in 0..<count {
+            Figlet.say(text)
+        }
+    }
 }
 ~~~
 
-这为应用程序提供了一个新的入口点，如果需要的话可以是异步的。你可以使用 `main.swift` 文件或 `@main` 入口点，但不能同时使用两者。
+The `@main` attribute marks `MyCLI` as the tool's entry point. Each property declares part of the command-line interface:
 
-通过 `import Figlet`，我们现在可以使用 `example-package-figlet` 包导出的 `Figlet` 模块。
+- `@Argument` is a positional value, here the message to print.
+- `@Option` is a named value. `count` is an `Int`, so `ArgumentParser` converts and checks the input for us, and `.shortAndLong` accepts both `-c` and `--count`.
+- `@Flag` is a Boolean that is `true` when present.
 
-保存后，我们可以用 `swift run` 运行我们的应用程序。
-如果一切顺利，你应该看到你的应用程序在屏幕上打印出这个:
+`ArgumentParser` calls `validate()` after parsing for any extra checks, then calls `run()`. `commandName` sets the name shown in help, which is also the name we'll install the tool under later.
+
+Let's try it:
 
 ~~~no-highlight
+$ swift run MyCLI "Hello, Swift!"
   _   _          _   _                 ____               _    __   _     _ 
  | | | |   ___  | | | |   ___         / ___|  __      __ (_)  / _| | |_  | |
  | |_| |  / _ \ | | | |  / _ \        \___ \  \ \ /\ / / | | | |_  | __| | |
@@ -113,74 +134,142 @@ struct FigletTool {
                                 |/                                          
 ~~~
 
-## 参数解析
+`ArgumentParser` generates help from our declarations:
 
-大多数命令行工具需要能够解析命令行参数。
+~~~no-highlight
+$ swift run MyCLI --help
+OVERVIEW: Print a message as ASCII art.
 
-要为我们的应用程序添加这个功能，我们添加一个对 [swift-argument-parser](https://github.com/apple/swift-argument-parser) 的依赖。
+USAGE: mycli <message> [--count <count>] [--uppercase]
 
-为此，我们在 `Package.swift` 文件中添加以下信息:
+ARGUMENTS:
+  <message>               The message to print.
 
-~~~swift
-// swift-tools-version: 5.8
-// The swift-tools-version declares the minimum version of Swift required to build this package.
-
-import PackageDescription
-
-let package = Package(
-    name: "MyCLI",
-    dependencies: [
-      .package(url: "https://github.com/apple/example-package-figlet", branch: "main"),
-      .package(url: "https://github.com/apple/swift-argument-parser", from: "1.0.0"),
-    ],
-    targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .executableTarget(
-            name: "MyCLI",
-            dependencies: [
-                .product(name: "Figlet", package: "example-package-figlet"),
-                .product(name: "ArgumentParser", package: "swift-argument-parser"),
-            ],
-            path: "Sources"),
-    ]
-)
+OPTIONS:
+  -c, --count <count>     The number of times to print the message. (default: 1)
+  --uppercase             Convert the message to uppercase.
+  -h, --help              Show help information.
 ~~~
 
-现在我们可以导入 `swift-argument-parser` 提供的参数解析模块并在我们的应用程序中使用它:
+`ArgumentParser` reports errors, including the one from our `validate()`, with usage information:
+
+~~~no-highlight
+$ swift run MyCLI Hi --count three
+Error: The value 'three' is invalid for '--count <count>'
+Help:  --count <count>  The number of times to print the message.
+Usage: mycli <message> [--count <count>] [--uppercase]
+  See 'mycli --help' for more information.
+$ swift run MyCLI Hi --count 0
+Error: Please specify a count of at least 1.
+Usage: mycli <message> [--count <count>] [--uppercase]
+  See 'mycli --help' for more information.
+~~~
+
+## Test it
+
+The package already includes a test target that uses [Swift Testing](https://swiftpackageindex.com/swiftlang/swift-testing/main/documentation/testing). Commands can parse an array of strings, which makes them easy to test without starting a process. Replace the contents of `Tests/MyCLITests/MyCLITests.swift` with:
 
 ~~~swift
-import Figlet
-import ArgumentParser
+import Testing
+@testable import MyCLI
 
-@main
-struct FigletTool: ParsableCommand {
-  @Option(help: "指定输入")
-  public var input: String
+@Test func parsesArguments() throws {
+    let command = try MyCLI.parse(["Hello", "--count", "3", "--uppercase"])
+    #expect(command.message == "Hello")
+    #expect(command.count == 3)
+    #expect(command.uppercase)
+}
 
-  public func run() throws {
-    Figlet.say(self.input)
-  }
+@Test func rejectsInvalidCount() {
+    #expect(throws: Error.self) {
+        try MyCLI.parse(["Hello", "--count", "0"])
+    }
 }
 ~~~
 
-有关 [swift-argument-parser](https://github.com/apple/swift-argument-parser) 如何解析命令行选项的更多信息，请参阅 [swift-argument-parser 文档](https://github.com/apple/swift-argument-parser)。
-
-保存后，我们可以用 `swift run MyCLI --input 'Hello, world!'` 运行我们的应用程序。
-
-注意在这种情况下我们需要指定可执行文件，这样我们才能将 `input` 参数传递给它。
-
-如果一切顺利，你应该看到你的应用程序在屏幕上打印出这个:
+Then run the tests with `swift test`:
 
 ~~~no-highlight
-  _   _          _   _                                           _       _   _ 
- | | | |   ___  | | | |   ___         __      __   ___    _ __  | |   __| | | |
- | |_| |  / _ \ | | | |  / _ \        \ \ /\ / /  / _ \  | '__| | |  / _` | | |
- |  _  | |  __/ | | | | | (_) |  _     \ V  V /  | (_) | | |    | | | (_| | |_|
- |_| |_|  \___| |_| |_|  \___/  ( )     \_/\_/    \___/  |_|    |_|  \__,_| (_)
-                                |/                                             
+$ swift test
+...
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: arm64-apple-macosx
+◇ Test rejectsInvalidCount() started.
+◇ Test parsesArguments() started.
+✔ Test parsesArguments() passed after 0.003 seconds.
+✔ Test rejectsInvalidCount() passed after 0.004 seconds.
+✔ Test run with 2 tests in 0 suites passed after 0.004 seconds.
 ~~~
+
+## Install it
+
+So far we've been running a debug build. For an optimized build, use the release configuration, then copy the binary to a directory on your `PATH`:
+
+~~~bash
+$ swift build -c release
+$ mkdir -p ~/.local/bin
+$ cp "$(swift build -c release --show-bin-path)/MyCLI" ~/.local/bin/mycli
+$ mycli "It works!"
+~~~
+
+If your shell can't find `mycli`, add `~/.local/bin` to your `PATH`.
+
+> Tip: On Windows, copy `MyCLI.exe` to a directory that's listed in your `Path` environment variable instead.
+
+`ArgumentParser` can also generate shell completion scripts for zsh, bash, and fish, so `mycli` gets tab completion like any other tool:
+
+~~~bash
+$ mycli --generate-completion-script zsh
+~~~
+
+See [Generating and Installing Completion Scripts](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/installingcompletionscripts) for where to save the script for your shell.
+
+`ArgumentParser` also includes a plugin that generates a man page from the same declarations: `swift package generate-manual`.
+
+## Ship a static Linux binary
+
+Swift can cross-compile, so you can build Linux binaries from macOS or from any Linux distribution. With the [Static Linux SDK](/documentation/articles/static-linux-getting-started.html), the result is a single, fully statically linked executable that runs on any Linux machine without installing Swift.
+
+Install the SDK that matches your Swift toolchain. For Swift {{ site.data.builds.swift_releases.last.name }}, that's:
+
+{% assign platform = site.data.builds.swift_releases.last.platforms | where: 'name', 'Static SDK' | first %}
+{% assign tag = site.data.builds.swift_releases.last.tag %}
+{% assign tag_downcase = tag | downcase %}
+{% assign base_url = "https://download.swift.org/" | append: tag_downcase | append: "/static-sdk/" | append: tag | append: "/" | append: tag %}
+
+~~~bash
+$ swift sdk install {{ base_url }}_static-linux-{{ platform.version }}.artifactbundle.tar.gz --checksum {{ platform.checksum }}
+~~~
+
+> Note: On macOS, the Static Linux SDK needs the open source toolchain from [swift.org/install](/install/macos/), not the one included with Xcode.
+
+Then build for Linux:
+
+~~~no-highlight
+$ swift build -c release --swift-sdk x86_64-swift-linux-musl -Xlinker -s
+Building for production...
+Build complete! (10.79 sec)
+$ file "$(swift build -c release --swift-sdk x86_64-swift-linux-musl --show-bin-path)/MyCLI"
+/path/to/MyCLI/.build/out/Products/Release-staticlinux-x86_64/MyCLI: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=4dab974a8ca9ba6b7d4b993af741d71ea48f26ac, stripped
+~~~
+
+Use `aarch64-swift-linux-musl` instead to build for ARM64 Linux.
+
+`-Xlinker -s` strips debug information, which makes the binary much smaller. Copy it to any x86-64 Linux machine or container and it runs as is, with no dependencies. To learn about building C dependencies and other details, see [Getting Started with the Static Linux SDK](/documentation/articles/static-linux-getting-started.html).
+
+## Where now?
+
+You've built, tested, installed, and cross-compiled a command-line tool in Swift. Here are some places to go next:
+
+- **`ArgumentParser`**: The [documentation](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser) covers [subcommands](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/commandsandsubcommands), custom completions, and [`AsyncParsableCommand`](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/asyncparsablecommand) for tools that use Swift concurrency.
+- **Run other programs**: [Subprocess](https://github.com/swiftlang/swift-subprocess) launches child processes and streams their output using async/await.
+- **Work with the system**: [Swift System](https://github.com/apple/swift-system) provides idiomatic interfaces to system calls and file paths, [SwiftLog](https://github.com/apple/swift-log) adds structured logging, and [Swift Configuration](https://github.com/apple/swift-configuration) reads settings from files and environment variables.
+- **Make your CLI look great**: [Noora](https://github.com/tuist/Noora) provides prompts, progress indicators, and other terminal UI components.
+- **Find packages**: Browse [packages that provide executables](https://swiftpackageindex.com/search?query=product:executable) on the Swift Package Index, or read the [Swift Package Manager documentation]({% link documentation/package-manager/index.md %}).
+- **Set up your editor**: [Configure VS Code for Swift development](/documentation/articles/getting-started-with-vscode-swift.html) for code completion, debugging, and a test explorer.
+- **Learn from real tools**: [swiftly](https://github.com/swiftlang/swiftly), [Swift-DocC](https://github.com/swiftlang/swift-docc), and [Swift Package Manager](https://github.com/swiftlang/swift-package-manager) are all command-line tools written in Swift.
 
 ---
 
-> 本指南的源代码可以在 [GitHub](https://github.com/apple/swift-getting-started-cli) 上找到
+> The source code for this guide can be found [on GitHub](https://github.com/swiftlang/swift-getting-started-cli)
