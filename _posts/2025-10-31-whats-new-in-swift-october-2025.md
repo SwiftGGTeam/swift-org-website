@@ -32,7 +32,7 @@ Joe 的参会经历展现了我们在整个 Swift 生态系统中看到的一些
 * [Swift SDK for Android](https://forums.swift.org/t/announcing-the-swift-sdk-for-android/82845) - Android 工作组[在博客中宣布](/blog/nightly-swift-sdk-for-android/)推出支持 Android 的 SDK 预览版，并在论坛中设立了[专门的 Android 平台分类](https://forums.swift.org/c/platform/android/115)。
 * [VS Code 的 Swift 扩展](https://docs.swift.org/vscode/documentation/userdocs/) - VS Code 的 Swift 扩展非常适合用 Swift 开发服务端应用，它正在快速演进，[刚刚发布了 v2.12.0，带来了 swiftly 集成以及面向首次使用者的全新引导教程](https://forums.swift.org/t/vs-code-swift-extension-2-12-0-release-now-available/82947)。
 * [Swift 构建与打包工作组](/build-and-packaging-workgroup/) - [生态系统指导小组](/ecosystem-steering-group/)下的一个新工作组，专注于用于构建和打包 Swift 代码的工具。
-* [Swift Package Manager 文档](https://docs.swiftgg.team/documentation/packagemanagerdocs/) - 包管理器的文档已经焕然一新，并已发布在 docs.swift.org 上，其中包括 API 参考。
+* [Swift Package Manager 文档](https://docs.swiftgg.team/latest/documentation/packagemanagerdocs/) - 包管理器的文档已经焕然一新，并已发布在 docs.swift.org 上，其中包括 API 参考。
 
 
 ### 演讲与分享 {#talks-and-presentations}
