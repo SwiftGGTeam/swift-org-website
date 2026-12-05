@@ -2,14 +2,14 @@
 layout: new-layouts/post
 published: true
 date: 2026-01-22 12:00:00
-title: "Improving the usability of C libraries in Swift"
+title: "提升 C 库在 Swift 中的易用性"
 author: [doug_gregor]
 category: "Language"
 ---
 
-There are many interesting, useful, and fun C libraries in the software ecosystem. While one could go and rewrite these libraries in Swift, usually there is no need, because Swift provides direct interoperability with C. With a little setup, you can directly use existing C libraries from your Swift code. 
+软件生态中有许多有趣、实用又好玩的 C 库。虽然可以用 Swift 重写这些库，但通常没有必要，因为 Swift 提供了与 C 的直接互操作能力。只需少量设置，你就可以在 Swift 代码中直接使用现有的 C 库。
 
-When you use a C library directly from Swift, it will look and feel similar to using it from C. That can be useful if you're following sample code or a tutorial written in C, but it can also feel out of place. For example, here's a small amount of code using a C API:
+当你在 Swift 中直接使用 C 库时，它的外观和使用感受与在 C 中使用时相似。如果你在参照用 C 编写的示例代码或教程，这会很有帮助，但它也可能让人感觉格格不入。例如，下面是一小段使用 C API 的代码：
 
 ```swift
   var instanceDescriptor = WGPUInstanceDescriptor()
@@ -23,13 +23,13 @@ When you use a C library directly from Swift, it will look and feel similar to u
   wgpuInstanceRelease(instance)
 ```
 
-The C library here that Swift is using comes from the [webgpu-headers project](https://github.com/webgpu-native/webgpu-headers), which vends a C header (`webgpu.h`) that is used by several implementations of [WebGPU](https://www.w3.org/TR/webgpu/). WebGPU  is a technology that enables web developers to use the system's GPU (Graphics Processing Unit) from the browser. For the purposes of this post, you don't really need to know anything about WebGPU: I'm using it as an example of a typical C library, and the techniques described in this blog post apply to lots of other well-designed C libraries.
+这里 Swift 所使用的 C 库来自 [webgpu-headers 项目](https://github.com/webgpu-native/webgpu-headers)，该项目提供了一个 C 头文件（`webgpu.h`），被 [WebGPU](https://www.w3.org/TR/webgpu/) 的多个实现所使用。WebGPU 是一项让 Web 开发者能够在浏览器中使用系统 GPU（图形处理器）的技术。就本文而言，你其实不需要了解 WebGPU：我只是把它当作一个典型 C 库的例子，本文介绍的技巧同样适用于许多其他设计良好的 C 库。
 
-The Swift code above has a very "C" feel to it. It has global function calls with prefixed names like `wgpuInstanceCreateSurface` and global integer constants like `WGPUStatus_Error`. It pervasively uses unsafe pointers, some of which are managed with explicit reference counting, where the user provides calls to `wpuXYZAddRef` and `wgpuXYZRelease` functions. It works, but it doesn't feel like Swift, and inherits various safety problems of C.
+上面的 Swift 代码带有浓浓的“C”味。它调用带前缀名称的全局函数（如 `wgpuInstanceCreateSurface`），使用全局整数常量（如 `WGPUStatus_Error`）。它大量使用不安全指针，其中一些还通过显式引用计数来管理，需要用户自己调用 `wpuXYZAddRef` 和 `wgpuXYZRelease` 函数。它能正常工作，但感觉不像 Swift，而且继承了 C 的各种安全问题。
 
-Fortunately, we can improve this situation, providing a safer and more ergonomic interface to WebGPU from Swift that feels like it belongs in Swift. More importantly, we can do so without changing the WebGPU implementation: Swift provides a suite of annotations that you can apply to C headers to improve the way in which the C APIs are expressed in Swift. These annotations describe common conventions in C that match up with Swift constructs, projecting a more Swift-friendly interface on top of the C code.
+幸运的是，我们可以改善这种状况，为 Swift 提供一个更安全、更符合人体工学、真正有 Swift 风格的 WebGPU 接口。更重要的是，我们可以在不修改 WebGPU 实现的情况下做到这一点：Swift 提供了一整套注解，你可以把它们应用到 C 头文件上，从而改进 C API 在 Swift 中的呈现方式。这些注解描述了 C 中与 Swift 结构相对应的常见约定，在 C 代码之上映射出一个对 Swift 更友好的接口。
 
-In this post, I'm going to use these annotations to improve how Swift interacts with the WebGPU C code. By the end, we'll be able to take advantage of Swift features like argument labels, methods, enums, and automatic reference counting, like this:
+在本文中，我将使用这些注解来改进 Swift 与 WebGPU C 代码的交互方式。到最后，我们将能够利用参数标签、方法、枚举和自动引用计数等 Swift 特性，像这样：
 
 ```swift
   var instanceDescriptor = WGPUInstanceDescriptor()
@@ -42,13 +42,13 @@ In this post, I'm going to use these annotations to improve how Swift interacts 
   // Swift automatically deallocates the instance and surface when we're done
 ```
 
-These same annotations can be used for any C library to provide a safer, more ergonomic development experience in Swift without changing the C library at all.
+同样的注解可以用于任何 C 库，在完全不修改 C 库的前提下，在 Swift 中提供更安全、更符合人体工学的开发体验。
 
-> **Note**: Some of what is covered in this post requires bug fixes that first became available in Swift 6.2.3.
+> **注意**：本文涉及的部分内容依赖于从 Swift 6.2.3 开始提供的错误修复。
 
-## Setup: Writing a module map
+## 设置：编写模块映射 {#setup-writing-a-module-map}
 
-A [module map](https://clang.llvm.org/docs/Modules.html) is a way of layering a Swift-friendly modular structure on top of C headers. You can create a module map for the WebGPU header by writing the following to a file `module.modulemap`:
+[模块映射（module map）](https://clang.llvm.org/docs/Modules.html)是一种在 C 头文件之上叠加对 Swift 友好的模块化结构的方式。你可以把以下内容写入 `module.modulemap` 文件，为 WebGPU 头文件创建一个模块映射：
 
 ```swift
 module WebGPU {
@@ -57,7 +57,7 @@ module WebGPU {
 }
 ```
 
-The easiest thing to do is to put `module.modulemap` alongside the header itself. For my experiment here, I put it in the root directory of my `webgpu-headers` checkout. If you're in a Swift package, put it into its own target with this layout:
+最简单的做法是把 `module.modulemap` 放在头文件旁边。在这次实验中，我把它放在了 `webgpu-headers` 检出目录的根目录下。如果你在 Swift 软件包中，可以把它放进一个单独的 target，结构如下：
 
 ```swift
 ├── Package.swift
@@ -69,22 +69,22 @@ The easiest thing to do is to put `module.modulemap` alongside the header itself
         └── WebGPU.c (empty file)
 ```
 
-If you reference this `WebGPU` target from elsewhere in the package, you can `import WebGPU` to get access to the C APIs.
+如果你在软件包的其他地方引用了这个 `WebGPU` target，就可以通过 `import WebGPU` 来访问这些 C API。
 
-## Seeing the results
+## 查看结果 {#seeing-the-results}
 
-There are a few ways to see what the Swift interface for a C library looks like. 
+有几种方式可以查看 C 库的 Swift 接口是什么样子的。
 
-* The `swift-synthesize-interface` tool in Swift 6.2+ prints the Swift interface to the terminal.
-* Xcode's "Swift 5 interface" counterpart to the `webgpu.h` header will show how the header has been mapped into Swift.
+* Swift 6.2 及以上版本中的 `swift-synthesize-interface` 工具会把 Swift 接口打印到终端。
+* Xcode 中 `webgpu.h` 头文件对应的“Swift 5 interface”会显示该头文件是如何映射到 Swift 中的。
 
-Let's do it from the command line, using `swift-synthesize-interface`. From the directory containing `webgpu.h` and `module.modulemap`, run:
+我们用命令行来操作，使用 `swift-synthesize-interface`。在包含 `webgpu.h` 和 `module.modulemap` 的目录中运行：
 
 ```swift
 xcrun swift-synthesize-interface -I . -module-name WebGPU -target arm64-apple-macos15 -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk
 ```
 
-The leading `xcrun` and the `-sdk` argument with the path is only needed on macOS; on other platforms, make sure `swift-synthesize-interface` is in your path. The `-target` operation is the triple provided if you run `swiftc -print-target-info`. It looks like this:
+开头的 `xcrun` 以及带路径的 `-sdk` 参数只在 macOS 上需要；在其他平台上，请确保 `swift-synthesize-interface` 在你的 PATH 中。`-target` 选项使用的是运行 `swiftc -print-target-info` 时给出的三元组，输出如下所示：
 
 ```json
 {
@@ -100,7 +100,7 @@ The leading `xcrun` and the `-sdk` argument with the path is only needed on macO
 }
 ```
 
-The output of `swift-synthesize-interface` is the Swift API for the WebGPU module, directly translated from C. For example, this code from the WebGPU header:
+`swift-synthesize-interface` 的输出是直接从 C 翻译而来的 WebGPU 模块的 Swift API。例如，WebGPU 头文件中的这段代码：
 
 ```c
 typedef enum WGPUAdapterType {
@@ -112,7 +112,7 @@ typedef enum WGPUAdapterType {
 } WGPUAdapterType WGPU_ENUM_ATTRIBUTE;
 ```
 
-is translated into:
+会被翻译为：
 
 ```swift
 public struct WGPUAdapterType : Hashable, Equatable, RawRepresentable {
@@ -128,7 +128,7 @@ public var WGPUAdapterType_Unknown: WGPUAdapterType { get }
 public var WGPUAdapterType_Force32: WGPUAdapterType { get }
 ```
 
-and there are lots of global functions like this:
+另外还有大量这样的全局函数：
 
 ```swift
 public func wgpuComputePipelineGetBindGroupLayout(_ computePipeline: WGPUComputePipeline!, _ groupIndex: UInt32) -> WGPUBindGroupLayout!
@@ -137,13 +137,13 @@ public func wgpuComputePipelineAddRef(_ computePipeline: WGPUComputePipeline!)
 public func wgpuComputePipelineRelease(_ computePipeline: WGPUComputePipeline!)
 ```
 
-It's a starting point! You can absolutely write Swift programs using these WebGPU APIs, and they'll feel a lot like writing them in C. Let's see what we can do to make it better.
+这是一个起点！你完全可以用这些 WebGPU API 编写 Swift 程序，只是感觉会很像在写 C。我们来看看能做些什么来改进它。
 
-## Cleaning up enumeration types
+## 清理枚举类型 {#cleaning-up-enumeration-types}
 
-C enums can be used for several things. Sometimes they really represent a choice among a number of alternatives. Sometimes they represent flags in a set of options, from which you can choose several. Sometimes they're just a convenient way to create a bunch of named constants. Swift conservatively imports enum types as wrappers over the underlying C type used to store values of the enum (e.g., `WGPUAdapterType` wraps a `UInt32`) and makes the enumerators into global constants. It covers all of the possible use cases, but it isn't *nice*.
+C 枚举可以用于多种用途。有时它们确实表示在若干备选项中做出选择；有时它们表示一组选项中的标志位，你可以从中选择多个；有时它们只是创建一批具名常量的便捷方式。Swift 会保守地把枚举类型导入为对底层 C 存储类型的包装（例如，`WGPUAdapterType` 包装了一个 `UInt32`），并把枚举成员变成全局常量。这种方式覆盖了所有可能的用例，但并不*好用*。
 
-The `WGPUAdapterType` enum really is a choice among one of several options, which would be best represented as an `enum` in Swift. If we were willing to modify the header, we could apply the [`enum_extensibility` attribute](https://clang.llvm.org/docs/AttributeReference.html#enum-extensibility) to the enum, like this:
+`WGPUAdapterType` 枚举确实是在几个选项中选择其一，在 Swift 中最好用 `enum` 来表示。如果愿意修改头文件，我们可以给这个枚举加上 [`enum_extensibility` 特性](https://clang.llvm.org/docs/AttributeReference.html#enum-extensibility)，像这样：
 
 ```c
 typedef enum __attribute__((enum_extensibility(closed))) WGPUAdapterType {
@@ -155,7 +155,7 @@ typedef enum __attribute__((enum_extensibility(closed))) WGPUAdapterType {
 } WGPUAdapterType WGPU_ENUM_ATTRIBUTE;
 ```
 
-This works, and results in a much nicer Swift API:
+这样做是可行的，并且能得到一个好用得多的 Swift API：
 
 ```swift
 @frozen public enum WGPUAdapterType : UInt32, @unchecked Sendable {
@@ -167,7 +167,7 @@ This works, and results in a much nicer Swift API:
 }
 ```
 
-Now, we get an `enum` that we can switch over, and nice short case names, e.g.,
+现在，我们得到了一个可以用 switch 匹配的 `enum`，以及简短好记的 case 名称，例如：
 
 ```swift
 switch adapterType {
@@ -178,11 +178,11 @@ switch adapterType {
 }
 ```
 
-That's great, but I already broke my rule: no header modifications unless I have to!
+很好，但我已经违反了自己的规则：除非万不得已，否则不修改头文件！
 
-## API notes
+## API notes {#api-notes}
 
-The problem of needing to layer information on top of existing C headers is not a new one. As noted earlier, Swift relies on a Clang feature called [API notes](https://clang.llvm.org/docs/APINotes.html) to let us express this same information in a separate file, so we don't have to edit the header. In this case, we create a file called `WebGPU.apinotes` (the name `WebGPU` matches the module name from `module.modulemap`), which is a YAML file describing the extra information. We'll start with one that turns `WGPUAdapterType` into an `enum`:
+需要在现有 C 头文件之上叠加信息，这并不是一个新问题。如前所述，Swift 依赖 Clang 的一项名为 [API notes](https://clang.llvm.org/docs/APINotes.html) 的功能，让我们可以在一个单独的文件中表达同样的信息，从而无需编辑头文件。在这个例子中，我们创建一个名为 `WebGPU.apinotes` 的文件（名称 `WebGPU` 与 `module.modulemap` 中的模块名一致），这是一个描述额外信息的 YAML 文件。我们先从把 `WGPUAdapterType` 变成 `enum` 开始：
 
 ```yaml
 ---
@@ -192,9 +192,9 @@ Tags:
   EnumExtensibility: closed
 ```
 
-`Tags` here is a term used in the C and C++ standard to refer to enum, struct, union, or class types. Any information about those types in the API notes file will go into that section.
+这里的 `Tags` 是 C 和 C++ 标准中的术语，指的是 enum、struct、union 或 class 类型。API notes 文件中关于这些类型的所有信息都放在这一部分。
 
-Put `WebGPU.apinotes` alongside the `module.modulemap`, and now `WGPUAdapterType` gets mapped into a `Swift` enum. For a package, the structure will look like this:
+把 `WebGPU.apinotes` 放在 `module.modulemap` 旁边，现在 `WGPUAdapterType` 就会被映射为 `Swift` 枚举。对于软件包，结构如下所示：
 
 ```swift
 ├── Package.swift
@@ -207,47 +207,47 @@ Put `WebGPU.apinotes` alongside the `module.modulemap`, and now `WGPUAdapterType
         └── WebGPU.c (empty file)
 ```
 
-We'll be adding more to this API notes file as we keep digging through the interface.
+随着我们继续深入研究这个接口，还会往这个 API notes 文件中添加更多内容。
 
-## Reference-counted object types
+## 引用计数的对象类型 {#reference-counted-object-types}
 
-The WebGPU header has a number of "object" types that are defined like this:
+WebGPU 头文件中有许多“对象”类型，它们的定义如下：
 
 ```c
 typedef struct WGPUBindGroupImpl* WGPUBindGroup WGPU_OBJECT_ATTRIBUTE;
 ```
 
-This gets imported into Swift as an alias for an opaque pointer type, which is... not great:
+它会被导入 Swift，成为一个不透明指针类型的别名，这……不太理想：
 
 ```swift
 public typealias WGPUBindGroup = OpaquePointer
 ```
 
-WebGPU object types are reference counted, and each object type has corresponding `AddRef` and `Release` functions to increment and decrement the reference count, like this:
+WebGPU 的对象类型是引用计数的，每个对象类型都有对应的 `AddRef` 和 `Release` 函数，用于增加和减少引用计数，像这样：
 
 ```c
 WGPU_EXPORT void wgpuBindGroupAddRef(WGPUBindGroup bindGroup) WGPU_FUNCTION_ATTRIBUTE;
 WGPU_EXPORT void wgpuBindGroupRelease(WGPUBindGroup bindGroup) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-Of course, you can use these functions in Swift exactly how you do in C, making sure to balance out calls to `AddRef` and `Release`, but then it would be every bit as unsafe as C.
+当然，你可以在 Swift 中像在 C 中一样使用这些函数，并确保 `AddRef` 和 `Release` 的调用相互平衡，但这样就和 C 一样不安全了。
 
-We can do better with [`SWIFT_SHARED_REFERENCE`](/documentation/cxx-interop/#shared-reference-types). It's a macro (defined in the `<swift/bridging>` header) that can turn a reference-counted C type like the above into an automatically reference-counted `class` in Swift. Here's how we would use it in the header:
+我们可以借助 [`SWIFT_SHARED_REFERENCE`](/documentation/cxx-interop/#shared-reference-types) 做得更好。它是一个宏（定义在 `<swift/bridging>` 头文件中），可以把上面这种引用计数的 C 类型变成 Swift 中自动引用计数的 `class`。在头文件中这样使用它：
 
 ```swift
 typedef struct SWIFT_SHARED_REFERENCE(wgpuBindGroupAddRef, wgpuBindGroupRelease) WGPUBindGroupImpl* WGPUBindGroup WGPU_OBJECT_ATTRIBUTE;
 ```
 
-Now, `WGPUBindGroup` gets imported like this:
+现在，`WGPUBindGroup` 会这样被导入：
 
 ```swift
 public class WGPUBindGroupImpl { }
 public typealias WGPUBindGroup = WGPUBindGroupImpl
 ```
 
-The extra typealias is a little unexpected, but overall this is a huge improvement: Swift is treating `WGPUBindGroup` as a class, meaning that it automatically manages retains and releases for you! This is both an ergonomic win (less code to write) and a safety win, because it's eliminated the possibility of mismanaging these instances.
+多出来的 typealias 有点出人意料，但总体而言这是一个巨大的改进：Swift 把 `WGPUBindGroup` 当作类来处理，这意味着它会自动为你管理 retain 和 release！这既是人体工学上的胜利（要写的代码更少），也是安全性上的胜利，因为它消除了错误管理这些实例的可能性。
 
-There's one more thing: when dealing with reference-counting APIs, you need to know whether a particular function that returns an object is expecting you to call "release" when you're done. In the WebGPU header, this information is embedded in a comment:
+还有一件事：在处理引用计数 API 时，你需要知道某个返回对象的函数是否期望你在使用完毕后调用“release”。在 WebGPU 头文件中，这一信息写在注释里：
 
 ```c
 /**
@@ -257,15 +257,15 @@ There's one more thing: when dealing with reference-counting APIs, you need to k
 WGPU_EXPORT WGPUBindGroup wgpuDeviceCreateBindGroup(WGPUDevice device, WGPUBindGroupDescriptor const * descriptor) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-"ReturnedWithOwnership" here means that the result of the call has already been retained one extra time, and the caller is responsible for calling "release" when they are done with it. The `<swift/bridging>` header has a `SWIFT_RETURNS_RETAINED` macro that expresses this notion. One can use it like this:
+这里的“ReturnedWithOwnership”表示调用的结果已经被额外 retain 了一次，调用方负责在使用完毕后调用“release”。`<swift/bridging>` 头文件中有一个 `SWIFT_RETURNS_RETAINED` 宏来表达这个概念，可以这样使用：
 
 ```swift
 WGPU_EXPORT WGPUBindGroup wgpuDeviceCreateBindGroup(WGPUDevice device, WGPUBindGroupDescriptor const * descriptor) WGPU_FUNCTION_ATTRIBUTE SWIFT_RETURNS_RETAINED;
 ```
 
-Now, Swift will balance out the retain that `wgpuDeviceCreateBindGroup` has promised to do by performing the extra release once you're done using the object. Once these annotations are done, we're all set with a more ergonomic and memory-safe API for this C library. There's no need to ever call `wgpuBindGroupRelease` or `wgpuBindGroupAddRef` yourself.
+现在，Swift 会在你用完对象后执行额外的 release，以平衡 `wgpuDeviceCreateBindGroup` 承诺执行的那次 retain。完成这些注解之后，我们就为这个 C 库准备好了一个更符合人体工学且内存安全的 API。你再也不需要自己调用 `wgpuBindGroupRelease` 或 `wgpuBindGroupAddRef` 了。
 
-We've hacked up our header again, so let's undo that and move all of this out to API notes. To turn a type into a foreign reference type, we augment the `Tags` section of our API notes with the same information, but in YAML form:
+我们又一次改动了头文件，所以让我们撤销这些修改，把所有这些内容都移到 API notes 中。要把一个类型变成外部引用类型，我们在 API notes 的 `Tags` 部分以 YAML 形式添加同样的信息：
 
 ```yaml
 - Name: WGPUBindGroupImpl
@@ -274,7 +274,7 @@ We've hacked up our header again, so let's undo that and move all of this out to
   SwiftRetainOp: wgpuBindGroupAddRef
 ```
 
-That makes `WGPUBindGroupImpl` import as a class type, with the given retain and release functions. We can express the "returns retained" behavior of the `wgpuDeviceCreateBindGroup` function like this:
+这会让 `WGPUBindGroupImpl` 被导入为类类型，并使用给定的 retain 和 release 函数。我们可以这样表达 `wgpuDeviceCreateBindGroup` 函数“返回已 retain 的值”的行为：
 
 ```yaml
 Functions:
@@ -282,11 +282,11 @@ Functions:
   SwiftReturnOwnership: retained
 ```
 
-That's enums and classes, so now let's tackle... functions.
+枚举和类都搞定了，现在我们来处理……函数。
 
-## Importing functions
+## 导入函数 {#importing-functions}
 
-A typical function from `webgpu.h`, like this:
+`webgpu.h` 中一个典型的函数如下：
 
 ```c
 WGPU_EXPORT void wgpuQueueWriteBuffer(
@@ -295,19 +295,19 @@ WGPU_EXPORT void wgpuQueueWriteBuffer(
 ) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-will come into Swift like this:
+它会以这样的形式进入 Swift：
 
 ```swift
 public func wgpuQueueWriteBuffer(_ queue: WGPUQueue!, _ buffer: WGPUBuffer!, _ bufferOffset: UInt64, _ data: UnsafeRawPointer!, _ size: Int)
 ```
 
-Note that `_` on each parameter, which means that we won't use argument labels for anything when we call it:
+注意每个参数上的 `_`，这意味着调用它时不会使用任何参数标签：
 
 ```swift
 wgpuQueueWriteBuffer(myQueue, buffer, position, dataToWrite, bytesToWrite)
 ```
 
-That matches C, but it isn't as clear as it could be in Swift. Let's clean this up by providing a better name in Swift that includes argument labels. We can do so using `SWIFT_NAME` (also in `<swift/bridging>`), like this:
+这与 C 一致，但在 Swift 中还不够清晰。我们来提供一个包含参数标签的更好的 Swift 名称，以此改进它。可以使用 `SWIFT_NAME`（同样位于 `<swift/bridging>` 中）来实现，像这样：
 
 ```c
 WGPU_EXPORT void wgpuQueueWriteBuffer(
@@ -317,21 +317,21 @@ WGPU_EXPORT void wgpuQueueWriteBuffer(
     SWIFT_NAME("wgpuQueueWriteBuffer(_:buffer:bufferOffset:data:size:)");
 ```
 
-Within the parentheses, we have each of the argument labels that we want (or `_` meaning "no label"), each followed by a `:`. This is how one describes a full function name in Swift. Once we've made this change to the Swift name, the C function comes into Swift with argument labels, like this:
+括号中是我们想要的每个参数标签（或者 `_`，表示“没有标签”），每个后面跟一个 `:`。这就是在 Swift 中描述完整函数名的方式。修改 Swift 名称之后，这个 C 函数进入 Swift 时就带有参数标签了，像这样：
 
 ```swift
 public func wgpuQueueWriteBuffer(_ queue: WGPUQueue!, buffer: WGPUBuffer!, bufferOffset: UInt64, data: UnsafeRawPointer!, size: Int)
 ```
 
-That makes the call site more clear and self-documenting:
+这让调用处更加清晰，并且具有自解释性：
 
 ```swift
 wgpuQueueWriteBuffer(myQueue, buffer: buffer, offset: position, data: dataToWrite, size: bytesToWrite)
 ```
 
-### Importing functions as methods
+### 将函数导入为方法 {#importing-functions-as-methods}
 
-There is more usable structure in this API. Note that the `wgpuQueueWriteBuffer` function takes, as its first argument, an instance of `WGPUQueue`. Most of the C functions in `WebGPU.h` are like this, because these are effectively functions that operate on their first argument. In a language that has methods, they would be methods. Swift has methods, so let's make them methods!
+这个 API 中还有更多可以利用的结构。注意 `wgpuQueueWriteBuffer` 函数的第一个参数是一个 `WGPUQueue` 实例。`WebGPU.h` 中的大多数 C 函数都是这样，因为它们实际上是作用于第一个参数的函数。在支持方法的语言中，它们就会是方法。Swift 支持方法，那我们就把它们变成方法吧！
 
 ```c
 WGPU_EXPORT void wgpuQueueWriteBuffer(
@@ -339,13 +339,13 @@ WGPU_EXPORT void wgpuQueueWriteBuffer(
   WGPU_FUNCTION_ATTRIBUTE SWIFT_NAME("WGPUQueueImpl.writeBuffer(self:buffer:bufferOffset:data:size:)");
 ```
 
-There are three things to notice about this `SWIFT_NAME` string:
+关于这个 `SWIFT_NAME` 字符串，有三点需要注意：
 
-* It starts with `WGPUQueueImpl.`, which tells Swift to make this function a member inside `WGPUQueueImpl`.
-* Let's change the function name to `writeBuffer`, because we no longer need the `wgpuQueue` prefix to distinguish it from other "write buffer" operations on other types.
-* The name of the first argument in parentheses is `self`, which indicates that the `self` argument (in Swift) should be passed as that positional argument to the C function. The other arguments are passed in-order.
+* 它以 `WGPUQueueImpl.` 开头，这告诉 Swift 把这个函数变成 `WGPUQueueImpl` 内部的成员。
+* 我们把函数名改为 `writeBuffer`，因为不再需要用 `wgpuQueue` 前缀来与其他类型上的“write buffer”操作相区分。
+* 括号中第一个参数的名称是 `self`，表示（Swift 中的）`self` 参数应当作为该位置上的参数传给 C 函数。其他参数按顺序传递。
 
-Note that this also requires `WGPUQueue(Impl)` to be imported as a `class`, as we did earlier for `WGPUBindGroupImpl`. Once we've done so, we get a much-nicer Swift API:
+注意，这还要求 `WGPUQueue(Impl)` 被导入为 `class`，就像我们之前对 `WGPUBindGroupImpl` 所做的那样。完成之后，我们就得到了一个好用得多的 Swift API：
 
 ```swift
 extension WGPUQueueImpl {
@@ -353,23 +353,23 @@ extension WGPUQueueImpl {
 }
 ```
 
-We've hacked up the header again, but didn't have to. In `WebGPU.apinotes`, you can put a `SwiftName` attribute on any entity. For `wgpuQueueWriteBuffer`, it would look like this (in the `Functions` section):
+我们又改动了头文件，但其实没有必要。在 `WebGPU.apinotes` 中，你可以给任何实体加上 `SwiftName` 属性。对于 `wgpuQueueWriteBuffer`，它看起来是这样的（位于 `Functions` 部分）：
 
 ```yaml
 - Name: wgpuQueueWriteBuffer
   SwiftName: WGPUQueueImpl.writeBuffer(self:buffer:bufferOffset:data:size:)
 ```
 
-### Importing functions as properties
+### 将函数导入为属性 {#importing-functions-as-properties}
 
-`WebGPU.h` has a number of `Get` functions that produce information about some aspect of a type. Here are two for the `WGPUQuerySet` type:
+`WebGPU.h` 中有许多 `Get` 函数，用于获取某个类型某方面的信息。下面是 `WGPUQuerySet` 类型的两个例子：
 
 ```c
 WGPU_EXPORT uint32_t wgpuQuerySetGetCount(WGPUQuerySet querySet) WGPU_FUNCTION_ATTRIBUTE;
 WGPU_EXPORT WGPUQueryType wgpuQuerySetGetType(WGPUQuerySet querySet) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-With the `SWIFT_NAME` tricks above, we can turn these into "get" methods on `WGPUQuerySet`, like this:
+借助上面介绍的 `SWIFT_NAME` 技巧，我们可以把它们变成 `WGPUQuerySet` 上的“get”方法，像这样：
 
 ```swift
 extension WGPUQuerySetImpl {
@@ -378,7 +378,7 @@ extension WGPUQuerySetImpl {
 }
 ```
 
-That's okay, but it's not what you'd do in Swift. Let's go one step further and turn them into read-only computed properties. To do so, use the `getter:` prefix on the Swift name we define. We'll skip ahead to the YAML form that goes into API notes:
+这还行，但不是 Swift 中的惯常做法。我们再进一步，把它们变成只读计算属性。为此，在我们定义的 Swift 名称前使用 `getter:` 前缀。我们直接跳到放入 API notes 的 YAML 形式：
 
 ```yaml
 - Name: wgpuQuerySetGetCount
@@ -387,7 +387,7 @@ That's okay, but it's not what you'd do in Swift. Let's go one step further and 
   SwiftName: getter:WGPUQuerySetImpl.type(self:)
 ```
 
-And now, we arrive at a nice Swift API:
+现在，我们得到了一个漂亮的 Swift API：
 
 ```swift
 extension WGPUQuerySetImpl {
@@ -396,9 +396,9 @@ extension WGPUQuerySetImpl {
 }
 ```
 
-### Importing functions as initializers
+### 将函数导入为构造器 {#importing-functions-as-initializers}
 
-`SWIFT_NAME` can also be used to import a function that returns a new instance as a Swift initializer. For example, this function creates a new `WGPUInstance` (which we assume is getting imported as a `class` like we've been doing above):
+`SWIFT_NAME` 还可以用来把返回新实例的函数导入为 Swift 构造器。例如，这个函数会创建一个新的 `WGPUInstance`（我们假设它像上面那样被导入为 `class`）：
 
 ```c
 /**
@@ -410,7 +410,7 @@ extension WGPUQuerySetImpl {
 WGPU_EXPORT WGPUInstance wgpuCreateInstance(WGPU_NULLABLE WGPUInstanceDescriptor const * descriptor) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-We can turn this into a Swift initializer, which is used to create a new object, using the same `SWIFT_NAME` syntax but where the method name is `init`. Here is the YAML form that goes into API notes:
+我们可以使用同样的 `SWIFT_NAME` 语法，但把方法名写成 `init`，从而把它变成用于创建新对象的 Swift 构造器。下面是放入 API notes 的 YAML 形式：
 
 ```yaml
 - Name: wgpuCreateInstance
@@ -418,7 +418,7 @@ We can turn this into a Swift initializer, which is used to create a new object,
   SwiftName: WGPUInstanceImpl.init(descriptor:)
 ```
 
-and here is the resulting Swift initializer:
+以下是生成的 Swift 构造器：
 
 ```swift
 extension WGPUInstanceImpl {
@@ -432,15 +432,15 @@ extension WGPUInstanceImpl {
 }
 ```
 
-Now, one can create a new `WGPUInstance` with the normal object-creation syntax, e.g.,
+现在，就可以用常规的对象创建语法来创建新的 `WGPUInstance` 了，例如：
 
 ```swift
 let instance = WGPUInstance(descriptor: myDescriptor)
 ```
 
-## Another Boolean type?
+## 又一个布尔类型？ {#another-boolean-type}
 
-The WebGPU header defines its own Boolean type. I wish everyone would use C99's `_Bool` and be done with it, but alas, here are the definitions for WebGPUs Boolean types:
+WebGPU 头文件定义了自己的布尔类型。我真希望大家都用 C99 的 `_Bool` 就此了事，可惜事与愿违，下面是 WebGPU 布尔类型的定义：
 
 ```c
 #define WGPU_TRUE (UINT32_C(1))
@@ -448,16 +448,16 @@ The WebGPU header defines its own Boolean type. I wish everyone would use C99's 
 typedef uint32_t WGPUBool;
 ```
 
-This means that `WGPUBool` will come in to Swift as a `UInt32`. The two macros aren't available in Swift at all: they're "too complicated" to be recognized as integral constants. Even if they were available in Swift, it still wouldn't be great because we want to use `true` and `false` for Boolean values in Swift, not `WGPU_TRUE` and `WGPU_FALSE`.
+这意味着 `WGPUBool` 进入 Swift 时会是一个 `UInt32`。那两个宏在 Swift 中完全不可用：它们“太复杂”了，无法被识别为整型常量。即使它们在 Swift 中可用，也仍然不够好，因为在 Swift 中我们希望用 `true` 和 `false` 表示布尔值，而不是 `WGPU_TRUE` 和 `WGPU_FALSE`。
 
-To make `WGPUBool` easier to use from Swift, we're first going to map that typedef to its own `struct` that stores the underlying `UInt32`, giving it an identity separate from `UInt32`. We can do this using a `SwiftWrapper` API note within the `Typedefs` section of the file, like this:
+为了让 `WGPUBool` 在 Swift 中更易用，我们首先把这个 typedef 映射为一个独立的 `struct`，用来存储底层的 `UInt32`，使它拥有独立于 `UInt32` 的身份。我们可以在文件的 `Typedefs` 部分使用 `SwiftWrapper` API note 来实现，像这样：
 
 ```yaml
 - Name: WGPUBool
   SwiftWrapper: struct
 ```
 
-Now, we get `WGPUBool` imported like this:
+现在，`WGPUBool` 会这样被导入：
 
 ```swift
 public struct WGPUBool : Hashable, Equatable, RawRepresentable {
@@ -466,7 +466,7 @@ public struct WGPUBool : Hashable, Equatable, RawRepresentable {
 }
 ```
 
-To be able to use `true` and `false` literals with this new `WGPUBool`, we can write a little bit of Swift code that makes this type conform to the [`ExpressibleByBooleanLiteral`](https://developer.apple.com/documentation/swift/expressiblebybooleanliteral) protocol, like this:
+为了能在这个新的 `WGPUBool` 上使用 `true` 和 `false` 字面量，我们可以编写一小段 Swift 代码，让这个类型遵循 [`ExpressibleByBooleanLiteral`](https://developer.apple.com/cn/documentation/swift/expressiblebybooleanliteral) 协议，像这样：
 
 ```swift
 extension WGPUBool: ExpressibleByBooleanLiteral {
@@ -476,11 +476,11 @@ extension WGPUBool: ExpressibleByBooleanLiteral {
 }
 ```
 
-That's it! Better type safety (you cannot confuse a `WGPUBool` with any other integer value) and the convenience of Boolean literals in Swift.
+就是这样！更好的类型安全性（你不会把 `WGPUBool` 与其他任何整数值混淆），还有 Swift 中布尔字面量带来的便利。
 
-## Option sets
+## 选项集合 {#option-sets}
 
-`webgpu.h` describes a set of flags using a `typedef` of the `WGPUFlags` type (a 64-bit unsigned integer) along with a set of global constants for the different flag values. For example, here is the `WGPUBufferUsage` flag type and some of its constants:
+`webgpu.h` 使用 `WGPUFlags` 类型（一个 64 位无符号整数）的 `typedef` 以及一组表示不同标志值的全局常量来描述一组标志。例如，下面是 `WGPUBufferUsage` 标志类型及其部分常量：
 
 ```c
 typedef WGPUFlags WGPUBufferUsage;
@@ -490,7 +490,7 @@ static const WGPUBufferUsage WGPUBufferUsage_CopySrc = 0x0000000000000004;
 static const WGPUBufferUsage WGPUBufferUsage_Index = 0x0000000000000010;
 ```
 
-Similar to what we saw with `WGPUBool`, `WGPUBufferUsage` is a `typedef` of a `typedef` of a `uint64_t`. There's no type safety in this C API, and one could easily mix up these flags with, say, those of `WGPUMapMode`:
+与我们在 `WGPUBool` 中看到的情况类似，`WGPUBufferUsage` 是 `uint64_t` 的 `typedef` 的 `typedef`。这个 C API 没有任何类型安全性，很容易把这些标志与诸如 `WGPUMapMode` 的标志混在一起：
 
 ```c
 typedef WGPUFlags WGPUMapMode;
@@ -498,7 +498,7 @@ static const WGPUMapMode WGPUMapMode_Read = 0x0000000000000001;
 static const WGPUMapMode WGPUMapMode_Write = 0x0000000000000002;
 ```
 
-We can do better, by layering more structure for the Swift version of this API using the same `SwiftWrapper` approach from `WGPUBool`. This goes into the `Typedefs` section of API notes:
+我们可以做得更好：使用与 `WGPUBool` 相同的 `SwiftWrapper` 方法，为这个 API 的 Swift 版本叠加更多结构。这些内容放在 API notes 的 `Typedefs` 部分：
 
 ```yaml
 Typedefs:
@@ -506,7 +506,7 @@ Typedefs:
   SwiftWrapper: struct
 ```
 
-Now, `WGPUBufferUsage` comes in as its own `struct`:
+现在，`WGPUBufferUsage` 会作为独立的 `struct` 导入：
 
 ```swift
 public struct WGPUBufferUsage : Hashable, Equatable, RawRepresentable {
@@ -515,7 +515,7 @@ public struct WGPUBufferUsage : Hashable, Equatable, RawRepresentable {
 }
 ```
 
-The initializers let you create a `WGPUBufferUsage` from a `WGPUFlags` value, and there is also a `rawValue` property to get a `WGPUFlags` value out of a `WGPUBufferInstance`, so the raw value is always there... but the default is to be type safe. Additionally, those global constants will come in as members of `WGPUBufferUsage`, like this:
+这些构造器让你可以从 `WGPUFlags` 值创建 `WGPUBufferUsage`，另外还有一个 `rawValue` 属性，可以从 `WGPUBufferInstance` 中取出 `WGPUFlags` 值，所以原始值始终可用……但默认是类型安全的。此外，那些全局常量会作为 `WGPUBufferUsage` 的成员导入，像这样：
 
 ```swift
 extension WGPUBufferUsage {
@@ -543,7 +543,7 @@ extension WGPUBufferUsage {
 }
 ```
 
-This means that, if you're passing a value of type `WPUBufferUsage`, you can use the shorthand "leading dot" syntax. For example:
+这意味着，如果你传递的是 `WPUBufferUsage` 类型的值，就可以使用“前导点”简写语法。例如：
 
 ```swift
 func setBufferUsage(_ usage: WGPUBufferUsage) { ... }
@@ -551,7 +551,7 @@ func setBufferUsage(_ usage: WGPUBufferUsage) { ... }
 setBufferUsage(._MapRead)
 ```
 
-Swift has dropped the common `WPUBufferUsage` prefix from the constants when it made them into members. However, the resulting names aren't great. We can rename them by providing a `SwiftName` in the API notes file within the `Globals` section:
+Swift 在把这些常量变成成员时，去掉了它们共同的 `WPUBufferUsage` 前缀。不过，得到的名称并不理想。我们可以在 API notes 文件的 `Globals` 部分提供 `SwiftName` 来重命名它们：
 
 ```yaml
 Globals:
@@ -561,7 +561,7 @@ Globals:
   SwiftName: WGPUBufferUsage.mapWrite
 ```
 
-We can go one step further by making the `WGPUBufferUsage` type conform to Swift's [`OptionSet`](https://developer.apple.com/documentation/swift/optionset) protocol. If we revise the API notes like this:
+我们还可以更进一步，让 `WGPUBufferUsage` 类型遵循 Swift 的 [`OptionSet`](https://developer.apple.com/cn/documentation/swift/optionset) 协议。如果我们这样修改 API notes：
 
 ```yaml
 Typedefs:
@@ -570,27 +570,27 @@ Typedefs:
   SwiftConformsTo: Swift.OptionSet
 ```
 
-Now, we get the nice option-set syntax we expect in Swift:
+现在，我们就得到了 Swift 中所期望的那种漂亮的选项集合语法：
 
 ```swift
 let usageFlags: WGPUBufferUsage = [.mapRead, .mapWrite]
 ```
 
-## Nullability
+## 可空性 {#nullability}
 
-Throughout `webgpu.h`, the `WGPU_NULLABLE` macro is used to indicate pointers that can be NULL. The implication is that any pointer that is not marked with `WGPU_NULLABLE` cannot be NULL. For example, here is the definition of `wgpuCreateInstance` we used above:
+`webgpu.h` 中到处使用 `WGPU_NULLABLE` 宏来标示可以为 NULL 的指针。言下之意是，任何没有用 `WGPU_NULLABLE` 标记的指针都不能为 NULL。例如，下面是我们上面用过的 `wgpuCreateInstance` 的定义：
 
 ```c
 WGPU_EXPORT WGPUInstance wgpuCreateInstance(WGPU_NULLABLE WGPUInstanceDescriptor const * descriptor) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-The `WGPU_NULLABLE` indicates that it's acceptable to pass a NULL pointer in as the `descriptor` parameter. Clang already has [nullability specifiers](https://clang.llvm.org/docs/AttributeReference.html#nullability-attributes) to express this information. We could alter the declaration in the header to express that this parameter is nullable but the result type is never NULL, like this:
+`WGPU_NULLABLE` 表示可以为 `descriptor` 参数传入 NULL 指针。Clang 已经提供了[可空性说明符](https://clang.llvm.org/docs/AttributeReference.html#nullability-attributes)来表达这一信息。我们可以修改头文件中的声明，表明这个参数可以为空，而返回类型永远不为 NULL，像这样：
 
 ```swift
 WGPU_EXPORT WGPUInstance _Nonnull wgpuCreateInstance(WGPU_NULLABLE WGPUInstanceDescriptor const * _Nullable descriptor) WGPU_FUNCTION_ATTRIBUTE;
 ```
 
-This eliminates the implicitly-unwrapped optionals (`!`) from the signature of the initializer, so we end up with one that explicitly accepts a `nil` descriptor argument and always returns a new instance (never `nil`):
+这样就从构造器的签名中去掉了隐式解包可选类型（`!`），最终得到的构造器显式地接受 `nil` 作为 descriptor 参数，并且总是返回一个新实例（永远不会是 `nil`）：
 
 ```swift
 extension WGPUInstanceImpl {
@@ -604,7 +604,7 @@ extension WGPUInstanceImpl {
 }
 ```
 
-Now, I did cheat by hacking the header. Instead, we can express this with API notes on the parameters and result type by extending the entry we already have for `wgpuCreateInstance` like this:
+好吧，我刚才修改头文件是作弊了。其实我们可以通过 API notes 在参数和返回类型上表达这一点，只需像这样扩展已有的 `wgpuCreateInstance` 条目：
 
 ```yaml
 - Name: wgpuCreateInstance
@@ -616,13 +616,13 @@ Now, I did cheat by hacking the header. Instead, we can express this with API no
   ResultType: "WGPUInstance _Nonnull"
 ```
 
-To specific nullability of pointer parameters, one can identify them by position (where 0 is the first parameter to the function) and then specify whether the parameter should come into Swift as optional (`O`, corresponds to `_Nullable`), non-optional (`N`, corresponds to `_Nonnull`) or by left unspecified as an implicitly-unwrapped optional (`U`, corresponds to `_Null_unspecified`). For the result type, it's a little different: we specified the result type along with the nullability specifier, i.e., `WGPUInstance _Nonnull`. The end result of these annotations is the same as the modified header, so we can layer nullability information on top of the header.
+要指定指针参数的可空性，可以通过位置来标识它们（0 表示函数的第一个参数），然后指定该参数在 Swift 中应当是可选类型（`O`，对应 `_Nullable`）、非可选类型（`N`，对应 `_Nonnull`），还是保持未指定，作为隐式解包可选类型（`U`，对应 `_Null_unspecified`）。返回类型则略有不同：我们将返回类型连同可空性说明符一起指定，即 `WGPUInstance _Nonnull`。这些注解的最终效果与修改头文件相同，因此我们可以在头文件之上叠加可空性信息。
 
-## Scripting the creation of WebGPU.apinotes
+## 用脚本生成 WebGPU.apinotes {#scripting-the-creation-of-webgpuapinotes}
 
-`webgpu.h` is about 6,400 lines long, and is regenerated from a database of the API as needed. Each of the WebGPU implementations seems to augment or tweak the header a bit. So, rather than grind through and manually do annotations, I wrote a little Swift script to "parse" `webgpu.h`, identify its patterns, and generate `WebGPU.apinotes` for most of what is discussed in this post. The entirety of the script is [here](/assets/blog/improving-usability-of-c-libraries-in-swift/webgpu_apinotes.swift). It reads `webgpu.h` from standard input and prints `WebGPU.apinotes` to standard output.
+`webgpu.h` 大约有 6,400 行，并会根据需要从一个 API 数据库重新生成。每个 WebGPU 实现似乎都会对这个头文件做些补充或调整。因此，与其埋头手动添加注解，我写了一个小小的 Swift 脚本来“解析” `webgpu.h`，识别其中的模式，并为本文讨论的大部分内容生成 `WebGPU.apinotes`。完整的脚本在[这里](/assets/blog/improving-usability-of-c-libraries-in-swift/webgpu_apinotes.swift)。它从标准输入读取 `webgpu.h`，并把 `WebGPU.apinotes` 打印到标准输出。
 
-Because `webgpu.h` is generated, it has a very regular structure that we can pick up on via regular expressions. For example:
+由于 `webgpu.h` 是生成的，它的结构非常规整，我们可以用正则表达式捕捉。例如：
 
 ```swift
 // Enum definitions, marked by WGPU_ENUM_ATTRIBUTE.
@@ -636,50 +636,50 @@ let functionMatcher = /WGPU_EXPORT (?<nullableResult>WGPU_NULLABLE ?)?(?<resultT
 let parameterMatcher = /(?<type>[^),]+?) (?<name>\w+?)[),]/
 ```
 
-That's enough to identify all of the enum types (so we can emit the `EnumExtensibility: closed` API notes), object types (to turn them into shared references), and functions (which get nicer names and such). The script is just a big `readLine` loop that applies the regexes to capture all of the various types and functions, then does some quick classification before printing out the API notes. The resulting API notes are [in WebGPU.apinotes](/assets/blog/improving-usability-of-c-libraries-in-swift/WebGPU.apinotes), and the generated Swift interface after these API notes are applied is [here](/assets/blog/improving-usability-of-c-libraries-in-swift/WebGPU.swiftinterface). You can run it with, e.g.,
+这足以识别出所有的枚举类型（以便生成 `EnumExtensibility: closed` API notes）、对象类型（把它们变成共享引用）以及函数（为它们提供更好的名称等）。这个脚本只是一个大的 `readLine` 循环，用正则表达式捕获各种类型和函数，然后做一些快速分类，再打印出 API notes。生成的 API notes [在 WebGPU.apinotes 中](/assets/blog/improving-usability-of-c-libraries-in-swift/WebGPU.apinotes)，应用这些 API notes 之后生成的 Swift 接口在[这里](/assets/blog/improving-usability-of-c-libraries-in-swift/WebGPU.swiftinterface)。你可以这样运行它，例如：
 
 ```shell
 swift -enable-bare-slash-regex webgpu_apinotes.swift < webgpu.h
 ```
 
-This script full of regular expressions is, admittedly, a bit of a hack. A better approach for an arbitrary C header would be to use [`libclang`](https://clang.llvm.org/docs/LibClang.html) to properly parse the headers. For WebGPU specifically, the webgpu-headers project contains a database from which the header is generated, and one could also generate API notes directly from that database. Regardless of how you get there, many C libraries have well-structured headers with conventions that can be leveraged to create safer, more ergonomic projections in Swift.
+不得不承认，这个满是正则表达式的脚本有点取巧。对于任意的 C 头文件，更好的做法是使用 [`libclang`](https://clang.llvm.org/docs/LibClang.html) 来正确解析头文件。具体到 WebGPU，webgpu-headers 项目包含一个用于生成头文件的数据库，也可以直接从这个数据库生成 API notes。无论采用哪种方式，许多 C 库都有结构良好、遵循约定的头文件，可以借此在 Swift 中生成更安全、更符合人体工学的映射。
 
-## Swiftifying your favorite C library
+## 让你喜爱的 C 库更有 Swift 风格 {#swiftifying-your-favorite-c-library}
 
-The techniques described in this post can be applied to just about any C library. To do so, I recommend setting up a small package like the one described here for WebGPU, so you can iterate quickly on example code to get a feel for how the Swift projection of the C API will work. The annotations might not get you all the way to the best Swift API, but they are a lightweight way to get most of the way there. Feel free to also extend the C types to convenience APIs that make sense in Swift, like I did above to make `WGPUBool` conform to `ExpressibleByBooleanLiteral`. 
+本文介绍的技巧几乎可以应用于任何 C 库。为此，我建议像本文为 WebGPU 所做的那样搭建一个小型软件包，这样你就可以快速迭代示例代码，感受 C API 在 Swift 中的映射效果。这些注解未必能让你一步到位得到最好的 Swift API，但它们是一种轻量的方式，能帮你完成大部分工作。你也可以随意为 C 类型扩展在 Swift 中合理的便捷 API，就像我上面让 `WGPUBool` 遵循 `ExpressibleByBooleanLiteral` 那样。
 
-A little bit of annotation work on your favorite C library can make for a safer, more ergonomic, more Swifty experience of working with that library.
+只需为你喜爱的 C 库做一点注解工作，就能获得更安全、更符合人体工学、更具 Swift 风格的使用体验。
 
-## Postscript: Thoughts for improving the generated webgpu.h
+## 附言：关于改进生成的 webgpu.h 的一些想法 {#postscript-thoughts-for-improving-the-generated-webgpuh}
 
-The regular structure of `webgpu.h` helped considerably when trying to expose the API nicely in Swift. That said, there are a few ways in which `webgpu.h` could be improved to require less annotation for this purpose:
+`webgpu.h` 的规整结构对于在 Swift 中优雅地暴露这个 API 帮助很大。尽管如此，`webgpu.h` 仍有几处可以改进，从而减少为此所需的注解：
 
-* `WGPU_ENUM_ATTRIBUTE` would be slightly nicer if placed on the `enum` itself, rather than on the `typedef`. If it were there, we could use
+* 如果 `WGPU_ENUM_ATTRIBUTE` 放在 `enum` 本身上，而不是放在 `typedef` 上，会稍好一些。如果放在那里，我们就可以使用
 
   ```c
   #define WGPU_ENUM_ATTRIBUTE __attribute__((enum_extensibility(closed)))
   ```
 
-  and not have to generate any API notes to bring these types in as proper enums in Swift.
+  而无需生成任何 API notes，就能把这些类型作为真正的枚举导入 Swift。
 
-* `WGPU_OBJECT_ATTRIBUTE` could provide the names of the retain and release operations and be placed on the `struct` itself. If it were there, we could use
+* `WGPU_OBJECT_ATTRIBUTE` 可以提供 retain 和 release 操作的名称，并放在 `struct` 本身上。如果放在那里，我们就可以使用
 
   ```c
   #define WGPU_OBJECT_ATTRIBUTE(RetainFn,ReleaseFn) SWIFT_SHARED_REFERENCE(RetainFn,ReleaseFn)
   ```
 
-  and not have to generate any API notes to bring these types in as classes in Swift.
+  而无需生成任何 API notes，就能把这些类型作为类导入 Swift。
 
-* `WGPU_NULLABLE` could be placed on the pointer itself (i.e., after the `*`) rather than at the beginning of the type, to match the position of [Clang's nullability attributes](https://clang.llvm.org/docs/AttributeReference.html#nullability-attributes). If it were placed there, then
+* `WGPU_NULLABLE` 可以放在指针本身上（即 `*` 之后），而不是类型的开头，以与 [Clang 可空性特性](https://clang.llvm.org/docs/AttributeReference.html#nullability-attributes)的位置相匹配。如果放在那里，那么
 
   ```c
   #define WGPU_NULLABLE _Nullable
   ```
 
-  would work with Clangs' longstanding nullable-types support. Swift would then import such pointers as optional types (with `?`). Moreover, if some macros `WGPU_ASSUME_NONNULL_BEGIN` and `WGPU_ASSUME_NONNULL_END` were placed at the beginning and end of the header, they could be mapped to Clang's pragmas to assume that any pointer not marked "nullable" is always non-null:
+  就能配合 Clang 长期以来对可空类型的支持正常工作。Swift 随后会把这类指针导入为可选类型（带 `?`）。此外，如果在头文件的开头和结尾分别放置 `WGPU_ASSUME_NONNULL_BEGIN` 和 `WGPU_ASSUME_NONNULL_END` 宏，就可以把它们映射到 Clang 的编译指示，假定任何未标记为“nullable”的指针始终非空：
   ```c
   #define WGPU_ASSUME_NONNULL_BEGIN #pragma clang assume_nonnull begin
   #define WGPU_ASSUME_NONNULL_END #pragma clang assume_nonnull end
   ```
 
-  This would eliminate all of the implicitly unwrapped optionals (marked `!` in the Swift interface), making it easier to use safely.
+  这将消除所有的隐式解包可选类型（在 Swift 接口中标记为 `!`），使其更易于安全地使用。

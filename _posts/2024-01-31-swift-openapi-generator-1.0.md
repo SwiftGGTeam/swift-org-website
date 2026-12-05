@@ -2,34 +2,34 @@
 layout: new-layouts/post
 published: true
 date: 2024-01-31 12:00:00
-title: Swift OpenAPI Generator 1.0 Released
+title: "Swift OpenAPI Generator 1.0 发布"
 author: [simonjbeaumont, honzadvorsky]
 excerpt_separator: <!--read more-->
 category: "Developer Tools"
 ---
 
-We’re happy to announce the stable 1.0 release of [Swift OpenAPI Generator][swift-openapi-generator-repo]!
+我们很高兴地宣布 [Swift OpenAPI Generator][swift-openapi-generator-repo] 的稳定版 1.0 正式发布！
 
-[OpenAPI][openapi] is an open standard for describing the behavior of HTTP services with a rich ecosystem of tooling. One thing OpenAPI is particularly known for is tooling to generate _interactive_ documentation. But the core motivation of OpenAPI is _code-generation_, which allows adopters to use an API-first approach to server development and, because many existing services document their API in this format, allows client developers to generate type-safe, idiomatic code to call these APIs.
+[OpenAPI][openapi] 是一个用于描述 HTTP 服务行为的开放标准，拥有丰富的工具生态。OpenAPI 尤为人所知的一点是可以借助工具生成*交互式*文档。但 OpenAPI 的核心动机是*代码生成*：它让采用者能够以 API 优先的方式进行服务端开发；而且由于许多现有服务都以这种格式描述其 API，客户端开发者也可以生成类型安全、符合语言习惯的代码来调用这些 API。
 
 <!--read more-->
 
-Many real-world APIs have hundreds of operations, each with rich request and response types, header fields, parameters, and more. Writing and maintaining this code for every operation can be repetitive, verbose, and error-prone.
+许多现实中的 API 拥有数百个操作，每个操作都带有丰富的请求和响应类型、头部字段、参数等。为每个操作编写和维护这些代码既重复又冗长，而且容易出错。
 
-Swift OpenAPI Generator is a Swift package plugin that generates the code required to make API calls and implement API servers. The code is automatically generated at build-time, so it's always in sync with the OpenAPI document and doesn't need to be committed to your source repository.
+Swift OpenAPI Generator 是一个 Swift 包插件，它会生成发起 API 调用和实现 API 服务器所需的代码。这些代码在构建时自动生成，因此始终与 OpenAPI 文档保持同步，也无需提交到你的源代码仓库中。
 
-Since the initial [release][previous-blog-post] six months ago, the project received over 250 pull requests, from more than 20 contributors, and has gained several new features and a simpler API.
+自六个月前[首次发布][previous-blog-post]以来，该项目收到了来自 20 多位贡献者的 250 多个 pull request，并新增了多项功能，API 也变得更加简洁。
 
-## Feature Highlights
+## 功能亮点 {#feature-highlights}
 
-* Works with OpenAPI Specification versions 3.0 and 3.1.
-* Streaming request and response bodies, backed by AsyncSequence, enabling use cases such as JSON event streams, and large payloads without buffering.
-* Support for common content types, including JSON, multipart, URL-encoded form, base64, plain text, and raw bytes; all represented as value types with type-safe properties.
-* Flexible client, server, and middleware abstractions, decoupling the generated code from the HTTP client library and web framework.
+* 支持 OpenAPI 规范 3.0 和 3.1 版本。
+* 基于 AsyncSequence 的流式请求体和响应体，支持 JSON 事件流以及无需缓冲的大型负载等使用场景。
+* 支持常见的内容类型，包括 JSON、multipart、URL 编码表单、base64、纯文本和原始字节；它们都以带有类型安全属性的值类型来表示。
+* 灵活的客户端、服务端和中间件抽象，使生成的代码与 HTTP 客户端库和 Web 框架解耦。
 
-## A Quick Look
+## 快速一览 {#a-quick-look}
 
-Consider a fictitious HTTP server that provides a single API endpoint to return a personalized greeting:
+假设有一个虚构的 HTTP 服务器，它提供了一个返回个性化问候语的 API 端点：
 
 ```console
 % curl 'https://example.com/api/greet?name=Jane'
@@ -38,7 +38,7 @@ Consider a fictitious HTTP server that provides a single API endpoint to return 
 }
 ```
 
-This service can be described using the following OpenAPI document:
+这个服务可以用下面的 OpenAPI 文档来描述：
 
 ```yaml
 openapi: '3.1.0'
@@ -79,18 +79,18 @@ components:
         - message
 ```
 
-Swift OpenAPI Generator can be configured to generate:
+可以配置 Swift OpenAPI Generator 来生成：
 
-* Code to make type-safe requests to an API server with any HTTP client library.
-* Code to bootstrap an HTTP server with any web framework using business logic that is decoupled from the network requests.
+* 使用任意 HTTP 客户端库向 API 服务器发起类型安全请求的代码。
+* 使用任意 Web 框架启动 HTTP 服务器的代码，其中的业务逻辑与网络请求解耦。
 
-### Generated Client API
+### 生成的客户端 API {#generated-client-api}
 
-The generated code provides a type, named `Client`, which provides a method for each operation defined in the OpenAPI document and can be used with any HTTP library that provides an integration package for Swift OpenAPI Generator.
+生成的代码提供了一个名为 `Client` 的类型，它为 OpenAPI 文档中定义的每个操作提供一个方法，并且可以与任何为 Swift OpenAPI Generator 提供了集成包的 HTTP 库搭配使用。
 
-The plugin produces the generated code at build time in a location determined by the build system. To use the generated code in your project, simply create a `Client` by providing the server URL and HTTP transport you'd like to use.
+插件会在构建时把生成的代码放到由构建系统决定的位置。要在项目中使用生成的代码，只需提供服务器 URL 和你想使用的 HTTP 传输层来创建一个 `Client`。
 
-The following example creates a Greeting Service client that uses URLSession to make the underlying HTTP requests.
+下面的示例创建了一个 Greeting Service 客户端，它使用 URLSession 来发起底层的 HTTP 请求。
 
 ```swift
 import OpenAPIURLSession
@@ -104,15 +104,15 @@ let response = try await client.getGreeting()
 print(try response.ok.body.json.message)
 ```
 
-### Generated Server API Stubs
+### 生成的服务端 API 桩代码 {#generated-server-api-stubs}
 
-The generated code provides a Swift protocol, named `APIProtocol`, which defines a method requirement for each operation defined in the OpenAPI document, and is designed to work with any web framework that provides an integration package for Swift OpenAPI Generator.
+生成的代码提供了一个名为 `APIProtocol` 的 Swift 协议，它为 OpenAPI 文档中定义的每个操作定义一个方法要求，并且被设计为可以与任何为 Swift OpenAPI Generator 提供了集成包的 Web 框架搭配使用。
 
-To implement an API server, define a type that conforms to `APIProtocol`, providing just the business logic for each operation.
+要实现 API 服务器，只需定义一个遵循 `APIProtocol` 的类型，为每个操作提供业务逻辑即可。
 
-To start the API server, use the generated `registerHandlers` function to configure the HTTP server to route the HTTP requests to your handler.
+要启动 API 服务器，可以使用生成的 `registerHandlers` 函数来配置 HTTP 服务器，把 HTTP 请求路由到你的处理程序。
 
-The following example implements the Greeting Service API in a type named `Handler` and configures a Vapor web server to serve the HTTP requests.
+下面的示例在名为 `Handler` 的类型中实现了 Greeting Service API，并配置一个 Vapor Web 服务器来处理 HTTP 请求。
 
 ```swift
 import OpenAPIRuntime
@@ -137,26 +137,26 @@ struct Handler: APIProtocol {
 }
 ```
 
-### Package Ecosystem
+### 包生态 {#package-ecosystem}
 
-The Swift OpenAPI Generator project is split across multiple repositories to enable extensibility and minimize dependencies in your project.
+Swift OpenAPI Generator 项目被拆分到多个仓库中，以便于扩展，并尽量减少你项目中的依赖。
 
-* [apple/swift-openapi-generator][swift-openapi-generator-repo]: Swift package plugin and CLI.
-* [apple/swift-openapi-runtime][swift-openapi-runtime-repo]: Runtime library used by the generated code.
-* [apple/swift-openapi-urlsession][swift-openapi-urlsession-repo]: Client transport using URLSession.
-* [swift-server/swift-openapi-async-http-client][swift-openapi-async-http-client-repo]: Client transport using AsyncHTTPClient.
-* [swift-server/swift-openapi-vapor][swift-openapi-vapor-repo]: Server transport using Vapor web framework.
-* [swift-server/swift-openapi-hummingbird][swift-openapi-hummingbird-repo]: Server transport using Hummingbird web framework.
+* [apple/swift-openapi-generator][swift-openapi-generator-repo]：Swift 包插件和 CLI。
+* [apple/swift-openapi-runtime][swift-openapi-runtime-repo]：生成的代码所使用的运行时库。
+* [apple/swift-openapi-urlsession][swift-openapi-urlsession-repo]：基于 URLSession 的客户端传输层。
+* [swift-server/swift-openapi-async-http-client][swift-openapi-async-http-client-repo]：基于 AsyncHTTPClient 的客户端传输层。
+* [swift-server/swift-openapi-vapor][swift-openapi-vapor-repo]：基于 Vapor Web 框架的服务端传输层。
+* [swift-server/swift-openapi-hummingbird][swift-openapi-hummingbird-repo]：基于 Hummingbird Web 框架的服务端传输层。
 
-## Next Steps
+## 后续步骤 {#next-steps}
 
-To get started, check out the [documentation], which contains [step-by-step tutorials][tutorials].
+要开始使用，请查看[文档][documentation]，其中包含[分步教程][tutorials]。
 
-You can also experiment with [example projects][examples] that use Swift OpenAPI Generator and integrate with other packages in the ecosystem.
+你也可以试试那些使用了 Swift OpenAPI Generator 并与生态中其他包集成的[示例项目][examples]。
 
-Or if you prefer to watch a video, check out [Meet Swift OpenAPI Generator](https://developer.apple.com/wwdc23/10171) from WWDC23.
+如果你更喜欢看视频，可以观看 WWDC23 的 [Meet Swift OpenAPI Generator](https://developer.apple.com/wwdc23/10171)。
 
-To ask a question, request a feature, or report a bug, [reach out to us on Github][file-an-issue] 👋.
+如需提问、请求新功能或报告 bug，请[在 GitHub 上联系我们][file-an-issue] 👋。
 
 [openapi]: https://openapis.org
 [previous-blog-post]: /blog/introducing-swift-openapi-generator

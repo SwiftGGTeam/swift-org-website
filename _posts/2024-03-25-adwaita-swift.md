@@ -2,21 +2,16 @@
 layout: new-layouts/post
 published: true
 date: 2024-03-25 10:00:00
-title: "Writing GNOME Apps with Swift"
+title: "使用 Swift 编写 GNOME 应用"
 author: [davidswift]
 category: 'Developer Tools'
 ---
 
-Swift is well-suited for creating user interfaces thanks to the clean syntax, static typing, and special features making code easier to write.
-[Result builders](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/advancedoperators/#Result-Builders), combined with Swift's [closure expression syntax](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/#Closure-Expression-Syntax), can significantly enhance code readability. 
+得益于简洁的语法、静态类型以及让代码更易于编写的特殊功能，Swift 非常适合用来创建用户界面。[结果构造器](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/advancedoperators/#Result-Builders)与 Swift 的[闭包表达式语法](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/#Closure-Expression-Syntax)相结合，可以显著提升代码的可读性。
 
-[Adwaita for Swift](https://github.com/AparokshaUI/adwaita-swift) leverages these Swift features to provide an intuitive interface for developing applications for the [GNOME](https://www.gnome.org/) platform.
-GNOME is a popular, open source desktop environment for Linux, known for its emphasis on simplicity and accessibility.
-It offers an intuitive user interface, with a vast app ecosystem built using its modern Adwaita design language.
-Explore a collection of great apps under [Apps for GNOME](https://apps.gnome.org).
+[Adwaita for Swift](https://github.com/AparokshaUI/adwaita-swift) 利用这些 Swift 特性，为开发 [GNOME](https://www.gnome.org/) 平台应用提供了一套直观的接口。GNOME 是 Linux 上一个流行的开源桌面环境，以注重简洁性和无障碍而闻名。它提供了直观的用户界面，并拥有一个基于其现代 Adwaita 设计语言构建的庞大应用生态。你可以在 [Apps for GNOME](https://apps.gnome.org) 浏览一系列优秀的应用。
 
-Let's look at a code example of using Adwaita for Swift.
-The following code snippet defines a _view_, which represents a part of the user interface inside a window. 
+让我们来看一个使用 Adwaita for Swift 的代码示例。下面的代码片段定义了一个*视图*，它表示窗口内用户界面的一部分。
 
 ```swift
 struct Counter: View {
@@ -40,21 +35,17 @@ struct Counter: View {
 }
 ```
 
-A view can be nested within other views or added as the child of a window.
+一个视图可以嵌套在其他视图中，也可以作为窗口的子元素添加进去。
 
-Its content can be modified from outside that view and is influenced by its position in the view hierarchy. 
-This makes it easier to compose views to produce different results.
-The screenshot shows one simple possibility.
+它的内容可以从视图外部修改，并且会受到它在视图层级中所处位置的影响。这让组合视图以产生不同的效果变得更加容易。下面的截图展示了一种简单的可能性。
 
-![A screenshot of the counter example app.](/assets/images/2024-03-14-adwaita-swift/demo.png){:style="max-width: 100%; height: auto; width: unset; margin: auto auto; display: block;"}
+![计数器示例应用的截图。](/assets/images/2024-03-14-adwaita-swift/demo.png){:style="max-width: 100%; height: auto; width: unset; margin: auto auto; display: block;"}
 
-## Motivation
-The primary motivation for this package is to enable the use of Swift when writing GNOME apps, for all the reasons outlined above. But there are a few additional reasons:
+## 动机 {#motivation}
+开发这个包的主要动机，是出于上述种种原因，让人们能够使用 Swift 编写 GNOME 应用。此外还有几个额外的原因：
 
-### Declarative
-While there are already libadwaita and GTK bindings for numerous modern programming languages, including Rust, Python, and JavaScript, all official bindings follow an _imperative_ coding style. 
-This can be verbose and harder to follow than a declarative style as user interfaces are constructed using a series of commands.
-The following Python code serves as an illustration of this.
+### 声明式 {#declarative}
+虽然已经有许多现代编程语言（包括 Rust、Python 和 JavaScript）提供了 libadwaita 和 GTK 绑定，但所有官方绑定都遵循*命令式*的编码风格。由于用户界面是通过一系列命令构建出来的，这种风格可能比声明式风格更冗长，也更难理解。下面的 Python 代码就是一个例子。
 ```python
 class Counter(Gtk.Box):
 
@@ -83,30 +74,26 @@ class Counter(Gtk.Box):
         self.label.set_text(str(self.count))
 ```
 
-This Python code uses the [PyGObject](https://gnome.pages.gitlab.gnome.org/pygobject/) library and produces the same user interface as the Swift code above.
+这段 Python 代码使用了 [PyGObject](https://gnome.pages.gitlab.gnome.org/pygobject/) 库，生成的用户界面与上面的 Swift 代码相同。
 
-### Ease of Use
-As you can see, Adwaita for Swift is built around _data_.
-For example, changing the variable `count` when pressing one of the buttons in the sample app will automatically update the user interface.
-Traditional bindings require you to call a function on the object holding a widget that should update its content once a value changes.
+### 易于使用 {#ease-of-use}
+如你所见，Adwaita for Swift 是围绕*数据*构建的。例如，在示例应用中按下其中一个按钮时修改变量 `count`，用户界面就会自动更新。而使用传统绑定时，每当某个值发生变化，你都需要在持有该控件的对象上调用一个函数，让控件更新其内容。
 
-If you decide to store the value on the disk so that it persists between startups of the app, you would have to add a lot of complexity to your code using traditional bindings.
-Adwaita for Swift enables you to simply add a unique identifier to the variable that should be stored, and will take care of the rest.
+如果你决定把这个值存储到磁盘上，使其在应用多次启动之间得以保留，那么使用传统绑定就不得不为代码增加大量复杂性。而 Adwaita for Swift 让你只需为需要存储的变量添加一个唯一标识符，其余的事情它都会替你处理。
 ```swift
 @State("count") private var count = 0
 ```
 
-There is also a simple and safe approach for localization with the [Localized](https://github.com/AparokshaUI/Localized) package.
+借助 [Localized](https://github.com/AparokshaUI/Localized) 包，还可以用一种简单且安全的方式进行本地化。
 
-### Readability
-The simplicity coming with the data-centric approach has a positive impact on readability.
+### 可读性 {#readability}
+以数据为中心的方式所带来的简洁性，对可读性有着积极的影响。
 
-Another point is the declarative definition of the user interface itself. You can focus on what the app should look like and how it should behave rather than how to achieve those results.
+另一点是用户界面本身采用声明式定义。你可以专注于应用应该是什么样子、应该如何表现，而不是如何实现这些效果。
 
-While there are other solutions available, such as [defining the UI with XML](https://docs.gtk.org/gtk4/class.Builder.html) and [Blueprint](https://jwestman.pages.gitlab.gnome.org/blueprint-compiler/), they require the user interface and actual code to be written in different files. Also, updating the user interface has to be done manually whenever data changes.
-This makes it more difficult to follow the logic as a reader.
+虽然也有其他可用的方案，例如[用 XML 定义 UI](https://docs.gtk.org/gtk4/class.Builder.html) 和 [Blueprint](https://jwestman.pages.gitlab.gnome.org/blueprint-compiler/)，但它们要求用户界面和实际代码写在不同的文件中。而且，每当数据发生变化时，都必须手动更新用户界面。这让读者更难理清其中的逻辑。
 
-As the user interface is written in Swift, you can use convenient Swift syntax directly in your user interface definition.
+由于用户界面是用 Swift 编写的，你可以在用户界面定义中直接使用便捷的 Swift 语法。
 
 ```swift
 var view: Body {
@@ -118,32 +105,30 @@ var view: Body {
 }
 ```
 
-### Cross-Platform App Development
-Adwaita for Swift is useful in a number of ways:
+### 跨平台应用开发 {#cross-platform-app-development}
+Adwaita for Swift 在很多方面都很有用：
 
-- You can write apps that run on Linux, macOS and Windows with a single codebase.
-- You can share backend Swift code between SwiftUI apps and GNOME apps.
-- You can create entirely new GNOME apps using Swift, achieving great code readability and memory safety.
+- 你可以用同一套代码库编写在 Linux、macOS 和 Windows 上运行的应用。
+- 你可以在 SwiftUI 应用和 GNOME 应用之间共享后端 Swift 代码。
+- 你可以使用 Swift 创建全新的 GNOME 应用，获得出色的代码可读性和内存安全性。
 
-## Publish Apps
+## 发布应用 {#publish-apps}
 
-In addition to traditional distribution packages, Adwaita for Swift works great with [Flathub](https://flathub.org).
-Flathub is an app store powered by [Flatpak](https://flatpak.org/) which simplifies the installation and publishing of apps for desktop Linux.
+除了传统的发行版软件包之外，Adwaita for Swift 还能与 [Flathub](https://flathub.org) 很好地配合使用。Flathub 是一个由 [Flatpak](https://flatpak.org/) 驱动的应用商店，它简化了桌面 Linux 应用的安装和发布。
 
-There is the [Freedesktop SDK Extension for Swift 5](https://flathub.org/apps/org.freedesktop.Sdk.Extension.swift5) which adds support for Swift, and a [tool to convert Swift Package Manager dependencies into Flatpak sources](https://github.com/flatpak/flatpak-builder-tools/tree/master/spm).
+[Freedesktop SDK Extension for Swift 5](https://flathub.org/apps/org.freedesktop.Sdk.Extension.swift5) 为其添加了 Swift 支持，此外还有一个[将 Swift Package Manager 依赖转换为 Flatpak 源的工具](https://github.com/flatpak/flatpak-builder-tools/tree/master/spm)。
 
-Learn how to publish your apps [in the Adwaita for Swift documentation](https://david-swift.gitbook.io/adwaita/advanced/publishingapps).
+[在 Adwaita for Swift 文档中](https://david-swift.gitbook.io/adwaita/advanced/publishingapps)了解如何发布你的应用。
 
-## Get Involved
+## 参与其中 {#get-involved}
 
-Each contribution to this project is highly appreciated.
+我们非常感谢对这个项目的每一份贡献。
 
-You can:
-- Create an app! Use the [template repository](https://github.com/AparokshaUI/AdwaitaTemplate) as a starting point and refer to the [tutorial](https://david-swift.gitbook.io/adwaita/gettingstarted). Feel free to showcase your project in the [discussions](https://github.com/AparokshaUI/adwaita-swift/discussions/categories/show-and-tell). Note that libadwaita works best on Linux. If you're on a newer Mac and interested in Linux, check out [Asahi Linux](https://asahilinux.org/fedora/?ref=upstract.com).
-- Open [issues](https://github.com/AparokshaUI/adwaita-swift/issues) if you find any problems or if you have an idea, or participate in the [dicussions](https://github.com/AparokshaUI/adwaita-swift/discussions) by asking questions, dicussing ideas, or informing others about your work.
-- Write [documentation](https://david-swift.gitbook.io/adwaita/) to help others understand Adwaita for Swift.
-- Simply star the [repository](https://github.com/AparokshaUI/adwaita-swift) to improve its discoverability.
-- Take a look at the [Memorize](https://flathub.org/apps/io.github.david_swift.Flashcards) app. It is the first app on Flathub built using Adwaita for Swift.
+你可以：
+- 创建一个应用！以[模板仓库](https://github.com/AparokshaUI/AdwaitaTemplate)为起点，并参考[教程](https://david-swift.gitbook.io/adwaita/gettingstarted)。欢迎在[讨论区](https://github.com/AparokshaUI/adwaita-swift/discussions/categories/show-and-tell)展示你的项目。注意，libadwaita 在 Linux 上的效果最好。如果你使用的是较新的 Mac，并且对 Linux 感兴趣，可以看看 [Asahi Linux](https://asahilinux.org/fedora/?ref=upstract.com)。
+- 如果你发现任何问题或有什么想法，请提交 [issue](https://github.com/AparokshaUI/adwaita-swift/issues)；或者参与[讨论](https://github.com/AparokshaUI/adwaita-swift/discussions)，提出问题、讨论想法，或者向他人介绍你的工作。
+- 编写[文档](https://david-swift.gitbook.io/adwaita/)，帮助他人理解 Adwaita for Swift。
+- 只需为[仓库](https://github.com/AparokshaUI/adwaita-swift)点个 star，就能提高它的曝光度。
+- 看看 [Memorize](https://flathub.org/apps/io.github.david_swift.Flashcards) 应用。它是 Flathub 上第一个使用 Adwaita for Swift 构建的应用。
 
-Thanks for your participation ❤️
-
+感谢你的参与 ❤️

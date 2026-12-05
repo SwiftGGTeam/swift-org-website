@@ -6,7 +6,7 @@
     class="content-card-date body"
     pubdate
     datetime="{{ include.date | date_to_xmlschema }}"
-    >{{ include.date | date: "%B %-d, %Y" }}</time
+    >{{ include.date | date: "%Y 年 %-m 月 %-d 日" }}</time
   >
   {% endif %}
   <p class="content-card-excerpt body">{{ include.excerpt | strip_html }}</p>

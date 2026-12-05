@@ -2,63 +2,63 @@
 layout: new-layouts/post
 published: true
 date: 2022-07-14 09:45:00
-title: Swift Extension for Visual Studio Code
+title: "Visual Studio Code 的 Swift 扩展"
 author: adam-fowler
 category: "Developer Tools"
 ---
 
-As Swift is deployed across more platforms, it is important that Swift can be developed on more platforms as well. The [Swift Extension for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) provides a cross-platform solution for Swift development supporting macOS, Linux, and Windows.
+随着 Swift 被部署到越来越多的平台上，能够在更多平台上开发 Swift 也变得十分重要。[Visual Studio Code 的 Swift 扩展](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)为 Swift 开发提供了一个跨平台的解决方案，支持 macOS、Linux 和 Windows。
 
-##  Motivation
+## 动机 {#motivation}
 
-Swift is held back from extending outside the Apple ecosystem by the lack of a first-class, integrated development environment on non-Apple platforms. There is no Xcode if you are developing on Linux or Windows.
+由于在非 Apple 平台上缺少一流的集成开发环境，Swift 向 Apple 生态系统之外扩展的步伐受到了阻碍。如果你在 Linux 或 Windows 上开发，就没有 Xcode 可用。
 
-Until this point there have been individual components to make up that development environment like Apple's [SourceKit-LSP](https://github.com/swiftlang/sourcekit-lsp) project and support for the Swift version of LLDB when using the [LLDB DAP](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.lldb-dap) extension, but nothing to bring them all together.
+在此之前，已经有一些可以构成这种开发环境的独立组件，例如 Apple 的 [SourceKit-LSP](https://github.com/swiftlang/sourcekit-lsp) 项目，以及在使用 [LLDB DAP](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.lldb-dap) 扩展时对 Swift 版 LLDB 的支持，但还没有能把它们整合在一起的东西。
 
-The [Swift Server Workgroup](/sswg/) (SSWG) felt there was a need for a more complete solution. The Swift Extension for Visual Studio Code from the SSWG brings together many of these components into one package with everything pre-configured to work from the get-go.
+[Swift 服务器工作组](/sswg/)（SSWG）认为需要一个更完整的解决方案。SSWG 推出的 Visual Studio Code 的 Swift 扩展将其中许多组件整合到一个包中，所有内容都已预先配置好，开箱即用。
 
-## Features
+## 功能 {#features}
 
-The extension is primarily targeted at Swift Packager Manager (SwiftPM) projects. It consists of a number of components already available as well as new ones, all brought together into one coherent package.
+这个扩展主要面向 Swift Package Manager（SwiftPM）项目。它由许多已有的组件和一些新组件构成，全部整合成一个连贯的包。
 
-### Pre-configured Development Environment
+### 预配置的开发环境 {#pre-configured-development-environment}
 
-Visual Studio Code uses a number of JSON configuration files to set up your development environment. The Swift extension will auto-generate these files for your SwiftPM project so you won't need to manually set them up. When you load a project, the extension creates build tasks for everything in your project, along with debug and release versions for any executables in your `Package.swift`. It will also create debugger launch configurations for debug and release builds of all executables.
+Visual Studio Code 使用许多 JSON 配置文件来设置开发环境。Swift 扩展会为你的 SwiftPM 项目自动生成这些文件，因此你无需手动设置。加载项目时，扩展会为项目中的所有内容创建构建任务，并为 `Package.swift` 中的每个可执行文件创建 debug 和 release 版本的构建任务。它还会为所有可执行文件的 debug 和 release 构建创建调试器启动配置。
 
-### Package Dependencies View
+### 包依赖视图 {#package-dependencies-view}
 
-The extension provides a package dependency view that shows a list of all your package dependencies along with the versions you are using. The view can be expanded so you can inspect the contents of each dependency. A right-click menu allows you to view the repository for that package as well as replace the dependency with a version local to your computer. Buttons in the title bar add resolve, update, and reset actions for your package.
+扩展提供了一个包依赖视图，显示所有包依赖的列表以及你正在使用的版本。这个视图可以展开，以便你查看每个依赖的内容。通过右键菜单，你可以查看该包的仓库，也可以用你电脑上的本地版本替换该依赖。标题栏中的按钮为你的包提供了解析（resolve）、更新（update）和重置（reset）操作。
 
-![Package dependency view]({{ site.baseurl }}/assets/images/vscode-extension-blog/package-dependencies.png)
+![包依赖视图]({{ site.baseurl }}/assets/images/vscode-extension-blog/package-dependencies.png)
 
-### SourceKit-LSP integration
+### SourceKit-LSP 集成 {#sourcekit-lsp-integration}
 
-The language server protocol (LSP) is a standard for providing language features such as symbol completion and jump-to-definition in source code editors like Visual Studio Code. Swift support is available to LSP-compatible editors via Apple's SourceKit-LSP implementation. The Swift extension manages the running of a SourceKit-LSP server to provide these language features for Swift and C/C++ source files.
+语言服务器协议（LSP）是一项标准，用于在 Visual Studio Code 等源代码编辑器中提供符号补全和跳转到定义等语言功能。通过 Apple 的 SourceKit-LSP 实现，兼容 LSP 的编辑器可以获得 Swift 支持。Swift 扩展负责管理 SourceKit-LSP 服务器的运行，为 Swift 和 C/C++ 源文件提供这些语言功能。
 
-![Symbol completion]({{ site.baseurl }}/assets/images/vscode-extension-blog/symbol-completion.gif)
+![符号补全]({{ site.baseurl }}/assets/images/vscode-extension-blog/symbol-completion.gif)
 
-### Debugger
+### 调试器 {#debugger}
 
-A debugger is provided via the [LLDB DAP](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.lldb-dap) debugger extension. All the hard work integrating with LLDB is done by the LLDB DAP (Debug Adapter Protocol) extension. The Swift extension provides the integration with LLDB DAP by creating debug launch configurations for your project executables on start up. It also configures LLDB DAP to use the Swift version of LLDB.
+调试器由 [LLDB DAP](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.lldb-dap) 调试器扩展提供。与 LLDB 集成的所有繁重工作都由 LLDB DAP（Debug Adapter Protocol，调试适配器协议）扩展完成。Swift 扩展通过在启动时为项目的可执行文件创建调试启动配置，提供与 LLDB DAP 的集成。它还会配置 LLDB DAP 使用 Swift 版的 LLDB。
 
-### Test Explorer
+### 测试资源管理器 {#test-explorer}
 
-The Test Explorer provides a UI similar to the Xcode Tests UI. The UI contains a tree view, including all the test targets, with each XCTestCase class contained within those targets and each individual test contained within those classes. Tests can be run outside of a debugger or in the debugger. You can run individual tests, or filter the tests being run by class or test target, or just run all tests. The UI updates as tests succeed or fail.
+测试资源管理器提供了一个类似于 Xcode 测试界面的 UI。该 UI 包含一个树状视图，其中列出了所有测试目标、每个目标中的每个 XCTestCase 类，以及每个类中的每个测试。测试可以在调试器之外运行，也可以在调试器中运行。你可以运行单个测试，也可以按类或测试目标筛选要运行的测试，或者直接运行所有测试。UI 会随着测试的成功或失败而更新。
 
-![Text explorer view]({{ site.baseurl }}/assets/images/vscode-extension-blog/test-explorer.png)
+![测试资源管理器视图]({{ site.baseurl }}/assets/images/vscode-extension-blog/test-explorer.png)
 
-### Multi-Project Workspaces
+### 多项目工作区 {#multi-project-workspaces}
 
-Visual Studio Code allows you to create workspaces which include multiple workspace folders each with their own SwiftPM project. The Swift extension also supports SwiftPM projects in the sub-folders of a workspace folder. This enables folder structures where you have multiple components of a bigger project all under one root folder, e.g. a repository holding a number of example projects, or a group of Swift Lambdas. This allows for mixed-language projects to be contained in one folder structure, such as a web project which includes HTML, Javascript, and a Swift-powered backend.
+Visual Studio Code 允许你创建包含多个工作区文件夹的工作区，每个文件夹都有自己的 SwiftPM 项目。Swift 扩展也支持位于工作区文件夹子文件夹中的 SwiftPM 项目。这使得你可以采用这样的文件夹结构：把一个更大项目的多个组件都放在同一个根文件夹下，例如一个包含多个示例项目的仓库，或者一组 Swift Lambda。这样一来，混合语言的项目也可以放在同一个文件夹结构中，例如一个包含 HTML、Javascript 和 Swift 驱动的后端的 Web 项目。
 
-### Developing inside a Container
+### 在容器中开发 {#developing-inside-a-container}
 
-The [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension allows you to run Visual Studio Code inside a Docker container to compile and test your code inside that container. It is possible to use this with the Swift extension to test/debug your Swift code. This is particularly useful if you are developing on macOS but deploying to Linux as differences in Linux and macOS performance or features can be caught early.
+[Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) 扩展允许你在 Docker 容器中运行 Visual Studio Code，以便在容器内编译和测试代码。可以将它与 Swift 扩展结合使用，来测试和调试你的 Swift 代码。如果你在 macOS 上开发但部署到 Linux，这尤其有用，因为可以及早发现 Linux 和 macOS 在性能或功能上的差异。
 
-You can also use container support with the nightly Swift Docker images to test new Swift features without having to install a new OS or version of Xcode.
+你还可以将容器支持与每日构建版的 Swift Docker 镜像结合使用，无需安装新的操作系统或新版本的 Xcode 就能测试 Swift 的新特性。
 
-## Future
+## 未来 {#future}
 
-The extension includes the core set of features we initially planned for, but we are not finished and will continue to expand on what we have. While much of the work initially was done by the SSWG, this is a community project and we are happy to involve anyone interested in contributing.
+这个扩展已经包含了我们最初计划的核心功能集，但工作还没有结束，我们会继续在现有基础上进行扩展。虽然最初的大部分工作是由 SSWG 完成的，但这是一个社区项目，我们很乐意让任何有兴趣贡献的人参与进来。
 
-If you feel something is missing or broken, please add an [Issue](https://github.com/swiftlang/vscode-swift/issues). If you can contribute time to building new features or fixing bugs, please get in touch.
+如果你觉得有什么功能缺失或存在问题，请提交一个 [Issue](https://github.com/swiftlang/vscode-swift/issues)。如果你能花时间构建新功能或修复 bug，请与我们联系。

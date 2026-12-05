@@ -2,31 +2,31 @@
 layout: new-layouts/post
 published: true
 date: 2025-12-11 10:00:00
-title: "Swift Configuration 1.0 released"
+title: "Swift Configuration 1.0 正式发布"
 author: [honzadvorsky]
 category: "Developer Tools"
 ---
 
-Every application has configuration: in environment variables, configuration files, values from remote services, command-line flags, or repositories for stored secrets like API keys. But until now, Swift developers have had to wire up each source individually, with scattered parsing logic and application code that is tightly coupled to specific configuration providers. 
+每个应用都有配置：环境变量、配置文件、远程服务提供的值、命令行标志，或者存放 API 密钥等机密信息的存储库。但在此之前，Swift 开发者不得不逐一对接每个配置来源，解析逻辑分散各处，应用代码也与特定的配置提供方紧密耦合。
 
-[**Swift Configuration**](https://github.com/apple/swift-configuration) brings a unified, type-safe approach to this problem for Swift applications and libraries. What makes this compelling isn’t just that it reads configuration files: plenty of libraries do that. It’s the clean abstraction that it introduces between _how_ your code accesses configuration and _where_ that configuration comes from. This separation unlocks something powerful: libraries can now accept configuration without dictating the source, making them genuinely composable across different deployment environments.
+[**Swift Configuration**](https://github.com/apple/swift-configuration) 为 Swift 应用和库提供了一种统一且类型安全的解决方案。它的吸引力并不只在于能读取配置文件——很多库都能做到这一点；真正关键的是，它在代码*如何*访问配置与配置*来自何处*之间引入了一层清晰的抽象。这种分离带来了强大的能力：库现在可以接收配置而无需规定配置的来源，从而真正做到在不同部署环境之间自由组合。
 
-With the release of Swift Configuration 1.0, the library is production-ready to serve as a common API for reading configuration across the Swift ecosystem. Since the [initial release announcement](https://forums.swift.org/t/introducing-swift-configuration/82368) in October 2025 over **40 pull requests** have been merged, and its API stability provides a foundation to unlock community integrations.
+随着 Swift Configuration 1.0 的发布，这个库已经可以用于生产环境，作为整个 Swift 生态中读取配置的通用 API。自 2025 年 10 月[首次发布公告](https://forums.swift.org/t/introducing-swift-configuration/82368)以来，已有 **40 多个 pull request** 被合并，而其 API 的稳定性也为社区集成打下了基础。
 
-## Why it exists
+## 为什么需要它 {#why-it-exists}
 
-Configuration management has long been a challenge across different sources and environments. Previously, configuration in Swift had to be manually stitched together from environment variables, command-line arguments, JSON files, and external systems. Swift Configuration creates a common interface for configuration, enabling you to:
-- **Read configuration the same way across your codebase** using a single configuration reader API that's usable from both applications and libraries.
-- **Quickly get started with a few lines of code** using simple built-in providers for environment variables, command-line arguments, JSON and YAML files. Later, when your configuration needs require a more sophisticated provider, swap it in easily, without refactoring your existing code.
-- **Build and share custom configuration providers** using a public ConfigProvider protocol that anyone can implement and share. This allows domain experts to create integrations with external systems like secret stores and feature flagging services.
+在不同的来源和环境之间管理配置，长期以来都是一项挑战。以前，Swift 中的配置需要从环境变量、命令行参数、JSON 文件和外部系统中手动拼凑起来。Swift Configuration 为配置提供了一个通用接口，让你可以：
+- **在整个代码库中以相同的方式读取配置**：使用同一个配置读取器 API，应用和库都可以使用。
+- **只需几行代码即可快速上手**：使用内置的简单提供方，支持环境变量、命令行参数、JSON 和 YAML 文件。之后当你的配置需求需要更复杂的提供方时，可以轻松替换，而无需重构现有代码。
+- **构建并分享自定义配置提供方**：任何人都可以实现并分享公开的 ConfigProvider 协议。这让领域专家能够创建与外部系统（如机密存储和功能开关服务）的集成。
 
-Swift Configuration excels in the Swift server ecosystem, where configuration is often read from multiple systems and tools. The library is equally useful in command-line tools, GUI applications, and libraries wherever flexible configuration management is needed.
+Swift Configuration 在 Swift 服务端生态中表现尤为出色，因为在这里，配置常常需要从多个系统和工具中读取。在命令行工具、GUI 应用以及任何需要灵活配置管理的库中，它同样非常有用。
 
-For a step-by-step evolution of an example service, from hardcoded values all the way to a flexible provider hierarchy, check out the [video of my talk](https://www.youtube.com/watch?v=I3lYW6OEyIs) from the [ServerSide.swift conference](https://www.serversideswift.info/) in London.
+如果想看一个示例服务如何一步步演进——从硬编码值一直到灵活的提供方层级结构——可以观看我在伦敦 [ServerSide.swift 大会](https://www.serversideswift.info/)上的[演讲视频](https://www.youtube.com/watch?v=I3lYW6OEyIs)。
 
-## Getting started
+## 入门 {#getting-started}
 
-After adding a package dependency to your project, reading configuration values requires just a couple of lines of code. For example:
+在项目中添加软件包依赖后，读取配置值只需要几行代码。例如：
 
 ```swift
 import Configuration
@@ -35,9 +35,9 @@ let config = ConfigReader(provider: EnvironmentVariablesProvider())
 let timeout = config.int(forKey: "http.timeout", default: 60)
 ```
 
-However, Swift Configuration's core strength is its ability to combine _multiple_ configuration providers into a clear, predictable hierarchy, allowing you to establish sensible defaults while providing clean override mechanisms for different deployment scenarios.
+不过，Swift Configuration 的核心优势在于，它能够将*多个*配置提供方组合成清晰、可预测的层级结构，让你既能设定合理的默认值，又能为不同的部署场景提供简洁的覆盖机制。
 
-For example, if you have default configuration in JSON:
+例如，你在 JSON 中有默认配置：
 
 ```json
 {
@@ -47,14 +47,14 @@ For example, if you have default configuration in JSON:
 }
 ```
 
-And want to be able to provide an override using an environment variable:
+同时希望能够通过环境变量来覆盖它：
 
 ```bash
 # Environment variables:
 HTTP_TIMEOUT=15
 ```
 
-Then what we have are two Swift Configuration "providers", and we can layer them:
+那么我们就有了两个 Swift Configuration 的“提供方”，并且可以将它们分层叠加：
 
 ```swift
 let config = ConfigReader(providers: [
@@ -65,42 +65,42 @@ let timeout = config.int(forKey: "http.timeout", default: 60)
 print(timeout) // 15
 ```
 
-Providers are checked in the order you specify: earlier providers override later ones, followed by your fallback defaults. This removes ambiguity about which configuration source is actually being used.
+提供方按你指定的顺序进行检查：靠前的提供方会覆盖靠后的提供方，最后才是你设置的后备默认值。这样就消除了“实际使用的是哪个配置来源”的歧义。
 
-## Advanced capabilities
+## 高级功能 {#advanced-capabilities}
 
-Beyond basic lookups, the library includes features for production environments:
+除了基本的查找之外，这个库还包含面向生产环境的功能：
 
-* [Multiple access patterns](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Three-access-patterns) – choose between the synchronous, asynchronous, and watching patterns.
-* [Hot reloading](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Hot-reloading) – apply configuration updates without restarting your service.
-* [Namespacing and scoped readers](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Namespacing-and-scoped-readers) – organize configuration values through nesting.
-* [Access logging](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Debugging-and-troubleshooting) – easily debug configuration issues through detailed observability.
-* [Secret redaction](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration/handling-secrets-correctly) – avoid accidental exposure of sensitive configuration values.
+* [多种访问模式](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Three-access-patterns)——可在同步、异步和监听三种模式之间选择。
+* [热重载](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Hot-reloading)——无需重启服务即可应用配置更新。
+* [命名空间与作用域读取器](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Namespacing-and-scoped-readers)——通过嵌套来组织配置值。
+* [访问日志](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration#Debugging-and-troubleshooting)——借助详细的可观测性轻松调试配置问题。
+* [机密信息脱敏](https://swiftpackageindex.com/apple/swift-configuration/documentation/configuration/handling-secrets-correctly)——避免意外泄露敏感的配置值。
 
-The [documentation](https://swiftpackageindex.com/apple/swift-configuration/documentation) covers these features in detail.
+[文档](https://swiftpackageindex.com/apple/swift-configuration/documentation)中详细介绍了这些功能。
 
-## Community adoption
+## 社区采用情况 {#community-adoption}
 
-With 1.0, the API is now stable. Projects can depend on Swift Configuration knowing only backward-compatible changes are expected going forward. API stability allows libraries and tools to rely on Swift Configuration as a common integration point for reading configuration.
+在 1.0 版本中，API 已经稳定。项目可以放心依赖 Swift Configuration，今后预计只会有向后兼容的变更。API 的稳定性使得库和工具可以把 Swift Configuration 作为读取配置的通用集成点。
 
-Prior to the 1.0 release, a number of ecosystem projects have begun experimenting with and adopting Swift Configuration. Here are some examples of efforts in progress:
+在 1.0 发布之前，已有不少生态项目开始尝试并采用 Swift Configuration。以下是一些正在进行中的工作示例：
 
-* [**In libraries**](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configuring-libraries): Expose configuration entry points built on [`ConfigReader`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configreader), making your library easier to integrate. Projects experimenting with Swift Configuration include:
+* [**在库中**](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configuring-libraries)：基于 [`ConfigReader`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configreader) 暴露配置入口，让你的库更易于集成。正在尝试 Swift Configuration 的项目包括：
     * [Vapor](https://github.com/vapor/vapor/pull/3403)
     * [Hummingbird](https://github.com/hummingbird-project/hummingbird/pull/743)
     * [Swift Temporal SDK](https://github.com/apple/swift-temporal-sdk)
-* [**In applications**](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configuring-applications): Instantiate a [`ConfigReader`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configreader) and pass it to your dependencies. Use any combination of [`ConfigProvider`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configprovider) types - JSON/YAML files, environment variables, or remote systems.
+* [**在应用中**](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configuring-applications)：实例化一个 [`ConfigReader`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configreader) 并将其传递给你的依赖。可以任意组合各种 [`ConfigProvider`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configprovider) 类型——JSON/YAML 文件、环境变量或远程系统。
     * [Peekaboo](https://github.com/steipete/Peekaboo)
     * [swiftodon](https://github.com/JonPulfer/swiftodon)
-* [**By implementing custom providers**](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configprovider): Extend the ecosystem with new formats or external sources by implementing a [`ConfigProvider`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configprovider). Examples of experimental providers:
+* [**通过实现自定义提供方**](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configprovider)：通过实现 [`ConfigProvider`](https://swiftpackageindex.com/apple/swift-configuration/main/documentation/configuration/configprovider)，用新的格式或外部来源扩展这个生态。实验性提供方的示例：
     * [Swift Configuration TOML](https://github.com/finnvoor/swift-configuration-toml)
     * [Vault Courier](https://github.com/vault-courier/vault-courier)
     * [Swift Configuration AWS](https://github.com/SongShift/swift-configuration-aws)
 
-## Next steps
+## 下一步 {#next-steps}
 
-With a stable foundation in place, libraries and applications can begin finalizing their own integrations and releasing API-stable versions built on Swift Configuration.
+有了稳定的基础，库和应用就可以开始完善各自的集成，并发布基于 Swift Configuration 的 API 稳定版本。
 
-Try integrating Swift Configuration into your applications, tools, and libraries, check out the project's [documentation](https://swiftpackageindex.com/apple/swift-configuration/documentation), and continue sharing feedback from your real-world experience on the [GitHub repository](https://github.com/apple/swift-configuration) through issues, pull requests, or [Swift Forums](https://forums.swift.org/c/related-projects/swift-configuration/123) discussions.
+欢迎尝试将 Swift Configuration 集成到你的应用、工具和库中，查阅项目[文档](https://swiftpackageindex.com/apple/swift-configuration/documentation)，并继续通过 [GitHub 仓库](https://github.com/apple/swift-configuration)中的 issue、pull request，或 [Swift 论坛](https://forums.swift.org/c/related-projects/swift-configuration/123)讨论来分享你在实际使用中的反馈。
 
-Happy configuring! ⚙️
+祝配置愉快！⚙️

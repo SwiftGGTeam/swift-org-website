@@ -8,21 +8,21 @@
 - title: "泛型"
   description: "在 Swift 中，泛型是编写抽象代码的基本方式。这个视频介绍了 Swift 泛型的基础知识，以及如何在代码中引入泛型。"
   content_type: video
-  content_url: https://developer.apple.com/videos/play/wwdc2022/110352/
+  content_url: https://developer.apple.com/cn/videos/play/wwdc2022/110352/
   thumbnail_url: /assets/images/getting-started/swift-generics-thumbnail.jpg
   release_date: 2021-06-09
   external: true
 - title: "并发"
   description: "Swift 在语言层面内置了并发特性，使得在编译器的帮助下更容易编写并发代码。这个视频介绍了 async/await 机制，这是 Swift 并发的关键部分。"
   content_type: video
-  content_url: https://developer.apple.com/videos/play/wwdc2021/10132/
+  content_url: https://developer.apple.com/cn/videos/play/wwdc2021/10132/
   thumbnail_url: /assets/images/getting-started/meet-async-await-thumbnail.jpg
   release_date: 2021-06-08
   external: true
 - title: "正则表达式"
   description: "Swift 提供了一流的正则表达式支持（通常称为 regex），用于高效的字符串处理。这个视频概述了 Swift 正则表达式的强大功能和灵活性。"
   content_type: video
-  content_url: https://developer.apple.com/videos/play/wwdc2022/110357/
+  content_url: https://developer.apple.com/cn/videos/play/wwdc2022/110357/
   thumbnail_url: /assets/images/getting-started/regular-expression-thumbnail.jpg
   release_date: 2022-06-07
   external: true

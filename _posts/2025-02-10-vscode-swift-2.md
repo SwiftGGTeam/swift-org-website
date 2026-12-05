@@ -2,37 +2,17 @@
 layout: new-layouts/post
 published: true
 date: 2025-02-10 16:00:00
-title: Updating the Visual Studio Code extension for Swift
+title: "更新适用于 Visual Studio Code 的 Swift 扩展"
 author: [adam-ward]
 category: "Developer Tools"
 ---
 
-Today, we are excited to announce a new version of the Swift extension for
-Visual Studio Code -- now [published to the extension
-marketplace](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)
-as an official supported release of the Swift team. The aim of this extension is
-to provide a high-quality, feature-complete extension that makes developing Swift
-applications on all platforms a seamless experience.
+今天，我们很高兴地宣布适用于 Visual Studio Code 的 Swift 扩展推出新版本——它现已作为 Swift 团队官方支持的版本[发布到扩展市场](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)。这个扩展的目标是提供一个高质量、功能完备的扩展，让你在所有平台上开发 Swift 应用都能获得流畅无缝的体验。
 
-![VS Code running with the Swift extension](/assets/images/vscode-extension-blog/vscode-swift-2.png)
+![运行着 Swift 扩展的 VS Code](/assets/images/vscode-extension-blog/vscode-swift-2.png)
 
-As we continue to invest in Swift as a first-class language for cross-platform
-development, both Apple and the broader developer community are rapidly
-iterating on the VS Code extension to expand its capabilities for server and
-cloud, embedded, and Linux and Windows app development. The original extension
-was developed by members of the Swift Server Working Group, and with its broader
-scope, they have graciously supported this transition to the [GitHub /swiftlang
-organization](https://github.com/swiftlang) and the creation of a new publisher
-for the extension.
+随着我们继续将 Swift 打造为一流的跨平台开发语言，Apple 和更广泛的开发者社区都在快速迭代 VS Code 扩展，扩展它在服务端与云、嵌入式以及 Linux 和 Windows 应用开发方面的能力。最初的扩展由 Swift 服务器工作组的成员开发，鉴于其范围更加广泛，他们慷慨地支持了这次向 [GitHub /swiftlang 组织](https://github.com/swiftlang)的迁移，以及为该扩展创建新的发布者。
 
-For existing Swift developers using VS Code, the transition should be seamless:
-the old release should automatically install the new extension and disable
-itself, and moving forward all language features will be provided by the new
-extension. You’re welcome to uninstall the original extension, which has been
-renamed to reflect its deprecated status. 
+对于在 VS Code 中使用 Swift 的现有开发者来说，这次过渡应该是无缝的：旧版本会自动安装新扩展并禁用自身，今后所有语言功能都将由新扩展提供。你可以卸载原来的扩展，它已经被重命名，以表明其已弃用的状态。
 
-Further details about the migration can be found on the [Swift
-Forums](https://forums.swift.org/t/vs-code-swift-extension-migration/77795). If
-you have any issues migrating, please [file an
-issue](https://github.com/swiftlang/vscode-swift/issues) or comment on the forum
-post.
+有关迁移的更多细节，请参阅 [Swift 论坛](https://forums.swift.org/t/vs-code-swift-extension-migration/77795)。如果你在迁移过程中遇到任何问题，请[提交 issue](https://github.com/swiftlang/vscode-swift/issues) 或在论坛帖子下留言。

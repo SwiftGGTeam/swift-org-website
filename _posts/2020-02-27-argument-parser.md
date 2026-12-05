@@ -1,18 +1,18 @@
 ---
 layout: new-layouts/post
-title: Announcing ArgumentParser
+title: "ArgumentParser 发布"
 author: natecook1000
 date: 2020-02-27 09:00:00
 category: "Developer Tools"
 ---
 
-We're delighted to announce [`ArgumentParser`](https://github.com/apple/swift-argument-parser), a new open-source library that makes it straightforward — even enjoyable! — to parse command-line arguments in Swift.
+我们很高兴地宣布 [`ArgumentParser`](https://github.com/apple/swift-argument-parser)，这是一个新的开源库，它让在 Swift 中解析命令行参数变得简单直接——甚至充满乐趣！
 
-## Building a Command-Line Tool
+## 构建命令行工具 {#building-a-command-line-tool}
 
-To show you what using the `ArgumentParser` library is like, we're going to create a utility that generates random numbers. Like many command-line tools, this one will gradually accrue features, and we'll see how `ArgumentParser` helps both authors and users keep everything straight.
+为了向你展示使用 `ArgumentParser` 库是什么样的体验，我们将创建一个生成随机数的实用工具。和许多命令行工具一样，这个工具会逐渐增加功能，我们将看到 `ArgumentParser` 如何帮助作者和用户把一切都梳理清楚。
 
-Here's the desired interface for our `random` utility:
+下面是我们期望的 `random` 工具的接口：
 
 ~~~
 > random 20
@@ -24,7 +24,7 @@ Error: Missing expected argument '<high-value>'
 Usage: random <high-value>
 ~~~
 
-Let's define a `Random` type that expects a single integer argument — `highValue` — and then prints a random number between 1 and `highValue`:
+我们来定义一个 `Random` 类型，它接受一个整数参数 `highValue`，然后打印一个介于 1 和 `highValue` 之间的随机数：
 
 ~~~swift
 import ArgumentParser
@@ -40,12 +40,12 @@ struct Random: ParsableCommand {
 Random.main()
 ~~~
 
-That's it!
+就是这样！
 
-* The `@Argument` property wrapper indicates that the property should be drawn from a command-line argument.
-* Calling `main()` on our `ParsableCommand` type kicks off parsing and, if parsing is successful, runs the command-line tool.
-* The library synthesizes help and error messages that guide users toward successful usage, using all the information we've given it: the `highValue` property's name and type, and the name of our command type.
-* Because `highValue` is defined as an `Int`, only valid inputs are recognized, with no manual parsing or casting necessary on your part:
+* `@Argument` 属性包装器表示该属性的值应当取自命令行参数。
+* 在我们的 `ParsableCommand` 类型上调用 `main()` 会启动解析，如果解析成功，就会运行该命令行工具。
+* 该库会利用我们提供的所有信息——`highValue` 属性的名称和类型，以及命令类型的名称——合成帮助信息和错误信息，引导用户正确使用。
+* 由于 `highValue` 被定义为 `Int`，只有合法的输入才会被识别，你无需进行任何手动解析或类型转换：
 
   ~~~
   > random ZZZ
@@ -53,9 +53,9 @@ That's it!
   Usage: random <high-value>
   ~~~
 
-### Customizing Validation and Help
+### 自定义校验与帮助 {#customizing-validation-and-help}
 
-A good command-line tool documents and validates its inputs. Let's add some descriptive text and implement the `validate()` method, so that we can catch the case where a user gives a too-low value for `highValue`:
+一个好的命令行工具会为其输入提供文档并进行校验。我们来添加一些描述性文本，并实现 `validate()` 方法，以便捕获用户为 `highValue` 提供的值过小的情况：
 
 ~~~swift
 struct Random: ParsableCommand {
@@ -77,7 +77,7 @@ struct Random: ParsableCommand {
 }
 ~~~
 
-Our tool is now smarter about the values it can accept and includes rich documentation in the auto-generated help screen:
+现在，我们的工具在判断可接受的值时更加智能，并且在自动生成的帮助界面中包含了丰富的文档：
 
 ~~~
 > random 0
@@ -95,11 +95,11 @@ OPTIONS:
   -h, --help              Show help information.
 ~~~
 
-### Using Subcommands
+### 使用子命令 {#using-subcommands}
 
-Modern command-line tools, such as Git and the Swift Package Manager, use subcommands to group related tools in a command tree. Using `ArgumentParser`, you build interfaces like this by declaring each subcommand as a separate type.
+现代命令行工具，例如 Git 和 Swift 包管理器，会使用子命令把相关的工具组织在一棵命令树中。使用 `ArgumentParser` 时，你可以通过将每个子命令声明为单独的类型来构建这样的接口。
 
-Let's implement a subcommand by moving our existing logic into a nested `Number` type:
+我们来实现一个子命令，把现有的逻辑移到一个嵌套的 `Number` 类型中：
 
 ~~~swift
 extension Random {
@@ -123,7 +123,7 @@ extension Random {
 }
 ~~~
 
-...and listing the subcommand in the root command's configuration:
+……然后在根命令的配置中列出这个子命令：
 
 ~~~swift
 struct Random: ParsableCommand {
@@ -133,16 +133,16 @@ struct Random: ParsableCommand {
 }
 ~~~
 
-`ArgumentParser` takes care of the rest!
+剩下的事情就交给 `ArgumentParser` 吧！
 
 ~~~
 > random number 100
 79
 ~~~
 
-### Adding a Subcommand
+### 添加子命令 {#adding-a-subcommand}
 
-To complete our tool, let's add a second subcommand to `pick` an element from a list that you supply as arguments:
+为了完善我们的工具，我们再添加第二个子命令，用于从你以参数形式提供的列表中 `pick`（挑选）一个元素：
 
 ~~~
 > random pick Fuji Gala Cameo Honeycrisp McIntosh Braeburn
@@ -153,7 +153,7 @@ Cameo
 Braeburn
 ~~~
 
-The `Pick` command accepts a `count` option and expects an array of `elements` to choose from:
+`Pick` 命令接受一个 `count` 选项，并期望一个可供挑选的 `elements` 数组：
 
 ~~~swift
 struct Random: ParsableCommand {
@@ -187,9 +187,9 @@ struct Random: ParsableCommand {
 }
 ~~~
 
-The `@Option` property wrapper indicates that a property should be read from command-line arguments, using the name of the property to make a key-value pair.
+`@Option` 属性包装器表示该属性应当从命令行参数中读取，并使用属性名构成一个键值对。
 
-The final version of our `random` utility is less than 50 lines of code! It automatically detects which subcommand the user has given, parses that subcommand's arguments, and calls its `run()` method. If you leave out a subcommand, the library calls the `Random` command's default implementation of `run()`, which simply prints the command's help screen:
+我们的 `random` 工具的最终版本还不到 50 行代码！它会自动检测用户给出的是哪个子命令，解析该子命令的参数，并调用它的 `run()` 方法。如果你省略了子命令，该库会调用 `Random` 命令的 `run()` 默认实现，它只是简单地打印该命令的帮助界面：
 
 ~~~
 > random
@@ -205,48 +205,48 @@ SUBCOMMANDS:
   pick                    Picks random elements from your input.
 ~~~
 
-## Design Goals
+## 设计目标 {#design-goals}
 
-When designing `ArgumentParser`, we had the following goals in mind:
+在设计 `ArgumentParser` 时，我们考虑了以下目标：
 
-* Encouraging best command-line interface practices and supporting progressive understanding of the library.
-* Enabling projects ranging from simple, one-off scripts to complex tools, including nested subcommands and rich help information.
-* Eliminating the boilerplate typically associated with parsing command-line arguments, reducing repetition and the chance for errors.
+* 鼓励命令行接口的最佳实践，并支持对该库的渐进式理解。
+* 支持从简单的一次性脚本到复杂工具的各类项目，包括嵌套子命令和丰富的帮助信息。
+* 消除解析命令行参数时通常伴随的样板代码，减少重复和出错的机会。
 
-These design goals led us to a design that uses Swift's type system, as well as features like property wrappers and reflection, to implicitly build an interface from your custom type declarations. `ArgumentParser` is the result.
+这些设计目标引导我们得出了这样一种设计：利用 Swift 的类型系统，以及属性包装器和反射等特性，根据你的自定义类型声明隐式地构建接口。`ArgumentParser` 就是这一设计的成果。
 
-## Why Now?
+## 为什么是现在？ {#why-now}
 
-The Swift project includes several command-line tools written in Swift — some shipped as part of the Swift toolchain, and some used for building and testing. In particular, SwiftPM includes an argument parser, in its `TSCUtility` library, that has grown to support SwiftPM's needs, but was never intended for wider adoption.
+Swift 项目包含若干用 Swift 编写的命令行工具——有些作为 Swift 工具链的一部分发布，有些则用于构建和测试。特别是，SwiftPM 在其 `TSCUtility` 库中包含一个参数解析器，它随着 SwiftPM 的需求不断发展，但从未打算被更广泛地采用。
 
-We'll be working to adopt `ArgumentParser` across the Swift project, and invite you to experiment with the library, give feedback, and get involved in its ongoing development!
+我们将致力于在整个 Swift 项目中采用 `ArgumentParser`，也邀请你试用这个库、提供反馈，并参与到它的持续开发中来！
 
-## Learn More
+## 了解更多 {#learn-more}
 
-In addition to what we've seen so far, `ArgumentParser` supports `--flag` arguments for Boolean or enumerable properties, multiple names for options and flags, encapsulating groups of arguments, and much more. You can learn more by visiting [the repository's README](https://github.com/apple/swift-argument-parser), browsing the guides in the [documentation folder](https://github.com/apple/swift-argument-parser/tree/main/Sources/ArgumentParser/Documentation.docc), and reading the in-source symbol documentation.
+除了目前为止我们看到的内容之外，`ArgumentParser` 还支持用于布尔或可枚举属性的 `--flag` 参数、选项和标志的多个名称、参数组的封装，以及更多功能。你可以访问[仓库的 README](https://github.com/apple/swift-argument-parser)、浏览[文档目录](https://github.com/apple/swift-argument-parser/tree/main/Sources/ArgumentParser/Documentation.docc)中的指南，以及阅读源码中的符号文档来了解更多信息。
 
-You can also explore the Swift project's in-flight adoption of `ArgumentParser`:
+你还可以探索 Swift 项目中正在进行的 `ArgumentParser` 采用工作：
 
-* [`indexstore-db`](https://github.com/swiftlang/indexstore-db/pull/72) is a simple utility with two commands.
-* [`swift-format`](https://github.com/swiftlang/swift-format/pull/154) uses some advanced features, like custom option values and hidden flags.
+* [`indexstore-db`](https://github.com/swiftlang/indexstore-db/pull/72) 是一个包含两个命令的简单工具。
+* [`swift-format`](https://github.com/swiftlang/swift-format/pull/154) 使用了一些高级特性，例如自定义选项值和隐藏标志。
 
-## What's Next?
+## 下一步计划 {#whats-next}
 
-In the near term, there are a couple additional features that need to be added so that SwiftPM can adopt `ArgumentParser` without regressing in functionality — you can find those features tracked as [issues in the repository](https://github.com/apple/swift-argument-parser/issues). Once SwiftPM adoption is complete, we'd like to adopt the library in the [Swift rewrite of the Swift compiler driver](https://github.com/swiftlang/swift-driver), as well.
+近期，还需要添加几项额外的特性，以便 SwiftPM 在采用 `ArgumentParser` 时不会出现功能倒退——你可以在[仓库的 issue](https://github.com/apple/swift-argument-parser/issues) 中找到这些特性的跟踪记录。SwiftPM 的采用工作完成后，我们还希望在[用 Swift 重写的 Swift 编译器驱动程序](https://github.com/swiftlang/swift-driver)中采用这个库。
 
-Along with those integrations, we'd like to work with the community toward defining the requirements of a 1.0 release. What other features are critical for widespread adoption in a variety of environments, such as on the server, Windows, and other platforms? What other customization points are most important? The more people using `ArgumentParser`, the better we'll be able to answer these questions together.
+除了这些集成工作之外，我们还希望与社区一起明确 1.0 版本的需求。要在服务器、Windows 及其他平台等各种环境中被广泛采用，还有哪些特性是至关重要的？还有哪些自定义点是最重要的？使用 `ArgumentParser` 的人越多，我们就越能一起更好地回答这些问题。
 
-## Get Involved
+## 参与进来 {#get-involved}
 
-Your experience, feedback, and contributions are greatly encouraged!
+我们非常欢迎你分享使用体验、提供反馈并做出贡献！
 
-* Get started by trying out the [`ArgumentParser` library on GitHub](https://github.com/apple/swift-argument-parser),
-* Discuss the library and get help in the [ArgumentParser forum](https://forums.swift.org/c/related-projects/argumentparser),
-* [Open an issue](https://github.com/apple/swift-argument-parser/issues) with problems you find or ideas you have for improvements,
-* And as always, [pull requests](https://github.com/apple/swift-argument-parser/pulls) are welcome!
+* 从试用 [GitHub 上的 `ArgumentParser` 库](https://github.com/apple/swift-argument-parser)开始，
+* 在 [ArgumentParser 论坛](https://forums.swift.org/c/related-projects/argumentparser)中讨论这个库并获取帮助，
+* 针对你发现的问题或对改进的想法[提交 issue](https://github.com/apple/swift-argument-parser/issues)，
+* 一如既往，欢迎提交 [pull request](https://github.com/apple/swift-argument-parser/pulls)！
 
-### Questions?
+### 有问题吗？ {#questions}
 
-Please feel free to post questions about this post on the [associated thread](https://forums.swift.org/t/announcing-argumentparser/34155) on the [Swift forums][].
+欢迎在 [Swift 论坛][Swift forums]上的[相关帖子](https://forums.swift.org/t/announcing-argumentparser/34155)中提出关于本文的问题。
 
 [Swift forums]: https://forums.swift.org

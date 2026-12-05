@@ -2,95 +2,95 @@
 layout: new-layouts/post
 published: true
 date: 2025-11-14 17:15:00
-title: "GSoC 2025 Showcase: Improved Console Output for Swift Testing"
+title: "Google 编程之夏 2025 成果展示：改进 Swift Testing 的控制台输出"
 author: [kelvin, ktoso]
 category: "Community"
 ---
 
-The Swift community participated in [Google Summer of Code](https://summerofcode.withgoogle.com) 2025, and we've recently been showcasing all of the projects and work accomplished here on the Swift blog. You can learn more by following these convenient links:
+Swift 社区参与了 2025 年 [Google 编程之夏](https://summerofcode.withgoogle.com)，最近我们一直在 Swift 博客上展示所有的项目以及所取得的成果。你可以通过以下链接了解更多：
 
-- [Bringing Swiftly support to VS Code](/blog/gsoc-2025-showcase-swiftly-support-in-vscode/)
-- [Extending Swift-Java Interoperability](/blog/gsoc-2025-showcase-swift-java/)
-- [Improved code completion for Swift](/blog/gsoc-2025-showcase-code-completion/)
-- Improved console output for Swift Testing (this post)
+- [为 VS Code 带来 Swiftly 支持](/blog/gsoc-2025-showcase-swiftly-support-in-vscode/)
+- [扩展 Swift-Java 互操作性](/blog/gsoc-2025-showcase-swift-java/)
+- [改进 Swift 的代码补全](/blog/gsoc-2025-showcase-code-completion/)
+- 改进 Swift Testing 的控制台输出（本文）
 
-Each GSoC contributor has shared a writeup about their project and experience in the program. The fourth and last post in this year's series, contributed by Kelvin Bui, improved the console output that is printed when running tests implemented with Swift Testing.
+每位 Google 编程之夏贡献者都分享了一篇关于其项目和参与经历的文章。今年这个系列的第四篇也是最后一篇文章由 Kelvin Bui 贡献，他改进了运行基于 Swift Testing 实现的测试时所打印的控制台输出。
 
-To learn more, you can read the [full post on the Swift forums](https://forums.swift.org/t/gsoc-2025-improved-console-output-for-swift-testing/82060).
+要了解更多信息，你可以阅读 [Swift 论坛上的完整文章](https://forums.swift.org/t/gsoc-2025-improved-console-output-for-swift-testing/82060)。
 
 ---
 
-## Improved Console Output for Swift Testing 
+## 改进 Swift Testing 的控制台输出 {#improved-console-output-for-swift-testing}
 
-Hello everyone! My name is Kelvin Bui, and I'm excited to share my GSoC 2025 project, where I worked on improving the console output for the Swift Testing framework with my mentor, Stuart Montgomery.
+大家好！我叫 Kelvin Bui，很高兴与你分享我的 2025 年 Google 编程之夏项目。在这个项目中，我和我的导师 Stuart Montgomery 一起改进了 Swift Testing 框架的控制台输出。
 
-### Overview
+### 概述 {#overview}
 
-This summer, as part of Google Summer of Code 2025, I had the incredible opportunity to work on [improving the console output for the Swift Testing framework](/gsoc2025/). The primary goal was to transform the existing static log into a modern, clear, and highly useful tool for developers. The main achievement of this project is the design and implementation of a new, two-phase console reporter, with a primary focus on delivering a comprehensive **Hierarchical Summary** and **Detailed Failure Report**. It also leverages serialization to allow emitting output from a separate supervisor process, in alignment with future project directions.
+今年夏天，作为 2025 年 Google 编程之夏的一部分，我有幸参与了[改进 Swift Testing 框架控制台输出](/gsoc2025/)的工作。主要目标是将现有的静态日志转变为一个现代、清晰且对开发者非常有用的工具。这个项目的主要成果是设计并实现了一个全新的两阶段控制台报告器，重点在于提供全面的**层级摘要**和**详细失败报告**。它还利用了序列化，使输出可以从一个独立的监管进程中发出，这与项目未来的发展方向保持一致。
 
-### Problem & Motivation
+### 问题与动机 {#problem--motivation}
 
-The default console output for `swift test` was functional but presented several challenges for developers working on large and complex projects:
+`swift test` 默认的控制台输出虽然可以使用，但给开发大型复杂项目的开发者带来了一些挑战：
 
-* **Difficulty Locating Failures:** In large test suites, critical failure messages were often lost in a long stream of success outputs, making it hard to quickly assess the health of a test run.
-* **Lack of Structure:** The flat log format made it difficult to understand the relationship between tests and their parent suites, especially in projects with many nested modules.
+* **难以定位失败**：在大型测试套件中，关键的失败信息常常淹没在一长串成功输出中，很难快速评估一次测试运行的整体状况。
+* **缺乏结构**：扁平的日志格式让人难以理解测试与其所属套件之间的关系，在拥有许多嵌套模块的项目中尤其如此。
 
-Our vision was to solve these problems by creating an advanced console reporter that is both informative and intuitive.
+我们的愿景是通过创建一个既信息丰富又直观的高级控制台报告器来解决这些问题。
 
-### Key Technical Achievements
+### 关键技术成果 {#key-technical-achievements}
 
-**Hierarchical Test Display:**
+**层级化的测试展示**：
 
-* A clear, indented tree structure that visualizes the relationship between suites and tests.
-* An "issues as sub-nodes" model for displaying rich failure context directly within the hierarchy.
-* An "out-dented" suite summary line that cleanly concludes each suite's output.
+* 清晰的缩进树形结构，直观地展现套件与测试之间的关系。
+* 采用“问题作为子节点”的模型，直接在层级结构中显示丰富的失败上下文。
+* 一行“反向缩进”的套件摘要，干净利落地结束每个套件的输出。
 
-**Serialization-Based Architecture:**
+**基于序列化的架构**：
 
-* A future-proof design that processes `ABI.EncodedEvent` objects, preparing the reporter for an out-of-process harness architecture.
-* Logic to build an in-memory representation of the test plan by consuming initial test discovery events and then looking up test details by ID for subsequent events.
+* 面向未来的设计，处理 `ABI.EncodedEvent` 对象，为报告器适配进程外测试运行框架（harness）架构做好准备。
+* 通过消费初始的测试发现事件，构建测试计划的内存表示，然后在后续事件中按 ID 查找测试详情。
 
-**Rich Failure Reporting:**
+**丰富的失败报告**：
 
-* A dedicated `FAILED TEST DETAILS` section that provides comprehensive information for each failure, including the fully qualified test name, a detailed error message, and the exact source location (`file:line`).
+* 专门的 `FAILED TEST DETAILS` 部分，为每个失败提供全面的信息，包括完全限定的测试名称、详细的错误信息以及确切的源码位置（`file:line`）。
 
-### Visuals: Before & After
+### 效果对比：之前与之后 {#visuals-before--after}
 
-The Advanced Console Output Recorder fundamentally transforms how developers interact with test results. By introducing a visual hierarchy and detailed contextual information, it elevates the diagnostic experience from a flat, hard-to-parse log into a structured, scannable report.
+高级控制台输出记录器从根本上改变了开发者与测试结果交互的方式。通过引入视觉层级和详细的上下文信息，它将诊断体验从扁平、难以解析的日志提升为结构化、便于浏览的报告。
 
-**Current Console Output:**
-![Current Console Output](/assets/images/gsoc-25/testing-output-1.jpg)
+**当前的控制台输出**：
+![当前的控制台输出](/assets/images/gsoc-25/testing-output-1.jpg)
 
-Prior to this project, the default `swift test` output presented a linear, undifferentiated stream of events. While functional, this format lacked visual cues, making it challenging to quickly identify test relationships, pinpoint failures within large suites, or understand the overall structure of a test run. The absence of clear demarcation between test suites and individual tests often led to slower debugging cycles and increased cognitive load for developers.
+在这个项目之前，`swift test` 的默认输出呈现的是一串线性的、不加区分的事件流。这种格式虽然可以使用，但缺乏视觉提示，让人难以快速识别测试之间的关系、在大型套件中精准定位失败，或理解一次测试运行的整体结构。由于测试套件与单个测试之间缺少清晰的界限，开发者的调试周期往往更慢，认知负担也更重。
 
-**New Hierarchical Summary:**
-![New Hierarchical Test Results](/assets/images/gsoc-25/testing-output-2.jpg)
+**全新的层级摘要**：
+![全新的层级化测试结果](/assets/images/gsoc-25/testing-output-2.jpg)
 
-The new recorder introduces a rich, hierarchical display that immediately brings order and clarity to test output. Using Unicode box-drawing characters (with ASCII fallback), it clearly visualizes the nested structure of test modules, suites, and individual tests. This not only makes the test results significantly easier to read and navigate but also provides crucial context around failed tests, displaying detailed issue descriptions directly within their respective hierarchical nodes. This transformation dramatically improves the developer experience by offering instant insights into test organization and failure points.
+新的记录器引入了丰富的层级化展示，让测试输出立刻变得井然有序、清晰明了。它使用 Unicode 制表符（并提供 ASCII 回退），清晰地展现测试模块、套件和单个测试的嵌套结构。这不仅让测试结果更易于阅读和浏览，还为失败的测试提供了关键的上下文，直接在各自的层级节点中显示详细的问题描述。这一转变让开发者能够即时洞察测试的组织方式和失败点，极大地改善了开发体验。
 
-![Failed Tests Showcase](/assets/images/gsoc-25/testing-output-3.jpg)
+![失败测试展示](/assets/images/gsoc-25/testing-output-3.jpg)
 
-### Challenges & Lessons Learned
+### 挑战与经验 {#challenges--lessons-learned}
 
-**Technical lessons:**
+**技术方面的经验**：
 
-* Designing for serialization & ABI: Refactoring to consume ABI.EncodedEvent taught me the value of decoupling - moving from in-process object graphs to a serialized event stream increases robustness and enables harness-style execution. It also exposed careful trade-offs: serialization simplifies process boundaries but requires stable encoding contracts and more explicit discovery/lookup logic for test metadata.
-* Building a thread-safe collector for results required balancing lock granularity and throughput. The adopted strategy (a single lock per event bucket, plus careful mutation patterns) simplifies correctness while keeping contention low for typical test workloads.
-* Cross-platform fallbacks: Supporting ASCII fallback for line-drawing characters taught me to design for the weakest terminal capability first, then progressively enhance for modern terminals. Testing across Windows/Linux/macOS terminals and non-interactive CI runners uncovered many small but critical edge cases (line-wrapping, width detection fallbacks).
-* Deciding what to show inline vs. in a details section is a UX trade-off; too much inline detail makes the tree noisy, and too little hides useful context. The two-tier approach (short inline message + full details section) balances these needs.
+* 面向序列化和 ABI 进行设计：重构为消费 ABI.EncodedEvent 让我认识到解耦的价值——从进程内的对象图转向序列化的事件流，可以提高健壮性，并支持测试运行框架（harness）式的执行。它也暴露出一些需要仔细权衡的地方：序列化简化了进程边界，但需要稳定的编码约定，以及更明确的测试元数据发现和查找逻辑。
+* 构建一个线程安全的结果收集器需要在锁粒度和吞吐量之间取得平衡。我们所采用的策略（每个事件桶一把锁，加上谨慎的修改模式）既简化了正确性的保证，又让典型测试负载下的竞争保持在较低水平。
+* 跨平台回退：为制表字符支持 ASCII 回退，让我学会了先为能力最弱的终端进行设计，再为现代终端逐步增强。在 Windows/Linux/macOS 终端以及非交互式 CI 运行器上进行测试，发现了许多细小但关键的边界情况（换行、宽度检测回退）。
+* 决定哪些内容内联显示、哪些放在详情部分，是一种用户体验上的权衡：内联细节太多会让树显得杂乱，太少又会隐藏有用的上下文。两层方案（简短的内联信息 + 完整的详情部分）兼顾了这两方面的需求。
 
-**Collaboration & process lessons:**
+**协作与流程方面的经验**：
 
-* Presenting to the workgroup matters: Early live presentation to the Swift Testing workgroup exposed design assumptions quickly and gave direction that influenced major architectural choices.
-* Iterative, small PRs win: Breaking work into digestible PRs (skeleton → ABI pivot → UI features) made reviews actionable and reduced reviewer fatigue.
-* Incorporating targeted reviewer comments (e.g., ABI pivot) showed the importance of documenting design decisions (why we choose serialization, how the tree is constructed), which speeds later onboarding and review cycles.
+* 向工作组做展示很重要：尽早向 Swift Testing 工作组进行现场展示，能够迅速暴露设计中的假设，并获得影响重大架构选择的方向性意见。
+* 迭代式的小型 PR 更有效：将工作拆分成易于消化的 PR（骨架 → ABI 转向 → UI 功能），让审查意见更具可操作性，也减轻了审查者的疲劳。
+* 采纳审查者有针对性的意见（例如 ABI 转向）让我认识到记录设计决策（我们为什么选择序列化、树是如何构建的）的重要性，这能加快后续的上手和审查周期。
 
-**Personal growth:**
+**个人成长**：
 
-I learned how to accept and act on high-quality feedback from senior engineers, and how to reframe technical trade-offs as testable hypotheses. The project sharpened my ability to move from mockups to production code while keeping maintainability and cross-platform compatibility as first-class concerns.
+我学会了如何接受并落实资深工程师给出的高质量反馈，以及如何将技术权衡重新表述为可检验的假设。这个项目提升了我从原型稿推进到生产代码的能力，同时始终将可维护性和跨平台兼容性作为首要考量。
 
-### Acknowledgements
+### 致谢 {#acknowledgements}
 
-I'd like to express my deepest gratitude to my mentor, Stuart Montgomery, for his exceptional guidance, patience, and technical insights throughout this entire project. His mentorship has been invaluable.
+我要向我的导师 Stuart Montgomery 致以最深切的感谢，感谢他在整个项目中给予的出色指导、耐心以及技术见解。他的指导对我来说无比宝贵。
 
-I'd also like to thank Jonathan Grynspan for his crucial, in-depth architectural feedback, which significantly improved the project's long-term viability. Thank you as well to **[Swift Testing Workgroup](/testing-workgroup/)**, and all the other members of the Swift community who provided thoughtful feedback on the forums. This project would not have been possible without your collective expertise and support.
+我还要感谢 Jonathan Grynspan 提供的关键且深入的架构反馈，这大大提升了项目的长期可行性。同样感谢 **[Swift Testing 工作组](/testing-workgroup/)**，以及在论坛上提供了深思熟虑的反馈的所有其他 Swift 社区成员。没有你们的集体智慧和支持，这个项目就不可能完成。

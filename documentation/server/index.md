@@ -47,7 +47,7 @@ Swift 提供快速的性能和低内存占用。Swift 使用[自动引用计数�
 ### 富有表现力且安全 {#expressive-and-safe}
 Swift 强制实施类型安全、可选类型和内存安全特性，帮助防止常见的编程错误并提高代码可靠性。Swift on Server 受益于这些强大的语言特性，更不容易出现崩溃和安全漏洞。
 
-Swift 提供了[内置的并发支持](https://developer.apple.com/documentation/swift/concurrency/)，让开发人员能够编写可扩展且响应迅速的服务端应用程序。Swift 的并发模型使其适合开发高并发的服务端应用程序。
+Swift 提供了[内置的并发支持](https://developer.apple.com/cn/documentation/swift/concurrency/)，让开发人员能够编写可扩展且响应迅速的服务端应用程序。Swift 的并发模型使其适合开发高并发的服务端应用程序。
 
 Swift 的并发模型引入了新的语言特性和结构，让编写并发代码更容易、更安全。**Sendable** 特性用于标注已知可以在任务之间安全传递的类型。通过将类型指定为 Sendable，Swift 确保在多个并发任务之间共享和访问该类型是安全的，不会引起数据损坏或同步问题。这有助于防止常见的并发问题，例如竞态条件或访问过时数据。
 

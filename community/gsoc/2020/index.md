@@ -238,7 +238,7 @@ Davide Italiano/Adrian Prantl
 **预期成果/收益/交付物**
 
 * 基于 [OpenTracing 规范](https://github.com/opentracing/specification/blob/master/specification.md)实现分布式追踪库。
-* 演示这些实现可以在 [Dispatch](https://developer.apple.com/documentation/DISPATCH) 和 [SwifNIO](https://github.com/apple/swift-nio) 的上下文中使用。
+* 演示这些实现可以在 [Dispatch](https://developer.apple.com/cn/documentation/DISPATCH) 和 [SwifNIO](https://github.com/apple/swift-nio) 的上下文中使用。
 * 演示将该库产生的数据导出到可观测性工具，例如 [Zipkin](https://zipkin.io/)。
 
 

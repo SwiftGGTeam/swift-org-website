@@ -2,40 +2,40 @@
 layout: new-layouts/post
 published: true
 date: 2024-03-20 10:00:00
-title: "Introducing the Benchmark Package: Complementing Unit Tests with Performance Checks"
+title: "Benchmark 包介绍：用性能检查补充单元测试"
 author: [hassila]
 category: "Developer Tools"
 ---
 
-In the world of software development, the old adage "make it work, make it right, make it fast" serves as a guiding principle for creating robust, efficient applications. This journey starts with ensuring that our code functions as intended, a task where unit and integration testing have proven indispensable. However, ensuring functionality is only part of the equation. The true measure of an application's excellence extends into its performance - how fast and efficiently it operates under various conditions. Herein lies the critical but often overlooked third step: _making it fast_.
+在软件开发的世界里，“先让它能用，再让它正确，最后让它更快”（make it work, make it right, make it fast）这句老话，是打造健壮、高效应用的指导原则。这段旅程始于确保代码按预期运行，而在这项任务中，单元测试和集成测试已被证明不可或缺。然而，确保功能正确只是其中的一部分。衡量一个应用是否真正出色，还要看它的性能，也就是它在各种条件下运行得有多快、多高效。这就是那个至关重要却常常被忽视的第三步：*让它更快*。
 
-In the realm of professional trading software, the role of a comprehensive benchmarking framework integrated with Continuous Integration (CI) parallels the importance of unit and integration testing. Just as unit and integration tests are essential for ensuring the functional correctness of software, benchmarking within a CI pipeline is crucial for continuously validating the non-functional aspects, such as high throughput, low latency, predictable performance and consistent resource usage. This is vital for maintaining the competitive edge in a fast-paced financial environment where the extreme market data rates and performance requirements means that even small variations in response time - on the scale of microseconds - can significantly impact trade outcomes.
+在专业交易软件领域，与持续集成（CI）相结合的全面基准测试框架，其重要性不亚于单元测试和集成测试。正如单元测试和集成测试对于确保软件功能正确性至关重要一样，在 CI 流水线中进行基准测试，对于持续验证高吞吐量、低延迟、可预测的性能以及稳定的资源占用等非功能性方面同样至关重要。在节奏飞快的金融环境中，这对于保持竞争优势至关重要：极高的行情数据速率和严苛的性能要求意味着，即使是微秒级的微小响应时间波动，也可能显著影响交易结果。
 
-Performance is an important part of the overall product regardless of the application domain, no end user wants to wait on a computer or other electronic device, instant response to user operations truly helps provide a delightful end user experience.
+无论在哪个应用领域，性能都是整个产品的重要组成部分。没有哪个终端用户愿意等待电脑或其他电子设备，对用户操作的即时响应确实有助于提供令人愉悦的终端用户体验。
 
-After examining the existing infrastructure within the Swift ecosystem, we concluded that there were no existing solutions meeting our needs for multi-platform and rich metrics support, CI integration, and developer-friendliness. Therefore, we decided to develop a [Benchmark package](https://github.com/ordo-one/package-benchmark) and open source it, believing it could help advance performance for the Swift community and benefit all of us.
+在考察了 Swift 生态中现有的基础设施之后，我们得出结论：现有方案都无法满足我们在多平台与丰富指标支持、CI 集成以及开发者友好性方面的需求。因此，我们决定开发一个 [Benchmark 包](https://github.com/ordo-one/package-benchmark)并将其开源，相信它能够帮助提升 Swift 社区的性能水平，让我们所有人受益。
 
-### The Role Of Benchmarks 
+### 基准测试的作用 {#the-role-of-benchmarks}
 
-Have you ever encountered a _performance problem_ that slipped through to end users which resulted in a bug report? Do you systematically measure and validate performance metrics when making changes to your Swift package? 
+你是否遇到过某个*性能问题*溜到了终端用户那里，最终变成了一份 bug 报告？在修改你的 Swift 包时，你是否会系统地测量和验证性能指标？
 
-Swift aims for performance that rivals C-based languages, emphasizing predictable and consistent execution. Achieving this involves optimizing the use of constrained resources like CPU, memory, and network bandwidth, which significantly influence application workloads across server-side, desktop, and mobile environments. Key performance metrics include CPU usage, memory allocation and management, network I/O, and system calls, among others. These metrics are essential for foundational software, where controlling resource usage and minimizing footprint are as critical as maintaining runtime performance. The Benchmark package readily supports these metrics, along with OS-specific ones for Linux and macOS, providing a comprehensive toolkit for Swift developers to monitor and enhance their applications' efficiency.
+Swift 追求能与基于 C 的语言相媲美的性能，强调可预测且稳定的执行表现。要实现这一点，就需要优化对 CPU、内存和网络带宽等受限资源的使用，这些资源对服务端、桌面和移动环境中的应用负载都有着显著影响。关键性能指标包括 CPU 使用率、内存分配与管理、网络 I/O 以及系统调用等。这些指标对于基础软件来说至关重要，因为在这类软件中，控制资源使用、减小资源占用与保持运行时性能同样重要。Benchmark 包可以直接支持这些指标，以及 Linux 和 macOS 特有的指标，为 Swift 开发者提供了一套全面的工具，用于监控和提升应用的效率。
 
-Constructing a set of benchmarks and consistently running them provides an indication when something is not performing as expected, just as a unit test flags if some functional expectation is broken. Then complementary tools (e.g. Instruments, DTrace, Heaptrack, Leaks, Sample, ...) are used to for root-cause analysis to analyze and fix the underlying problem.
+构建一组基准测试并持续运行它们，可以在某些部分性能不如预期时发出提示，就像单元测试会在某个功能预期被破坏时发出警示一样。随后，再使用其他配套工具（例如 Instruments、DTrace、Heaptrack、Leaks、Sample 等）进行根因分析，找出并修复底层问题。
 
-This is analogous to unit tests, where a failed test indicates that something is wrong, and other more specialized tools are used to fix the problem (e.g., a debugger, TSAN/ASAN, adding asserts, debug printouts, …).
+这与单元测试类似：测试失败表明某处出了问题，然后再使用其他更专业的工具来修复问题（例如调试器、TSAN/ASAN、添加断言、调试打印输出等）。
 
-### Benchmarking Infrastructure
+### 基准测试基础设施 {#benchmarking-infrastructure}
 
-The open-source [Benchmark package](https://github.com/ordo-one/package-benchmark) helps you automate performance testing and makes it easy for individual developers to run a quick performance validation locally before pushing changes.
+开源的 [Benchmark 包](https://github.com/ordo-one/package-benchmark)可以帮助你自动化性能测试，让每位开发者在推送更改之前都能轻松地在本地快速完成一次性能验证。
 
-The Benchmark package is implemented as a SwiftPM command plugin and adds a dedicated command to interact with benchmarks:
+Benchmark 包以 SwiftPM 命令插件的形式实现，并添加了一个专门用于与基准测试交互的命令：
 
 > ```swift package benchmark``` 
 
-Introductory getting started information is available both on the [package GitHub page](https://github.com/ordo-one/package-benchmark) as well as in the [Swift Package Index DocC documentation](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/gettingstarted).
+入门介绍信息既可以在[该包的 GitHub 页面](https://github.com/ordo-one/package-benchmark)上找到，也可以在 [Swift Package Index 上的 DocC 文档](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/gettingstarted)中找到。
 
-A minimalistic benchmark measuring the performance of `Date` would simply be:
+一个测量 `Date` 性能的极简基准测试只需这样写：
 
 ```swift
 import Benchmark
@@ -50,44 +50,44 @@ let benchmarks = {
 }
 ```
 
-It is suitable both for microbenchmarks mostly concerned with CPU usage as well as for more complex long-running benchmarks and supports measuring a wide range of samples over a long time thanks to using the [HDR Histogram](https://github.com/HdrHistogram/hdrhistogram-swift) package.
+它既适用于主要关注 CPU 使用率的微基准测试，也适用于更复杂、长时间运行的基准测试，并且得益于 [HDR Histogram](https://github.com/HdrHistogram/hdrhistogram-swift) 包，它支持在长时间内测量大量样本。
 
-Benchmark provides support for an [extensive set of built-in metrics](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/metrics):
+Benchmark 支持一套[丰富的内置指标](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/metrics)：
 
-- `cpuUser` - CPU user space time spent for running the test
-- `cpuSystem` - CPU system time spent for running the test
-- `cpuTotal` - CPU total time spent for running the test (system + user)
-- `wallClock` - Wall clock time for running the test
-- `throughput` - The throughput in operations / second
-- `peakMemoryResident` - The resident memory usage - sampled during runtime
-- `peakMemoryResidentDelta` - The resident memory usage - sampled during runtime (excluding start of benchmark baseline)
-- `peakMemoryVirtual` - The virtual memory usage - sampled during runtime
-- `mallocCountSmall` - The number of small malloc calls according to jemalloc
-- `mallocCountLarge` - The number of large malloc calls according to jemalloc
-- `mallocCountTotal` - The total number of mallocs according to jemalloc
-- `allocatedResidentMemory` - The amount of allocated resident memory by the application (not including allocator metadata overhead etc) according to jemalloc
-- `memoryLeaked` - The number of small+large mallocs - small+large frees in resident memory (just a possible leak)
-- `syscalls` - The number of syscalls made during the test – macOS only
-- `contextSwitches` - The number of context switches made during the test – _macOS only_
-- `threads` - The maximum number of threads in the process under the test (not exact, sampled)
-- `threadsRunning` - The number of threads actually running under the test (not exact, sampled) – macOS only
-- `readSyscalls` - The number of I/O read syscalls performed e.g. read(2) / pread(2) – _Linux only_
-- `writeSyscalls` - The number of I/O write syscalls performed e.g. write(2) / pwrite(2) – _Linux only_
-- `readBytesLogical` - The number of bytes read from storage (may be from pagecache!) – _Linux only_
-- `writeBytesLogical` - The number bytes written to storage (may be cached) – _Linux only_
-- `readBytesPhysical` - The number of bytes physically read from a block device – _Linux only_
-- `writeBytesPhysical` - The number of bytes physically written to a block device – _Linux only_
-- `retainCount` - The number of retain calls (ARC)
-- `releaseCount` - The number of release calls (ARC)
-- `retainReleaseDelta` - `abs(retainCount - releaseCount)` - if this is non-zero, it would typically mean the benchmark has a retain cycle (use Memory Graph Debugger to troubleshoot)
+- `cpuUser` - 运行测试所花费的 CPU 用户态时间
+- `cpuSystem` - 运行测试所花费的 CPU 系统时间
+- `cpuTotal` - 运行测试所花费的 CPU 总时间（系统 + 用户）
+- `wallClock` - 运行测试所花费的挂钟时间
+- `throughput` - 吞吐量，单位为操作数/秒
+- `peakMemoryResident` - 常驻内存使用量 - 在运行期间采样
+- `peakMemoryResidentDelta` - 常驻内存使用量 - 在运行期间采样（不包括基准测试开始时的基线）
+- `peakMemoryVirtual` - 虚拟内存使用量 - 在运行期间采样
+- `mallocCountSmall` - 根据 jemalloc 统计的小块 malloc 调用次数
+- `mallocCountLarge` - 根据 jemalloc 统计的大块 malloc 调用次数
+- `mallocCountTotal` - 根据 jemalloc 统计的 malloc 总次数
+- `allocatedResidentMemory` - 根据 jemalloc 统计的应用所分配的常驻内存量（不包括分配器元数据开销等）
+- `memoryLeaked` - 常驻内存中小块 + 大块 malloc 次数减去小块 + 大块 free 次数（仅表示可能存在泄漏）
+- `syscalls` - 测试期间进行的系统调用次数 – 仅限 macOS
+- `contextSwitches` - 测试期间发生的上下文切换次数 – *仅限 macOS*
+- `threads` - 被测进程中的最大线程数（非精确值，采样得出）
+- `threadsRunning` - 测试期间实际运行的线程数（非精确值，采样得出）– 仅限 macOS
+- `readSyscalls` - 执行的 I/O 读系统调用次数，例如 read(2) / pread(2) – *仅限 Linux*
+- `writeSyscalls` - 执行的 I/O 写系统调用次数，例如 write(2) / pwrite(2) – *仅限 Linux*
+- `readBytesLogical` - 从存储中读取的字节数（可能来自页缓存！）– *仅限 Linux*
+- `writeBytesLogical` - 写入存储的字节数（可能被缓存）– *仅限 Linux*
+- `readBytesPhysical` - 从块设备物理读取的字节数 – *仅限 Linux*
+- `writeBytesPhysical` - 物理写入块设备的字节数 – *仅限 Linux*
+- `retainCount` - retain 调用次数（ARC）
+- `releaseCount` - release 调用次数（ARC）
+- `retainReleaseDelta` - `abs(retainCount - releaseCount)` - 如果该值不为零，通常意味着基准测试中存在循环引用（可使用 Memory Graph Debugger 排查）
 
-Custom metrics are supported as well for application-specific measurements (e.g. cache hit/miss statistics).
+此外，还支持自定义指标，用于特定于应用的测量（例如缓存命中/未命中统计）。
 
-### Writing Benchmarks
+### 编写基准测试 {#writing-benchmarks}
 
-There's an [introduction to writing benchmarks](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/writingbenchmarks) as well as a [sample repository](https://github.com/ordo-one/package-benchmark-samples).
+这里有一篇[编写基准测试的入门介绍](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/writingbenchmarks)，还有一个[示例仓库](https://github.com/ordo-one/package-benchmark-samples)。
 
-A slightly more complicated benchmark measuring a part of the `Histogram` package:
+下面是一个稍微复杂一些的基准测试，用于测量 `Histogram` 包的一部分：
 ```swift
 import Benchmark
 import Foundation
@@ -136,27 +136,27 @@ let benchmarks = {
 }
 ```
 
-### Benchmark Output And Analytics
+### 基准测试输出与分析 {#benchmark-output-and-analytics}
 
-The default output is in a table format for human readability, but the package [supports a range of different output formats](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/exportingbenchmarks) with output suitable for analysis with other visualization tools.
+默认输出采用便于人类阅读的表格格式，但该包也[支持一系列不同的输出格式](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/exportingbenchmarks)，其输出适合用其他可视化工具进行分析。
 
-Sample default output when running benchmarks:
+运行基准测试时的默认输出示例：
 <img
-  alt="Sample text output for benchmarks"
+  alt="基准测试的文本输出示例"
   src="/assets/images/benchmark-blog/Benchmark.png" />
 
-### Key Benchmark Workflows Are Supported
+### 支持关键的基准测试工作流 {#key-benchmark-workflows-are-supported}
 
-* *[Automated Pull Request performance regression checks](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/comparingbenchmarksci)* by comparing the performance metrics of a pull request with the main branch and having the PR workflow check fail if there is a regression according to absolute or relative thresholds specified per benchmark
-* Automated Pull Request check vs. a pre-recorded *absolute baseline p90 threshold* (see e.g., [Swift Certificates](https://github.com/apple/swift-certificates/tree/main/Benchmarks) for such a workflow with [related Docker files](https://github.com/apple/swift-certificates/tree/main/docker)), suitable for e.g., malloc regression tests
-* *[Manual comparison of multiple performance baselines](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/creatingandcomparingbaselines)* for iterative or A/B performance work by an individual developer
-* *[Export of benchmark results in several formats](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/exportingbenchmarks)* for analysis or visualization
-* Running the Instruments profiler [on the benchmark suite executable directly from Xcode](https://github.com/ordo-one/package-benchmark/releases/tag/1.11.0)
+* *[自动化的 Pull Request 性能回归检查](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/comparingbenchmarksci)*：将 pull request 的性能指标与主分支进行比较，如果根据为每个基准测试指定的绝对或相对阈值判定出现了性能回归，就让 PR 工作流检查失败
+* 针对预先记录的*绝对基线 p90 阈值*进行自动化 Pull Request 检查（这类工作流可参考 [Swift Certificates](https://github.com/apple/swift-certificates/tree/main/Benchmarks) 及其[相关 Docker 文件](https://github.com/apple/swift-certificates/tree/main/docker)），适用于 malloc 回归测试等场景
+* *[手动比较多个性能基线](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/creatingandcomparingbaselines)*，适用于开发者个人进行迭代式或 A/B 性能调优工作
+* *[以多种格式导出基准测试结果](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark/exportingbenchmarks)*，用于分析或可视化
+* [直接从 Xcode 中针对基准测试套件可执行文件](https://github.com/ordo-one/package-benchmark/releases/tag/1.11.0)运行 Instruments 性能分析器
 
-### Closing Thoughts
+### 结语 {#closing-thoughts}
 
-The Swift community, including major public projects like [Swift Foundation](https://github.com/swiftlang/swift-foundation), [SwiftPM](https://github.com/swiftlang/swift-package-manager), [SwiftNIO](https://github.com/apple/swift-nio), and [Google Flatbuffers](https://github.com/google/flatbuffers), has recently embraced the Benchmark package to focus on performance optimization. 
+Swift 社区，包括 [Swift Foundation](https://github.com/swiftlang/swift-foundation)、[SwiftPM](https://github.com/swiftlang/swift-package-manager)、[SwiftNIO](https://github.com/apple/swift-nio) 和 [Google Flatbuffers](https://github.com/google/flatbuffers) 等大型公开项目，最近都已采用 Benchmark 包来专注于性能优化。
 
- Discover how to leverage this tool for your own Swift applications by exploring [the extensive documentation](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark) and join the [conversation on the Swift forums](https://forums.swift.org/c/related-projects/benchmark) to share insights and get answers to your questions. Or why not provide a PR to your favourite open source package that lacks performance tests?
- 
- Take the first step to improve your software today, by adding its first benchmark to check performance!
+通过浏览[详尽的文档](https://swiftpackageindex.com/ordo-one/package-benchmark/documentation/benchmark)，了解如何在你自己的 Swift 应用中利用这个工具；也欢迎加入 [Swift 论坛上的讨论](https://forums.swift.org/c/related-projects/benchmark)，分享你的见解并获得问题的解答。或者，何不为你喜欢的、但缺少性能测试的开源包提交一个 PR 呢？
+
+今天就迈出改进软件的第一步：为它添加第一个用于检查性能的基准测试吧！

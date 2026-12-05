@@ -92,7 +92,7 @@ foo { let (x, y) = $0; print(x + y) }
 
 ## 已知的迁移问题 {#known-migration-issues}
 
-> 有关 Xcode 9 中迁移的最新已知问题，请参阅 [Developer Downloads](https://developer.apple.com/download/) 页面上 Xcode 9 发行说明中的 *Swift Migration* 部分。
+> 有关 Xcode 9 中迁移的最新已知问题，请参阅 [Developer Downloads](https://developer.apple.com/cn/download/) 页面上 Xcode 9 发行说明中的 *Swift Migration* 部分。
 
 ## 使用 Carthage/CocoaPods 项目 {#using-carthagecocoapods-projects}
 

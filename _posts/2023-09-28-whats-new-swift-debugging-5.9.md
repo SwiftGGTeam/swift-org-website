@@ -2,49 +2,49 @@
 layout: new-layouts/post
 published: true
 date: 2023-09-28 11:00:00
-title: Debugging Improvements in Swift 5.9
+title: "Swift 5.9 中的调试改进"
 author: [adrian-prantl, augustonoronha, kastiglione]
 category: "Language"
 ---
 
 
-Swift 5.9 introduced a number of new debugging features to the compiler and [LLDB](https://lldb.llvm.org/ "LLDB project home page") debugger.
+Swift 5.9 为编译器和 [LLDB](https://lldb.llvm.org/ "LLDB 项目主页") 调试器引入了许多新的调试功能。
 
-Here are three changes that can help with your everyday debugging workflows.
+下面介绍三项能为你的日常调试工作带来帮助的变化。
 
 
-### Faster variable inspection with <code>p</code> and <code>po</code>
+### 使用 <code>p</code> 和 <code>po</code> 更快地查看变量 {#faster-variable-inspection-with-p-and-po}
 
-LLDB provides the shorthand `p` command alias to inspect variables and `po` to call the debugDescription property of objects. Originally, these were aliases for the rather heavyweight `expression` and `expression -O` commands. In Swift 5.9, the `p` and `po` command aliases have been redefined to the new [`dwim-print` command](https://reviews.llvm.org/D138315 "LLVM review").
+LLDB 提供了简写的命令别名：`p` 用于查看变量，`po` 用于调用对象的 debugDescription 属性。最初，它们是相当重量级的 `expression` 和 `expression -O` 命令的别名。在 Swift 5.9 中，`p` 和 `po` 命令别名被重新定义为新的 [`dwim-print` 命令](https://reviews.llvm.org/D138315 "LLVM 代码评审")。
 
-The `dwim-print` command prints values using the most user-friendly implementation. "DWIM" is an acronym for "Do What I Mean". Specifically, when printing variables, `dwim-print` will use the same implementation as `frame variable` or `v` instead of the more expensive expression evaluator.
+`dwim-print` 命令会使用对用户最友好的实现来打印值。“DWIM”是“Do What I Mean”（按我的意思做）的缩写。具体来说，在打印变量时，`dwim-print` 会使用与 `frame variable` 或 `v` 相同的实现，而不是开销更大的表达式求值器。
 
-In addition to being faster, using `p` [no longer creates persistent result variables](https://reviews.llvm.org/D145609 "LLVM review") like `$R0`, which are often unused in debugging sessions. Persistent result variables not only incur overhead but also retain any objects they contain, which can be an unexpected side effect for the program execution.
+除了速度更快之外，使用 `p` [不再创建持久化结果变量](https://reviews.llvm.org/D145609 "LLVM 代码评审")（例如 `$R0`），这些变量在调试会话中往往不会被用到。持久化结果变量不仅会带来开销，还会持有其中包含的任何对象，这可能会给程序的执行带来意想不到的副作用。
 
-Users who want persistent results on occasion can use `expression` (or a unique prefix such as `expr`) directly instead of `p`. If you wish to enable persistent results every time, you can take advantage of LLDB's handy alias feature and put the following into the `~/.lldbinit` file:
+偶尔需要持久化结果的用户，可以直接使用 `expression`（或者 `expr` 这样的唯一前缀）来代替 `p`。如果你希望每次都启用持久化结果，可以利用 LLDB 方便的别名功能，把下面的内容放进 `~/.lldbinit` 文件中：
 
 ```
 command unalias p
 command alias p dwim-print --persistent-result on --
 ```
 
-The `dwim-print` command also gives `po` new functionality. The `po` command can now print Swift objects *even when only given a raw address*. When running `po <object-address>`, LLDB's embedded Swift compiler will automatically evaluate the expression `unsafeBitCast(<object-address>, to: AnyObject.self)` under the hood to produce the expected result.
+`dwim-print` 命令还为 `po` 带来了新功能。现在，*即使只给出一个原始地址*，`po` 命令也能打印 Swift 对象。运行 `po <object-address>` 时，LLDB 内嵌的 Swift 编译器会在底层自动对表达式 `unsafeBitCast(<object-address>, to: AnyObject.self)` 求值，从而得到预期的结果。
 
-Before Swift 5.9:
+Swift 5.9 之前：
 ```
 (lldb) po 0x00006000025c43d0
 (Int) 105553155867600
 ```
 
-With Swift 5.9:
+在 Swift 5.9 中：
 ```
 (lldb) po 0x00006000025c43d0
 <MyApp.AppDelegate: 0x6000025c43d0>
 ```
 
-### Support for generic type parameters in expressions
+### 在表达式中支持泛型类型参数 {#support-for-generic-type-parameters-in-expressions}
 
-LLDB now supports referring to generic type parameters in expression evaluation. For example, given the following code:
+LLDB 现在支持在表达式求值中引用泛型类型参数。例如，对于以下代码：
 
 ```swift
 func use<T>(_ t: T) {
@@ -55,15 +55,15 @@ use(5)
 use("Hello!")
 ```
 
-Running `po T.self`, when stopped in `use`, will print `Int` when coming in through the first call, and `String` in the second.
+当程序停在 `use` 中时，运行 `po T.self`，如果是通过第一次调用进入的，会打印 `Int`；如果是第二次调用，则打印 `String`。
 
-In addition to displaying the concrete type of the generic, you can use this to set conditions that look for concrete types. For example, if you add the condition `T.self == String.self` to the above breakpoint, `use` will only stop when the variable `t` is a `String`. (Note this last example only works on nightly builds of the Swift 5.9 toolchain.)
+除了显示泛型的具体类型之外，你还可以利用这一点来设置查找具体类型的条件。例如，如果你给上面的断点添加条件 `T.self == String.self`，那么只有当变量 `t` 是 `String` 时，`use` 才会停下来。（注意，最后这个例子只适用于 Swift 5.9 工具链的 nightly 构建版本。）
 
-More details about the implementation of this feature can be found in the original [LLDB pull request](https://github.com/swiftlang/llvm-project/pull/5715).
+关于这项功能实现的更多细节，请参阅最初的 [LLDB pull request](https://github.com/swiftlang/llvm-project/pull/5715)。
 
-### Fine-grained scope information
+### 细粒度的作用域信息 {#fine-grained-scope-information}
 
-The Swift compiler now emits more precise lexical scopes in debug information, allowing the debugger to better distinguish between different variables, like the many variables named `x` in the following example:
+Swift 编译器现在会在调试信息中生成更精确的词法作用域，让调试器能够更好地区分不同的变量，例如下面示例中多个名为 `x` 的变量：
 
 ```swift
 func f(x: AnyObject?) {
@@ -74,9 +74,9 @@ func f(x: AnyObject?) {
 }
 ```
 
-In Swift 5.9, the compiler now uses more accurate `ASTScope` information to generate the lexical scope hierarchy in the debug information, which results in some behavior changes in the debugger.
+在 Swift 5.9 中，编译器现在使用更准确的 `ASTScope` 信息来生成调试信息中的词法作用域层级，这会导致调试器的行为发生一些变化。
 
-In the example below, the local variable `a` is not yet in scope at the call site of `getInt()` and will only be available after it has been assigned. With the debug information produced by previous versions of the Swift compiler, the debugger might have displayed uninitialized memory as the contents of `a` at the call site of `getInt()`. In Swift 5.9, the variable `a` only becomes visible after it has been initialized:
+在下面的示例中，在 `getInt()` 的调用处，局部变量 `a` 尚未进入作用域，只有在被赋值之后才可用。使用以前版本的 Swift 编译器生成的调试信息时，调试器可能会在 `getInt()` 的调用处把未初始化的内存显示为 `a` 的内容。在 Swift 5.9 中，变量 `a` 只有在初始化之后才可见：
 
 ```
   1 func getInt() -> Int { return 42 }
@@ -102,7 +102,7 @@ error: <EXPR>:3:1: error: cannot find 'a' in scope
 ```
 
 <!---
-In fact, the Swift language's scoping rules allow some astonishing things to be done with variable bindings:
+事实上，Swift 语言的作用域规则允许对变量绑定做一些令人惊讶的事情：
 
 ```swift
 enum E<T> {
@@ -122,12 +122,12 @@ func f<T>(_ e: E<T>) -> String {
 }
 ```
 
-All of these can be correctly disambiguated by LLDB thanks to lexical scope debug information.
+得益于词法作用域调试信息，LLDB 可以正确地区分所有这些变量。
 --->
 
-For more details, see the [pull request](https://github.com/apple/swift/pull/64941) that introduced this change.
+更多细节请参阅引入这一变化的 [pull request](https://github.com/apple/swift/pull/64941)。
 
 
-### Get involved
+### 参与其中 {#get-involved}
 
-If you want to learn more about Swift debugging and LLDB, provide feedback, or contribute to the tooling itself, join us in the [LLDB section](https://forums.swift.org/c/development/lldb/13) of the Swift development forums.
+如果你想进一步了解 Swift 调试和 LLDB、提供反馈，或者为工具本身做出贡献，欢迎到 Swift 开发论坛的 [LLDB 版块](https://forums.swift.org/c/development/lldb/13)加入我们。

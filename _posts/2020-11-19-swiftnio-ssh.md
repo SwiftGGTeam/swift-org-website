@@ -1,38 +1,38 @@
 ---
 layout: new-layouts/post
 date: 2020-11-19 9:00:00
-title: Introducing SwiftNIO SSH
+title: "SwiftNIO SSH 介绍"
 author: corybenfield
 category: "Developer Tools"
 ---
 
-I am delighted to introduce a new open source project for the Swift Server ecosystem, [SwiftNIO SSH](https://github.com/apple/swift-nio-ssh). Distributed as a Swift package, SwiftNIO SSH is designed to enable Swift developers to interact with the SSH network protocol.
+我很高兴地介绍 Swift 服务端生态系统中的一个新开源项目：[SwiftNIO SSH](https://github.com/apple/swift-nio-ssh)。SwiftNIO SSH 以 Swift 软件包的形式发布，旨在让 Swift 开发者能够与 SSH 网络协议进行交互。
 
-## What is SwiftNIO SSH?
+## 什么是 SwiftNIO SSH？ {#what-is-swiftnio-ssh}
 
-SwiftNIO SSH is a programmatic implementation of SSH: that is, it is a collection of APIs that allow programmers to implement SSH-speaking endpoints. Critically, this means it is more like libssh2 than openssh. SwiftNIO SSH does not ship production-ready SSH clients and servers, but instead provides the building blocks for building this kind of client and server.
+SwiftNIO SSH 是 SSH 的一个可编程实现：也就是说，它是一组 API，可以让程序员实现使用 SSH 通信的端点。关键在于，这意味着它更像 libssh2，而不是 openssh。SwiftNIO SSH 并不提供可直接用于生产环境的 SSH 客户端和服务器，而是提供用于构建这类客户端和服务器的构建模块。
 
-There are a number of reasons to provide a programmatic SSH implementation. One is that SSH has a unique relationship to user interactivity. Technical users are highly accustomed to interacting with SSH interactively, either to run commands on remote machines or to run interactive shells. Having the ability to programmatically respond to these requests enables interesting alternative modes of interaction. As prior art, we can point to Twisted's [Manhole](https://howto.lintel.in/how-to-run-manhole-service-in-twisted/), which uses [a programmatic SSH implementation called `conch`](https://twistedmatrix.com/trac/wiki/TwistedConch) to provide an interactive Python interpreter within a running Python server, or [ssh-chat](https://github.com/shazow/ssh-chat), a SSH server that provides a chat room instead of regular SSH shell functionality. Innovative uses can also be imagined for TCP forwarding.
+提供可编程的 SSH 实现有很多理由。其一是 SSH 与用户交互之间有着独特的关系。技术用户非常习惯以交互方式使用 SSH，无论是在远程机器上运行命令，还是运行交互式 shell。能够以编程方式响应这些请求，就可以实现一些有趣的替代交互模式。作为先例，我们可以举出 Twisted 的 [Manhole](https://howto.lintel.in/how-to-run-manhole-service-in-twisted/)，它使用[一个名为 `conch` 的可编程 SSH 实现](https://twistedmatrix.com/trac/wiki/TwistedConch)，在正在运行的 Python 服务器中提供一个交互式 Python 解释器；还有 [ssh-chat](https://github.com/shazow/ssh-chat)，这是一个提供聊天室而不是常规 SSH shell 功能的 SSH 服务器。对于 TCP 转发，也可以设想出一些创新的用法。
 
-Another good reason to provide programmatic SSH is that it is not uncommon for services to need to interact with other services in a way that involves running commands. While `Process` solves this for the local use-case, sometimes the commands that need to be invoked are remote. While `Process` could launch an `ssh` client as a sub-process in order to run this invocation, it can be substantially more straightforward to simply invoke SSH directly. This is [`libssh2`](https://www.libssh2.org/)'s target use-case. SwiftNIO SSH provides the equivalent of the networking and cryptographic layer of libssh2, allowing motivated users to drive SSH sessions directly from within Swift services.
+提供可编程 SSH 的另一个充分理由是，服务需要以运行命令的方式与其他服务交互的情况并不少见。虽然 `Process` 解决了本地场景下的这一问题，但有时需要调用的命令位于远程。虽然可以用 `Process` 启动一个 `ssh` 客户端子进程来执行这样的调用，但直接调用 SSH 可能要简单得多。这正是 [`libssh2`](https://www.libssh2.org/) 的目标用例。SwiftNIO SSH 提供了相当于 libssh2 网络层和加密层的功能，让有需要的用户可以直接在 Swift 服务中驱动 SSH 会话。
 
-## What does SwiftNIO SSH support?
+## SwiftNIO SSH 支持哪些功能？ {#what-does-swiftnio-ssh-support}
 
-SwiftNIO SSH supports SSHv2 with the following feature set:
+SwiftNIO SSH 支持 SSHv2，具备以下功能集：
 
-* All session channel features, including shell and exec channel requests
-* Direct and reverse TCP port forwarding
-* Modern cryptographic primitives only: Ed25519 and EDCSA over the major NIST curves (P256, P384, P521) for asymmetric cryptography, AES-GCM for symmetric cryptography, x25519 for key exchange
-* Password and public key user authentication
-* Supports all platforms supported by SwiftNIO and Swift Crypto
+* 所有会话通道功能，包括 shell 和 exec 通道请求
+* 正向和反向 TCP 端口转发
+* 仅支持现代加密原语：非对称加密使用 Ed25519 以及基于主要 NIST 曲线（P256、P384、P521）的 EDCSA，对称加密使用 AES-GCM，密钥交换使用 x25519
+* 密码和公钥用户认证
+* 支持 SwiftNIO 和 Swift Crypto 所支持的所有平台
 
-## How do I use SwiftNIO SSH?
+## 如何使用 SwiftNIO SSH？ {#how-do-i-use-swiftnio-ssh}
 
-SwiftNIO SSH provides a SwiftNIO `ChannelHandler`, `NIOSSHHandler`. This handler implements the bulk of the SSH protocol. Users are not expected to generate SSH messages directly: instead, they interact with the `NIOSSHHandler` through child channels and delegates.
+SwiftNIO SSH 提供了一个 SwiftNIO `ChannelHandler`：`NIOSSHHandler`。这个处理程序实现了 SSH 协议的大部分内容。用户不需要直接生成 SSH 消息，而是通过子通道和代理与 `NIOSSHHandler` 交互。
 
-SSH is a multiplexed protocol: each SSH connection is subdivided into multiple bidirectional communication channels called, appropriately enough, channels. SwiftNIO SSH reflects this construction by using a "child channel" abstraction. When a peer creates a new SSH channel, SwiftNIO SSH will create a new NIO `Channel` that is used to represent all traffic on that SSH channel. Within this child `Channel` all events are strictly ordered with respect to one another: however, events in different `Channel`s may be interleaved freely by the implementation.
+SSH 是一种多路复用协议：每个 SSH 连接都被细分为多个双向通信通道，这些通道恰如其分地被称为 channel。SwiftNIO SSH 通过使用“子通道（child channel）”抽象来体现这种结构。当对等端创建一个新的 SSH 通道时，SwiftNIO SSH 会创建一个新的 NIO `Channel`，用来表示该 SSH 通道上的所有流量。在这个子 `Channel` 内部，所有事件之间都是严格有序的；不过，不同 `Channel` 中的事件可能会被实现自由地交错。
 
-An active SSH connection therefore looks like this:
+因此，一个活动的 SSH 连接看起来是这样的：
 
 ~~~
 ┌ ─ NIO Channel ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┐
@@ -77,45 +77,45 @@ An active SSH connection therefore looks like this:
 ~~~
 
 
-An SSH channel is invoked with a channel type. SwiftNIO SSH supports three: `session`, `directTCPIP`, and `forwardedTCPIP`. The most common channel type is `session`, which is used to represent the invocation of a program, whether a specific named program or a shell. The other two channel types are related to TCP port forwarding, and will be discussed later.
+SSH 通道在调用时需要指定一个通道类型。SwiftNIO SSH 支持三种：`session`、`directTCPIP` 和 `forwardedTCPIP`。最常见的通道类型是 `session`，它用来表示程序的调用，无论是某个指定名称的程序还是一个 shell。另外两种通道类型与 TCP 端口转发相关，稍后会讨论。
 
-An SSH channel operates on a single data type: `SSHChannelData`. This structure encapsulates the fact that SSH supports both regular and "extended" channel data. The regular channel data (`SSHChannelData.DataType.channel`) is used for the vast majority of core data. In `session` channels the `.channel` data type is used for standard input and standard output: the `.stdErr` data type is used for standard error. In TCP forwarding channels, the `.channel` data type is the only kind used, and represents the forwarded data.
+SSH 通道只处理一种数据类型：`SSHChannelData`。这个结构体封装了 SSH 同时支持常规通道数据和“扩展”通道数据这一事实。常规通道数据（`SSHChannelData.DataType.channel`）用于绝大部分核心数据。在 `session` 通道中，`.channel` 数据类型用于标准输入和标准输出，`.stdErr` 数据类型用于标准错误。在 TCP 转发通道中，只使用 `.channel` 这一种数据类型，它表示被转发的数据。
 
-### Channel Events
+### 通道事件 {#channel-events}
 
-A `session` channel represents an invocation of a command. Exactly how the channel operates is communicated in a number of inbound user events. SwiftNIO SSH supports a wide range, and it covers the most important use-cases, including executing a command directly, requesting a shell, requesting a pseudo terminal, setting environment variables, and more.
+`session` 通道表示一次命令调用。通道的具体运作方式通过一系列入站用户事件来传达。SwiftNIO SSH 支持的事件范围很广，涵盖了最重要的用例，包括直接执行命令、请求 shell、请求伪终端、设置环境变量等等。
 
-### User Authentication
+### 用户认证 {#user-authentication}
 
-User authentication is a vital part of SSH. SwiftNIO SSH manages user authentication via a series of delegate protocols. These protocols are fully asynchronous, supporting use-cases that may need to read from disk in order to perform user authentication.
+用户认证是 SSH 至关重要的一部分。SwiftNIO SSH 通过一系列代理协议来管理用户认证。这些协议是完全异步的，可以支持那些需要从磁盘读取数据才能进行用户认证的用例。
 
-### Direct Port Forwarding
+### 正向端口转发 {#direct-port-forwarding}
 
-Direct port forwarding is port forwarding from client to server. In this mode traditionally the client will listen on a local port, and will forward inbound connections to the server. It will ask that the server forward these connections as outbound connections to a specific host and port.
+正向端口转发是从客户端到服务器的端口转发。在这种模式下，传统做法是客户端监听一个本地端口，并将入站连接转发给服务器。客户端会要求服务器将这些连接作为出站连接转发到特定的主机和端口。
 
-These channels can be directly opened by clients by using the `.directTCPIP` channel type.
+客户端可以使用 `.directTCPIP` 通道类型直接打开这类通道。
 
-### Remote Port Forwarding and Global Requests
+### 远程端口转发与全局请求 {#remote-port-forwarding-and-global-requests}
 
-Remote port forwarding is a less-common situation where the client asks the server to listen on a specific address and port, and to forward all inbound connections to the client. As the client needs to request this behaviour, it does so using “global requests”, an SSH feature that enables requesting features that operate at a connection-scope.
+远程端口转发是一种不太常见的情况：客户端要求服务器监听特定的地址和端口，并将所有入站连接转发给客户端。由于需要由客户端请求这种行为，因此它使用“全局请求（global request）”来实现，这是 SSH 的一项功能，可以用来请求在连接范围内运作的功能。
 
-Global requests are initiated using `NIOSSHHandler.sendGlobalRequest`, and are received and handled by way of a `GlobalRequestDelegate`. There are two global requests supported today:
+全局请求通过 `NIOSSHHandler.sendGlobalRequest` 发起，并通过 `GlobalRequestDelegate` 进行接收和处理。目前支持两种全局请求：
 
-* `GlobalRequest.TCPForwardingRequest.listen(host:port:)`: a request for the server to listen on a given host and port.
-* `GlobalRequest.TCPForwardingRequest.cancel(host:port:)`: a request to cancel the listening on the given host and port.
+* `GlobalRequest.TCPForwardingRequest.listen(host:port:)`：请求服务器在给定的主机和端口上进行监听。
+* `GlobalRequest.TCPForwardingRequest.cancel(host:port:)`：请求取消在给定主机和端口上的监听。
 
-Servers may be notified of and respond to these requests using a `GlobalRequestDelegate`. This delegate will be invoked any time a global request is received. Once a listener is established, inbound connections are then sent from server to client using the `.forwardedTCPIP` channel type.
+服务器可以使用 `GlobalRequestDelegate` 接收这些请求的通知并作出响应。每当收到全局请求时，都会调用这个代理。一旦建立了监听，入站连接就会使用 `.forwardedTCPIP` 通道类型从服务器发送到客户端。
 
-## Additional Resources
+## 更多资源 {#additional-resources}
 
-Additional documentation and examples can be found on [GitHub](https://github.com/apple/swift-nio-ssh).
+更多文档和示例可以在 [GitHub](https://github.com/apple/swift-nio-ssh) 上找到。
 
-## Project Status
+## 项目状态 {#project-status}
 
-This project is currently in a pre-release state. While it’s considered to be feature complete, we’d like to give it some more time to bake in the public eye before we tag a 1.0 release. However, we do not expect any API breakage between now and that release.
+这个项目目前处于预发布状态。虽然它被认为已经功能完整，但我们希望在打上 1.0 版本标签之前，让它在公众视野中再打磨一段时间。不过，从现在到该版本发布期间，我们预计不会有任何破坏 API 的改动。
 
-## Getting Involved
+## 参与其中 {#getting-involved}
 
-If you are interested in SwiftNIO SSH, please get involved! SwiftNIO SSH is a fully open-source project, developed on [GitHub](https://github.com/apple/swift-nio-ssh). Contributions from the open source community are welcome at all times. We encourage discussion on the [Swift forums](https://forums.swift.org/c/server). For bug reports, feature requests, and pull requests, please use the GitHub repository.
+如果你对 SwiftNIO SSH 感兴趣，欢迎参与进来！SwiftNIO SSH 是一个完全开源的项目，在 [GitHub](https://github.com/apple/swift-nio-ssh) 上开发。我们随时欢迎来自开源社区的贡献。我们鼓励大家在 [Swift 论坛](https://forums.swift.org/c/server)上进行讨论。如需报告 bug、提出功能请求或提交 pull request，请使用 GitHub 仓库。
 
-We’re very excited to see what amazing things you do with SwiftNIO SSH!
+我们非常期待看到你用 SwiftNIO SSH 做出的精彩成果！

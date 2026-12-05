@@ -2,26 +2,26 @@
 layout: new-layouts/post
 published: true
 date: 2023-02-16 14:00:00
-title: “The Swift Programming Language” book now published with DocC
+title: "《The Swift Programming Language》一书现已使用 DocC 发布"
 author: [amartini]
 category: "Community"
 ---
 
 
-We’re happy to announce that [The Swift Programming Language][tspl] book (TSPL) is now published using  [Swift-DocC][docc], starting with Swift 5.8.  TSPL is now ready to start accepting content contributions, under the direction of the Swift Documentation Workgroup.
+我们很高兴地宣布，从 Swift 5.8 开始，[《The Swift Programming Language》][tspl]（TSPL）一书现已使用 [Swift-DocC][docc] 发布。在 Swift 文档工作组的指导下，TSPL 现在已经可以开始接受内容贡献了。
 
-This is a major step for the book.  It was first release as open source in August 2022 and since then, we’ve merged over 50 pull requests as we converted to DocC.  We also made enhancements to DocC based on what we learned working on the book, like adding control over automatic see-also sections and new on-page navigation. Other DocC content that guides developers through a linear narrative, like the documentation for large or complex packages, can also take advantage of these enhancements.
+这对本书来说是重要的一步。它于 2022 年 8 月首次开源，此后在转换到 DocC 的过程中，我们合并了 50 多个 pull request。我们还根据编写本书过程中积累的经验对 DocC 进行了增强，例如增加了对自动生成的“另请参阅”（see-also）部分的控制，以及新的页内导航。其他以线性叙事方式引导开发者的 DocC 内容，例如大型或复杂包的文档，也可以利用这些增强功能。
 
-## Get involved
+## 参与其中 {#get-involved}
 
-**Contribute content to TSPL.**
-For some ideas of what you can write about, see the project’s [GitHub issues page][tspl-issues] and the recently accepted [Swift Evolution proposals][se].  For details about making contributions, see the [CONTRIBUTING.md][contrib] file in the Git repository, including when to pitch large changes in the [Swift Documentation forum category][forum].
+**为 TSPL 贡献内容。**
+关于可以写些什么，可以参考该项目的 [GitHub issues 页面][tspl-issues]以及最近被接受的 [Swift Evolution 提案][se]。关于如何做出贡献的详细信息，请参阅 Git 仓库中的 [CONTRIBUTING.md][contrib] 文件，其中也说明了何时需要在 [Swift 文档论坛分类][forum]中对较大的改动进行提议。
 
-**Contribute to a translation project.**
-[Translations][translation] of TSPL can now use the same publication pipeline as the English version of TSPL.  Contributors to translations can follow changes in the English version by watching pitch threads on the Swift forum and pull requests in GitHub.
+**为翻译项目做贡献。**
+TSPL 的[各个翻译版本][translation]现在可以使用与英文版 TSPL 相同的发布流程。翻译贡献者可以通过关注 Swift 论坛上的提议帖子和 GitHub 上的 pull request 来跟进英文版的变化。
 
-**Improve DocC support for long-form content.**
-There are more opportunities to contribute to an improved documentation experience, like adding support for interactive and offline content, and support for tested code listings.  For more ideas, see the GitHub issues pages for [TSPL][tspl-issues] and [DocC][docc-issues].
+**改进 DocC 对长篇内容的支持。**
+还有更多机会为改进文档体验做出贡献，例如增加对交互式内容和离线内容的支持，以及对经过测试的代码清单的支持。更多想法请参阅 [TSPL][tspl-issues] 和 [DocC][docc-issues] 的 GitHub issues 页面。
 
 [contrib]: https://github.com/swiftlang/swift-book/blob/main/CONTRIBUTING.md
 [docc-issues]: https://github.com/swiftlang/swift-docc/issues

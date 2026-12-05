@@ -17,7 +17,7 @@ categories:
         url: https://swiftpackageindex.com/apple/swift-configuration
         note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/156){:target='_blank'}提名。"
       - name: swift-otel
-        description: "swift-otel 是一个面向服务器端 Swift 的客户端，实现了用于追踪和指标的 OpenTelemetry。它通过计数器服务和用于分布式追踪的 HTTP 服务器等示例演示用法。"
+        description: "swift-otel 是一个面向服务端 Swift 的客户端，实现了用于追踪和指标的 OpenTelemetry。它通过计数器服务和用于分布式追踪的 HTTP 服务器等示例演示用法。"
         owner: Swift OTel
         swift_compatibility: 6.1+
         platform_compatibility:
@@ -124,7 +124,7 @@ categories:
         url: https://swiftpackageindex.com/pointfreeco/swift-perception
   - name: "服务器"
     slug: server
-    brief: "需要帮助构建服务器端 Swift 应用程序吗？浏览这些可以帮你入门的包。"
+    brief: "需要帮助构建服务端 Swift 应用程序吗？浏览这些可以帮你入门的包。"
     description: "哪些包可以帮助你为你的应用或使用 HTML 构建的网站搭建一个一流的后端服务器？Swift 有多个成熟的后端框架、ORM、数据库连接包等。"
     more:
       title: "更多服务器包"
@@ -186,7 +186,7 @@ categories:
         license: MIT
         url: https://swiftpackageindex.com/vapor/console-kit
       - name: MongoKitten
-        description: "MongoKitten 是一个为服务器端 Swift 构建的快速、纯 Swift MongoDB 驱动程序。它支持服务器和嵌入式环境中的 MongoDB，可以与 Vapor 或 Hummingbird 一起使用。"
+        description: "MongoKitten 是一个为服务端 Swift 构建的快速、纯 Swift MongoDB 驱动程序。它支持服务器和嵌入式环境中的 MongoDB，可以与 Vapor 或 Hummingbird 一起使用。"
         owner: Orlandos
         swift_compatibility: 5.10+
         platform_compatibility:
@@ -340,7 +340,7 @@ categories:
   - name: "调试日志"
     slug: logging
     brief: "在寻找比 Swift 内置日志更多的功能？从这个日志相关包列表开始。"
-    description: "Swift 有[出色的内置日志功能](https://developer.apple.com/documentation/os/logging)，但如果你想要扩展或找到特定于你需求的功能，请从这个包列表开始。"
+    description: "Swift 有[出色的内置日志功能](https://developer.apple.com/cn/documentation/os/logging)，但如果你想要扩展或找到特定于你需求的功能，请从这个包列表开始。"
     more:
       title: "更多调试日志包"
       url: https://swiftpackageindex.com/keywords/logging
@@ -355,7 +355,7 @@ categories:
         license: BSD 3-Clause
         url: https://swiftpackageindex.com/CocoaLumberjack/CocoaLumberjack
       - name: swift-log
-        description: "SwiftLog 是一个社区驱动的服务器端 Swift 应用程序日志 API 包。它提供将消息轻松记录到共享目标的功能，并支持各种日志后端以进行自定义和集成。"
+        description: "SwiftLog 是一个社区驱动的服务端 Swift 应用程序日志 API 包。它提供将消息轻松记录到共享目标的功能，并支持各种日志后端以进行自定义和集成。"
         owner: Apple
         swift_compatibility: 5.10+
         platform_compatibility:
@@ -390,7 +390,7 @@ categories:
         license: MIT
         url: https://swiftpackageindex.com/kean/Pulse
       - name: SwiftyBeaver
-        description: "SwiftyBeaver 是一个灵活、多彩、轻量的 Swift 日志库。它支持控制台、文件和云端目标，非常适合服务器端 Swift。"
+        description: "SwiftyBeaver 是一个灵活、多彩、轻量的 Swift 日志库。它支持控制台、文件和云端目标，非常适合服务端 Swift。"
         owner: SwiftyBeaver
         swift_compatibility: 5.10+
         platform_compatibility:
@@ -402,7 +402,7 @@ categories:
   - name: "数据库与持久化"
     slug: database
     brief: "用于数据存储、检索和持久化的数据库访问包及相关库。"
-    description: "[Core Data](https://developer.apple.com/documentation/coredata) 和 [SwiftData](https://developer.apple.com/documentation/swiftdata) 是内置的选择，但如果你需要额外的功能或想要连接远程数据库，你会找到大量优质的包。"
+    description: "[Core Data](https://developer.apple.com/cn/documentation/coredata) 和 [SwiftData](https://developer.apple.com/cn/documentation/swiftdata) 是内置的选择，但如果你需要额外的功能或想要连接远程数据库，你会找到大量优质的包。"
     more:
       title: "更多数据库与持久化包"
       url: https://swiftpackageindex.com/keywords/database
@@ -458,7 +458,7 @@ categories:
         license: Apache 2.0
         url: https://swiftpackageindex.com/realm/realm-swift
       - name: MongoKitten
-        description: "MongoKitten 是一个为服务器端 Swift 构建的快速、纯 Swift MongoDB 驱动程序。它支持服务器和嵌入式环境中的 MongoDB，可以与 Vapor 或 Hummingbird 一起使用。"
+        description: "MongoKitten 是一个为服务端 Swift 构建的快速、纯 Swift MongoDB 驱动程序。它支持服务器和嵌入式环境中的 MongoDB，可以与 Vapor 或 Hummingbird 一起使用。"
         owner: Orlandos
         swift_compatibility: 5.10+
         platform_compatibility:

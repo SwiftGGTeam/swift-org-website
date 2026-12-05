@@ -11,7 +11,7 @@ tertiary_cards:
     link_text: Lorem ipsum
     link: "#"
   - name: 一个标题
-    text: 为服务器端 Swift 构建的纯 Swift MongoDB 驱动。
+    text: 为服务端 Swift 构建的纯 Swift MongoDB 驱动。
     link_text: Lorem ipsum
     link: "#"
   - name: 一个标题

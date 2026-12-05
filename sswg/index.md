@@ -1,9 +1,9 @@
 ---
 layout: page
-title: Swift 服务端工作组 (SSWG)
+title: Swift 服务器工作组 (SSWG)
 ---
 
-Swift 服务端工作组是一个指导团队，旨在推广 Swift 在开发和部署服务端应用程序方面的应用。Swift 服务端工作组将：
+Swift 服务器工作组是一个指导团队，旨在推广 Swift 在开发和部署服务端应用程序方面的应用。Swift 服务器工作组将：
 
 * 明确并优先处理 Swift 服务端社区的需求。
 * 为这些工作制定并实施[孵化流程](/sswg/incubation-process.html)，以减少重复工作、提高兼容性并推广最佳实践。
@@ -11,7 +11,7 @@ Swift 服务端工作组是一个指导团队，旨在推广 Swift 在开发和�
 
 与 Swift 的[核心团队](/community#core-team)类似，该工作组负责提供总体技术方向，并制定库和工具的提议、开发和最终推荐的标准。工作组的成员资格基于贡献，预计将随时间演变。
 
-当前的 Swift 服务端工作组由以下成员组成：
+当前的 Swift 服务器工作组由以下成员组成：
 
 {% assign people = site.data.server-workgroup.members | sort: "name" %}
 <ul>
@@ -45,7 +45,7 @@ Swift 服务端工作组是一个指导团队，旨在推广 Swift 在开发和�
 
 ## 交流方式 {#communication}
 
-Swift 服务端工作组使用 [Swift 服务端论坛](https://forums.swift.org/c/server)进行一般性讨论。
+Swift 服务器工作组使用 [Swift 服务端论坛](https://forums.swift.org/c/server)进行一般性讨论。
 
 ## 社区参与 {#community-participation}
 
@@ -61,7 +61,7 @@ Swift 服务端工作组使用 [Swift 服务端论坛](https://forums.swift.org/
 
 ## 章程 {#charter}
 
-Swift 服务端工作组的主要目标是最终推荐用于 Swift 服务端应用程序开发的库和工具。该工作组与 Swift 演进流程的区别在于，工作组努力产生的面向服务端的库和工具将存在于 Swift 语言项目本身之外。工作组将致力于培育、成熟并推荐项目，直至它们进入开发和发布阶段。
+Swift 服务器工作组的主要目标是最终推荐用于 Swift 服务端应用程序开发的库和工具。该工作组与 Swift 演进流程的区别在于，工作组努力产生的面向服务端的库和工具将存在于 Swift 语言项目本身之外。工作组将致力于培育、成熟并推荐项目，直至它们进入开发和发布阶段。
 
 ## 成员资格 {#membership}
 

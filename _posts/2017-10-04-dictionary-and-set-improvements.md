@@ -2,23 +2,14 @@
 layout: new-layouts/post
 published: true
 date: 2017-10-04 12:00:00
-title: Dictionary and Set Improvements in Swift 4.0
+title: "Swift 4.0 中字典和集合的改进"
 author: natecook1000
 category: "Language"
 ---
 
-In the latest release of Swift,
-dictionaries and sets gain a number of new methods and initializers
-that make common tasks easier than ever.
-Operations like grouping, filtering, and transforming values
-can now be performed in a single step,
-letting you write more expressive and efficient code.
+在最新发布的 Swift 中，字典和集合新增了许多方法和构造器，让常见任务变得前所未有地简单。分组、过滤和转换值等操作现在都可以一步完成，让你写出更具表现力、更高效的代码。
 
-This post explores these new transformations,
-using some grocery data for a market as an example.
-This custom `GroceryItem` struct,
-made up of a name and a department,
-will serve as the data type:
+本文将以一个市场的杂货数据为例，探讨这些新的转换方式。下面这个自定义的 `GroceryItem` 结构体由名称和所属部门组成，将作为示例的数据类型：
 
 ~~~swift
 struct GroceryItem: Hashable {
@@ -51,28 +42,20 @@ let 🍤 = GroceryItem(name: "Shrimp", department: .seafood)
 let groceries = [🍎, 🍌, 🥐, 🐟, 🍇, 🍞, 🍤]
 ~~~
 
-The examples that follow use the `groceries` array
-to build and transform dictionaries with these new tools.
+接下来的示例将使用 `groceries` 数组，借助这些新工具来构建和转换字典。
 
 
-## Grouping Values by a Key
+## 按键对值进行分组 {#grouping-values-by-a-key}
 
 <img
-  alt="Grouping groceries by their department"
+  alt="按部门对杂货进行分组"
   src="/assets/images/dictionary-blog/grouping.png"
   srcset="/assets/images/dictionary-blog/grouping_2x.png 2x"
   class="dictionary-blog" />
 
-A new grouping initializer makes it a snap
-to build a dictionary from a sequence of values,
-grouped by keys computed from those values.
-We'll use this new initializer to build a dictionary of groceries
-grouped by their department.
+借助一个新的分组构造器，你可以轻而易举地从一个值序列构建字典，并按照由这些值计算出的键进行分组。我们将使用这个新的构造器，构建一个按部门分组的杂货字典。
 
-To do this in earlier versions of Swift,
-you used iteration to build up a dictionary from scratch.
-This required type annotations, manual iteration,
-and a check to see if each key already existed in the dictionary.
+在早期版本的 Swift 中，要做到这一点，你需要通过迭代从头构建字典。这需要类型标注、手动迭代，还要检查每个键是否已经存在于字典中。
 
 ~~~swift
 // Swift <= 3.1
@@ -86,11 +69,7 @@ for item in groceries {
 }
 ~~~
 
-With this update to Swift,
-you can use the `Dictionary(grouping:by)` initializer to create the same dictionary
-with a single line of code.
-Pass a closure that returns a key for each element in your array.
-In the following code, the closure returns the department for each grocery item:
+在这次 Swift 更新之后，你可以使用 `Dictionary(grouping:by)` 构造器，只用一行代码就创建出同样的字典。传入一个闭包，为数组中的每个元素返回一个键。在下面的代码中，闭包返回每件杂货所属的部门：
 
 ~~~swift
 // Swift 4.0
@@ -99,63 +78,36 @@ let groceriesByDepartment = Dictionary(grouping: groceries,
 // groceriesByDepartment[.bakery] == [🥐, 🍞]
 ~~~
 
-The resulting `groceriesByDepartment` dictionary
-has an entry for each department in the list of groceries.
-The value for each key is an array of the groceries within that department,
-in the same order as the original list.
-Using `.bakery` as a key in `groceriesByDepartment` gives you the array `[🥐, 🍞]`.
+得到的 `groceriesByDepartment` 字典为杂货列表中的每个部门都包含一个条目。每个键对应的值是该部门内杂货组成的数组，顺序与原始列表相同。在 `groceriesByDepartment` 中使用 `.bakery` 作为键，会得到数组 `[🥐, 🍞]`。
 
-## Transforming a Dictionary's Values
+## 转换字典的值 {#transforming-a-dictionarys-values}
 
-You can transform the values of a dictionary,
-while keeping the same keys,
-by using the new `mapValues(_:)` method.
-This code transforms the arrays of items in `groceriesByDepartment` into their counts,
-creating a lookup table for the number of items in each department:
+使用新的 `mapValues(_:)` 方法，你可以在保持键不变的同时转换字典的值。下面的代码将 `groceriesByDepartment` 中的商品数组转换为它们的数量，从而创建一个记录每个部门商品数量的查找表：
 
 ~~~swift
 let departmentCounts = groceriesByDepartment.mapValues { items in items.count }
 // departmentCounts[.bakery] == 2
 ~~~
 
-Because the dictionary has all the same keys,
-just with different values,
-it can use the same internal layout as the original dictionary
-and doesn't need to recompute any hash values.
-This makes calling `mapValues(_:)` faster
-than rebuilding the dictionary from scratch.
+由于新字典的键与原字典完全相同，只是值不同，它可以使用与原字典相同的内部布局，无需重新计算任何哈希值。这使得调用 `mapValues(_:)` 比从头重建字典更快。
 
-## Building Dictionaries from Key-Value Pairs
+## 从键值对构建字典 {#building-dictionaries-from-key-value-pairs}
 
 <img
-  alt="Building a dictionary from names and values"
+  alt="从名称和值构建字典"
   src="/assets/images/dictionary-blog/uniqueKeys.png"
   srcset="/assets/images/dictionary-blog/uniqueKeys_2x.png 2x"
   class="dictionary-blog" />
 
-You can now create dictionaries
-from sequences of key-value pairs
-using two different initializers:
-one for when you have unique keys,
-and one for when you might have keys that repeat.
+现在，你可以使用两种不同的构造器从键值对序列创建字典：一种用于键唯一的情况，另一种用于键可能重复的情况。
 
-If you start with a sequence of keys and a sequence of values,
-you can combine them
-into a single sequence of pairs
-using the `zip(_:_:)` function.
-For example,
-this code creates a sequence of tuples
-with the name of a grocery item and the item itself:
+如果你一开始有一个键序列和一个值序列，可以使用 `zip(_:_:)` 函数将它们组合成一个由键值对组成的序列。例如，下面的代码创建了一个元组序列，每个元组包含杂货的名称和杂货本身：
 
 ~~~swift
 let zippedNames = zip(groceries.map { $0.name }, groceries)
 ~~~
 
-Each element of `zippedNames` is a `(String, GroceryItem)` tuple,
-the first of which is `("Apples", 🍎)`.
-Because every grocery item has a unique name,
-the following code successfully creates a dictionary
-that uses names as keys for grocery items:
+`zippedNames` 中的每个元素都是一个 `(String, GroceryItem)` 元组，第一个元素是 `("Apples", 🍎)`。由于每件杂货的名称都是唯一的，下面的代码能够成功创建一个以名称作为杂货键的字典：
 
 ~~~swift
 var groceriesByName = Dictionary(uniqueKeysWithValues: zippedNames)
@@ -163,25 +115,12 @@ var groceriesByName = Dictionary(uniqueKeysWithValues: zippedNames)
 // groceriesByName["Kumquats"] == nil
 ~~~
 
-Use the `Dictionary(uniqueKeysWithValues:)` initializer only when you're sure
-that your data has unique keys.
-Any duplicated keys in the sequence will trigger a runtime error.
+只有在确定数据的键是唯一的情况下，才应使用 `Dictionary(uniqueKeysWithValues:)` 构造器。序列中任何重复的键都会触发运行时错误。
 
 
-If your data has (or might have) repeated keys,
-use the new merging initializer, `Dictionary(_:uniquingKeysWith:)`.
-This initializer takes a sequence of key-value pairs
-along with a closure that is called whenever a key is repeated.
-The *uniquing* closure takes the first and second value
-that share the same key as arguments,
-and can return the existing value,
-the new value,
-or combine them however you decide.
+如果你的数据中有（或者可能有）重复的键，请使用新的合并构造器 `Dictionary(_:uniquingKeysWith:)`。这个构造器接受一个键值对序列，以及一个在遇到重复键时调用的闭包。这个*去重*（uniquing）闭包以共享同一个键的第一个值和第二个值作为参数，可以返回已有的值、新的值，或者按照你的决定将二者组合起来。
 
-For example,
-the following code converts an array of `(String, String)` tuples
-into a dictionary by using `Dictionary(_:uniquingKeysWith:)`.
-Note that `"dog"` is the key in two of the key-value pairs.
+例如，下面的代码使用 `Dictionary(_:uniquingKeysWith:)` 将一个 `(String, String)` 元组数组转换为字典。注意，有两个键值对的键都是 `"dog"`。
 
 ~~~swift
 let pairs = [("dog", "🐕"), ("cat", "🐱"), ("dog", "🐶"), ("bunny", "🐰")]
@@ -191,18 +130,11 @@ let petmoji = Dictionary(pairs,
 // petmoji["dog"] == "🐶"
 ~~~
 
-When the second key-value pair with the key `"dog"` is reached,
-the uniquing closure is called with the old and new values (`"🐕"` and `"🐶"`).
-Because the closure always returns its second parameter,
-the result has `"🐶"` as the value for the `"dog"` key.
+当遇到第二个键为 `"dog"` 的键值对时，会以旧值和新值（`"🐕"` 和 `"🐶"`）调用去重闭包。由于该闭包总是返回它的第二个参数，结果中 `"dog"` 键对应的值为 `"🐶"`。
 
-## Selecting Certain Entries
+## 选取特定的条目 {#selecting-certain-entries}
 
-Dictionaries now have a `filter(_:)` method that returns a dictionary,
-not just an array of key-value pairs,
-like in earlier versions of Swift.
-Pass a closure that takes a key-value pair as its argument
-and returns `true` if that pair should be in the result.
+字典现在有了一个返回字典的 `filter(_:)` 方法，而不像早期版本的 Swift 那样只返回一个键值对数组。传入一个以键值对作为参数的闭包，如果该键值对应当出现在结果中，就返回 `true`。
 
 ~~~swift
 func isOutOfStock(_ item: GroceryItem) -> Bool {
@@ -214,23 +146,18 @@ let outOfStock = groceriesByName.filter { (_, item) in isOutOfStock(item) }
 // outOfStock["Apples"] == nil
 ~~~
 
-This code calls an `isOutOfStock(_:)` function on each item,
-keeping only the grocery items that are out of stock.
+这段代码对每件商品调用 `isOutOfStock(_:)` 函数，只保留缺货的杂货。
 
-## Using Default Values
+## 使用默认值 {#using-default-values}
 
-Dictionaries now have a second key-based subscript
-that makes it easier to get and update values.
-The following code defines a simple shopping cart,
-implemented as a dictionary of items and their counts:
+字典现在有了第二个基于键的下标，让获取和更新值变得更加容易。下面的代码定义了一个简单的购物车，它被实现为一个由商品及其数量组成的字典：
 
 ~~~swift
 // Begin with a single banana
 var cart = [🍌: 1]
 ~~~
 
-Because some keys may not have corresponding values in the dictionary,
-when you use a key to look up a value, the result is optional.
+由于某些键在字典中可能没有对应的值，因此当你使用键查找值时，结果是可选类型。
 
 ~~~swift
 // One banana:
@@ -239,13 +166,7 @@ cart[🍌]    // Optional(1)
 cart[🍤]    // nil
 ~~~
 
-Instead of using the nil coalescing operator (`??`)
-to turn optional values into the actual count you need,
-you can now subscript a dictionary with a key and a `default` parameter.
-If the key is found,
-its value is returned and the default is ignored.
-If the key isn't found,
-the subscript returns the default value you provided.
+现在，你不必再使用空合并运算符（`??`）将可选值转换为实际需要的数量，而是可以使用一个键和一个 `default` 参数对字典进行下标访问。如果找到了该键，就返回它的值，并忽略默认值。如果没有找到该键，下标就返回你提供的默认值。
 
 ~~~swift
 // Still one banana:
@@ -254,8 +175,7 @@ cart[🍌, default: 0]    // 1
 cart[🍤, default: 0]    // 0
 ~~~
 
-You can even modify a value through the new subscript,
-simplifying the code needed to add new items to the cart.
+你甚至可以通过这个新的下标修改值，从而简化向购物车中添加新商品所需的代码。
 
 ~~~swift
 for item in [🍌, 🍌, 🍞] {
@@ -263,40 +183,23 @@ for item in [🍌, 🍌, 🍞] {
 }
 ~~~
 
-When this loop processes each banana (`🍌`),
-the current value is retrieved, incremented,
-and stored back into the dictionary.
-When it's time to add the loaf of bread (`🍞`),
-the dictionary doesn't find the key,
-and instead returns the *default value* (`0`).
-After that value is incremented,
-the dictionary adds the new key-value pair.
+当这个循环处理每根香蕉（`🍌`）时，会取出当前值，将其加一，然后存回字典。轮到添加那条面包（`🍞`）时，字典找不到这个键，于是返回*默认值*（`0`）。该值加一之后，字典会添加这个新的键值对。
 
-At the end of the loop, `cart` is `[🍌: 3, 🍞: 1]`.
+循环结束时，`cart` 为 `[🍌: 3, 🍞: 1]`。
 
-## Merging Two Dictionaries into One
+## 将两个字典合并为一个 {#merging-two-dictionaries-into-one}
 
-In addition to easier incremental changes,
-dictionaries now make it simpler to make changes in bulk,
-with methods that merge one dictionary into another.
+除了让增量修改更加容易之外，字典现在还提供了将一个字典合并到另一个字典的方法，让批量修改也变得更加简单。
 
 <img
-  alt="Merging two carts together"
+  alt="将两个购物车合并在一起"
   src="/assets/images/dictionary-blog/merging.png"
   srcset="/assets/images/dictionary-blog/merging_2x.png 2x"
   class="dictionary-blog" />
 
-To merge the contents of `cart` and another dictionary,
-you can use the mutating `merge(_:uniquingKeysWith:)` method.
-The uniquing closure that you pass works the same way
-as in the `Dictionary(_:uniquingKeysWith:)` initializer:
-It's called whenever there are two values with the same key,
-and returns one, the other, or a combination of the values.
+要合并 `cart` 和另一个字典的内容，可以使用可变的 `merge(_:uniquingKeysWith:)` 方法。你传入的去重闭包的工作方式与 `Dictionary(_:uniquingKeysWith:)` 构造器中的相同：每当有两个值对应同一个键时就会调用它，它返回其中一个值、另一个值，或者两个值的组合。
 
-In this example,
-passing the addition operator as the `uniquingKeysWith` parameter
-adds together any counts for matching keys,
-so the updated cart has the correct total for each item:
+在这个例子中，将加法运算符作为 `uniquingKeysWith` 参数传入，会把相同键对应的数量加在一起，因此更新后的购物车中每件商品的总数都是正确的：
 
 ~~~swift
 let otherCart = [🍌: 2, 🍇: 3]
@@ -304,39 +207,20 @@ cart.merge(otherCart, uniquingKeysWith: +)
 // cart == [🍌: 5, 🍇: 3, 🍞: 1]
 ~~~
 
-To create a new dictionary
-with the merged contents instead of merging in place,
-use the nonmutating `merging(_:uniquingKeysWith:)` method.
+如果要创建一个包含合并后内容的新字典，而不是原地合并，请使用非可变的 `merging(_:uniquingKeysWith:)` 方法。
 
-## And That's Not All…
+## 还不止这些…… {#and-thats-not-all}
 
-There are a few more additions we haven't covered.
-Dictionaries now have custom `keys` and `values` collections with new capabilities.
-The `keys` collection maintains fast key lookup,
-while the mutable `values` collection lets you modify values in place.
+还有一些新增内容我们尚未介绍。字典现在拥有自定义的 `keys` 和 `values` 集合，它们具备新的能力。`keys` 集合保持了快速的键查找，而可变的 `values` 集合让你可以原地修改值。
 
-Like dictionaries,
-sets gain a new `filter(_:)` method that returns a set of the same type,
-instead of an array like in earlier versions of Swift.
-And finally,
-both sets and dictionaries now expose their current capacity
-and add a `reserveCapacity(_:)` method.
-With these additions you can see and control the size of their internal storage.
+与字典一样，集合也新增了一个 `filter(_:)` 方法，它返回同一类型的集合，而不像早期版本的 Swift 那样返回数组。最后，集合和字典现在都公开了它们当前的容量，并新增了 `reserveCapacity(_:)` 方法。借助这些新增功能，你可以查看并控制它们内部存储的大小。
 
-Other than the custom `keys` and `values` collections,
-all these changes are available in Swift 3.2.
-Even if you haven't yet switched to using Swift 4.0,
-you can start taking advantage of these improvements today!
+除了自定义的 `keys` 和 `values` 集合之外，所有这些改动在 Swift 3.2 中都可以使用。即使你还没有切换到 Swift 4.0，今天也可以开始利用这些改进！
 
-You can find more information about all these new capabilities
-in the [Dictionary][] and [Set][] documentation,
-or read more about the rationale behind the additions
-in the Swift Evolution proposals for the
-[custom `keys` and `values` collections][SE-0154] and
-[other dictionary and set enhancements][SE-0165].
+你可以在 [Dictionary][] 和 [Set][] 的文档中找到关于所有这些新能力的更多信息，也可以阅读关于[自定义 `keys` 和 `values` 集合][SE-0154]以及[其他字典和集合增强][SE-0165]的 Swift Evolution 提案，进一步了解这些新增功能背后的设计理由。
 
-[Dictionary]: https://developer.apple.com/documentation/swift/dictionary
-[Set]: https://developer.apple.com/documentation/swift/set
+[Dictionary]: https://developer.apple.com/cn/documentation/swift/dictionary
+[Set]: https://developer.apple.com/cn/documentation/swift/set
 [SE-0165]: https://github.com/swiftlang/swift-evolution/blob/master/proposals/0165-dict.md
 [SE-0154]: https://github.com/swiftlang/swift-evolution/blob/master/proposals/0154-dictionary-key-and-value-collections.md
 

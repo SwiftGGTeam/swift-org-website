@@ -2,11 +2,11 @@
 layout: new-layouts/post
 published: true
 date: 2026-06-12 10:00:00
-title: "Swift at Apple: Migrating the TrueType Hinting Interpreter"
+title: "Apple 中的 Swift：迁移 TrueType 微调解释器"
 author: [numist]
 category: "Adopters"
 excerpt_separator: <!--read more-->
-description: "We rewrote Apple's TrueType hinting interpreter from C to memory-safe Swift for the Fall 2025 releases. Beyond memory safety, the new implementation runs 13% faster than the C interpreter it replaced."
+description: "在 2025 年秋季发布的系统版本中，我们将 Apple 的 TrueType 微调解释器从 C 重写为内存安全的 Swift。除了内存安全之外，新实现的运行速度比它所取代的 C 解释器快 13%。"
 featured-image:
   url: '/assets/images/migrating-truetype-hinting-to-swift/blog-hero@2x.png'
   alt: 'The text ''hello'' drawn three ways, a vector outline laid over unhinted and hinted rasterizations. In some places, the hinted pixels fall entirely outside of the outline''s bounds, resulting in output that is more faithful to the font''s design at the chosen point size.'
@@ -15,55 +15,55 @@ featured-image-dark:
   alt: 'The text ''hello'' drawn three ways, a vector outline laid over unhinted and hinted rasterizations. In some places, the hinted pixels fall entirely outside of the outline''s bounds, resulting in output that is more faithful to the font''s design at the chosen point size.'
 ---
 
-TrueType is a widely used vector font standard for rendering text in web pages, PDFs, operating systems, and applications. Familiar fonts like Helvetica, Garamond, and Monaco are all built on TrueType outlines. The format specifies a [hinting interpreter](https://developer.apple.com/fonts/TrueType-Reference-Manual/RM02/Chap2.html#environment) intended to help outlines rasterize faithfully on low-resolution displays. Modern high-resolution displays enable beautiful typography from outlines alone, but TrueType fonts that need hinting to render legibly remain in use and we continue to support them.
+TrueType 是一种被广泛使用的矢量字体标准，用于在网页、PDF、操作系统和应用中渲染文本。Helvetica、Garamond 和 Monaco 等常见字体都基于 TrueType 轮廓构建。该格式规定了一个[微调解释器（hinting interpreter）](https://developer.apple.com/fonts/TrueType-Reference-Manual/RM02/Chap2.html#environment)，旨在帮助轮廓在低分辨率显示器上忠实地光栅化。现代高分辨率显示器仅凭轮廓就能呈现精美的排版，但需要微调才能清晰渲染的 TrueType 字体仍在使用中，我们也会继续支持它们。
 
-Font parsers process data from untrusted sources, making the TrueType hinting interpreter a security-critical attack surface. To make the format more resilient on Apple platforms, we rewrote its hinting interpreter from C to [memory-safe](https://docs.swift.org/compiler/documentation/diagnostics/strict-memory-safety/) Swift for the Fall 2025 releases. In addition to memory safety, we also improved performance: on average, our Swift interpreter runs 13% faster than the C interpreter it replaced.
+字体解析器需要处理来自不可信来源的数据，这使得 TrueType 微调解释器成为一个对安全至关重要的攻击面。为了让该格式在 Apple 平台上更加稳健，我们在 2025 年秋季发布的系统版本中，将它的微调解释器从 C 重写为[内存安全](https://docs.swift.org/compiler/documentation/diagnostics/strict-memory-safety/)的 Swift。除了内存安全之外，我们还提升了性能：平均而言，我们的 Swift 解释器比它所取代的 C 解释器快 13%。
 
-To accompany this post, we've also published the source code of [the Swift TrueType hinting interpreter](https://github.com/apple/truetype-hinting-interpreter-example). We hope sharing our experience helps others doing similar work in Swift.
+随本文一同，我们还发布了 [Swift TrueType 微调解释器](https://github.com/apple/truetype-hinting-interpreter-example)的源代码。我们希望分享这些经验，能对在 Swift 中从事类似工作的人有所帮助。
 
 <!--read more-->
 
-## TrueType and the hinting engine
+## TrueType 与微调引擎 {#truetype-and-the-hinting-engine}
 
-Apple developed TrueType in the late 1980s and released it with the launch of System 7 in 1991. TrueType was a major breakthrough for the time: it gave font developers enormous control over how glyphs are displayed, with an advanced grid-fitting algorithm and a sophisticated hinting engine built around a special-purpose bytecode interpreter. TrueType did all this on computers that were vastly less powerful than today's, so it had to be extremely well-tuned for performance.
+Apple 在 20 世纪 80 年代末开发了 TrueType，并随 1991 年推出的 System 7 一同发布。TrueType 在当时是一项重大突破：它借助先进的网格对齐（grid-fitting）算法，以及围绕专用字节码解释器构建的精密微调引擎，让字体开发者能够对字形的显示方式进行极其精细的控制。TrueType 是在比如今性能弱得多的计算机上实现这一切的，因此它必须在性能上进行极其精细的调优。
 
-Then the internet revolutionized how fonts were used. TrueType became embeddable in PDF files in 1994 and in web pages in 2008, and it remains as relevant as ever. However, these new use cases brought additional risk: TrueType could now be exposed to untrusted fonts from anywhere on the internet.
+后来，互联网彻底改变了字体的使用方式。TrueType 在 1994 年可以嵌入 PDF 文件，在 2008 年可以嵌入网页，至今依然十分重要。然而，这些新的用例也带来了额外的风险：TrueType 现在可能会接触到来自互联网任何地方的不可信字体。
 
-TrueType fonts may contain programs the hinting engine runs through a bytecode interpreter. This interpreter involves input-driven control flow, complex data structures, and careful memory management—exactly the kind of code that's hard to make perfect and where memory errors are easier to exploit. This high inherent complexity also makes correctness especially important.
+TrueType 字体中可能包含由微调引擎通过字节码解释器运行的程序。这个解释器涉及由输入驱动的控制流、复杂的数据结构以及谨慎的内存管理——这恰恰是那种很难做到完美、且内存错误更容易被利用的代码。如此高的内在复杂度也使得正确性尤为重要。
 
-## Rewriting in Swift
+## 用 Swift 重写 {#rewriting-in-swift}
 
-A rewrite required a memory-safe language that could integrate into the existing codebase and provide an equivalent level of performance to the implementation it was replacing. Swift was the obvious choice for the task.
+重写需要一门内存安全的语言，它既能集成到现有代码库中，又能提供与被替换实现相当的性能水平。Swift 显然是完成这项任务的不二之选。
 
-Binary compatibility was crucial for this project to succeed: existing programs had to continue to function the same as they did before, effectively unaware that a new implementation was in place. This means not just interface compatibility but pixel-identical glyph rendering as well, relative to the C implementation. Hinting can radically change the on-screen appearance of glyphs, so a small change in the interpreter's behavior could result in substantial user-visible changes. For this project, we defined *correctness* to mean exact compatibility with the C implementation's outputs.
+二进制兼容性对这个项目的成功至关重要：现有程序必须继续像以前一样运行，实际上完全感知不到底层已经换成了新的实现。这不仅意味着接口兼容，还意味着字形渲染结果要与 C 实现逐像素一致。微调可能会彻底改变字形在屏幕上的外观，因此解释器行为上的一个微小变化，就可能导致用户可见的显著变化。在这个项目中，我们将*正确性*定义为与 C 实现的输出完全兼容。
 
-## Validating correctness
+## 验证正确性 {#validating-correctness}
 
-To ensure correctness, we developed two test suites. The first was a unit test suite that can target both implementations, providing exhaustive (99.7%) code coverage for both. This suite is included with the open source release of the Swift interpreter.
+为了确保正确性，我们开发了两套测试套件。第一套是可以同时针对两种实现的单元测试套件，为两者都提供了详尽（99.7%）的代码覆盖率。这套测试包含在 Swift 解释器的开源发布中。
 
-Then, to represent real-world workloads, we used a fuzzer to minimize a corpus of 10 million PDF files down to 4,200 without any loss of code coverage. The documents in the minimized corpus embedded 25,572 fonts with a total of 27 million glyphs that we rendered using four different transformations each, comparing the resulting bitmaps against the reference interpreter. This gave us confidence in the new interpreter's compatibility.
+然后，为了代表真实世界的工作负载，我们使用模糊测试工具（fuzzer）将一个包含 1000 万个 PDF 文件的语料库精简到 4200 个，同时没有损失任何代码覆盖率。精简后语料库中的文档嵌入了 25,572 种字体，共计 2700 万个字形，我们对每个字形分别使用四种不同的变换进行渲染，并将得到的位图与参考解释器的结果进行比较。这让我们对新解释器的兼容性充满信心。
 
-By the end of the project, we wrote nearly four times as many lines of test code as we wrote for the Swift interpreter itself.
+到项目结束时，我们编写的测试代码行数几乎是 Swift 解释器本身代码行数的四倍。
 
-## Achieving high performance
+## 实现高性能 {#achieving-high-performance}
 
-Once our new implementation passed all its tests, we turned our attention to performance. We assessed performance at a high level using PDF render time, and then iterated on improvements guided by benchmarks that rendered all of the glyphs from three different fonts. These improvements fell into four main categories.
+当新实现通过所有测试后，我们将注意力转向了性能。我们首先使用 PDF 渲染时间从宏观层面评估性能，然后在基准测试的指导下迭代改进，这些基准测试会渲染三种不同字体中的所有字形。这些改进主要分为四类。
 
-### Minimizing runtime overhead
+### 最小化运行时开销 {#minimizing-runtime-overhead}
 
-Swift uses [automatic reference counting](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/) for managing the lifetime of shared reference types, and runtime exclusivity checking for preventing overlapping access to data structures. These sources of overhead are often exacerbated by aliasing, an irreducible amount of which existed in the interpreter's specification by design.
+Swift 使用[自动引用计数](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)来管理共享引用类型的生命周期，并使用运行时独占性检查来防止对数据结构的重叠访问。这些开销来源常常会因别名（aliasing）而加剧，而解释器的规范在设计上就存在一定程度无法消除的别名。
 
-These sources of overhead can be eliminated by giving up the convenience of copyability, adopting [`~Copyable`](https://developer.apple.com/documentation/Swift/Copyable) value types (see also: [`struct` instead of `class`](https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes)) throughout the architecture, reserving reference types for high-level abstractions. [`Span`](https://developer.apple.com/documentation/swift/span), introduced in Swift 6.2 with back-deployment support all the way back to macOS 10.14.4 and iOS 12.2, allowed us to efficiently operate on sequences of these types.
+可以通过放弃可复制性带来的便利来消除这些开销来源：在整个架构中采用 [`~Copyable`](https://developer.apple.com/cn/documentation/Swift/Copyable) 值类型（另见：[用 `struct` 代替 `class`](https://developer.apple.com/cn/documentation/swift/choosing-between-structures-and-classes)），只将引用类型保留给高层抽象。Swift 6.2 引入的 [`Span`](https://developer.apple.com/cn/documentation/swift/span) 支持向后部署，最早可至 macOS 10.14.4 和 iOS 12.2，它让我们能够高效地操作这些类型的序列。
 
-### Moving data around
+### 数据的搬移 {#moving-data-around}
 
-Sometimes we want to change the "shape" of structured data when crossing language boundaries to better match the idioms on the other side. In Swift, glyph outlines are represented by a sequence of points, each of which carries a flag for whether it's 'on a curve', flags for whether it's been 'touched' on each axis, and three coordinate pairs: original (in the font's base units), scaled (to the desired point size), and hinted (the interpreter program's output).
+有时，在跨越语言边界时，我们希望改变结构化数据的「形状」，以更好地契合另一侧的惯用写法。在 Swift 中，字形轮廓由一系列点表示，每个点都带有一个表示它是否「在曲线上」的标志、表示它在各个轴上是否已被「触碰」的标志，以及三对坐标：原始坐标（以字体的基本单位表示）、缩放后坐标（缩放到所需的字号）和微调后坐标（解释器程序的输出）。
 
-The original C code stored these points in one struct with eight arrays. This is good from a performance perspective because it's cache-friendly: you can operate on a dimension of many points in long runs, which is fast. But exposing the data in Swift as a collection of point elements resulted in source code that was easier to follow.
+原来的 C 代码将这些点存储在一个包含八个数组的结构体中。从性能角度来看这很好，因为它对缓存友好：你可以在长序列中连续操作许多点的同一个维度，速度很快。但在 Swift 中将数据以点元素集合的形式暴露出来，会让源代码更容易理解。
 
-The initial cross-language bridging code we wrote prioritized expediency, safety, and simplicity by copying the glyph's data from its C struct into Swift and then back after the program completed. Initially, those copies accounted for around 20% of the new interpreter's runtime. In the end we wound up using projection types that provide safe access to the underlying C structure. Swift thus gives us readability without copying or otherwise transforming the underlying data structure.
+我们最初编写的跨语言桥接代码优先考虑了便捷、安全和简单：先将字形数据从 C 结构体复制到 Swift 中，在程序执行完成后再复制回去。起初，这些复制操作约占新解释器运行时间的 20%。最终，我们改用了投影类型（projection types），它们提供对底层 C 结构的安全访问。这样，Swift 就在不复制、也不以其他方式转换底层数据结构的情况下，为我们带来了可读性。
 
-Following WebKit's [Safer Swift Guidelines](https://github.com/WebKit/WebKit/wiki/Safer-Swift-Guidelines), the example below demonstrates how to wrap a bridged structure from C in a projection type that uses [`Ref`](https://github.com/apple/swift-collections/blob/main/Sources/ContainersPreview/Types/Ref.swift) for lifetime safety, brokers bounds-safe access to the underlying data, and returns idiomatic Swift types to its callers. All `unsafe` expressions bear `// SAFETY:` comments that document the safety invariants and the reasoning which guarantees that they are true.
+遵循 WebKit 的 [Safer Swift Guidelines](https://github.com/WebKit/WebKit/wiki/Safer-Swift-Guidelines)，下面的示例演示了如何将从 C 桥接过来的结构体包装在一个投影类型中：它使用 [`Ref`](https://github.com/apple/swift-collections/blob/main/Sources/ContainersPreview/Types/Ref.swift) 来保证生命周期安全，为底层数据提供边界安全的访问，并向调用者返回符合 Swift 惯用风格的类型。所有 `unsafe` 表达式都带有 `// SAFETY:` 注释，记录了安全不变量以及保证这些不变量成立的推理过程。
 
 ```swift
 @safe struct Zone: ~Copyable, ~Escapable {
@@ -85,13 +85,13 @@ Following WebKit's [Safer Swift Guidelines](https://github.com/WebKit/WebKit/wik
 }
 ```
 
-### Short-lived allocations
+### 短生命周期的内存分配 {#short-lived-allocations}
 
-While runtime overhead imposes its costs in aggregate, and copying data across the language border showed up as a specific hot spot, the costs of short-lived memory allocations can show up in both ways.
+运行时开销的代价是累积体现的，而跨语言边界复制数据则表现为一个具体的热点；短生命周期内存分配的代价则可能以这两种方式同时体现。
 
-Operations like `filter` and `map` allocate memory, but that allocation is only necessary if the value escapes. The Swift standard library provides `.lazy.map` and `.lazy.filter`, but they don't work in every case. For logic that only *iterates* over the filter or map, it's much more efficient to loop with `continue` (or use `for … in … where`) and transform elements into local variables as necessary.
+像 `filter` 和 `map` 这样的操作会分配内存，但只有当值发生逃逸时，这种分配才是必要的。Swift 标准库提供了 `.lazy.map` 和 `.lazy.filter`，但它们并非在所有情况下都适用。对于只是对过滤或映射结果进行*迭代*的逻辑，使用带 `continue` 的循环（或者使用 `for … in … where`），并在需要时将元素转换为局部变量，效率要高得多。
 
-Allocations that exist exclusively to pass results to a function's caller can be elided too. For example, we often needed to `pop` the last `n` elements from the interpreter's stack. The obvious implementation of this operation has to allocate space for the elements it returns (because the function simultaneously removes them) and looks something like:
+那些仅仅为了将结果传递给函数调用者而存在的内存分配也可以被省去。例如，我们经常需要从解释器的栈中 `pop` 出最后 `n` 个元素。这个操作最直观的实现必须为它返回的元素分配空间（因为函数在返回它们的同时也将它们移除了），大致如下：
 
 ```swift
 mutating func pop(
@@ -102,7 +102,7 @@ mutating func pop(
 }
 ```
 
-Optimizing this operation without compromising safety eventually led us to a continuation-passing approach where the caller passes a block that can operate on a slice of stack elements before they are removed. Swift's compile-time exclusivity checking ensured that the stack could not be modified from inside the block, and the interface structurally eliminated any need for heap allocations or element copying.
+在不牺牲安全性的前提下优化这一操作，最终让我们采用了一种续体传递（continuation-passing）的方式：调用者传入一个代码块，它可以在栈元素被移除之前对这些元素的切片进行操作。Swift 的编译时独占性检查确保了栈无法在代码块内部被修改，而该接口从结构上消除了对堆分配或元素复制的任何需要。
 
 ```swift
 mutating func pop<R, E: Error>(
@@ -114,27 +114,27 @@ mutating func pop<R, E: Error>(
 }
 ```
 
-### Dynamic dispatch
+### 动态派发 {#dynamic-dispatch}
 
-Abstraction mechanisms like protocols, generics, and inheritance are very powerful, but they introduce method-call indirection that may manifest at runtime as dynamic dispatch. This overhead can often be eliminated by the optimizer, but that is not possible in all conditions. In our case, not making abstractions more generic than necessary and encouraging the toolchain to inline were sufficient for the optimizer to hoist bounds checks and specialize all of our generic contexts. When you're profiling your code, if you see unspecialized generics or protocol witness tables in hot paths, that's a sign that the optimizer does not have sufficient visibility to optimize the call sites and that your implementation may benefit from inlining.
+协议、泛型和继承等抽象机制非常强大，但它们会引入方法调用上的间接性，这在运行时可能表现为动态派发。这种开销通常可以被优化器消除，但并非在所有条件下都能做到。在我们的案例中，不让抽象比实际需要的更泛化，并引导工具链进行内联，就足以让优化器将边界检查外提，并特化我们所有的泛型上下文。在分析代码性能时，如果你在热路径中看到未特化的泛型或协议见证表（protocol witness table），这就表明优化器没有足够的可见性来优化这些调用点，你的实现可能会从内联中受益。
 
-## Zero-cost abstractions
+## 零成本抽象 {#zero-cost-abstractions}
 
-At this point, anyone accustomed to grinding out performance improvements in a project might reasonably expect that our optimizations could come at the cost of readability, but in reality Swift's type system and optimizer enabled us to employ abstractions that resulted in highly legible code. For example:
+说到这里，任何习惯于在项目中一点点抠性能的人可能都会合理地预期，我们的优化可能是以牺牲可读性为代价的。但实际上，Swift 的类型系统和优化器让我们能够运用各种抽象，写出了可读性非常高的代码。例如：
 
-- `FixedPoint` types provided the same ergonomics as integral types, encapsulating complex rounding and shifting arithmetic.
-- `StackElement` provided access to 32-bit values with built-in conversions for all eight of its supported numeric types.
-- Our projection types provided safe and natural access to data that was not structured with those considerations in mind.
+- `FixedPoint` 类型提供了与整数类型相同的使用体验，同时封装了复杂的舍入和移位运算。
+- `StackElement` 提供了对 32 位值的访问，并内置了到它所支持的全部八种数值类型的转换。
+- 我们的投影类型为那些在设计时并未考虑这些因素的数据提供了安全而自然的访问方式。
 
-Swift's type system makes it possible to define powerful and expressive abstractions. When built with optimizations, all of our abstractions added zero cost while substantially improving readability.
+Swift 的类型系统使定义强大且富有表现力的抽象成为可能。在开启优化进行构建时，我们所有的抽象都没有增加任何成本，同时显著提升了可读性。
 
-## Memory-safe and faster than C
+## 内存安全且比 C 更快 {#memory-safe-and-faster-than-c}
 
-Our goal for this project was to make the TrueType hinting interpreter fully memory-safe, to have the same observable rendering behavior as the C implementation, and to achieve a level of performance that did not regress any user-visible benchmarks.
+我们在这个项目中的目标是：让 TrueType 微调解释器完全内存安全，具有与 C 实现相同的可观察渲染行为，并达到不会让任何用户可见基准测试出现性能退化的性能水平。
 
-We met these goals. The Swift interpreter includes a small number of thoroughly verified `unsafe` statements at the language interop boundary; there have been no bugs reported against it since it was enabled; and it's *faster*.
+我们实现了这些目标。Swift 解释器仅在语言互操作边界处包含少量经过彻底验证的 `unsafe` 语句；自启用以来，没有收到任何针对它的 bug 报告；而且它还*更快*。
 
-On average, the Swift interpreter runs 13% faster than the C interpreter it replaced. Here is a chart showing the average CPU megacycles spent per glyph in the Swift implementation versus the C implementation for all of the hinted fonts that ship on macOS, plus a sampling of non-system fonts:
+平均而言，Swift 解释器比它所取代的 C 解释器快 13%。下面的图表展示了 macOS 自带的所有经过微调的字体，以及抽样的一些非系统字体，在 Swift 实现与 C 实现中处理每个字形平均花费的 CPU 百万周期数：
 
 <div id="hinting-chart-wrap" style="margin: 1.2em 0;">
 <style>
@@ -158,7 +158,7 @@ On average, the Swift interpreter runs 13% faster than the C interpreter it repl
 #hinting-chart-tip .sp { font-weight:700; }
 </style>
 <div class="card"><svg id="hinting-chart-svg" viewBox="0 0 640 660" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div class="legend"><b class="sys">&#9679; System font</b> &middot; <b class="tp">&#9679; Non-system font</b> &middot; below the line: Swift faster &middot; above: C faster</div>
+<div class="legend"><b class="sys">&#9679; 系统字体</b> &middot; <b class="tp">&#9679; 非系统字体</b> &middot; 对角线下方：Swift 更快 &middot; 上方：C 更快</div>
 </div>
 <div id="hinting-chart-tip"></div>
 <script>
@@ -188,15 +188,15 @@ for(let t=0;t<=0.30001;t+=0.05){
 svg.appendChild(el('rect',{class:'frame',x:x0,y:y1,width:pw,height:ph}));
 svg.appendChild(el('line',{class:'parity',x1:x0,y1:y0,x2:x1,y2:y1}));
 let eqx=fx(0.83), eqy=fy(0.83)-7;
-let eq=el('text',{x:eqx,y:eqy,class:'ticklabel','text-anchor':'middle',transform:`rotate(-45 ${eqx} ${eqy})`});eq.textContent='equal cost';svg.appendChild(eq);
+let eq=el('text',{x:eqx,y:eqy,class:'ticklabel','text-anchor':'middle',transform:`rotate(-45 ${eqx} ${eqy})`});eq.textContent='成本相同';svg.appendChild(eq);
 
 function flab(fxx,fyy,txt,cssvar,sz,w,anchor){let t=el('text',{x:fx(fxx),y:fy(fyy),style:'fill:var('+cssvar+')','font-size':sz,'text-anchor':anchor||'start'});if(w)t.setAttribute('font-weight',w);t.textContent=txt;svg.appendChild(t);}
-flab(0.04,0.93,'C reference is faster','--blog-muted-color',16,700);
-flab(0.96,0.07,'Swift is faster','--blog-muted-color',16,700,'end');
+flab(0.04,0.93,'C 参考实现更快','--blog-muted-color',16,700);
+flab(0.96,0.07,'Swift 更快','--blog-muted-color',16,700,'end');
 
-let ax=el('text',{class:'axislabel',x:M.l+pw/2,y:H-10,'text-anchor':'middle'});ax.textContent='Reference (C) megacycles per glyph';svg.appendChild(ax);
+let ax=el('text',{class:'axislabel',x:M.l+pw/2,y:H-10,'text-anchor':'middle'});ax.textContent='参考实现（C）每字形百万周期数';svg.appendChild(ax);
 let ayy=M.t+ph/2;
-let ay=el('text',{class:'axislabel',x:16,y:ayy,'text-anchor':'middle',transform:`rotate(-90 16 ${ayy})`});ay.textContent='Swift megacycles per glyph';svg.appendChild(ay);
+let ay=el('text',{class:'axislabel',x:16,y:ayy,'text-anchor':'middle',transform:`rotate(-90 16 ${ayy})`});ay.textContent='Swift 每字形百万周期数';svg.appendChild(ay);
 
 const tip=document.getElementById('hinting-chart-tip');
 function plot(arr, cls){
@@ -205,13 +205,13 @@ function plot(arr, cls){
     const c=el('circle',{class:'pt '+cls,cx:sx(p.x),cy:sy(p.y),r:4.2});
     c.addEventListener('mousemove',e=>{
       tip.innerHTML='<b>'+p.n+'</b><br>'+
-        '<span class="dim">Reference:</span> '+p.x.toFixed(4)+' Mc/glyph<br>'+
-        '<span class="dim">Swift:</span> '+p.y.toFixed(4)+' Mc/glyph<br>'+
+        '<span class="dim">参考实现：</span> '+p.x.toFixed(4)+' Mc/glyph<br>'+
+        '<span class="dim">Swift：</span> '+p.y.toFixed(4)+' Mc/glyph<br>'+
         '<span class="sp">'+
         // "% faster" is relative to the slower side's cost: p.sp is Swift's reduction vs C's cost,
         // so when C wins the figure must be recomputed against Swift's (larger) cost instead.
-        (fast?('Swift '+p.sp.toFixed(1)+'% faster'):('C '+((p.y-p.x)/p.y*100).toFixed(1)+'% faster'))+'</span>'+
-        (p.g!=null?(' <span class="dim">&middot; '+p.g.toLocaleString()+' glyphs</span>'):'');
+        (fast?('Swift 快 '+p.sp.toFixed(1)+'%'):('C 快 '+((p.y-p.x)/p.y*100).toFixed(1)+'%'))+'</span>'+
+        (p.g!=null?(' <span class="dim">&middot; '+p.g.toLocaleString()+' 个字形</span>'):'');
       tip.style.left=e.clientX+'px'; tip.style.top=e.clientY+'px'; tip.style.opacity=1;
     });
     c.addEventListener('mouseleave',()=>tip.style.opacity=0);
@@ -223,14 +223,14 @@ plot(TP,'tp');
 })();
 </script>
 
-Despite the overall performance improvement, we did not optimize everything! All of the new interpreter's internal state was written in terms of noncopyable structures that were borrowed by its operations, but the top-level type itself is an `@objc class` that gets called across a module boundary from an Objective-C++ file. The hot paths are fast, and the cold paths are convenient.
+尽管整体性能有所提升，但我们并没有优化所有东西！新解释器的所有内部状态都是用被其操作借用的不可复制结构体编写的，但顶层类型本身是一个 `@objc class`，它会被一个 Objective-C++ 文件跨模块边界调用。热路径很快，冷路径很方便。
 
-## Swift in practice
+## Swift 的实践 {#swift-in-practice}
 
-The Swift language made this project possible. Swift is memory-safe, has great ergonomics, and can be as fast as carefully written C. This makes it an excellent language for both application and systems development.
+Swift 语言让这个项目成为可能。Swift 是内存安全的，具有出色的使用体验，并且可以和精心编写的 C 代码一样快。这使它成为应用开发和系统开发的绝佳语言。
 
-Code using noncopyable types, value types, and `Span` is both safe and fast by default, and module-private types can be used to collectively define an architecture at no additional cost. Together with exhaustive test coverage, these well-defined internal interface boundaries make refactoring substantially easier, which in turn accelerates the measure-and-fix optimization loop while minimizing the risk of introducing bugs.
+使用不可复制类型、值类型和 `Span` 的代码默认既安全又快速，而模块私有类型可以用来共同定义一个架构，且不产生任何额外成本。再加上详尽的测试覆盖，这些定义清晰的内部接口边界使重构变得容易得多，进而加快了「测量—修复」的优化循环，同时将引入 bug 的风险降到最低。
 
-This migration effort has deepened our Swift expertise and given us a foundation to build on. After completing the migration, we distilled what we learned into instructions for LLM coding assistants, and have since used them successfully in other projects. LLMs have improved the efficiency of our team's work converting C/C++ to Swift, and have proven valuable in performing the kind of code transformations used in this effort.
+这次迁移工作加深了我们对 Swift 的专业理解，也为我们奠定了可以继续发展的基础。完成迁移后，我们将所学到的经验提炼成了供 LLM 编程助手使用的指令，并在此后的其他项目中成功地运用了它们。LLM 提高了我们团队将 C/C++ 转换为 Swift 的工作效率，并在执行此次工作中所用到的那类代码转换时被证明很有价值。
 
-To accompany this post, we've published the source code for [the Swift TrueType hinting interpreter](https://github.com/apple/truetype-hinting-interpreter-example) on GitHub. This is production code, intended as a reference implementation rather than an ongoing open source project. We hope seeing how these techniques work in practice helps others achieve similar results.
+随本文一同，我们已在 GitHub 上发布了 [Swift TrueType 微调解释器](https://github.com/apple/truetype-hinting-interpreter-example)的源代码。这是生产代码，旨在作为一个参考实现，而不是一个持续维护的开源项目。我们希望，通过了解这些技术在实践中如何运作，能帮助其他人取得类似的成果。

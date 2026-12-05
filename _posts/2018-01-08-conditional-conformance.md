@@ -2,33 +2,27 @@
 layout: new-layouts/post
 published: true
 date: 2018-01-08 12:00:00
-title: Conditional Conformance in the Standard Library
+title: "标准库中的条件遵循"
 author: airspeedswift
 category: "Language"
 ---
 
-The Swift 4.1 compiler brings the next phase of improvements from the
-[roadmap for generics][GenericsManifesto]: [conditional conformances][SE-0143].
+Swift 4.1 编译器带来了[泛型路线图][GenericsManifesto]中下一阶段的改进：[条件遵循（conditional conformance）][SE-0143]。
 
-This post will look at how this much-anticipated feature has been adopted in
-Swift's standard library, and how it affects you and your code.
+本文将介绍这一备受期待的特性是如何在 Swift 标准库中得到应用的，以及它会如何影响你和你的代码。
 
-## Equatable Containers
+## 可判等的容器 {#equatable-containers}
 
-The most noticeable benefit of conditional conformance is the ability for types
-that store other types, like `Array` or `Optional`, to conform to the
-`Equatable` protocol. This is the protocol that guarantees you can use `==`
-between two instances of a type. Let's look at why conformance to this protocol
-is so useful.
+条件遵循最明显的好处是，像 `Array` 或 `Optional` 这类存储其他类型的类型，现在能够遵循 `Equatable` 协议了。这个协议保证你可以在某个类型的两个实例之间使用 `==`。我们来看看为什么遵循这个协议如此有用。
 
-You have always been able to use `==` with two arrays of any equatable element:
+对于两个元素可判等的数组，你一直都能使用 `==`：
 
 ~~~swift
 [1,2,3] == [1,2,3]     // true
 [1,2,3] == [4,5]       // false
 ~~~
 
-Or two optionals that wrap an equatable type:
+对于两个包装了可判等类型的可选值也是如此：
 
 ~~~swift
 // The failable initializer from a String returns an Int?
@@ -37,7 +31,7 @@ Int("1") == Int("2")                        // false
 Int("1") == Int("swift")                    // false, Int("swift") is nil
 ~~~
 
-This was possible via overloads of the `==` operator, like this one for `Array`:
+这是通过重载 `==` 运算符实现的，比如下面这个针对 `Array` 的重载：
 
 ~~~swift
 extension Array where Element: Equatable {
@@ -47,13 +41,9 @@ extension Array where Element: Equatable {
 }
 ~~~
 
-But just because they implemented `==` did not mean `Array` or `Optional` conformed to
-`Equatable`. Since these types can store non-equatable types, we needed to
-be able to express that they are equatable only when storing an equatable
-type.
+但仅仅实现了 `==`，并不意味着 `Array` 或 `Optional` 遵循了 `Equatable`。由于这些类型可以存储不可判等的类型，我们需要能够表达“只有当它们存储的是可判等类型时，它们才是可判等的”。
 
-This meant these `==` operators had a big limitation: they couldn't be used two levels deep.
-If you tried something like this in Swift 4.0:
+这意味着这些 `==` 运算符有一个很大的限制：它们无法用于两层嵌套。如果你在 Swift 4.0 中尝试这样写：
 
 ~~~swift
 // convert a [String] to [Int?]
@@ -62,16 +52,13 @@ let a = ["1","2","x"].map(Int.init)
 a == [1,2,nil]    // expecting 'true'
 ~~~
 
-You'd get a compiler error:
+就会得到一个编译错误：
 
 > Binary operator '==' cannot be applied to two '[Int?]' operands.
 
-This is because the implementation of `==` for `Array`, as shown above, required the array's
-elements were equatable, and `Optional` wasn't equatable.
+这是因为上面所示的 `Array` 的 `==` 实现要求数组元素是可判等的，而 `Optional` 并不是可判等的。
 
-With conditional conformance, we can now fix this. It allows us to write
-that these types conform to `Equatable`---using the already-defined `==`
-operator---if the types they are based on are equatable:
+有了条件遵循，我们现在可以解决这个问题了。它允许我们声明：如果这些类型所基于的类型是可判等的，那么它们就遵循 `Equatable`——使用已经定义好的 `==` 运算符：
 
 ~~~swift
 extension Array: Equatable where Element: Equatable {
@@ -83,36 +70,24 @@ extension Optional: Equatable where Wrapped: Equatable {
 }
 ~~~
 
-`Equatable` conformance brings other benefits beyond `==`. Having equatable
-elements gives collections other helper functions for tasks like searching:
+遵循 `Equatable` 带来的好处不止 `==`。拥有可判等的元素后，集合还能获得其他辅助函数，用于诸如搜索之类的任务：
 
 ~~~swift
 a.contains(nil)                 // true
 [[1,2],[3,4],[]].index(of: [])  // 2
 ~~~
 
-Using conditional conformance, Swift 4.1's `Optional`, `Array`, and
-`Dictionary` now conform to `Equatable` and `Hashable` whenever their values or
-elements conform to those protocols.
+借助条件遵循，Swift 4.1 中的 `Optional`、`Array` 和 `Dictionary` 现在会在其值或元素遵循 `Equatable` 和 `Hashable` 时，同样遵循这两个协议。
 
-This approach also works for `Codable`. If you try and encode an array
-of non-codable types, you'll now get a compile-time error instead of the runtime
-trap you used to get.
+这种方式同样适用于 `Codable`。如果你尝试编码一个由不可编码类型组成的数组，现在会得到一个编译期错误，而不是以前那样的运行时崩溃。
 
-## Collection Protocols
+## 集合协议 {#collection-protocols}
 
-Conditional conformance also has benefits for building up capabilities for your
-types incrementally, avoiding code duplication. To explore some of the changes
-made possible in the Swift standard library via use of conditional conformance,
-we'll use an example of adding a new feature to `Collection`: lazy splitting.
-We'll create a new type that serves up slices split from a collection, then see
-how conditional conformance can be used to add bidirectional capabilities when
-the base collection is bidirectional.
+条件遵循还有助于逐步为你的类型构建能力，避免代码重复。为了探究 Swift 标准库中借助条件遵循而实现的一些变化，我们将以给 `Collection` 添加一个新特性为例：惰性拆分。我们会创建一个新类型，用来提供从集合中拆分出来的切片，然后看看当基础集合是双向集合时，如何利用条件遵循来添加双向能力。
 
-### Eager vs Lazy Splitting
+### 即时拆分与惰性拆分 {#eager-vs-lazy-splitting}
 
-The `Sequence` protocol in Swift has a `split` method, which splits a sequence up into an
-`Array` of subsequences:
+Swift 中的 `Sequence` 协议有一个 `split` 方法，它将一个序列拆分成由子序列组成的 `Array`：
 
 ~~~swift
 let numbers = "15,x,25,2"
@@ -125,20 +100,11 @@ for i in splits {
 // sum == 42
 ~~~
 
-We characterize this `split` method as being "eager," because it eagerly splits the
-sequence up into subsequences and puts them into an array as soon as you call it.
+我们称这个 `split` 方法是“即时的（eager）”，因为一旦你调用它，它就会立即把序列拆分成子序列并放进数组。
 
-But suppose you wanted just the first few subsequences? Say you had a giant
-text file, and you wanted to grab just the initial lines of it to display as a
-preview. You wouldn't want to process the entire file just to use a handful of
-lines at the beginning.
+但如果你只想要前几个子序列呢？假设你有一个巨大的文本文件，只想取出开头几行来显示预览。你肯定不希望为了用开头的寥寥几行而处理整个文件。
 
-This kind of problem also applies to operations like `map` and `filter`, which
-are similarly eager by default in Swift. To avoid it, the standard library has
-"lazy" sequences and collections. You access them via the `lazy` property. These lazy
-sequences and collections have implementations of operations like `map` that don't run
-immediately. Instead, they perform the mapping or filtering on the fly when the elements
-are accessed. For example:
+这类问题同样存在于 `map` 和 `filter` 这样的操作中，它们在 Swift 中默认也是即时的。为了避免这个问题，标准库提供了“惰性（lazy）”序列和集合。你可以通过 `lazy` 属性访问它们。这些惰性序列和集合实现的 `map` 等操作不会立即执行，而是在访问元素时才即时进行映射或过滤。例如：
 
 ~~~swift
 // a huge collection
@@ -150,21 +116,13 @@ let sum = mapped.prefix(10).reduce(0, +)
 // sum == 90
 ~~~
 
-When the `mapped` collection is created, no mapping happens. In fact, you might notice
-that if you performed the mapping operation on every element of  `giant`
-it would trap: it would overflow halfway through, when doubling the values
-no longer fits in an `Int`. But with a lazy `map`, the mapping only happens when you access
-the elements. So in this example, only the first ten values are computed, when the `reduce`
-operation sums them up.
+创建 `mapped` 集合时，并没有发生任何映射。事实上，你可能会注意到，如果对 `giant` 的每个元素都执行映射操作，程序会崩溃：执行到一半时就会溢出，因为翻倍后的值已经无法放进 `Int` 了。但使用惰性 `map` 时，映射只会在你访问元素时发生。所以在这个例子中，只有当 `reduce` 操作对前十个值求和时，这十个值才会被计算出来。
 
-### A Lazy Splitting Wrapper
+### 惰性拆分包装器 {#a-lazy-splitting-wrapper}
 
-The standard library doesn't have a lazy split operation. Below is a sketch
-of how one could work. If you're interested in making a contribution to Swift,
-this would make for a great [first issue][Issue] and [evolution proposal][EvolutionProcess].
+标准库中没有惰性拆分操作。下面是一个实现思路的草图。如果你有兴趣为 Swift 做贡献，这会是一个很好的[入门 issue][Issue] 和[演进提案][EvolutionProcess]。
 
-First, we create a simple generic wrapper struct that can hold any base collection, and a
-closure to identify elements on which to split:
+首先，我们创建一个简单的泛型包装结构体，它可以持有任意基础集合，以及一个用于识别拆分位置元素的闭包：
 
 ~~~swift
 struct LazySplitCollection<Base: Collection> {
@@ -173,18 +131,11 @@ struct LazySplitCollection<Base: Collection> {
 }
 ~~~
 
-(we'll ignore things like access control to keep the code simple for this post)
+（为了让本文的代码保持简洁，我们会忽略访问控制之类的东西）
 
-Next we conform to the `Collection` protocol. To be a collection you
-only need to provide four things: a `startIndex` and `endIndex`, a `subscript`
-that gives the element for a given index, and an `index(after:)` method to
-advance the index by one.
+接下来，我们让它遵循 `Collection` 协议。要成为一个集合，你只需要提供四样东西：`startIndex` 和 `endIndex`、一个根据给定索引返回元素的 `subscript`，以及一个把索引向前推进一位的 `index(after:)` 方法。
 
-The elements of this collection are the subsequences of the base collection
-(the substring `"one"` from `"one,two,three"`). Subsequences of a collection
-use the same index type as their parent collection, so we can reuse the
-index of the base collection as our index too. The index will be the
-start of the next subsequence in the base, or the end.
+这个集合的元素是基础集合的子序列（例如 `"one,two,three"` 中的子字符串 `"one"`）。集合的子序列与其父集合使用相同的索引类型，所以我们也可以直接复用基础集合的索引作为我们的索引。索引将指向基础集合中下一个子序列的起点，或者指向末尾。
 
 ~~~swift
 extension LazySplitCollection: Collection {
@@ -206,19 +157,11 @@ extension LazySplitCollection: Collection {
 }
 ~~~
 
-The work to find the next separator, and return the sequence between, is done
-in the `subscript` and `index(after:)` methods. In both, we search the base
-collection from the given index for the next separator. If there isn't one,
-`index(where:)` returns `nil` for not found, so we use `?? endIndex` to
-substitute the end index in that case. The only fiddly part is skipping over
-the separator in the `index(after:)` implementation, which we do with an
- [optional map][Optional.map].
+查找下一个分隔符并返回其间序列的工作，是在 `subscript` 和 `index(after:)` 方法中完成的。在这两个方法中，我们都从给定索引开始在基础集合中搜索下一个分隔符。如果找不到，`index(where:)` 会返回 `nil` 表示未找到，所以这种情况下我们用 `?? endIndex` 替换为末尾索引。唯一有点麻烦的地方是在 `index(after:)` 的实现中跳过分隔符，我们通过[可选值的 map][Optional.map] 来完成。
 
-### Extending lazy
+### 扩展 lazy {#extending-lazy}
 
-Now that we have this wrapper, we want to extend all the lazy collection types
-to use it in a lazy split method. All lazy collections conform to
-`LazyCollectionProtocol`, so that's what we extend with our method:
+有了这个包装器后，我们希望扩展所有惰性集合类型，在一个惰性 split 方法中使用它。所有惰性集合都遵循 `LazyCollectionProtocol`，所以我们就给它扩展这个方法：
 
 ~~~swift
 extension LazyCollectionProtocol {
@@ -230,8 +173,7 @@ extension LazyCollectionProtocol {
 }
 ~~~
 
-It's also convention with methods like this to provide a version that takes a
-value instead of a closure when the elements are equatable:
+对于这类方法，按照惯例，当元素可判等时还会提供一个接收值而不是闭包的版本：
 
 ~~~swift
 extension LazyCollectionProtocol where Element: Equatable {
@@ -241,37 +183,26 @@ extension LazyCollectionProtocol where Element: Equatable {
 }
 ~~~
 
-With this, we've added our lazy split method to the lazy subsystem:
+这样，我们就把惰性 split 方法加入了惰性子系统：
 
 ~~~swift
 let one = "one,two,three".lazy.split(separator: ",").first
 // one == "one"
 ~~~
 
-We also want to mark our lazy wrapper with the `LazyCollectionProtocol`, so
-that any further operations on it are also lazy, as users would expect:
+我们还希望给惰性包装器标记上 `LazyCollectionProtocol`，这样对它执行的后续操作也都是惰性的，正如用户所期望的那样：
 
 ~~~swift
 extension LazySplitCollection: LazyCollectionProtocol { }
 ~~~
 
-### Conditionally Bidirectional
+### 有条件的双向性 {#conditionally-bidirectional}
 
-So now we can efficiently split the first few elements from a delimited
-collection. What about reading the last few? `BidirectionalCollection` adds an
-`index(before:)` method to move an index backwards from the end. This allows
-bidirectional collections to support things like the `last` property.
+现在我们可以高效地从一个带分隔符的集合中拆分出开头的几个元素了。那么读取最后几个呢？`BidirectionalCollection` 添加了一个 `index(before:)` 方法，用于将索引从末尾向后移动。这使得双向集合能够支持 `last` 属性之类的功能。
 
-If the collection we're splitting is bidirectional, we ought to be able to make
-our splitting wrapper bidirectional too. In Swift 4.0, the way to do this was
-pretty clunky. You had to add a whole new type,
-`LazySplitBidirectionalCollection`, which required `Base:
-BidirectionalCollection` and implemented `BidirectionalCollection`. Then, you
-overloaded the `split` method to return it `where Base:
-BidirectionalCollection`.
+如果被拆分的集合是双向的，那么我们的拆分包装器也应该能够是双向的。在 Swift 4.0 中，实现这一点的方式相当笨拙。你必须添加一个全新的类型 `LazySplitBidirectionalCollection`，它要求 `Base: BidirectionalCollection` 并实现 `BidirectionalCollection`。然后，你还要重载 `split` 方法，使其在 `where Base: BidirectionalCollection` 时返回这个类型。
 
-Now, with conditional conformance, we have a much simpler solution: just make
-`LazySplitCollection` conform to `BidirectionalCollection` when its base does.
+现在有了条件遵循，我们就有了一个简单得多的方案：只需让 `LazySplitCollection` 在其基础集合遵循 `BidirectionalCollection` 时也遵循它即可。
 
 ~~~swift
 extension LazySplitCollection: BidirectionalCollection
@@ -284,14 +215,9 @@ where Base: BidirectionalCollection {
 }
 ~~~
 
-Here, we've used `reversed()`, another lazy wrapper that reverses the order of
-any bidirectional collection. This allows us to search backwards for the next
-separator, then use the reversed collection index's `.base` property to get back to
-the index in the underlying collection.
+这里我们使用了 `reversed()`，它是另一个惰性包装器，可以反转任意双向集合的顺序。这样我们就能向后搜索下一个分隔符，然后通过反转集合索引的 `.base` 属性回到底层集合中的索引。
 
-With this one new method, we've given our lazy collection access to
-functionality of any bidirectional collection, like the `.last` property, or `reversed()`
-method:
+只用这一个新方法，我们就让惰性集合获得了任意双向集合的功能，比如 `.last` 属性或 `reversed()` 方法：
 
 ~~~swift
 let backwards = "one,two,three"
@@ -300,18 +226,11 @@ let backwards = "one,two,three"
 // backwards == "three,two,one"
 ~~~
 
-This kind of incremental conditional conformance really shines when you have to
-combine multiple different independent conformances. Suppose we wanted to make
-our lazy splitter conform to `MutableCollection` whenever the base was mutable.
-These two conformances are independent---mutable collections don't have to be
-bidirectional and vice versa---so we would need to create a specialized type
-for every possible combination of the two.
+当你需要组合多个彼此独立的协议遵循时，这种渐进式的条件遵循就真正大放异彩了。假设我们希望惰性拆分器在基础集合可变时遵循 `MutableCollection`。这两种遵循是相互独立的——可变集合不一定是双向的，反之亦然——因此我们需要为两者的每一种可能组合都创建一个专门的类型。
 
-But with conditional conformance, you would just add a second conditional conformance.
+但有了条件遵循，你只需再添加第二个条件遵循即可。
 
-This feature is exactly what the standard library's `Slice` type needed. This
-type provides default slicing capabilities to any collection type. You can see
-it in use if you try slicing our lazy splitter:
+这个特性正是标准库的 `Slice` 类型所需要的。这个类型为任意集合类型提供默认的切片能力。如果你尝试对我们的惰性拆分器进行切片，就能看到它的身影：
 
 ~~~swift
 // dropFirst() creates a slice without the first element of a collection
@@ -320,32 +239,19 @@ print(type(of: slice))
 // prints: Slice<LazySplitCollection<String>>
 ~~~
 
-In Swift 4, there needed to be a dozen different implementations, up to the
-worst-case `MutableRangeReplaceableRandomAccessSlice`. Now, with conditional
-conformance, it can be just one `Slice` type with 4 different conditional
-conformances. This change alone resulted in a 5% reduction in the binary size
-of the standard library.
+在 Swift 4 中，需要有十几种不同的实现，最极端的情况是 `MutableRangeReplaceableRandomAccessSlice`。现在有了条件遵循，只需要一个 `Slice` 类型加上 4 个不同的条件遵循就够了。仅这一项改动就让标准库的二进制体积减少了 5%。
 
-### Further experiments
+### 进一步的实验 {#further-experiments}
 
-If you're familiar with the eager `split` you'll notice that our implementation
-is missing some features, like coalescing empty subsequences. There are also
-performance optimizations you could make, like giving the wrapper a custom
-index of its own that caches the location of the next separator.
+如果你熟悉即时的 `split`，就会注意到我们的实现缺少一些功能，比如合并空的子序列。还可以进行一些性能优化，比如给包装器提供一个自定义索引，用来缓存下一个分隔符的位置。
 
-If you want to try writing your own lazy wrapper from scratch from you could
-also consider a "chunking" wrapper that served up slices of length n at a time.
-That case is interesting because you could make it a `BidirectionalCollection`
-if the base were random access, but not if the base is bidirectional, because
-you need to be able to calculate the length of the last element in constant
-time.
+如果你想从零开始编写自己的惰性包装器，也可以考虑做一个“分块（chunking）”包装器，每次提供长度为 n 的切片。这个例子很有意思：如果基础集合支持随机访问，你可以让它成为 `BidirectionalCollection`；但如果基础集合只是双向的，就不行了，因为你需要能够在常数时间内计算出最后一个元素的长度。
 
-Conditional conformance is available today on the Swift 4.1 development toolchain, so you
-can [download the latest snapshot][Download] and try it out!
+条件遵循现已在 Swift 4.1 开发工具链中提供，你可以[下载最新快照][Download]来试用！
 
 [GenericsManifesto]: https://github.com/apple/swift/blob/master/docs/GenericsManifesto.md
 [SE-0143]: https://github.com/swiftlang/swift-evolution/blob/master/proposals/0143-conditional-conformances.md
-[Optional.map]: https://developer.apple.com/documentation/swift/optional/#topics
+[Optional.map]: https://developer.apple.com/cn/documentation/swift/optional/#topics
 [Issue]: https://github.com/apple/swift/issues/49240
 [EvolutionProcess]: /swift-evolution
 [Download]: /download/#snapshots

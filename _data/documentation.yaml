@@ -34,7 +34,7 @@
         Swift 核心特性、支持平台和开源项目的概述。
 - header: 文章
   pages:
-    - title: 服务器端 Swift
+    - title: 服务端 Swift
       url: /documentation/server/
       description: |
         Swift 是一门通用编程语言，其独特的特性使它特别适合用于服务器应用程序。

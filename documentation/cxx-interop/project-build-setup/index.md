@@ -129,11 +129,11 @@ import cxxLibrary
 
 ## 使用 Xcode 混合 Swift 与 C++ {#mixing-swift-and-c-using-xcode}
 
-[Xcode 15](https://developer.apple.com/xcode/resources/) 支持
+[Xcode 15](https://developer.apple.com/cn/xcode/resources/) 支持
 Swift 与 C++ 混合语言项目。本节介绍如何在 Xcode 中从 Swift 使用 C++ API，以及从 C++ 使用 Swift API。
 
 有关如何在 Xcode 中使用 C++ 互操作性的更多详情，请观看
-["Mix Swift and C++"](https://developer.apple.com/videos/play/wwdc2023/10172/) WWDC 讲座。此外，还可以下载以下两个 Xcode 示例项目：
+["Mix Swift and C++"](https://developer.apple.com/cn/videos/play/wwdc2023/10172/) WWDC 讲座。此外，还可以下载以下两个 Xcode 示例项目：
 
 - [在单个 framework target 中混合使用 Swift 与 C++](https://developer.apple.com/documentation/swift/mixingswiftandc++inanxcodeproject)
 - [跨多个 target 从 Swift 使用 C++ API，以及从 C++ 使用 Swift API](https://developer.apple.com/documentation/swift/usingc++apisinswiftandswiftapisinc++)

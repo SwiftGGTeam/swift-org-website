@@ -1,20 +1,20 @@
 ---
 layout: new-layouts/post
 date: 2020-10-07 9:00:00
-title: Announcing Swift Algorithms
+title: "Swift Algorithms 发布"
 author: natecook1000
 category: "Developer Tools"
 ---
 
-I'm excited to announce [Swift Algorithms](https://github.com/apple/swift-algorithms), a new open-source package of sequence and collection algorithms, along with their related types.
+我很高兴地宣布 [Swift Algorithms](https://github.com/apple/swift-algorithms)，这是一个新的开源软件包，包含序列和集合算法以及与之相关的类型。
 
-Algorithms are powerful tools for thought because they encapsulate difficult-to-read and error-prone raw loops. The `Algorithms` package includes a host of powerful, generic algorithms frequently found in other popular programming languages. We hope this new package will help people [embrace algorithms](https://developer.apple.com/videos/play/wwdc2018/223/), improving the correctness and performance of their code.
+算法是强大的思维工具，因为它们封装了难以阅读且容易出错的原始循环。`Algorithms` 软件包包含了一系列强大的泛型算法，这些算法在其他流行的编程语言中很常见。我们希望这个新软件包能帮助大家[拥抱算法](https://developer.apple.com/cn/videos/play/wwdc2018/223/)，提高代码的正确性和性能。
 
-## A Brief Tour
+## 简要导览 {#a-brief-tour}
 
-With the `Algorithms` package's initial set of sequence and collection operations, you can cycle over a collection's elements, find combinations and permutations, create a random sample, and more.
+借助 `Algorithms` 软件包首批提供的序列和集合操作，你可以循环遍历集合的元素、求组合与排列、创建随机样本，等等。
 
-One inclusion is a pair of `chunked` methods, each of which break a collection into consecutive subsequences. One version tests adjacent elements to find the breaking point between chunks — you can use it to quickly separate an array into ascending runs:
+其中包括一对 `chunked` 方法，它们都可以将一个集合拆分成连续的子序列。其中一个版本通过检查相邻元素来找到块之间的分割点——你可以用它快速地把一个数组拆分成多个递增的片段：
 
 ~~~swift
 let numbers = [10, 20, 30, 10, 40, 40, 10, 20]
@@ -22,7 +22,7 @@ let chunks = numbers.chunked(by: { $0 <= $1 })
 // [[10, 20, 30], [10, 40, 40], [10, 20]]
 ~~~
 
-The other version looks for a change in the transformation of each successive value. You can use that to separate a list of names into groups by the first character:
+另一个版本则查找对每个相继的值进行变换后的结果何时发生变化。你可以用它按照首字母将一组名字分组：
 
 ~~~swift
 let names = ["Cassie", "Chloe", "Jasmine", "Jordan", "Taylor"]
@@ -30,68 +30,68 @@ let chunks = names.chunked(on: \.first)
 // [["Cassie", "Chloe"], ["Jasmine", "Jordan"], ["Taylor"]]
 ~~~
 
-You can read more about `chunked` or any of the other components in the `Algorithms` package in the included guides:
+你可以在附带的指南中阅读更多关于 `chunked` 或 `Algorithms` 软件包中其他组件的内容：
 
-- [Combinations](https://github.com/apple/swift-algorithms/blob/main/Guides/Combinations.md)
-- [Permutations](https://github.com/apple/swift-algorithms/blob/main/Guides/Permutations.md)
-- [Product](https://github.com/apple/swift-algorithms/blob/main/Guides/Product.md)
-- [Chunked](https://github.com/apple/swift-algorithms/blob/main/Guides/Chunked.md)
-- [Chain](https://github.com/apple/swift-algorithms/blob/main/Guides/Chain.md)
-- [Cycle](https://github.com/apple/swift-algorithms/blob/main/Guides/Cycle.md)
-- [Unique](https://github.com/apple/swift-algorithms/blob/main/Guides/Unique.md)
-- [Random Sampling](https://github.com/apple/swift-algorithms/blob/main/Guides/RandomSampling.md)
-- [Indexed](https://github.com/apple/swift-algorithms/blob/main/Guides/Indexed.md)
-- [Partition](https://github.com/apple/swift-algorithms/blob/main/Guides/Partition.md)
-- [Rotate](https://github.com/apple/swift-algorithms/blob/main/Guides/Rotate.md)
+- [组合（Combinations）](https://github.com/apple/swift-algorithms/blob/main/Guides/Combinations.md)
+- [排列（Permutations）](https://github.com/apple/swift-algorithms/blob/main/Guides/Permutations.md)
+- [笛卡尔积（Product）](https://github.com/apple/swift-algorithms/blob/main/Guides/Product.md)
+- [分块（Chunked）](https://github.com/apple/swift-algorithms/blob/main/Guides/Chunked.md)
+- [连接（Chain）](https://github.com/apple/swift-algorithms/blob/main/Guides/Chain.md)
+- [循环（Cycle）](https://github.com/apple/swift-algorithms/blob/main/Guides/Cycle.md)
+- [去重（Unique）](https://github.com/apple/swift-algorithms/blob/main/Guides/Unique.md)
+- [随机抽样（Random Sampling）](https://github.com/apple/swift-algorithms/blob/main/Guides/RandomSampling.md)
+- [带索引（Indexed）](https://github.com/apple/swift-algorithms/blob/main/Guides/Indexed.md)
+- [划分（Partition）](https://github.com/apple/swift-algorithms/blob/main/Guides/Partition.md)
+- [旋转（Rotate）](https://github.com/apple/swift-algorithms/blob/main/Guides/Rotate.md)
 
-## Relation to the Swift Standard Library
+## 与 Swift 标准库的关系 {#relation-to-the-swift-standard-library}
 
-It's our ambition for the standard library to include a rich, pragmatic set of generic algorithms. We think the `Algorithms` package can help realize this goal by serving as a low-friction venue to build out new families of related algorithms—giving us an opportunity to iteratively explore the problem space and learn how different algorithms connect and interact—before graduating them into the standard library.
+我们的目标是让标准库包含一套丰富而实用的泛型算法。我们认为 `Algorithms` 软件包可以帮助实现这一目标：它可以作为一个低门槛的场所，用来构建新的相关算法家族——让我们有机会迭代地探索问题空间，了解不同的算法之间如何关联和交互——然后再将它们“毕业”到标准库中。
 
-Packages like Swift Algorithms (and [Swift Numerics](https://github.com/apple/swift-numerics)) complement the Swift Evolution process by providing a means to:
+像 Swift Algorithms（以及 [Swift Numerics](https://github.com/apple/swift-numerics)）这样的软件包对 Swift Evolution 流程起到了补充作用，它们提供了一种方式来：
 
-* Engage the community earlier in the development process
-* Channel contributions towards active areas of focus
-* Solicit feedback informed by real-world usage
-* Coherently tackle large tracts of missing functionality
+* 在开发过程中更早地让社区参与进来
+* 将贡献引导到当前重点关注的领域
+* 征求基于实际使用的反馈
+* 有条理地解决大片缺失的功能
 
-The `Algorithms` package is, in part, a response to the lengthy [SE-0270](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0270-rangeset-and-collection-operations.md) review and follow-up [Evolution process discussion](https://forums.swift.org/t/evolution-process-discussion/33272). With SE-0270, we faced a tension in providing a proposal small enough to make effective use of the Swift discussion forums, but large enough to motivate and ensure the consistency of the additions. Going forward, we plan to experiment with chopping up families of related algorithms into multiple, smaller Evolution proposals, using the presence of the `Algorithms` package to provide additional context.
+`Algorithms` 软件包在一定程度上是对冗长的 [SE-0270](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0270-rangeset-and-collection-operations.md) 评审以及后续的 [Evolution 流程讨论](https://forums.swift.org/t/evolution-process-discussion/33272)的回应。在 SE-0270 中，我们面临着一种两难：提案既要足够小，才能有效地利用 Swift 论坛进行讨论；又要足够大，才能充分说明新增内容的动机并确保其一致性。今后，我们计划尝试将相关算法家族拆分成多个较小的 Evolution 提案，并借助 `Algorithms` 软件包的存在来提供额外的背景信息。
 
-However, just because an addition might be a good candidate for inclusion in the `Algorithms` package, it doesn't need to begin its life there. This is _not_ a change to the [Swift Evolution process](https://github.com/swiftlang/swift-evolution/blob/main/process.md). Well-supported pitches will continue to be considered, as always.
+不过，一项新增内容即使很适合纳入 `Algorithms` 软件包，也不一定要从那里起步。这*并不是*对 [Swift Evolution 流程](https://github.com/swiftlang/swift-evolution/blob/main/process.md)的改变。得到充分支持的推介（pitch）将一如既往地继续得到考虑。
 
-## Contribution Criteria
+## 贡献标准 {#contribution-criteria}
 
-The immediate focus of the package is to incubate a pragmatic set of algorithms generalized over the `Sequence` and `Collection` family of protocols for eventual inclusion in the Swift standard library—the kind of functionality you might find in the Python [itertools](https://docs.python.org/3/library/itertools.html) module or the C++ [algorithms](https://en.cppreference.com/w/cpp/algorithm) library.
+这个软件包当前的重点是孵化一套实用的算法，它们基于 `Sequence` 和 `Collection` 协议家族进行泛化，并最终纳入 Swift 标准库——也就是你可能在 Python 的 [itertools](https://docs.python.org/3/library/itertools.html) 模块或 C++ 的 [algorithms](https://en.cppreference.com/w/cpp/algorithm) 库中找到的那类功能。
 
-There are many interesting and useful abstractions that _don't_ meet this criteria. For example:
+有许多有趣且有用的抽象*并不*符合这一标准。例如：
 
-* Currency types (e.g. `Result`) and data structures (e.g. `OrderedDictionary`)
-* One-off conveniences (e.g. `Dictionary.subscript(key:default:)`) that don't generalize over `Sequence` or `Collection`
-* Classic algorithms (e.g. quicksort, merge sort, heapsort, insertion sort, etc.) with more pragmatic alternatives
-* Algorithms over non-linear data structures
+* 通用类型（例如 `Result`）和数据结构（例如 `OrderedDictionary`）
+* 无法在 `Sequence` 或 `Collection` 上泛化的一次性便捷功能（例如 `Dictionary.subscript(key:default:)`）
+* 已有更实用替代方案的经典算法（例如快速排序、归并排序、堆排序、插入排序等）
+* 针对非线性数据结构的算法
 
-For any addition to the `Algorithms` package, an effort should be made to gather use cases and examine the way the topic has been explored in other languages and on other platforms. To evaluate its suitability, we should ask:
+对于 `Algorithms` 软件包的任何新增内容，都应该努力收集用例，并考察这个主题在其他语言和其他平台上是如何被探索的。为了评估其是否合适，我们应该问：
 
-* Does it aid readability?
-* Is it a common operation?
-* Is it consistent with existing abstractions?
-* Does it help avoid a correctness trap?
-* Does it help avoid a performance trap?
+* 它是否有助于提高可读性？
+* 它是否是一种常见操作？
+* 它是否与现有的抽象保持一致？
+* 它是否有助于避免正确性陷阱？
+* 它是否有助于避免性能陷阱？
 
-... or conversely:
+……或者反过来问：
 
-* Is it trivially composable? (e.g. `!isEmpty`)
-* Might it encourage misuse?
+* 它是否可以轻易地组合出来？（例如 `!isEmpty`）
+* 它是否可能助长误用？
 
-## Get Involved!
+## 参与其中！ {#get-involved}
 
-Your experience, feedback, and contributions are greatly encouraged!
+我们非常欢迎你分享经验、反馈和贡献！
 
-* Get started by trying out the [Swift Algorithms library on GitHub](https://github.com/apple/swift-algorithms),
-* Discuss the library and get help in the [Swift Algorithms forum](https://forums.swift.org/c/related-projects/algorithms),
-* [Open an issue](https://github.com/apple/swift-algorithms/issues) with problems you find or ideas you have for improvements,
-* And as noted above, [pull requests are welcome](https://github.com/apple/swift-algorithms/pulls) for fixes or for new algorithms that meet the criteria of the package!
+* 首先试用 [GitHub 上的 Swift Algorithms 库](https://github.com/apple/swift-algorithms)，
+* 在 [Swift Algorithms 论坛](https://forums.swift.org/c/related-projects/algorithms)中讨论这个库并获取帮助，
+* 针对你发现的问题或改进想法[提交 issue](https://github.com/apple/swift-algorithms/issues)，
+* 正如上文所述，对于修复或符合本软件包标准的新算法，[欢迎提交 pull request](https://github.com/apple/swift-algorithms/pulls)！
 
-## Questions?
+## 有问题吗？ {#questions}
 
-Please feel free to ask questions about this post in the [associated thread](https://forums.swift.org/t/introducing-swift-algorithms/40997) on the [Swift forums](https://forums.swift.org/).
+欢迎在 [Swift 论坛](https://forums.swift.org/)上的[相关讨论帖](https://forums.swift.org/t/introducing-swift-algorithms/40997)中提出关于本文的问题。

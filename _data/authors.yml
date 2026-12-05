@@ -170,7 +170,7 @@ xedin:
 tanner:
     name: Tanner Nelson
     github: tanner0101
-    about: "Tanner Nelson 是 Swift 服务端工作组成员，也是 Vapor Web 框架的创建者。"
+    about: "Tanner Nelson 是 Swift 服务器工作组成员，也是 Vapor Web 框架的创建者。"
 
 stephentyrone:
     name: Steve Canon
@@ -201,14 +201,14 @@ tomerd:
     email: tomer@apple.com
     github: tomerd
     gravatar: 3cb408ef512103925c4fe709bf3f3b11
-    about: "Tom Doron 是 Swift 核心团队和 Swift 服务端工作组的成员。他在 Apple 管理一个开发服务端 Swift 库的团队。"
+    about: "Tom Doron 是 Swift 核心团队和 Swift 服务器工作组的成员。他在 Apple 管理一个开发服务端 Swift 库的团队。"
 
 ktoso:
     name: Konrad ‘ktoso’ Malawski
     email: ktoso@apple.com
     github: ktoso
     gravatar: 03cb20b97f6a14701c24c4e088b6af87
-    about: "Konrad 是 Swift 语言团队和 Swift 服务端工作组的成员，从事语言和运行时特性的工作，尤其关注对服务器和分布式计算用例的支持，以及扩展 Swift 生态系统。"
+    about: "Konrad 是 Swift 语言团队和 Swift 服务器工作组的成员，从事语言和运行时特性的工作，尤其关注对服务器和分布式计算用例的支持，以及扩展 Swift 生态系统。"
 
 compnerd:
     name: Saleem Abdulrasool
@@ -266,7 +266,7 @@ diversity-workgroup:
     email: tim@brokenhands.io
     github: 0xTim
     gravatar: c8678b78a2c1c113302ce686f13435d1
-    about: "Tim Condon 是 SSWG（Swift 服务端工作组）成员，也是 Vapor 核心团队的一员"
+    about: "Tim Condon 是 SSWG（Swift 服务器工作组）成员，也是 Vapor 核心团队的一员"
 
 devanshimodha:
     name: Devanshi Modha
@@ -305,7 +305,7 @@ adam-fowler:
     name: Adam Fowler
     email: adamfowler71@gmail.com
     github: adam-fowler
-    about: "Adam Fowler 是一名开源开发者，也是 SSWG（Swift 服务端工作组）的成员。"
+    about: "Adam Fowler 是一名开源开发者，也是 SSWG（Swift 服务器工作组）的成员。"
 
 danieleggert:
     name: Daniel Eggert
@@ -386,7 +386,7 @@ FranzBusch:
     email: f.busch@apple.com
     github: FranzBusch
     gravatar: 3b34dbe9f3870b0e9bf1f4cb0750fa3d
-    about: "Franz Busch 是生态系统指导小组和 Swift 服务端工作组的成员。他在 Apple 的一个团队中开发基础的服务端 Swift 库。"
+    about: "Franz Busch 是生态系统指导小组和 Swift 服务器工作组的成员。他在 Apple 的一个团队中开发基础的服务端 Swift 库。"
 
 adrian-prantl:
     name: Adrian Prantl
@@ -461,7 +461,7 @@ joannis:
     name: Joannis Orlandos
     email: joannis@orlandos.nl
     github: joannis
-    about: "Joannis 是 Android 工作组的主席、服务端工作组的成员，也是 Hummingbird 的维护者。"
+    about: "Joannis 是 Android 工作组的主席、服务器工作组的成员，也是 Hummingbird 的维护者。"
 
 matthewbastien:
     name: Matthew Bastien

@@ -2,46 +2,44 @@
 layout: new-layouts/post
 published: true
 date: 2022-07-06 08:00:00
-title: "Swift language announcements from WWDC22"
+title: "WWDC22 上发布的 Swift 语言更新"
 author: [fbernutz, hishnash, natpanferova]
 category: "Language"
 ---
 
-![Sketchnote summary for Swift language announcements from WWDC22 blog post](/assets/images/swift-language-updates-from-wwdc22-blog/wwdc22-swift-updates-sketch-thumbnail.jpeg)
+![WWDC22 上发布的 Swift 语言更新博文的手绘笔记摘要](/assets/images/swift-language-updates-from-wwdc22-blog/wwdc22-swift-updates-sketch-thumbnail.jpeg)
 
-> See the [sketchnote in full resolution](/assets/images/swift-language-updates-from-wwdc22-blog/wwdc22-swift-updates-sketch.jpeg)
+> 查看[全分辨率的手绘笔记](/assets/images/swift-language-updates-from-wwdc22-blog/wwdc22-swift-updates-sketch.jpeg)
 
-Swift has evolved significantly during the past year, and we've seen two large updates to the language. [Swift 5.6](/swift-evolution/#?version=5.6) was released in March 2022 and introduced major improvements to the type system, concurrency model and Swift ecosystem. It laid the groundwork for further updates in [Swift 5.7](/swift-evolution/#?version=5.7), which is included in [beta versions of Xcode 14](https://developer.apple.com/download/applications/) and available on the [Swift.org downloads page](/download/#swift-57-development).
+过去一年里，Swift 有了长足的发展，语言迎来了两次重大更新。[Swift 5.6](/swift-evolution/#?version=5.6) 于 2022 年 3 月发布，对类型系统、并发模型和 Swift 生态系统做出了重大改进。它为 [Swift 5.7](/swift-evolution/#?version=5.7) 的进一步更新奠定了基础，Swift 5.7 已包含在 [Xcode 14 的 beta 版本](https://developer.apple.com/download/applications/)中，也可以在 [Swift.org 下载页面](/download/#swift-57-development)获取。
 
-Many Swift updates were rightfully celebrated during WWDC22, with sessions focusing on language changes, tooling improvements, additions to Swift packages and more. The [
-What's new in Swift](https://developer.apple.com/videos/play/wwdc2022/110354/) video provides a great overview of Swift news for the past year. In this post we would like to share our highlights about the Swift ecosystem from WWDC.
+WWDC22 期间，许多 Swift 更新理所当然地受到了热烈欢迎，有多个专题讲座聚焦于语言变化、工具改进、Swift 包的新增内容等等。[What's new in Swift](https://developer.apple.com/cn/videos/play/wwdc2022/110354/) 视频对过去一年的 Swift 新闻做了很好的概述。在这篇文章中，我们想分享 WWDC 上 Swift 生态系统的亮点。
 
-## Community initiatives
+## 社区举措 {#community-initiatives}
 
-The community around the Swift language is growing, and the great initiatives introduced earlier are expanding and getting more widespread support. New workgroups have been announced that will be focusing on specific areas in the Swift ecosystem. The [Swift website workgroup](/website-workgroup/) is guiding the evolution of the [Swift.org](/) website, the [Swift and C++ interoperability group](https://forums.swift.org/t/swift-and-c-interoperability-workgroup-announcement/54998) is working on advancing the interoperability support between the two languages, and the [Swift language workgroup](/blog/language-workgroup/) is overseeing the language and standard library. The [Swift Mentorship Program](/mentorship/), announced in 2021, has been extended for another year and includes additional topics, such as DocC, C++ interoperability and the Swift website. It's worth mentioning that [the Swift.org website is now open source](/blog/website-open-source/) and ready for community contributions.
+Swift 语言周边的社区正在不断壮大，早先推出的各项优秀举措也在不断扩展，并获得了更广泛的支持。新宣布成立的工作组将专注于 Swift 生态系统中的特定领域。[Swift 网站工作组](/website-workgroup/)负责引导 [Swift.org](/) 网站的演进，[Swift 与 C++ 互操作工作组](https://forums.swift.org/t/swift-and-c-interoperability-workgroup-announcement/54998)致力于推进这两种语言之间的互操作支持，[Swift 语言工作组](/blog/language-workgroup/)则负责监督语言和标准库。2021 年宣布的 [Swift 导师计划](/mentorship/)已延长一年，并增加了 DocC、C++ 互操作和 Swift 网站等新主题。值得一提的是，[Swift.org 网站现已开源](/blog/website-open-source/)，欢迎社区贡献。
 
-Speaking of open source, the [Swift-DocC](https://github.com/swiftlang/swift-docc) compiler for Swift frameworks and packages announced last year is now open source too, and has some great improvements. It added support for app projects as well as support for Objective-C and C API documentation. We definitely recommend checking out the [What's new in Swift-DocC](https://developer.apple.com/videos/play/wwdc2022/110368/) session to learn more.
+说到开源，去年发布的用于 Swift 框架和包的 [Swift-DocC](https://github.com/swiftlang/swift-docc) 编译器现在也开源了，并带来了一些很棒的改进。它增加了对应用项目的支持，以及对 Objective-C 和 C API 文档的支持。我们强烈推荐观看 [What's new in Swift-DocC](https://developer.apple.com/cn/videos/play/wwdc2022/110368/) 专题讲座来了解更多。
 
-## Swift packages
+## Swift 包 {#swift-packages}
 
-We've seen important updates to the [Swift Package Manager](https://github.com/swiftlang/swift-package-manager), including support for module disambiguation, the ability to define build tool plugins and custom command plugins, as well as security and performance improvements.
+[Swift Package Manager](https://github.com/swiftlang/swift-package-manager) 迎来了重要更新，包括支持模块消歧、能够定义构建工具插件和自定义命令插件，以及安全性和性能方面的改进。
 
-Starting from Swift 5.6, Swift Package Manager performs trust on first use (TOFU) validation. The fingerprint of a package is recorded when the package is first downloaded and subsequent downloads will report an error if the fingerprint is different. This change is great for better security of packages.
+从 Swift 5.6 开始，Swift Package Manager 会执行首次使用信任（TOFU）验证。首次下载包时会记录该包的指纹，之后的下载如果指纹不同就会报错。这一变更非常有助于提升包的安全性。
 
-In Swift 5.7, Swift Package Manager gained an exciting improvement, that will help us avoid problems with using multiple packages with the same name in our projects. It now lets us name modules from outside the packages that define them, and add module aliases.
+在 Swift 5.7 中，Swift Package Manager 获得了一项令人兴奋的改进，可以帮助我们避免在项目中使用多个同名包时出现的问题。现在，我们可以在定义模块的包之外为模块命名，并添加模块别名。
 
-With the new `PackagePlugin` API, we can define custom plugins to generate source code or automate release tasks. The [
-Create Swift Package plugins](https://developer.apple.com/videos/play/wwdc2022/110401/) session teaches us how to write such plugins in Swift.
+借助新的 `PackagePlugin` API，我们可以定义自定义插件来生成源代码或自动化发布任务。[Create Swift Package plugins](https://developer.apple.com/cn/videos/play/wwdc2022/110401/) 专题讲座教我们如何用 Swift 编写这样的插件。
 
-## Language updates
+## 语言更新 {#language-updates}
 
-This year we've seen some great additions to the Swift language that include a whole spectrum of changes, from smaller syntax improvements to larger generics and concurrency updates.
+今年，Swift 语言新增了许多很棒的内容，涵盖了各种各样的变更，从较小的语法改进到较大的泛型和并发更新。
 
-This post highlights some of the Swift updates that caught our attention this WWDC. For the code samples in the following sections, we took inspiration from the [Bird of the Year](https://www.birdoftheyear.org.nz/) competition in Aotearoa New Zealand. After all, given who the winner of Bird of the Year 2021 was (it was a bat 🤫), some additional type safety for contestants couldn't hurt.
+这篇文章重点介绍了本届 WWDC 上引起我们注意的一些 Swift 更新。下面各节中的代码示例，灵感来自新西兰（Aotearoa）的[年度鸟类](https://www.birdoftheyear.org.nz/)评选。毕竟，想想 2021 年度鸟类的获胜者是谁（是一只蝙蝠 🤫），给参赛者加上一些额外的类型安全也无妨。
 
-### Quality of life improvements
+### 提升使用体验的改进 {#quality-of-life-improvements}
 
-One small but really nice improvement in Swift 5.7 is the shorthand syntax for optional unwrapping with `if let`, `guard let` and `while let`. We can drop the right-hand side to get the unwrapped optional with the same name as the original.
+Swift 5.7 中一个虽小但非常好的改进，是在 `if let`、`guard let` 和 `while let` 中解包可选类型的简写语法。我们可以省略右侧，从而得到与原变量同名的解包后的可选值。
 
 ```swift
 var startDate: Date?
@@ -54,7 +52,7 @@ if let startDate {
 }
 ```
 
-Another change that will improve our code is type inference support for complex closures with multiple statements. We no longer need to specify the return type manually if our closure contains `if else`, `do catch` or any other control flow statements.
+另一项能改善代码的变更，是对包含多条语句的复杂闭包的类型推断支持。如果闭包中包含 `if else`、`do catch` 或任何其他控制流语句，我们不再需要手动指定返回类型。
 
 ```swift
 let participants = ["Kororā", "Weka", "Pekapeka-tou-roa"]
@@ -68,11 +66,11 @@ let introductions = participants.map {
 }
 ```
 
-### String processing
+### 字符串处理 {#string-processing}
 
-Swift 5.7 features huge updates for string processing with the introduction of regex literals and the [RegexBuilder](https://developer.apple.com/documentation/RegexBuilder) library, paired with matching methods and strongly typed captures.
+Swift 5.7 在字符串处理方面带来了重大更新，引入了正则表达式字面量和 [RegexBuilder](https://developer.apple.com/cn/documentation/RegexBuilder) 库，并配有匹配方法和强类型捕获。
 
-We can name our matches and easily extract them from the final result.
+我们可以为匹配项命名，并轻松地从最终结果中提取它们。
 
 ```swift
 let intent = "I vote for Pūkeko and Kea"
@@ -85,7 +83,7 @@ if let votes = try? regex.wholeMatch(in: intent) {
 }
 ```
 
-And with RegexBuilder, we can construct our regex search with a SwiftUI-style language, that can make it more readable and unlock more powerful capabilities.
+借助 RegexBuilder，我们可以用 SwiftUI 风格的语言来构建正则表达式搜索，这可以让它更具可读性，并解锁更强大的功能。
 
 ```swift
 let word = OneOrMore(.word)
@@ -103,11 +101,11 @@ if let votes = try? regex.wholeMatch(in: intent) {
 }
 ```
 
-There are two informative sessions about the new string processing APIs: [Meet Swift Regex](https://developer.apple.com/videos/play/wwdc2022/110357/) and [Swift Regex: Beyond the basics](https://developer.apple.com/videos/play/wwdc2022/110358/).
+关于新的字符串处理 API，有两个内容翔实的专题讲座：[Meet Swift Regex](https://developer.apple.com/cn/videos/play/wwdc2022/110357/) 和 [Swift Regex: Beyond the basics](https://developer.apple.com/cn/videos/play/wwdc2022/110358/)。
 
-### Generics and protocols
+### 泛型与协议 {#generics-and-protocols}
 
-There are many improvements to Swift protocols and generics this year. Protocols now support primary associated types. We can specify it in angle brackets next to the protocol name, and it should be the type that is used more often than others at the call site.
+今年 Swift 的协议和泛型有许多改进。协议现在支持主关联类型。我们可以在协议名旁边的尖括号中指定它，它应当是在调用处比其他关联类型更常用的那个类型。
 
 ```swift
 protocol Contestant<Habitat> {
@@ -120,7 +118,7 @@ protocol Contestant<Habitat> {
 }
 ```
 
-Using the angle brackets syntax, we can then constrain the primary associated type to a specific type.
+然后，我们可以使用尖括号语法将主关联类型约束为特定类型。
 
 ```swift
 func fundReforestation<Animal: Contestant<Forest>>(for animal: Animal) {
@@ -128,7 +126,7 @@ func fundReforestation<Animal: Contestant<Forest>>(for animal: Animal) {
 }
 ```
 
-It's also becoming easier to write generic methods and functions thanks to the new ability to use `some` with parameter types. If a generic parameter is only used in one place, we can specify the protocol together with `some` keyword for its type, without the need to set a generic constraint on the function.
+得益于可以在参数类型中使用 `some` 这一新能力，编写泛型方法和函数也变得更加容易。如果某个泛型参数只在一处使用，我们可以用 `some` 关键字加上协议来指定其类型，而无需在函数上设置泛型约束。
 
 ```swift
 func fundConservationEfforts(for animal: some Contestant) {
@@ -137,7 +135,7 @@ func fundConservationEfforts(for animal: some Contestant) {
 }
 ```
 
-We can even use `some` with parameters, that have primary associated type constraints, so we can rewrite our previous example for `fundReforestation()` function in a cleaner way.
+我们甚至可以对带有主关联类型约束的参数使用 `some`，因此可以用更简洁的方式重写之前的 `fundReforestation()` 函数示例。
 
 ```swift
 func fundReforestation(for animal: some Contestant<Forest>) {
@@ -145,9 +143,9 @@ func fundReforestation(for animal: some Contestant<Forest>) {
 }
 ```
 
-There have also been a ton of improvements for existential types in Swift. We can now use the `any` keyword to mark places where existential types are used, and we no longer have the constraints we had before for using existential types with `Self` or `associatedtype` requirements. We can put them into a collection, use an existential type to constrain a variable or use it as a parameter type.
+Swift 中的存在类型也有大量改进。我们现在可以使用 `any` 关键字来标记使用存在类型的地方，而且对于带有 `Self` 或 `associatedtype` 要求的存在类型，之前的那些使用限制也不复存在了。我们可以把它们放入集合中，用存在类型来约束变量，或者把它用作参数类型。
 
-For example, we can make an array of contestants, which we wouldn't be able to do before, because `Contestant` protocol in our example has associated types.
+例如，我们可以创建一个参赛者数组，这在以前是做不到的，因为示例中的 `Contestant` 协议带有关联类型。
 
 ```swift
 let contestants: [any Contestant] = [
@@ -159,17 +157,17 @@ for contestant in contestants {
 }
 ```
 
-Knowing that previous constraints for existential types are gone, we can audit our existing code for type-erasing wrappers and check if we can reimplement them using existential types now.
+既然存在类型之前的限制已经消失，我们可以审查现有代码中的类型擦除包装器，看看现在是否可以用存在类型重新实现它们。
 
-To find out more about generics in Swift 5.7, make sure to check out the [Embrace Swift generics](https://developer.apple.com/videos/play/wwdc2022/110352/) session. And to learn how to design advanced abstractions using protocols, watch [Design protocol interfaces in Swift](https://developer.apple.com/videos/play/wwdc2022/110353/).
+要详细了解 Swift 5.7 中的泛型，一定要看看 [Embrace Swift generics](https://developer.apple.com/cn/videos/play/wwdc2022/110352/) 专题讲座。要学习如何使用协议设计高级抽象，请观看 [Design protocol interfaces in Swift](https://developer.apple.com/cn/videos/play/wwdc2022/110353/)。
 
-### Concurrency
+### 并发 {#concurrency}
 
-Concurrency updates this year build upon last year's changes and focus on data race safety. We even have new opt-in safety checks in Xcode to help us identify potential issues.
+今年的并发更新建立在去年变更的基础之上，重点关注数据竞争安全。Xcode 中甚至还新增了可选择启用的安全检查，帮助我们发现潜在问题。
 
-Swift actors, introduced last year, help us write thread-safe code by isolating access to their properties. New distributed actors this year take the notion of actor isolation further and make it simpler to develop distributed systems. The open source [Distributed Actors](https://github.com/apple/swift-distributed-actors/) library provides a complete solution for building server-side clustered distributed systems in Swift. The [Meet distributed actors in Swift](https://developer.apple.com/videos/play/wwdc2022/110356/) video goes into more detail on using actors when working with distributed systems and apps.
+去年引入的 Swift actor 通过隔离对其属性的访问，帮助我们编写线程安全的代码。今年新推出的分布式 actor 进一步扩展了 actor 隔离的概念，让开发分布式系统变得更加简单。开源的 [Distributed Actors](https://github.com/apple/swift-distributed-actors/) 库为用 Swift 构建服务端集群分布式系统提供了完整的解决方案。[Meet distributed actors in Swift](https://developer.apple.com/cn/videos/play/wwdc2022/110356/) 视频更详细地介绍了在开发分布式系统和应用时如何使用 actor。
 
-We also have a new Swift package [Async Algorithms](https://github.com/apple/swift-async-algorithms), that provides ready solutions for working with `AsyncSequence`. It includes algorithms that could be tricky to implement on our own such as `debounce`, `throttle`, `merge`, and `zip`. These algorithms help us to work with values over time.
+我们还有一个新的 Swift 包 [Async Algorithms](https://github.com/apple/swift-async-algorithms)，它为处理 `AsyncSequence` 提供了现成的解决方案。其中包括一些自己实现起来可能比较棘手的算法，例如 `debounce`、`throttle`、`merge` 和 `zip`。这些算法帮助我们处理随时间变化的值。
 
 ```swift
 let kiwiFinder = KiwiFinder()
@@ -180,7 +178,7 @@ for try await (i, kiwi) in zip(counter, kiwiFinder) {
 }
 ```
 
-Another great addition in Swift is the new standard way of interacting with time, which includes three distinct components: clock, instant and duration. These new APIs integrate nicely with concurrent tasks.
+Swift 中另一项很棒的新增内容是与时间交互的新标准方式，它包括三个不同的组成部分：时钟（clock）、时刻（instant）和时长（duration）。这些新 API 与并发任务很好地集成在一起。
 
 ```swift
 func announceWinner(_ winner: some Contestant) async throws {
@@ -196,10 +194,10 @@ func announceWinner(_ winner: some Contestant) async throws {
 }
 ```
 
-To learn more about the Async Algorithms package and to discover the best practices for using the Swift `Clock` type to work with values over time, check out the [Meet Swift Async Algorithms](https://developer.apple.com/videos/play/wwdc2022/110355/) WWDC session.
+要详细了解 Async Algorithms 包，并探索使用 Swift `Clock` 类型处理随时间变化的值的最佳实践，请观看 WWDC 专题讲座 [Meet Swift Async Algorithms](https://developer.apple.com/cn/videos/play/wwdc2022/110355/)。
 
-Concurrency support in Swift received many other major upgrades this year, such as optimizations for improved performance, actor prioritization and built-in priority-inversion avoidance. Instruments now has a new Swift Concurrency template that helps us to investigate performance issues. The [Visualize and optimize Swift concurrency](https://developer.apple.com/videos/play/wwdc2022/110350/) talk discusses common issues we might encounter in our apps and shows how to use Instruments to find and resolve performance problems.
+今年 Swift 的并发支持还获得了许多其他重大升级，例如提升性能的优化、actor 优先级以及内置的优先级反转规避。Instruments 现在新增了一个 Swift Concurrency 模板，帮助我们排查性能问题。[Visualize and optimize Swift concurrency](https://developer.apple.com/cn/videos/play/wwdc2022/110350/) 讲座讨论了我们在应用中可能遇到的常见问题，并展示了如何使用 Instruments 发现和解决性能问题。
 
-There are so many more great updates that it's impossible to cover them all. We are getting faster builds in Xcode thanks to parallelization, faster type checking for function signatures with protocols and `where` clauses, optimizations for run-time protocol conformance checking and more. With reduced standard library size, Swift can run in a variety of environments, and with streamlined toolchain distribution for Linux, many more of us can enjoy using Swift on our favorite platforms.
+还有太多很棒的更新，不可能一一介绍。得益于并行化，Xcode 中的构建速度更快了；带有协议和 `where` 子句的函数签名的类型检查也更快了；运行时协议遵循检查得到了优化，等等。随着标准库体积的缩小，Swift 可以在各种环境中运行；而随着 Linux 工具链分发的简化，我们中会有更多人能够在自己喜欢的平台上享受使用 Swift 的乐趣。
 
-We are really looking forward to exploring all of these new features further and to using them in our projects.
+我们非常期待进一步探索所有这些新特性，并在我们的项目中使用它们。

@@ -1,55 +1,52 @@
 ---
 layout: new-layouts/post
 date: 2019-02-11 10:00:00
-title: Evolving Swift On Apple Platforms After ABI Stability
+title: "ABI 稳定之后 Swift 在 Apple 平台上的演进"
 author: jckarter
 category: "Language"
 ---
 
-With the release of Swift 5.0, Swift is now ABI stable and is delivered as a core component of macOS, iOS, tvOS, and watchOS. ABI stability has been a goal for Swift since its inception, and brings with it many benefits for developers and users of these platforms:
+随着 Swift 5.0 的发布，Swift 现已实现 ABI 稳定，并作为 macOS、iOS、tvOS 和 watchOS 的核心组件提供。ABI 稳定自 Swift 诞生之初就是它的目标之一，它为这些平台的开发者和用户带来了诸多好处：
 
-* Most obviously, applications written in Swift no longer need to be distributed with the Swift runtime libraries, reducing download size.
-* The Swift runtime can be more deeply integrated and optimized with these host operating systems, allowing Swift programs to launch faster, get better runtime performance, and use less memory.
-* Apple will be able to deliver platform frameworks using Swift in future OSes.
-* When a future version of Swift also provides [module stability](/blog/abi-stability-and-more/#module-stability), third parties will also be able to ship binary frameworks written in Swift.
+* 最显而易见的是，用 Swift 编写的应用不再需要随附 Swift 运行时库进行分发，从而减小了下载体积。
+* Swift 运行时可以与这些宿主操作系统更深入地集成和优化，使 Swift 程序启动更快、获得更好的运行时性能，并占用更少的内存。
+* Apple 将能够在未来的操作系统中提供使用 Swift 编写的平台框架。
+* 当未来的 Swift 版本也提供[模块稳定](/blog/abi-stability-and-more/#module-stability)时，第三方也将能够发布用 Swift 编写的二进制框架。
 
-However, as a result of this, the Swift runtime is now *a component of the user's target operating system* rather than part of the developer's toolchain. As a consequence, in the future, for a Swift project to adopt new Swift runtime and standard library functionality, it may also have to require new OS versions that include an updated Swift runtime supporting the added features. This tradeoff between adopting new language features and frameworks or maintaining compatibility with older OS versions has always existed for Objective-C and Apple system frameworks, and will now be a factor for Swift as well.
+然而，这也导致 Swift 运行时现在成为了*用户目标操作系统的一个组件*，而不再是开发者工具链的一部分。因此，将来一个 Swift 项目若要采用新的 Swift 运行时和标准库功能，可能还必须要求更新的操作系统版本，其中包含支持这些新增功能的新版 Swift 运行时。在采用新的语言特性和框架与保持对旧操作系统版本的兼容之间进行取舍，这对 Objective-C 和 Apple 系统框架来说一直存在，现在 Swift 也需要考虑这一因素。
 
-**What kinds of language features and evolution proposals may be limited to future OS versions?**
+**哪些语言特性和演进提案可能仅限于未来的操作系统版本？**
 
-Any feature that requires new Swift runtime or standard library support may be subject to OS availability restrictions. This includes:
+任何需要新的 Swift 运行时或标准库支持的特性，都可能受到操作系统可用性的限制。这包括：
 
-* Additions to the standard library, including new types, protocols, protocol conformances, functions, methods, or properties.
-* Changes to Swift's type system, such as new kinds of types, new modifiers to existing types (such as function type attributes), new bridging, subtyping, and/or dynamic casting relationships, etc.
+* 对标准库的新增内容，包括新的类型、协议、协议遵循、函数、方法或属性。
+* 对 Swift 类型系统的修改，例如新种类的类型、现有类型的新修饰符（例如函数类型特性）、新的桥接、子类型和/或动态类型转换关系等。
 
-The Core Team will consider the backward compatibility impact of new proposals as they go under review going forward.
+今后，核心团队在审查新提案时会考虑其对向后兼容性的影响。
 
-**Does ABI stability affect my ability to use Swift 4.0 or 4.2 mode to maintain source compatibility with my existing code? Will it affect my ability to change to new language modes in the future?**
+**ABI 稳定是否会影响我使用 Swift 4.0 或 4.2 模式来保持现有代码的源码兼容性？是否会影响我将来切换到新的语言模式？**
 
-No. The language compatibility setting is a purely compile-time feature that is used to control source compatibility. It does not affect ABI. You do not need to migrate Swift 4 code to Swift 5 mode in order to use Swift 5's stable ABI, and going forward, new language modes can be adopted without imposing a newer OS requirement if language features that require new runtime features are not used.
+不会。语言兼容性设置是一项纯粹的编译时功能，用于控制源码兼容性，它不影响 ABI。你无需将 Swift 4 代码迁移到 Swift 5 模式即可使用 Swift 5 的稳定 ABI；今后，只要不使用需要新运行时功能的语言特性，采用新的语言模式也不会带来对更新操作系统的要求。
 
-**Will I have to recompile my existing Swift apps with Xcode 10.2 to run on the latest operating systems?**
+**我是否必须用 Xcode 10.2 重新编译现有的 Swift 应用，才能在最新的操作系统上运行？**
 
-Existing Swift binaries with bundled Swift runtime libraries will continue to run on macOS 10.14.4, iOS 12.2, tvOS 12.2, watchOS 5.2, and future OS versions. These apps will continue to run using their bundled Swift runtime, since these older Swift runtimes are not compatible with the stable Swift ABI. The Swift runtime in the OS is designed to be mutually ignorant of any bundled Swift runtimes, so it will see classes defined by the app's bundled Swift runtime as plain Objective-C classes, and the bundled Swift runtime will likewise see Swift classes from the OS as plain Objective-C classes. Apps using bundled runtimes will however not get the benefits of App Store app thinning.
+捆绑了 Swift 运行时库的现有 Swift 二进制文件，将继续在 macOS 10.14.4、iOS 12.2、tvOS 12.2、watchOS 5.2 以及未来的操作系统版本上运行。这些应用将继续使用其捆绑的 Swift 运行时运行，因为这些旧的 Swift 运行时与稳定的 Swift ABI 并不兼容。操作系统中的 Swift 运行时被设计为与任何捆绑的 Swift 运行时互不感知：它会把应用捆绑的 Swift 运行时所定义的类视为普通的 Objective-C 类；同样，捆绑的 Swift 运行时也会把来自操作系统的 Swift 类视为普通的 Objective-C 类。不过，使用捆绑运行时的应用将无法获得 App Store 应用瘦身（app thinning）带来的好处。
 
-**Will an app built with Swift 5 run on any version of macOS before 10.14.4?**
+**用 Swift 5 构建的应用能否在 10.14.4 之前的 macOS 版本上运行？**
 
-Swift 5 does not require apps to raise their minimum deployment target.
+Swift 5 不要求应用提高其最低部署目标。
 
-Apps deploying back to earlier OS releases will have a copy of the
-Swift runtime embedded inside them.  Those copies of the runtime will be
-ignored — essentially inert — when running on OS releases that ship with the
-Swift runtime.
+部署到更早操作系统版本的应用，会在其内部嵌入一份 Swift 运行时的副本。当在自带 Swift 运行时的操作系统版本上运行时，这些运行时副本会被忽略——基本上处于惰性状态。
 
-**Can I choose to bundle a newer Swift runtime with my apps going forward to be able to use new runtime features without requiring a new OS?**
+**今后我能否选择在应用中捆绑一个更新的 Swift 运行时，从而在不要求新操作系统的情况下使用新的运行时功能？**
 
-This will not be possible for a number of reasons:
+出于以下几个原因，这是不可能的：
 
-* The coexistence functionality that is used to maintain compatibility with pre-stable Swift runtimes depends on there being no more than two Swift runtimes active in a single process, and that all Swift code using the pre-stable runtime is self-contained as part of the app. If the same mechanism were used to allow a newer Swift runtime to be bundled to run alongside the OS Swift runtime, the new runtime would have no access to Swift libraries in the OS or ABI-stable third-party Swift libraries linked against the OS runtime.
-* Outright replacing the OS runtime with a bundled runtime would circumvent the security of the system libraries, which are code-signed based on their using the OS version of the runtime.
-* Furthermore, if the OS Swift runtime could be replaced, this would add a dimension to the matrix of configurations that the OS, Swift runtime, and third-party libraries and apps all have to be tested against. "DLL hell" situations like this make testing, qualifying, and delivering code more difficult and expensive.
-* By being in the OS, the Swift runtime libraries can be tightly integrated with other components of the OS, particularly the Objective-C runtime and Foundation framework. The OS runtime libraries can also be incorporated into the dyld shared cache so that they have minimal memory and load time overhead compared to dylibs outside the shared cache. Eventually, it may be impossible for a runtime built outside the OS to fully replicate the behavior of the OS runtime, or doing so may come with significant performance costs when constrained to using stable API.
+* 用于保持与稳定前 Swift 运行时兼容的共存功能，依赖于以下前提：单个进程中同时活跃的 Swift 运行时不超过两个，并且所有使用稳定前运行时的 Swift 代码都作为应用的一部分自成一体。如果用同样的机制来允许捆绑一个更新的 Swift 运行时与操作系统的 Swift 运行时并行运行，那么这个新运行时将无法访问操作系统中的 Swift 库，也无法访问链接到操作系统运行时的 ABI 稳定的第三方 Swift 库。
+* 直接用捆绑的运行时替换操作系统的运行时，会绕过系统库的安全机制，因为系统库的代码签名是基于它们使用操作系统版本的运行时这一前提的。
+* 此外，如果操作系统的 Swift 运行时可以被替换，那么操作系统、Swift 运行时以及第三方库和应用都必须针对其进行测试的配置矩阵就会多出一个维度。像这样的“DLL 地狱”局面会让代码的测试、验证和交付变得更加困难且昂贵。
+* 由于位于操作系统中，Swift 运行时库可以与操作系统的其他组件紧密集成，尤其是 Objective-C 运行时和 Foundation 框架。操作系统的运行时库还可以被纳入 dyld 共享缓存，因此与共享缓存之外的 dylib 相比，它们的内存和加载时间开销都极小。最终，在操作系统之外构建的运行时可能无法完全复刻操作系统运行时的行为，或者在被限制只能使用稳定 API 的情况下，这样做可能会带来显著的性能代价。
 
-**Is there anything that can be done to allow runtime support for new Swift features to be backward deployed to older OSes?**
+**有没有办法让新 Swift 特性的运行时支持向后部署到更旧的操作系统上？**
 
-It may be possible for some kinds of runtime functionality to be backward deployed, potentially using techniques such as embedding a "shim" runtime library within an app.  However, this may not always be possible.  The ability to successfully backward-deploy functionality is fundamentally constrained by the limitations and existing bugs of the shipped binary artifact in the old operating system. The Core Team will consider the backward deployment implications of new proposals under review on a case-by-case basis going forward.
+某些类型的运行时功能或许可以向后部署，可能会用到诸如在应用中嵌入一个“shim”运行时库之类的技术。然而，这并不总是可行的。能否成功地向后部署功能，从根本上受制于旧操作系统中已发布的二进制产物的局限性和既有 bug。今后，核心团队将针对审查中的新提案，逐案考虑其对向后部署的影响。

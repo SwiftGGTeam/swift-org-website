@@ -12,10 +12,10 @@ title: 调试性能问题
 
 1. **测量性能**：[Xcode 的 Instruments](https://help.apple.com/instruments/mac/current/) 和 [Linux perf](/documentation/server/guides/linux-perf.html) 提供了性能分析工具，用于跟踪应用程序的性能，帮助识别消耗过多 CPU、内存或能耗的部分。例如，性能剖析和火焰图展示 CPU 的消耗情况，内存图则展示内存的消耗情况。需要注意的是，各个平台测量应用程序性能的方式各不相同。
 
-    - 对于 macOS，请参阅 [Getting Started with Instruments](https://developer.apple.com/videos/play/wwdc2019/411/)。
+    - 对于 macOS，请参阅 [Getting Started with Instruments](https://developer.apple.com/cn/videos/play/wwdc2019/411/)。
     - 对于 Linux，请参阅 [perf: Linux profiling with performance counters](https://perf.wiki.kernel.org/index.php/Main_Page)。
     
-2. **分析内存使用情况**：使用 Xcode 的[内存图调试器（Memory Graph Debugger）](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use)来识别并修复与内存相关的问题。
+2. **分析内存使用情况**：使用 Xcode 的[内存图调试器（Memory Graph Debugger）](https://developer.apple.com/cn/documentation/xcode/gathering-information-about-memory-use)来识别并修复与内存相关的问题。
 
 3. **基准测试并衡量改进效果**：持续迭代和优化，直到达到预期的性能。
 

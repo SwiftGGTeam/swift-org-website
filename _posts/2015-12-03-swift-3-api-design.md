@@ -2,77 +2,31 @@
 layout: new-layouts/post
 published: true
 date: 2015-12-03 12:01:01
-title: Swift 3 API Design Guidelines
+title: "Swift 3 API 设计准则"
 category: "Language"
 ---
 
-The design of commonly-used libraries has a large impact on the
-overall feel of a programming language. Great libraries feel like an
-extension of the language itself, and consistency across libraries
-elevates the overall development experience. To aid in the
-construction of great Swift libraries, one of the major [goals for
-Swift 3][swift-3-goals] is to define a set of API design guidelines
-and to apply those design guidelines consistently.
+常用库的设计对一门编程语言的整体感受有很大影响。优秀的库就像语言本身的延伸，而库之间的一致性则能提升整体开发体验。为了帮助构建优秀的 Swift 库，[Swift 3 的主要目标][swift-3-goals]之一就是定义一套 API 设计准则，并一致地应用这些准则。
 
-The effort to define the Swift API Design Guidelines involves several
- major pieces that, together, are intended to provide a more cohesive
- feel to Swift development. Those major pieces are:
+定义 Swift API 设计准则的工作包含几个主要部分，它们共同旨在让 Swift 开发拥有更统一的感受。这些主要部分是：
 
-* **Swift API Design Guidelines**: The actual API design guidelines
-  are under active development. The latest draft of [Swift API
-  Design Guidelines][swift-api-guidelines] is available.
+* **Swift API 设计准则**：API 设计准则本身正在积极制定中。你可以查看最新的 [Swift API 设计准则][swift-api-guidelines]草案。
 
-* **Swift Standard Library**: The entire Swift standard library is
-  being reviewed and updated to follow the Swift API design
-  guidelines. The actual work is being performed on the
-  [swift-3-api-guidelines branch][swift-stdlib-update] of the Swift
-  repository.
+* **Swift 标准库**：整个 Swift 标准库正在接受审查和更新，以遵循 Swift API 设计准则。具体工作在 Swift 仓库的 [swift-3-api-guidelines 分支][swift-stdlib-update]上进行。
 
-* **Imported Objective-C APIs**: The translation of Objective-C APIs
-  into Swift is being updated to make Objective-C APIs better match
-  the Swift API design guidelines, using a variety of heuristics. The
-  [Better Translation of Objective-C APIs into Swift][clang-importer-proposal]
-  proposal describes how this transformation
-  is done. Because this approach naturally involves a number of
-  heuristics, we track its effects on the Cocoa and Cocoa Touch
-  frameworks, as well as Swift code using those frameworks. The [Swift
-  3 API Design Guidelines Review][swift-3-api-guidelines-repo]
-  repository provides a way to see how
-  this automatic translation affects Swift code that uses Cocoa and
-  Cocoa Touch. Specific Objective-C APIs that translate poorly into
-  Swift will then be annotated (for example, with `NS_SWIFT_NAME`) to improve
-  the resulting Swift code. While this change primarily impacts Apple
-  platforms (where Swift uses the Objective-C runtime), it also has a
-  direct impact on the cross-platform [Swift core
-  libraries][core-libraries] that provide the same APIs as Objective-C
-  frameworks.
+* **导入的 Objective-C API**：Objective-C API 到 Swift 的转换方式正在更新，借助多种启发式规则，让 Objective-C API 更好地符合 Swift API 设计准则。[将 Objective-C API 更好地转换到 Swift][clang-importer-proposal] 提案描述了这种转换是如何完成的。由于这种方法天然涉及许多启发式规则，我们会跟踪它对 Cocoa 和 Cocoa Touch 框架以及使用这些框架的 Swift 代码所产生的影响。[Swift 3 API 设计准则审查][swift-3-api-guidelines-repo]仓库让你可以看到这种自动转换如何影响使用 Cocoa 和 Cocoa Touch 的 Swift 代码。对于转换到 Swift 后效果不佳的特定 Objective-C API，之后会添加标注（例如使用 `NS_SWIFT_NAME`）来改善生成的 Swift 代码。虽然这项变更主要影响 Apple 平台（Swift 在这些平台上使用 Objective-C 运行时），但它也直接影响跨平台的 [Swift 核心库][core-libraries]，这些核心库提供与 Objective-C 框架相同的 API。
 
-* **Swift Guideline Checking**: Existing Swift code has been written
-  to follow a variety of different coding styles, including the [Objective-C
-  Coding Guidelines for Cocoa][objc-cocoa-guidelines]. By leveraging
-  the heuristics used to import Objective-C APIs, the Swift compiler
-  can (optionally!) check for common API design patterns that don't
-  meet the Swift API Design Guidelines and suggest improvements.
+* **Swift 准则检查**：现有的 Swift 代码遵循着各种不同的编码风格，包括 [Cocoa 的 Objective-C 编码准则][objc-cocoa-guidelines]。借助导入 Objective-C API 时所用的启发式规则，Swift 编译器可以（可选地！）检查不符合 Swift API 设计准则的常见 API 设计模式，并给出改进建议。
 
-* **Swift 2 to Swift 3 Migrator**: The updates to the Swift standard
-  library and the imported Objective-C APIs are source-breaking
-  changes. This effort will involve the creation of a migrator to
-  update Swift 2 code to use the Swift 3 APIs.
+* **Swift 2 到 Swift 3 迁移工具**：Swift 标准库和导入的 Objective-C API 的更新属于破坏源代码兼容性的变更。这项工作将包括创建一个迁移工具，用于将 Swift 2 代码更新为使用 Swift 3 API。
 
-All of these major pieces are under active development. If you're
-interested in following along, check out the [Swift API design
-guidelines][swift-api-guidelines], the [Swift standard library
-changes][swift-stdlib-update], the [Objective-C API importer
-changes][clang-importer-proposal] proposal and corresponding [review
-repository][swift-3-api-guidelines-repo], then join the discussion on
-the [swift-evolution mailing
-list](/community/#swift-evolution).
+所有这些主要部分都在积极开发中。如果你有兴趣跟进，请查看 [Swift API 设计准则][swift-api-guidelines]、[Swift 标准库的变更][swift-stdlib-update]、[Objective-C API 导入器变更][clang-importer-proposal]提案以及相应的[审查仓库][swift-3-api-guidelines-repo]，然后加入 [swift-evolution 邮件列表](/community/#swift-evolution)上的讨论。
 
-[swift-3-goals]: https://github.com/swiftlang/swift-evolution/blob/master/README.md  "Swift 3 goals"
-[swift-api-guidelines]: /documentation/api-design-guidelines/  "Swift API Design Guidelines"
-[swift-stdlib-update]: https://github.com/apple/swift/tree/swift-3-api-guidelines  "Swift 3 Standard Library updates"
-[clang-importer-proposal]: https://github.com/swiftlang/swift-evolution/blob/master/proposals/0005-objective-c-name-translation.md  "Better Translation of Objective-C APIs into Swift proposal"
-[swift-3-api-guidelines-repo]: https://github.com/apple/swift-3-api-guidelines-review  "Swift 3 API Design Guidelines review repository"
-[objc-cocoa-guidelines]: https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html  "Objective-C Coding Guidelines for Cocoa"
-[swift-evolution]: /contributing/#evolution-process  "Swift evolution process"
-[core-libraries]: /documentation/core-libraries  "Swift core libraries"
+[swift-3-goals]: https://github.com/swiftlang/swift-evolution/blob/master/README.md  "Swift 3 目标"
+[swift-api-guidelines]: /documentation/api-design-guidelines/  "Swift API 设计准则"
+[swift-stdlib-update]: https://github.com/apple/swift/tree/swift-3-api-guidelines  "Swift 3 标准库更新"
+[clang-importer-proposal]: https://github.com/swiftlang/swift-evolution/blob/master/proposals/0005-objective-c-name-translation.md  "将 Objective-C API 更好地转换到 Swift 提案"
+[swift-3-api-guidelines-repo]: https://github.com/apple/swift-3-api-guidelines-review  "Swift 3 API 设计准则审查仓库"
+[objc-cocoa-guidelines]: https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html  "Cocoa 的 Objective-C 编码准则"
+[swift-evolution]: /contributing/#evolution-process  "Swift 演进流程"
+[core-libraries]: /documentation/core-libraries  "Swift 核心库"

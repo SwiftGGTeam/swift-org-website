@@ -1,45 +1,45 @@
 ---
 layout: new-layouts/post
 date: 2021-10-28 9:00:00
-title: Introducing Swift Distributed Actors
+title: "Swift Distributed Actors 介绍"
 author: ktoso
 category: "Developer Tools"
 ---
 
-We're thrilled to announce a new open-source package for the Swift on Server ecosystem, [Swift Distributed Actors](https://github.com/apple/swift-distributed-actors/), a complete server-oriented cluster library for the upcoming `distributed actor` language feature!
+我们非常激动地为 Swift 服务端生态系统宣布一个新的开源包 [Swift Distributed Actors](https://github.com/apple/swift-distributed-actors/)，它是一个面向服务端的完整集群库，用于即将推出的 `distributed actor` 语言特性！
 
-This library provides a complete solution for using distributed actors in server use-cases. By open-sourcing this project early, alongside the ongoing work on the language feature, we hope to gather more useful feedback on the shape of the language feature and associated transport implementations.
+这个库为在服务端使用场景中使用分布式 actor 提供了完整的解决方案。通过在语言特性仍在开发的同时尽早开源这个项目，我们希望就语言特性的形态以及相关的传输层实现收集更多有用的反馈。
 
-### Distributed Actors Proposal
+### 分布式 actor 提案 {#distributed-actors-proposal}
 
-Distributed actors are an early and _experimental language feature_.  We aim to simplify and push the state-of-the-art for distributed systems programming in Swift as we did with concurrent programming with local actors and Swift's structured concurrency approach embedded in the language.
+分布式 actor 是一项早期的*实验性语言特性*。正如我们通过本地 actor 以及内置于语言中的 Swift 结构化并发方案来改进并发编程一样，我们的目标是简化 Swift 中的分布式系统编程，并推动其达到新的技术水平。
 
-Currently, we are iterating on the design of distributed actors. We are looking to gather your feedback, use-cases, and general ideas in the proposal's [pitch thread](https://forums.swift.org/t/pitch-distributed-actors/51669), as well as the [Distributed Actors category](https://forums.swift.org/c/server/distributed-actors/79) on the Swift forums. The library and language feature described in the proposal and this blog post are available in [nightly toolchains](/downloads), so please feel free to download them and get a feel for the feature. We will be posting updated proposals and other discussion threads on the forums, so if you are interested, please follow the respective category and threads on the Swift forums.
+目前，我们正在迭代分布式 actor 的设计。我们希望在该提案的[推介讨论帖](https://forums.swift.org/t/pitch-distributed-actors/51669)以及 Swift 论坛的[分布式 actor 版块](https://forums.swift.org/c/server/distributed-actors/79)中收集你的反馈、使用场景和各种想法。提案和本文所描述的库与语言特性已经可以在 [nightly 工具链](/downloads)中使用，欢迎下载并亲自感受这项特性。我们会在论坛上发布更新后的提案和其他讨论帖，如果你感兴趣，请关注 Swift 论坛上的相应版块和讨论帖。
 
-We are most interested in general feedback, thoughts about use cases, and potential transport implementations you would be interested in taking on. As we mature and design the language feature, the library (introduced below) will serve as the _reference implementation_ of one such advanced and powerful actor transport. If you are interested in distributed systems, [contributions to the library](https://github.com/apple/swift-distributed-actors/) itself are also very welcome, and there is [much to be done](https://github.com/apple/swift-distributed-actors/issues) there as well!
+我们最希望得到的是总体反馈、关于使用场景的想法，以及你有兴趣着手开发的潜在传输层实现。随着我们不断完善和设计这项语言特性，这个库（下文会介绍）将作为一种先进而强大的 actor 传输层的*参考实现*。如果你对分布式系统感兴趣，也非常欢迎你[为这个库本身做贡献](https://github.com/apple/swift-distributed-actors/)，那里同样[有很多工作要做](https://github.com/apple/swift-distributed-actors/issues)！
 
-Soon, we will also provide a more complete “reference guide,” examples, and article-style guides.  These materials, to be authored using the [recently open-sourced DocC](/blog/swift-docc/) documentation compiler, will teach about the specific patterns and use-cases this library enables.
+很快，我们还会提供更完整的“参考指南”、示例和文章形式的指南。这些材料将使用[最近开源的 DocC](/blog/swift-docc/) 文档编译器编写，介绍这个库所支持的具体模式和使用场景。
 
-These proposed language features–as all language features–will go through a proper [Swift Evolution process](https://github.com/swiftlang/swift-evolution/blob/main/process.md) before lifting their experimental status. We invite the community to participate and help us shape the language and APIs through review, contributions, and sharing experiences. Thank you very much in advance!
+与所有语言特性一样，这些提议中的语言特性在解除实验状态之前，都将经过正式的 [Swift Evolution 流程](https://github.com/swiftlang/swift-evolution/blob/main/process.md)。我们邀请社区参与进来，通过评审、贡献和分享经验，帮助我们塑造这门语言及其 API。在此先向大家表示衷心的感谢！
 
 
-> This project is released as "early preview" and all of its APIs are subject to change, or even removal without any prior warning.
+> 本项目以“早期预览版”形式发布，其所有 API 都可能在没有任何事先通知的情况下发生变化，甚至被移除。
 
-The library depends on un-released, work-in-progress, and Swift Evolution review pending language features. As such, we cannot recommend using it in production just yet — the library may depend on specific nightly builds of toolchains, etc.
+这个库依赖于尚未发布、仍在开发中且有待 Swift Evolution 评审的语言特性。因此，我们暂时还不建议在生产环境中使用它——这个库可能依赖于特定的 nightly 工具链构建等。
 
-The primary purpose of open sourcing this library early is to prove the ability to implement a feature-complete, compelling clustering solution using the `distributed actor` language feature and co-evolving the two in tandem.
+尽早开源这个库的主要目的，是证明可以使用 `distributed actor` 语言特性实现一个功能完备、引人注目的集群解决方案，并让二者协同演进。
 
-### Distributed Actors Overview
+### 分布式 actor 概览 {#distributed-actors-overview}
 
-Distributed actors are the next step in the evolution of [Swift's concurrency model](https://docs.swift.org/swift-book/LanguageGuide/Concurrency.html).
+分布式 actor 是 [Swift 并发模型](https://docs.swift.org/swift-book/LanguageGuide/Concurrency.html)演进的下一步。
 
-With actors built into the language, Swift offers developers a safe and intuitive concurrency model that is an excellent fit for many applications. Thanks to advanced semantic checks, the compiler can guide and help developers write programs free from low-level data races. These checks are not where the usefulness of the actor model ends, though: unlike other concurrency models, the actor model is also tremendously valuable for modeling distributed systems.  Thanks to the notion of _location transparent_ distributed actors, we can program distributed systems using the familiar idea of actors and then readily move it to a distributed, e.g., clustered, environment.
+借助内置于语言中的 actor，Swift 为开发者提供了一个安全且直观的并发模型，非常适合许多应用。得益于先进的语义检查，编译器可以引导和帮助开发者编写没有底层数据竞争的程序。不过，actor 模型的用处并不止于这些检查：与其他并发模型不同，actor 模型对于建模分布式系统也具有巨大的价值。得益于*位置透明*的分布式 actor 这一概念，我们可以使用熟悉的 actor 思想来编写分布式系统，然后轻松地将其迁移到分布式环境中，例如集群环境。
 
-With distributed actors, we aim to simplify and push the state of the art of distributed systems programming, the same way we did with concurrent programming with local actors and Swift's structured concurrency models embedded in the language.
+借助分布式 actor，我们的目标是简化分布式系统编程并推动其达到新的技术水平，就像我们通过本地 actor 以及内置于语言中的 Swift 结构化并发模型改进并发编程那样。
 
-This abstraction does not intend to completely hide away the fact that distributed calls are crossing the network, though. In a way, we are doing the opposite and programming assuming that calls *may* be remote. This small yet crucial observation allows us to build systems primarily intended for distribution and testable in local test clusters that may even efficiently simulate various error scenarios.
+不过，这种抽象并不打算完全隐藏分布式调用会跨越网络这一事实。从某种意义上说，我们恰恰相反，是在假设调用*可能*是远程调用的前提下进行编程的。这个小而关键的观察使我们能够构建主要面向分布式部署的系统，并能在本地测试集群中对其进行测试，这些测试集群甚至可以高效地模拟各种错误场景。
 
-Distributed actors are similar to (local) actors because they encapsulate their state with communication exclusively through asynchronous calls. The distributed aspect adds to that equation some additional isolation, type system, and runtime considerations. However, the surface of the feature feels very similar to local actors. Here is a small example of a distributed actor declaration:
+分布式 actor 与（本地）actor 相似，因为它们都封装自己的状态，并且只通过异步调用进行通信。分布式这一层面在此基础上增加了一些额外的隔离、类型系统和运行时方面的考量。不过，这项特性的外在表现与本地 actor 非常相似。下面是一个分布式 actor 声明的小例子：
 
 ~~~swift
 // **** APIS AND SYNTAX ARE WORK IN PROGRESS / PENDING SWIFT EVOLUTION ****
@@ -61,9 +61,9 @@ distributed actor Worker {
 }
 ~~~
 
-Distributed actors take away a lot of the boilerplate that we'd typically have to build and re-invent every time we create some distributed RPC system. After all, we did not care in the snippet about exact serialization and networking details; we declared what we needed to get done and sent work requests across the network! This omission of boilerplate is quite powerful, and we hope you'll enjoy using actors in this capacity, in addition to their concurrency aspect.
+分布式 actor 省去了大量样板代码，而这些样板代码通常是我们每次创建分布式 RPC 系统时都要构建和重新发明的。毕竟，在上面的代码片段中，我们完全不用关心具体的序列化和网络细节；我们只是声明了需要完成的事情，就把工作请求发送到了网络另一端！省去样板代码这一点非常强大，我们希望除了 actor 的并发特性之外，你也会喜欢以这种方式使用 actor。
 
-To have a distributed actor participate in some distributed system, we must provide it with an `ActorTransport`, a user-implementable library component responsible for performing all the networking necessary to make remote function calls. Developers offer their transport of choice during the instantiation of a distributed actor, like this:
+要让一个分布式 actor 参与某个分布式系统，我们必须为它提供一个 `ActorTransport`，这是一个可由用户实现的库组件，负责执行进行远程函数调用所需的所有网络操作。开发者在实例化分布式 actor 时提供自己选择的传输层，如下所示：
 
 
 ~~~swift
@@ -86,45 +86,45 @@ _ = try await worker.work(item: "work-item-32")
 let result = try await Worker.resolve(worker.id, using: otherTransport)
 ~~~
 
-This post summarizes the distributed actor feature at a very high level. We encourage those interested to read the full proposal available in [Swift Evolution](https://github.com/swiftlang/swift-evolution/pulls?q=is%3Apr+is%3Aopen+distributed), and provide feedback or ask questions in the [Distributed Actors category on the Swift Forums](https://forums.swift.org/c/server/distributed-actors/79).
+本文只是从非常宏观的层面概述了分布式 actor 特性。我们鼓励感兴趣的人阅读 [Swift Evolution](https://github.com/swiftlang/swift-evolution/pulls?q=is%3Apr+is%3Aopen+distributed) 中的完整提案，并在 [Swift 论坛的分布式 actor 版块](https://forums.swift.org/c/server/distributed-actors/79)中提供反馈或提出问题。
 
-You can follow along and provide feedback on the `distributed actor` language proposal on the Swift forums and [Swift Evolution](https://github.com/swiftlang/swift-evolution/pulls?q=is%3Apr+is%3Aopen+distributed). The [current, complete draft](https://github.com/swiftlang/swift-evolution/pull/1433) is also available for review, though we expect to make significant changes to it shortly.
+你可以在 Swift 论坛和 [Swift Evolution](https://github.com/swiftlang/swift-evolution/pulls?q=is%3Apr+is%3Aopen+distributed) 上关注 `distributed actor` 语言提案并提供反馈。[当前的完整草案](https://github.com/swiftlang/swift-evolution/pull/1433)也已开放评审，不过我们预计很快就会对它做出重大修改。
 
-We would love to hear your feedback and see you participate in the Swift Evolution reviews of this exciting new feature!
+我们很希望听到你的反馈，也期待你参与这项令人兴奋的新特性的 Swift Evolution 评审！
 
-### Distributed Actor Transport Implementations
+### 分布式 actor 传输层实现 {#distributed-actor-transport-implementations}
 
-The Swift standard library itself does not provide any specific transport. Instead, it focuses on defining the language model and extension points that transport implementations can use to implement particular transports for distributed actors.
+Swift 标准库本身并不提供任何具体的传输层。相反，它专注于定义语言模型和扩展点，传输层实现可以利用这些扩展点为分布式 actor 实现特定的传输层。
 
-We intend to enable new and exciting transport implementations. The standard library defines an `ActorTransport` protocol, which anyone may implement to utilize distributed actors in unique and compelling use cases. Examples of potential transport implementations include, but are not limited to, clustered systems, web-socket-based messaging, or even inter-process communication for distributed actors.
+我们希望能促成各种新颖且令人兴奋的传输层实现。标准库定义了一个 `ActorTransport` 协议，任何人都可以实现它，从而在独特而引人注目的使用场景中使用分布式 actor。潜在的传输层实现示例包括但不限于：集群系统、基于 WebSocket 的消息传递，甚至是用于分布式 actor 的进程间通信。
 
-Building an actor transport is not a trivial task, and we only expect a handful of mature implementations to take the stage eventually.
+构建一个 actor 传输层并非易事，我们预计最终只会有少数几个成熟的实现登上舞台。
 
-## Introducing: Distributed Actors Cluster Transport
+## 隆重介绍：分布式 actor 集群传输层 {#introducing-distributed-actors-cluster-transport}
 
-Today, we are announcing the open source release of the [Swift Distributed Actors library](https://github.com/apple/swift-distributed-actors) - a fully featured framework for building distributed systems Swift. It is an implementation of the above mentioned `ActorTransport` protocol, and can serve as a reference implementation for other transport authors.
+今天，我们宣布开源 [Swift Distributed Actors 库](https://github.com/apple/swift-distributed-actors)——一个用于以 Swift 构建分布式系统的功能完备的框架。它是上文提到的 `ActorTransport` 协议的一种实现，可以作为其他传输层作者的参考实现。
 
-This cluster library is focused on server-side peer-to-peer systems, which are often used in systems which require "live" interactions with multiple parties, such as: presence systems, game lobbies, monitoring or IoT systems, and classical "control plane" systems such as orchestrators, schedulers, etc.
+这个集群库专注于服务端的点对点系统，这类系统通常用于需要与多方进行“实时”交互的场景，例如：在线状态系统、游戏大厅、监控或物联网系统，以及编排器、调度器等经典的“控制平面”系统。
 
-The library makes use of [SwiftNIO](https://github.com/apple/swift-nio), Swift’s high-performance server-side focused networking library, to implement the cluster’s networking layer. The cluster also provides a membership service, based on the [Swift Cluster Membership](/blog/swift-cluster-membership/) library which was open sourced earlier last year. This means you can use this cluster in a stand-alone mode, without needing to spin up additional service discovery or database services. We believe this is an important capability as it simplifies deployment in some bare-metal scenarios, and makes utilizing this cluster technology viable in others where it otherwise might not have been possible due to resource constraints.
+这个库使用 [SwiftNIO](https://github.com/apple/swift-nio)（Swift 专注于服务端的高性能网络库）来实现集群的网络层。集群还提供了一个成员管理服务，它基于去年早些时候开源的 [Swift Cluster Membership](/blog/swift-cluster-membership/) 库。这意味着你可以以独立模式使用这个集群，而无需额外启动服务发现或数据库服务。我们认为这是一项重要的能力，因为它简化了某些裸机场景下的部署，并让这项集群技术在其他一些原本可能因资源限制而无法使用的场景中也变得可行。
 
-The cluster is designed to be very extensible, and it is possible to bring your own implementations of most of the core components, including node discovery, failure detection and more.
+这个集群被设计为具有很强的可扩展性，你可以为大多数核心组件提供自己的实现，包括节点发现、故障检测等。
 
-The distributed actor system enables actors to form a cluster, discover each other and communicate with one another without the need for low-level network programming that would otherwise be necessary. In the next sections we'll showcase some of the basic steps one would take to build such distributed actor system.
-
-
-### Forming Clusters
-
-For distributed actors to live up to their name, let us focus on a multi-node scenario right away. We'll start two nodes and have them form a cluster. The code snippets perform this task in one and the same process, but of course the intent of such system is to eventually run across multiple independent machines. Doing so isn't all that different, and we'll discuss this a bit later.
-
-The ability to create multiple cluster nodes in the same process highlights another useful capability of the cluster: it is possible to write your distributed system tests in-process, and either have them communicate in memory or communicate over an actual network - the only difference between those two cases is the transport passed to each actor. This allows us to develop distributed actors _once_, and then test, run, and deploy the same code but in slightly different configurations. We can run the same set of distributed actors in either:
+分布式 actor 系统使 actor 能够组成集群、相互发现并彼此通信，而无需进行原本必不可少的底层网络编程。在接下来的几节中，我们将展示构建这样一个分布式 actor 系统的一些基本步骤。
 
 
-* single node cluster, using a single process - only _pretending_ to be distributed, which can be useful for early and local development,
-* multiple cluster nodes, but sharing the same process - which is useful in testing, as we can write _unit tests_ for our distributed system, and have it use the actual networking, or even a transport simulating message loss or delays,
-* multiple cluster nodes, on actual different physical machines - which is the usual deployment strategy for such systems in production.
+### 组建集群 {#forming-clusters}
 
-Forming clusters needs _some_ knowledge about where other nodes of the clusters can be found. First, let us show the same-process but many nodes way of forming a cluster, as this is what one frequently uses in local testing:
+为了让分布式 actor 名副其实，我们直接来看一个多节点场景。我们将启动两个节点，并让它们组成一个集群。这些代码片段在同一个进程中完成这项任务，但这类系统的最终目标当然是在多台独立的机器上运行。这样做并没有太大的不同，我们稍后会讨论这一点。
+
+能够在同一个进程中创建多个集群节点，突显了这个集群的另一项实用能力：你可以在进程内编写分布式系统测试，让节点之间在内存中通信，或者通过真实的网络通信——这两种情况之间唯一的区别就是传递给每个 actor 的传输层。这让我们只需开发*一次*分布式 actor，然后就可以用略有不同的配置来测试、运行和部署同一份代码。我们可以通过以下任一方式运行同一组分布式 actor：
+
+
+* 单节点集群，使用单个进程——只是*假装*是分布式的，这在早期和本地开发中会很有用；
+* 多个集群节点，但共享同一个进程——这在测试中很有用，因为我们可以为分布式系统编写*单元测试*，并让它使用真实的网络，甚至使用一个模拟消息丢失或延迟的传输层；
+* 多个集群节点，分别位于不同的物理机器上——这是这类系统在生产环境中的常见部署策略。
+
+组建集群需要知道*一些*关于集群中其他节点在哪里的信息。首先，我们来展示在同一进程中用多个节点组建集群的方式，因为这是本地测试中经常使用的方式：
 
 
 ~~~swift
@@ -143,11 +143,11 @@ first.cluster.join(host: "127.0.0.1", port: 8228)
 ~~~
 
 
-The actor system exposes many useful functions regarding the cluster state and actions it can perform via the `.cluster` property, such as `joining` other nodes into the cluster.
+actor 系统通过 `.cluster` 属性提供了许多与集群状态及其可执行操作相关的实用函数，例如让其他节点 `joining`（加入）集群。
 
-If the cluster already has multiple nodes, it is only necessary for a single node to join a new node for all the other nodes to eventually learn about this new node. Membership information is gossiped throughout the cluster automatically.
+如果集群中已经有多个节点，那么只需要其中一个节点去加入新节点，所有其他节点最终都会得知这个新节点的存在。成员信息会自动通过 gossip 协议在整个集群中传播。
 
-In a production system, we wouldn't be hardcoding the joining process like this. Production deployments usually have some form of service discovery of nodes available, and thanks to [Swift Service Discovery](/blog/swift-service-discovery/) we can easily utilize those to discover and automatically join nodes into our cluster. Swift Service Discovery provides an abstract API over discovery mechanisms, and can support backends such as DNS records or Kubernetes service discovery. We could use a hypothetical DNS discovery mechanism to discover the nodes:
+在生产系统中，我们不会像这样硬编码加入过程。生产部署通常都有某种形式的节点服务发现机制，借助 [Swift Service Discovery](/blog/swift-service-discovery/)，我们可以轻松利用这些机制来发现节点，并让它们自动加入集群。Swift Service Discovery 为各种发现机制提供了一套抽象 API，可以支持 DNS 记录或 Kubernetes 服务发现等后端。我们可以使用一个假想的 DNS 发现机制来发现节点：
 
 ~~~swift
 // **** APIS AND SYNTAX ARE WORK IN PROGRESS / PENDING SWIFT EVOLUTION ****
@@ -164,18 +164,18 @@ let third = ActorSystem("Third") { settings in
 ~~~
 
 
-This configuration would cause the system to periodically query DNS for service records and attempt joining any newly discovered nodes to our cluster.
+这个配置会让系统定期查询 DNS 中的服务记录，并尝试让任何新发现的节点加入我们的集群。
 
 
-### Discovering Distributed Actors
+### 发现分布式 actor {#discovering-distributed-actors}
 
-A common question when first learning about distributed actors is "How do I _find_ a remote actor?" since in order to obtain a remote reference, we need to obtain a specific `ActorIdentity` to be provided to the runtime, yet it is impossible to "just guess" the right identifier of a remote actor.
+初次了解分布式 actor 时，一个常见的问题是“我该如何*找到*一个远程 actor？”，因为要获取远程引用，我们需要向运行时提供一个具体的 `ActorIdentity`，然而“凭空猜出”远程 actor 的正确标识符是不可能的。
 
-Thankfully, the cluster comes with a solution to this problem! We call it the `Receptionist` pattern - because similar to a hotel, actors need to check-in (and out) at the reception in order for others to be able to find them. This check-in is optional and not automatic, by design, as not all distributed actors necessarily want to advertise their existence to _all_ other actors, but only to a few select ones they know and trust etc.
+幸运的是，这个集群为这个问题提供了解决方案！我们称之为 `Receptionist`（接待员）模式——因为就像在酒店里一样，actor 需要在前台办理入住（和退房），其他 actor 才能找到它们。按照设计，这种登记是可选的，并且不会自动进行，因为并非所有分布式 actor 都希望向*所有*其他 actor 公布自己的存在，而可能只想让少数它们认识并信任的 actor 知道。
 
-The receptionist is interacted with from both sides, the actor registering with it, and an actor who is interested in listening to updates of a specific reception key.
+接待员需要与双方打交道：一方是向它注册的 actor，另一方是有兴趣监听某个特定接待键（reception key）更新的 actor。
 
-First, let's see how a distributed actor can advertise itself in the cluster under a known reception key:
+首先，我们来看一个分布式 actor 如何在集群中以一个已知的接待键公布自己：
 
 
 ~~~swift
@@ -192,9 +192,9 @@ extension DistributedReception.Key {
 ~~~
 
 
-As we register a specific actor with the receptionist, it will automatically gossip this information across the network with other nodes in the cluster, and ensure all nodes are aware of this famous actor.
+当我们向接待员注册一个特定的 actor 时，它会自动通过 gossip 协议将这一信息通过网络传播给集群中的其他节点，确保所有节点都知道这个著名的 actor。
 
-On other nodes of the cluster we can listen to updates about the famous actors key, and we'd simply be notified when new actors become known in the cluster. Here we use Swift's `AsyncSequence` feature to consume this potentially infinite stream of updates:
+在集群的其他节点上，我们可以监听关于 famous actors 键的更新，每当集群中出现新的已知 actor 时，我们就会收到通知。这里我们使用 Swift 的 `AsyncSequence` 特性来消费这个可能无穷无尽的更新流：
 
 
 ~~~swift
@@ -206,20 +206,20 @@ for try await famousActor in transport.receptionist.subscribe(.famousActors) {
 ~~~
 
 
-It is also possible to ask the receptionist for a single, or all actors known under a specific key, rather than subscribing to updates.
+除了订阅更新，也可以向接待员查询某个特定键下已知的单个 actor 或全部 actor。
 
-The receptionist pattern gives us a type-safe way to advertise and discover actors, without having to worry about the exact networking details of how we'd achieve this.
+接待员模式为我们提供了一种类型安全的方式来公布和发现 actor，而无需操心具体是通过怎样的网络细节来实现的。
 
 
-### Reacting to Cluster and Actor Lifecycle Events
+### 响应集群和 actor 的生命周期事件 {#reacting-to-cluster-and-actor-lifecycle-events}
 
-The cluster provides the ability to reason about the lifecycle of actors, regardless if they are co-located on the same, or on some remote compute node. This feature is surfaced as allowing distributed actors to "watch" each other for termination.
+这个集群提供了推断 actor 生命周期的能力，无论这些 actor 位于同一个计算节点上，还是位于某个远程计算节点上。这项特性的表现形式是允许分布式 actor 相互“监视（watch）”对方是否终止。
 
-Whenever a watched actor is deinitialized, or the node on which it was running is determined "down", a terminated signal is emitted about this actor, to any actors which were watching its lifecycle. The cluster uses the [Swift Cluster Membership](https://www.github.com/apple/swift-cluster-membership) library which was open sourced earlier last year to detect nodes failing, and it moves them along a lifecycle graph as shown below:
+每当一个被监视的 actor 被析构，或者它所运行的节点被判定为“宕机（down）”时，就会向所有监视其生命周期的 actor 发出关于该 actor 的终止信号。集群使用去年早些时候开源的 [Swift Cluster Membership](https://www.github.com/apple/swift-cluster-membership) 库来检测故障节点，并让它们沿着如下所示的生命周期图转换状态：
 
-![Cluster lifecycle diagram](/assets/images/distributed-blog/cluster_lifecycle.png)
+![集群生命周期图](/assets/images/distributed-blog/cluster_lifecycle.png)
 
-Cluster events are emitted as an `AsyncSequence<Cluster.Event>`. Such sequence always begins with a “snapshot” of the current state of the cluster, followed by any changes that occur since that moment. This could be used to implement a function that waits until the cluster reaches a certain size for example:
+集群事件以 `AsyncSequence<Cluster.Event>` 的形式发出。这样的序列总是以集群当前状态的“快照”开始，随后是从那一刻起发生的所有变化。例如，可以用它来实现一个等待集群达到特定规模的函数：
 
 ~~~swift
 // **** APIS AND SYNTAX ARE WORK IN PROGRESS / PENDING SWIFT EVOLUTION ****
@@ -240,9 +240,9 @@ for try await event in system.cluster.events {
 ~~~
 
 
-We could also inspect the specific events if desired. Refer to the documentation of `Cluster.Membership` to learn more about all the types of events and information available to you about the cluster state.
+如果需要，我们也可以检查具体的事件。请参阅 `Cluster.Membership` 的文档，了解所有事件类型以及你可以获取的关于集群状态的全部信息。
 
-This isn't the level of API most developers will be interacting with though. The actor cluster automatically translates relevant events to actor lifecycle signals, so instead of listening for cluster events every time we want to monitor an actor's lifecycle, we can monitor _specific_ actors, and in case the entire node the actor was located on is terminated, we'll get notified about that too. This feature is called `LifecycleWatch` and is used as follows:
+不过，大多数开发者并不会和这个层级的 API 打交道。actor 集群会自动将相关事件转换为 actor 生命周期信号，因此我们不必在每次想要监控某个 actor 的生命周期时都去监听集群事件，而是可以监控*特定*的 actor；如果该 actor 所在的整个节点终止了，我们也会收到通知。这项特性称为 `LifecycleWatch`，用法如下：
 
 
 ~~~swift
@@ -257,17 +257,17 @@ watchTermination(of: other) { terminatedIdentity in
 }
 ~~~
 
-It is important that the watch API does not retain the actor, and thus won’t keep it alive - otherwise the termination would never be observed after all.
+重要的是，监视 API 不会持有该 actor，因此也不会让它一直存活——否则终止事件就永远不会被观察到了。
 
-Distributed actors may need to keep themselves alive by storing strong references to them in some kind of "manager" actor, some registry, or having the receptionist retain them (e.g. until they unregister, or some other condition happens).
+分布式 actor 可能需要让自己保持存活，方法是在某种“管理者” actor 或某个注册表中保存对它们的强引用，或者让接待员持有它们（例如直到它们注销，或发生其他某种情况为止）。
 
-### Example: Distributed Worker Pool
+### 示例：分布式工作池 {#example-distributed-worker-pool}
 
-Finally, we can put all those features together and show how to build a sample distributed worker pool utilizing the actor cluster.
+最后，我们可以把所有这些特性结合起来，展示如何利用 actor 集群构建一个分布式工作池示例。
 
-Thanks to the cluster’s service discovery and failure detection mechanisms, we do not need to implement anything special in order to add new nodes as they are added to the cluster, or remove them as they are terminated. Instead, we can focus on the actors themselves, as the cluster mechanisms will automatically translate cluster events into respective events about the distributed actors.
+得益于集群的服务发现和故障检测机制，当有新节点加入集群时，我们无需实现任何特殊逻辑来添加它们，当节点终止时也无需特殊处理来移除它们。相反，我们可以专注于 actor 本身，因为集群机制会自动将集群事件转换为关于分布式 actor 的相应事件。
 
-First, let us prepare a `WorkerPool` distributed actor. It will subscribe to the receptionist with a worker key, and add all workers which appear in the cluster to the pool. As they terminate, it removes them from the pool it maintains.
+首先，我们来准备一个 `WorkerPool` 分布式 actor。它会以 worker 键订阅接待员，并把集群中出现的所有 worker 添加到池中。当这些 worker 终止时，它会将它们从自己维护的池中移除。
 
 ~~~swift
 // **** APIS AND SYNTAX ARE WORK IN PROGRESS / PENDING SWIFT EVOLUTION ****
@@ -299,11 +299,11 @@ distributed actor WorkerPool {
 }
 ~~~
 
-The `WorkerPool` also reaps the usual benefits from being an `actor`, in addition to being a *distributed* actor: we can safely modify the `workers` variable without having to care or worry about threading — the actor guarantees the concurrency safety of this property thanks to actor isolation.
+`WorkerPool` 除了是一个*分布式* actor 之外，也享有作为 `actor` 的常规好处：我们可以安全地修改 `workers` 变量，而无需关心或担心线程问题——得益于 actor 隔离，actor 保证了这个属性的并发安全。
 
-The worker pool uses two cluster features: the receptionist to discover new workers, and the lifecycle watching in order to remove them as they terminate. This is enough to implement a fully managed set of peers, that will be dynamically updated as worker nodes join and leave the cluster.
+工作池使用了两项集群特性：用接待员来发现新的 worker，以及用生命周期监视在 worker 终止时将其移除。这足以实现一组完全托管的对等节点，它们会随着 worker 节点加入和离开集群而动态更新。
 
-The worker implementation is pretty short as well. We need to ensure that all `Worker` actors register themselves with the receptionist as they become initialized, so we’ll do this in the actor’s asynchronous initializer. We don’t need to do anything else for the receptionist to automatically make a reference to this worker available in the cluster. When the worker deinitializes, or the entire node it was running on crashes, the receptionists on the other systems will automatically translate this into termination signals on their respective systems.
+worker 的实现也相当简短。我们需要确保所有 `Worker` actor 在完成初始化时向接待员注册自己，因此我们会在 actor 的异步构造器中完成这一步。除此之外我们无需做任何其他事情，接待员就会自动让这个 worker 的引用在集群中可用。当 worker 被析构，或者它所运行的整个节点崩溃时，其他系统上的接待员会自动将其转换为各自系统上的终止信号。
 
 ~~~swift
 // **** APIS AND SYNTAX ARE WORK IN PROGRESS / PENDING SWIFT EVOLUTION ****
@@ -320,15 +320,15 @@ distributed actor Worker {
 ~~~
 
 
-That's it! The receptionist will automatically gossip with other peers in the cluster about the new worker instance joining the reception under the workers key. Any other actor in the cluster which subscribes to the receptionist's updates can then discover these actors and contact them.
+就是这样！接待员会自动通过 gossip 协议，将这个新的 worker 实例以 workers 键加入接待处的消息告知集群中的其他对等节点。集群中任何订阅了接待员更新的其他 actor 随后都可以发现这些 actor 并与它们联系。
 
-You also may have noticed that we did not have to deep dive into implementing any networking, request/reply matching or even any encoding/decoding from some wire format. All this is handled by the language feature in collaboration with the ActorSystem transport implementation. There are ways to customize many aspects of these, however in the simple case — we don’t need to worry about it!
+你可能还注意到了，我们无需深入实现任何网络通信、请求/响应匹配，甚至无需处理任何与某种传输格式之间的编码和解码。所有这些都由语言特性与 ActorSystem 传输层实现协作完成。其中的许多方面都有办法进行自定义，但在简单的情况下——我们完全不需要操心！
 
-So, other than the system initialization (configuring node discovery), this really is all the code you need to write to prepare a distributed worker pool. We hope this small example has inspired you and given you a rough idea what kinds of use cases this feature enables. There is much more to learn and discover about distributed actors, but for now we'll leave it at that.
+所以，除了系统初始化（配置节点发现）之外，这就是构建一个分布式工作池所需编写的全部代码。我们希望这个小例子能给你带来启发，让你大致了解这项特性能够支持哪些使用场景。关于分布式 actor 还有很多值得学习和探索的内容，不过目前就先介绍到这里。
 
 
-### Resources
+### 资源 {#resources}
 
-* [Swift Evolution: Distributed Actors Pitch, revision #1](https://github.com/swiftlang/swift-evolution/pull/1433)
-* [Swift Distributed Actors Library repository](https://github.com/apple/swift-distributed-actors)
-* [Distributed Actors category on Swift Forums](https://forums.swift.org/c/server/distributed-actors/79)
+* [Swift Evolution：分布式 actor 推介，第 1 版](https://github.com/swiftlang/swift-evolution/pull/1433)
+* [Swift Distributed Actors 库仓库](https://github.com/apple/swift-distributed-actors)
+* [Swift 论坛上的分布式 actor 版块](https://forums.swift.org/c/server/distributed-actors/79)

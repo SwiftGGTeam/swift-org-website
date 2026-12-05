@@ -2,39 +2,39 @@
 layout: new-layouts/post
 published: true
 date: 2023-03-24 8:00:00
-title: Swift Package Index gains Apple sponsorship
+title: "Swift Package Index 获得 Apple 赞助"
 author: [daveverwer, svenaschmidt]
 category: "Community"
 ---
 
-Building a thriving open source ecosystem is important to Swift’s success, and open source packages are the building blocks that help power countless Swift projects. As the number of packages increases, discovery becomes critical for developers needing to find the tools and libraries that help them build their apps and services.
+建立一个繁荣的开源生态系统对 Swift 的成功至关重要，而开源包正是支撑无数 Swift 项目的基石。随着包的数量不断增加，对于需要寻找工具和库来构建应用和服务的开发者来说，包的发现变得至关重要。
 
-Over the last three years, the [Swift Package Index](https://swiftpackageindex.com) has become a popular destination for searching and discovering packages to help developers with their work.
+在过去的三年里，[Swift Package Index](https://swiftpackageindex.com) 已经成为开发者搜索和发现有助于工作的包的热门去处。
 
-Recognizing the valuable resource the Swift Package Index provides to the community, the service is now sponsored by Apple.
+鉴于 Swift Package Index 为社区提供的宝贵资源，这项服务现在获得了 Apple 的赞助。
 
-The post below is a Developer Spotlight from Swift Package Index creators [Dave Verwer](https://daveverwer.com) and [Sven A. Schmidt](https://mastodon.social/@finestructure) about their journey building the index into what it is today.
+下面这篇文章是一篇开发者专访，由 Swift Package Index 的创建者 [Dave Verwer](https://daveverwer.com) 和 [Sven A. Schmidt](https://mastodon.social/@finestructure) 讲述他们将这个索引打造成如今模样的历程。
 
 ***
 
-Our goal for the Swift Package Index has always been to help people make better decisions about the package dependencies they include in their projects.
+我们对 Swift Package Index 的目标始终是帮助人们在选择项目中引入的包依赖时做出更好的决策。
 
-When we first launched the website in 2020, we initially tackled package metadata and search. The site polls a [list of known packages](https://github.com/SwiftPackageIndex/PackageList/blob/main/packages.json), clones every repository, analyses the package manifest and git history, and makes that metadata searchable. It’s more than a simple metadata search, though, and we designed the package page to expose essential information that enables developers to make informed decisions about their dependencies. It answers questions like how long a package has been in development, how the author has licensed the code, whether pull requests and issues are being monitored and responded to, and more. At first glance, a package page on the index can look similar to its GitHub repository page, but we focus the metadata to be relevant to potential user of the package.
+2020 年我们首次上线网站时，最先着手的是包元数据和搜索。网站会轮询一份[已知包列表](https://github.com/SwiftPackageIndex/PackageList/blob/main/packages.json)，克隆每一个仓库，分析包清单和 git 历史，并让这些元数据可供搜索。不过，它不仅仅是简单的元数据搜索，我们设计的包页面会展示关键信息，帮助开发者在选择依赖时做出明智的决策。它能回答诸如这个包已经开发了多长时间、作者为代码采用了什么许可证、pull request 和 issue 是否有人关注和回应等问题。乍一看，索引上的包页面可能与它的 GitHub 仓库页面很相似，但我们会着重展示与包的潜在用户相关的元数据。
 
-As the site grew, we decided to add package compatibility testing. Swift packages can be used in apps across various platforms but there’s no easy way to determine compatibility for each platform. How did we tackle it? If you’re imagining that we attempt to build each package in the index for every permutation of four Swift versions and five platforms every time the default branch moves forward or the author tags a release, you’d be correct! The “build system”, as we now call it, processes an average of 5,000 builds per day and has completed more than five million builds in total. It’s such a large operation that it needs its own custom monitoring app:
+随着网站的发展，我们决定增加包兼容性测试。Swift 包可以在各种平台的应用中使用，但并没有一种简单的方法来确定它在每个平台上的兼容性。我们是怎么解决这个问题的呢？如果你想象的是：每当默认分支向前推进或作者标记一个发布版本时，我们都会尝试针对四个 Swift 版本和五个平台的每一种组合来构建索引中的每一个包——那你就猜对了！我们现在称之为“构建系统”的这套机制，平均每天处理 5,000 次构建，迄今总共完成了超过五百万次构建。这项工作规模如此庞大，以至于需要专门定制的监控应用：
 
-![A screenshot of the internal Swift Package Index app, Pipelines. It shows the status of several pending, running, passed, and failed package builds.](/assets/images/swift-package-index-developer-spotlight-blog/pipelines-app.png)
+![Swift Package Index 内部应用 Pipelines 的截图，显示了若干个等待中、运行中、已通过和失败的包构建的状态。](/assets/images/swift-package-index-developer-spotlight-blog/pipelines-app.png)
 
-All those build results go to build the concise compatibility matrix that shows the platform and Swift version requirements you see on [every package page](https://swiftpackageindex.com/swiftlang/swift-markdown).
+所有这些构建结果最终汇总成简洁的兼容性矩阵，展示你在[每个包页面](https://swiftpackageindex.com/swiftlang/swift-markdown)上看到的平台和 Swift 版本要求。
 
-Last year we turned to documentation. Highlighting packages that have documentation aligns with the site’s goal of making better decisions about dependencies, but we decided that detecting and highlighting wasn’t enough. Instead, we decided to offer the community a platform to build and host versioned documentation for free. Any package author can now opt-in to documentation generation, and once the build system has completed a successful build, we’ll host versioned DocC documentation. You can see an example of this with the [documentation for swift-markdown](https://swiftpackageindex.com/swiftlang/swift-markdown/documentation). The community adopted this feature quickly, and we now have 300+ packages opted in, and our storage requirements are climbing quickly:
+去年，我们把注意力转向了文档。突出显示有文档的包符合网站帮助人们更好地选择依赖的目标，但我们认为仅仅检测和突出显示还不够。于是，我们决定为社区提供一个免费构建和托管带版本的文档的平台。现在，任何包作者都可以选择启用文档生成，一旦构建系统成功完成构建，我们就会托管带版本的 DocC 文档。你可以在 [swift-markdown 的文档](https://swiftpackageindex.com/swiftlang/swift-markdown/documentation)中看到一个示例。社区很快就采用了这项功能，现在已有 300 多个包选择启用，而我们的存储需求也在迅速攀升：
 
-![A chart showing documentation storage rising over time from zero in May 2022 to 35Gb in February 2023 with a sharp increase at the end of December 2022](/assets/images/swift-package-index-developer-spotlight-blog/docc-storage-growth.png)
+![一张图表，显示文档存储量随时间增长，从 2022 年 5 月的零增长到 2023 年 2 月的 35Gb，并在 2022 年 12 月底出现急剧增长](/assets/images/swift-package-index-developer-spotlight-blog/docc-storage-growth.png)
 
-The Swift Package Index doesn’t *merely* index Swift packages, it *is an* open-source Swift package! It runs as a [vapor](https://swiftpackageindex.com/vapor/vapor) app and depends on many other packages, such as [fluent](https://swiftpackageindex.com/vapor/fluent) and the [Postgres driver](https://swiftpackageindex.com/vapor/fluent-postgres-driver) for database access, [Plot](https://swiftpackageindex.com/JohnSundell/Plot) and [Ink](https://swiftpackageindex.com/JohnSundell/Ink) to render HTML, [swift-snapshot-testing](https://swiftpackageindex.com/pointfreeco/swift-snapshot-testing) for testing, and more.
+Swift Package Index *不仅仅*是为 Swift 包建立索引，它本身*就是*一个开源的 Swift 包！它作为一个 [vapor](https://swiftpackageindex.com/vapor/vapor) 应用运行，并依赖许多其他的包，例如用于数据库访问的 [fluent](https://swiftpackageindex.com/vapor/fluent) 和 [Postgres 驱动](https://swiftpackageindex.com/vapor/fluent-postgres-driver)、用于渲染 HTML 的 [Plot](https://swiftpackageindex.com/JohnSundell/Plot) 和 [Ink](https://swiftpackageindex.com/JohnSundell/Ink)、用于测试的 [swift-snapshot-testing](https://swiftpackageindex.com/pointfreeco/swift-snapshot-testing)，等等。
 
-Running a site like this takes constant maintenance, and we have merged more than 1,200 pull requests and deployed over 600 releases (about four per week) since launching three years ago. We also have a growing community of [external contributors](https://github.com/SwiftPackageIndex/SwiftPackageIndex-Server/graphs/contributors) that help improve the site every day.
+运营这样一个网站需要持续的维护，自三年前上线以来，我们已经合并了超过 1,200 个 pull request，部署了 600 多个版本（大约每周四个）。我们还有一个不断壮大的[外部贡献者](https://github.com/SwiftPackageIndex/SwiftPackageIndex-Server/graphs/contributors)社区，每天都在帮助改进网站。
 
-Finally, with the community in mind, we also started a podcast called [Swift Package Indexing](https://swiftpackageindexing.transistor.fm), where we discuss progress with feature development and pick a selection of packages from around the community for each episode.
+最后，考虑到社区，我们还开设了一档名为 [Swift Package Indexing](https://swiftpackageindexing.transistor.fm) 的播客，在每一期中讨论功能开发的进展，并从社区中挑选一些包进行介绍。
 
-We couldn’t be more proud to see Apple support our project and join our [other community and corporate sponsors](https://swiftpackageindex.com/supporters) to ensure we can continue providing this service for many more years to come. Thank you to Apple and everyone who makes it possible to run this site.
+看到 Apple 支持我们的项目，并加入我们的[其他社区和企业赞助者](https://swiftpackageindex.com/supporters)的行列，确保我们能在未来许多年里继续提供这项服务，我们感到无比自豪。感谢 Apple 以及每一位让这个网站得以运营的人。

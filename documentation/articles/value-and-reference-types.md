@@ -115,7 +115,7 @@ print(myDoc.text) // prints "Blah blah blah"
 
 一般来说，应优先使用结构体而不是类。如果你不需要引用类型的行为，就没有必要承担额外的复杂性和陷阱。
 
-[在结构体和类之间进行选择](https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes)一文更详细地介绍了其中的权衡。
+[在结构体和类之间进行选择](https://developer.apple.com/cn/documentation/swift/choosing-between-structures-and-classes)一文更详细地介绍了其中的权衡。
 
 
 ### 组合值类型 {#composing-value-types}

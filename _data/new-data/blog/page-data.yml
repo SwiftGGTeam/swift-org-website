@@ -6,3 +6,10 @@ category_titles:
   - 'Digest'
   - 'Adopters'
   - 'Community'
+# 分类的中文显示名（文章 front matter 里的 category 保持英文）
+category_labels:
+  Language: 语言
+  Developer Tools: 开发者工具
+  Digest: 新动态
+  Adopters: 采用者故事
+  Community: 社区

@@ -2,17 +2,17 @@
 layout: new-layouts/post
 published: true
 date: 2016-10-25 9:00:00
-title: Server APIs Work Group
+title: "Server APIs 工作组"
 author: seabaylea
 category: "Community"
 ---
 
-Since Swift became available on Linux there has been a huge amount of interest in using Swift on the server, resulting in the emergence of a number of Web Frameworks, including Kitura, Vapor, Perfect, and Zewo, along with many others. As an important part of the Swift ecosystem, and one that we are keen to foster, we are today announcing the formation of the Server APIs work group.
+自从 Swift 可以在 Linux 上使用以来，人们对在服务器上使用 Swift 产生了极大的兴趣，并由此涌现出许多 Web 框架，包括 Kitura、Vapor、Perfect 和 Zewo 等等。服务端是 Swift 生态系统的重要组成部分，也是我们热切希望培育的方向，因此我们今天宣布成立 Server APIs 工作组。
 
-The work group provides the framework for participants in the community with an interest in building server applications and frameworks to come together to work on providing new Swift APIs. These APIs will provide low level "server" functions as the basic building blocks for developing server-side capabilities, removing the reliance on interfacing with generally platform specific C libraries for these functions. This will enable more developers to create frameworks and server applications using pure-Swift code, without the need to also have systems programming skills and knowledge of multiple platforms.
+该工作组为社区中有志于构建服务器应用和框架的参与者提供了一个框架，让大家聚到一起，共同开发新的 Swift API。这些 API 将提供底层的“服务器”功能，作为开发服务端能力的基本构建块，从而不再需要通过对接通常特定于平台的 C 库来实现这些功能。这将使更多开发者能够使用纯 Swift 代码创建框架和服务器应用，而无需同时具备系统编程技能和多平台知识。
 
-The work group will initially be looking at APIs for networking, security, and HTTP/WebSocket parsing, with the goal of making it possible for anyone to build a simple, secure, HTTP server, or to start to build other server frameworks like pub/sub message brokers.
+工作组最初将着眼于网络、安全以及 HTTP/WebSocket 解析方面的 API，目标是让任何人都能构建一个简单、安全的 HTTP 服务器，或者着手构建其他服务器框架，例如发布/订阅（pub/sub）消息代理。
 
-For more information, take a look at the [Server APIs project page](/sswg/).
+更多信息，请查看 [Server APIs 项目页面](/sswg/)。
 
-> Editor note: The Server APIs Workgroup was renamed to the Swift Server Workgroup. The link in this article has been updated for the new URL.
+> 编者注：Server APIs 工作组已更名为 Swift 服务器工作组（Swift Server Workgroup）。本文中的链接已更新为新的 URL。

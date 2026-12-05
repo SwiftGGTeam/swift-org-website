@@ -28,7 +28,7 @@ latest-release:
     links:
       - href: 'https://developer.apple.com/xcode/'
         copy: '安装 Xcode'
-      - href: 'https://developer.apple.com/documentation/xcode'
+      - href: 'https://developer.apple.com/cn/documentation/xcode'
         copy: '文档'
   other_editors:
     pre-code-text: 任何支持语言服务器协议（LSP）的编辑器都可以使用 SourceKit-LSP 为 Swift 提供智能编辑功能。

@@ -264,7 +264,7 @@ years:
             url: https://swiftpackageindex.com/shapehq/spices
             note: "在 [Swift Package Indexing 第 54 集](https://share.transistor.fm/s/a176e767){:target='_blank'}中讨论。"
           - name: swift-otel
-            description: "swift-otel 是一个面向服务器端 Swift 的客户端，实现了用于追踪和指标的 OpenTelemetry。它通过计数器服务和用于分布式追踪的 HTTP 服务器等示例演示用法。"
+            description: "swift-otel 是一个面向服务端 Swift 的客户端，实现了用于追踪和指标的 OpenTelemetry。它通过计数器服务和用于分布式追踪的 HTTP 服务器等示例演示用法。"
             owner: Swift OTel
             swift_compatibility: 6.1+
             platform_compatibility:

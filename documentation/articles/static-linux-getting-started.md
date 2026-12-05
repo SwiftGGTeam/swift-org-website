@@ -226,7 +226,7 @@ import ucrt
 
 在 Musl 和 Glibc 之间，C 库类型的导入方式偶尔会有所不同；这种情况有时发生在有人添加了可空性注解时，或者某个指针类型使用了前向声明、但始终没有提供实际定义的 `struct` 时。通常问题会很明显——某个函数参数或返回值在一种情况下是 `Optional`，在另一种情况下却不是 `Optional`，或者某个指针类型被导入为 `OpaquePointer` 而不是 `UnsafePointer<FOO>`。
 
-如果你确实需要进行这类调整，可以通过以下命令，将包依赖的[本地副本](https://developer.apple.com/documentation/xcode/editing-a-package-dependency-as-a-local-package)设为可编辑：
+如果你确实需要进行这类调整，可以通过以下命令，将包依赖的[本地副本](https://developer.apple.com/cn/documentation/xcode/editing-a-package-dependency-as-a-local-package)设为可编辑：
 
 ```console
 $ swift package edit SomePackage
