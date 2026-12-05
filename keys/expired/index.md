@@ -5,16 +5,16 @@ title: 已过期签名密钥
 
 * `Swift Automatic Signing Key #3 <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/{{ automatic_signing_key_file_3 }}>
 
-  Fingerprint
+  指纹
   : `8A74 9566 2C3C D4AE 18D9  5637 FAF6 989E 1BC1 6FEA`
 
-  Long ID
+  长 ID
   : `FAF6989E1BC16FEA`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -22,7 +22,7 @@ title: 已过期签名密钥
         '8A74 9566 2C3C D4AE 18D9  5637 FAF6 989E 1BC1 6FEA'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/{{ automatic_signing_key_file_3 }} | \
@@ -32,16 +32,16 @@ title: 已过期签名密钥
 
 * `Swift Automatic Signing Key #2 <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/{{ automatic_signing_key_file_2 }}>
 
-  Fingerprint
+  指纹
   : `8513 444E 2DA3 6B7C 1659  AF4D 7638 F1FB 2B2B 08C4`
 
-  Long ID
+  长 ID
   : `7638F1FB2B2B08C4`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -49,7 +49,7 @@ title: 已过期签名密钥
         '8513 444E 2DA3 6B7C 1659  AF4D 7638 F1FB 2B2B 08C4'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/{{ automatic_signing_key_file_2 }} | \
@@ -59,16 +59,16 @@ title: 已过期签名密钥
 
 * `Swift Automatic Signing Key #1 <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/{{ automatic_signing_key_file_1 }}>
 
-  Fingerprint
+  指纹
   : `7463 A81A 4B2E EA1B 551F  FBCF D441 C977 412B 37AD`
 
-  Long ID
+  长 ID
   : `D441C977412B37AD`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -76,7 +76,7 @@ title: 已过期签名密钥
         '7463 A81A 4B2E EA1B 551F  FBCF D441 C977 412B 37AD'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/{{ automatic_signing_key_file_1 }} | \
@@ -86,16 +86,16 @@ title: 已过期签名密钥
 
 * `Swift 2.2 Release Signing Key <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/release-key-swift-2.2.asc>
 
-  Fingerprint
+  指纹
   : `1BE1 E29A 084C B305 F397  D62A 9F59 7F4D 21A5 6D5F`
 
-  Long ID
+  长 ID
   : `9F597F4D21A56D5F`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -103,7 +103,7 @@ title: 已过期签名密钥
         '1BE1 E29A 084C B305 F397  D62A 9F59 7F4D 21A5 6D5F'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/release-key-swift-2.2.asc | \
@@ -112,16 +112,16 @@ title: 已过期签名密钥
 
 * `Swift 3.x Release Signing Key <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/release-key-swift-3.x.asc>
 
-  Fingerprint
+  指纹
   : `A3BA FD35 56A5 9079 C068  94BD 63BC 1CFE 91D3 06C6`
 
-  Long ID
+  长 ID
   : `63BC1CFE91D306C6`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -129,7 +129,7 @@ title: 已过期签名密钥
         'A3BA FD35 56A5 9079 C068  94BD 63BC 1CFE 91D3 06C6'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/release-key-swift-3.x.asc | \
@@ -138,16 +138,16 @@ title: 已过期签名密钥
 
 * `Swift 4.x Release Signing Key <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/release-key-swift-4.x.asc>
 
-  Fingerprint
+  指纹
   : `5E4D F843 FB06 5D7F 7E24  FBA2 EF54 30F0 71E1 B235`
 
-  Long ID
+  长 ID
   : `EF5430F071E1B235`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -155,7 +155,7 @@ title: 已过期签名密钥
         '5E4D F843 FB06 5D7F 7E24  FBA2 EF54 30F0 71E1 B235'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/release-key-swift-4.x.asc | \

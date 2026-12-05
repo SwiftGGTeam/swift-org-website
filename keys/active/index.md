@@ -9,23 +9,22 @@ title: 有效签名密钥
 {% assign automatic_signing_key_file_2 = 'automatic-signing-key-2.asc' %}
 {% assign automatic_signing_key_file_1 = 'automatic-signing-key-1.asc' %}
 
-The Swift project uses one set of keys for snapshot builds, and separate keys for
-every official release.  We are using 4096-bit RSA keys.
+Swift 项目使用一组密钥签名快照版本，并为每个正式版本使用单独的密钥。我们使用的是 4096 位 RSA 密钥。
 
-The following keys are being used to sign toolchain packages:
+以下密钥目前用于签名工具链安装包：
 
 * `Swift Automatic Signing Key #4 <swift-infrastructure@forums.swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/{{ automatic_signing_key_file }}>
 
-  Fingerprint
+  指纹
   : `E813 C892 820A 6FA1 3755  B268 F167 DF1A CF9C E069`
 
-  Long ID
+  长 ID
   : `F167DF1ACF9CE069`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -33,7 +32,7 @@ The following keys are being used to sign toolchain packages:
         'E813 C892 820A 6FA1 3755  B268 F167 DF1A CF9C E069'
   ~~~
 
-  Or
+  或者：
 
    ~~~ shell
   $ wget -q -O - https://swift.org/keys/{{ automatic_signing_key_file }} | \
@@ -43,16 +42,16 @@ The following keys are being used to sign toolchain packages:
 
  * `Swift 5.x Release Signing Key <swift-infrastructure@swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/release-key-swift-5.x.asc>
 
-  Fingerprint
+  指纹
   : `A62A E125 BBBF BB96 A6E0  42EC 925C C1CC ED3D 1561`
 
-  Long ID
+  长 ID
   : `925CC1CCED3D1561`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -60,7 +59,7 @@ The following keys are being used to sign toolchain packages:
         'A62A E125 BBBF BB96 A6E0  42EC 925C C1CC ED3D 1561'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/release-key-swift-5.x.asc | \
@@ -70,16 +69,16 @@ The following keys are being used to sign toolchain packages:
 
  * `Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>`
 
-  Download
+  下载
   : <https://swift.org/keys/release-key-swift-6.x.asc>
 
-  Fingerprint
+  指纹
   : `52BB 7E3D E28A 71BE 22EC 05FF EF80 A866 B47A 981F`
 
-  Long ID
+  长 ID
   : `EF80A866B47A981F`
 
-  To import the key, run:
+  运行以下命令导入密钥：
 
   ~~~ shell
   $ gpg --keyserver hkp://keyserver.ubuntu.com \
@@ -87,7 +86,7 @@ The following keys are being used to sign toolchain packages:
         '52BB 7E3D E28A 71BE 22EC 05FF EF80 A866 B47A 981F'
   ~~~
 
-  Or:
+  或者：
 
   ~~~ shell
   $ wget -q -O - https://swift.org/keys/release-key-swift-6.x.asc | \
