@@ -2,18 +2,18 @@
 layout: new-layouts/post
 published: true
 date: 2019-08-13 10:00:00
-title: Thread Sanitizer for Swift on Linux
+title: "Linux 上的 Swift Thread Sanitizer"
 author: jlettner
 category: "Developer Tools"
 ---
 
-Thread Sanitizer is now available on Linux as part of Swift 5.1! Head over to [Swift.org](/download/#snapshots) and grab a Swift 5.1 Development snapshot to try it out.
+作为 Swift 5.1 的一部分，Thread Sanitizer 现已可在 Linux 上使用！前往 [Swift.org](/download/#snapshots) 下载 Swift 5.1 开发快照来试用吧。
 
-The Swift language guarantees [memory safety](https://docs.swift.org/swift-book/LanguageGuide/MemorySafety.html) in single threaded environments. However, conflicting accesses in multithreaded code lead to _data races_. Data races in Swift cause unexpected behavior and can even lead to memory corruption, breaking Swift’s memory safety. [Thread Sanitizer](https://developer.apple.com/documentation/code_diagnostics/thread_sanitizer) is a bug-finding tool that diagnoses data races at run time. It instruments code during compilation and detects data races when they happen during execution.
+Swift 语言在单线程环境中保证[内存安全](https://docs.swift.org/swift-book/LanguageGuide/MemorySafety.html)。然而，多线程代码中的访问冲突会导致*数据竞争*。Swift 中的数据竞争会引发意外行为，甚至可能导致内存损坏，破坏 Swift 的内存安全。[Thread Sanitizer](https://developer.apple.com/documentation/code_diagnostics/thread_sanitizer) 是一款在运行时诊断数据竞争的问题查找工具。它在编译期间对代码进行插桩，并在执行过程中数据竞争发生时将其检测出来。
 
-### Example of a Data Race
+### 数据竞争示例 {#example-of-a-data-race}
 
-Let’s take a look at a simple, multithreaded program. It uses [`DispatchQueue.concurrentPerform`](https://developer.apple.com/documentation/dispatch/dispatchqueue/2016088-concurrentperform) which implements an efficient *parallel for-loop*.
+我们来看一个简单的多线程程序。它使用了 [`DispatchQueue.concurrentPerform`](https://developer.apple.com/documentation/dispatch/dispatchqueue/2016088-concurrentperform)，后者实现了一个高效的*并行 for 循环*。
 
 ~~~swift
 import Dispatch
@@ -34,37 +34,37 @@ DispatchQueue.concurrentPerform(iterations: 100) { index in
 print("Result count: \(results.count)")
 ~~~
 
-On first glance one might expect this program to print “Result count: 100”. Instead it may print “91”, “94”, or even crash. The reason is that the program contains a data race: multiple threads mutate the `results` array without synchronization.
+乍一看，你可能会以为这个程序会打印“Result count: 100”。但实际上它可能会打印“91”、“94”，甚至直接崩溃。原因在于这个程序包含数据竞争：多个线程在没有同步的情况下修改 `results` 数组。
 
-In this example, it is easy to spot which part of the code introduces the data race. However, in real-world applications data races can be very difficult to diagnose. Their symptoms may be only observed sporadically, and they can change program behavior in subtle ways. In the worst case, they can corrupt memory and break Swift’s memory safety. Thankfully, Thread Sanitizer has proven to be an effective tool to detect and diagnose data races in Swift.
+在这个例子中，很容易看出是哪部分代码引入了数据竞争。然而在真实的应用中，数据竞争可能非常难以诊断。它们的症状可能只是偶尔出现，并且会以微妙的方式改变程序行为。在最坏的情况下，它们会损坏内存，破坏 Swift 的内存安全。幸运的是，Thread Sanitizer 已被证明是检测和诊断 Swift 中数据竞争的有效工具。
 
-### Using Thread Sanitizer
+### 使用 Thread Sanitizer {#using-thread-sanitizer}
 
-To instrument your program with Thread Sanitizer, use the `-sanitize=thread` compiler flag and make sure to build your program in *Debug* mode. Thread Sanitizer relies on debug information to describe the problems it finds.
+要使用 Thread Sanitizer 对你的程序进行插桩，请使用 `-sanitize=thread` 编译器标志，并确保以 *Debug* 模式构建程序。Thread Sanitizer 依赖调试信息来描述它发现的问题。
 
-#### Swift Compiler
+#### Swift 编译器 {#swift-compiler}
 
-Thread Sanitizer can be used from a Swift compiler invocation on the command line:
+可以在命令行中调用 Swift 编译器时使用 Thread Sanitizer：
 
 ~~~console
 swiftc -g -sanitize=thread
 ~~~
 
-Because Thread Sanitizer currently works best with un-optimized code that is built with debug information, either omit compiler flags for optimization or use  `-Onone` to override a pre-existing optimization level.
+由于 Thread Sanitizer 目前最适合与带调试信息构建的未优化代码配合使用，因此请省略优化相关的编译器标志，或者使用 `-Onone` 覆盖已有的优化级别。
 
-#### Swift Package Manager
+#### Swift Package Manager {#swift-package-manager}
 
-Thread Sanitizer can also be used directly with the Swift Package Manager:
+Thread Sanitizer 也可以直接与 Swift Package Manager 一起使用：
 
 ~~~console
 swift build -c debug --sanitize=thread
 ~~~
 
-Use the `test` target (instead of `build`) to run your package’s tests with Thread Sanitizer enabled. Note that your tests need to actually exercise multithreaded code, otherwise Thread Sanitizer will not find data races.
+使用 `test` target（而不是 `build`）可以在启用 Thread Sanitizer 的情况下运行包的测试。注意，你的测试需要真正执行到多线程代码，否则 Thread Sanitizer 无法发现数据竞争。
 
-### Example
+### 示例 {#example}
 
-Let’s compile and run the simple example to see how Thread Sanitizer reports the data race. On Linux, Thread Sanitizer does not output unmangled Swift symbol names. You can use `swift-demangle` to make the report more clear:
+我们来编译并运行这个简单的示例，看看 Thread Sanitizer 是如何报告数据竞争的。在 Linux 上，Thread Sanitizer 不会输出经过还原（demangle）的 Swift 符号名称。你可以使用 `swift-demangle` 让报告更清晰：
 
 ~~~console
 ➤ swiftc main.swift -g -sanitize=thread -o race
@@ -101,19 +101,19 @@ SUMMARY: ThreadSanitizer: Swift access race main.swift:41 in closure #1 (Swift.I
 ==================
 ~~~
 
-A good place to start for understanding Thread Sanitizer reports is the summary line.  It shows:
+理解 Thread Sanitizer 报告的一个好起点是摘要（SUMMARY）那一行。它显示了：
 
-* The type of bug detected, in this case a "Swift access race"
-* The source location, main.swift:41, which is `results.append(r)`
-* The enclosing function, which in this case is a compiler-generated closure
+* 检测到的问题类型，在本例中是“Swift access race”
+* 源码位置 main.swift:41，也就是 `results.append(r)`
+* 所在的函数，在本例中是一个编译器生成的闭包
 
-Note that a data race involves at least two threads concurrently accessing the same memory location (without proper synchronization) where at least one of them writes. Thread Sanitizer reports which threads were involved ("Modifying access/Previous modifying access ... by thread ...") and provides the stack traces of these two conflicting accesses.
+注意，数据竞争至少涉及两个线程在没有适当同步的情况下并发访问同一内存位置，且其中至少有一个是写操作。Thread Sanitizer 会报告涉及了哪些线程（“Modifying access/Previous modifying access ... by thread ...”），并提供这两次冲突访问的调用栈。
 
-In this simple example, both accesses were produced by the same source statement. However, this is not always the case. Knowing the traces for both accesses can be invaluable when debugging subtle interactions in large applications. The report also states how the racing threads were created ("Thread ... created by ..."). In this example, they were created by the main thread in a call to `concurrentPerform`.
+在这个简单的例子中，两次访问都由同一条源码语句产生。但情况并非总是如此。在调试大型应用中微妙的交互时，了解两次访问的调用栈可能非常宝贵。报告还说明了发生竞争的线程是如何创建的（“Thread ... created by ...”）。在本例中，它们是由主线程在调用 `concurrentPerform` 时创建的。
 
-Once an issue is understood, the next step is to fix it.  How this is done heavily depends on the specific situation and the goals of the code.  For example, the goal could be to use concurrency to prevent a long-running task from locking up the user interface of an app. A different goal could be to speed up a service by splitting up its workload into separate work items and process them in parallel to utilize more cores on a powerful server machine.
+理解问题之后，下一步就是修复它。具体如何修复在很大程度上取决于具体情况和代码的目标。例如，目标可能是利用并发来防止长时间运行的任务卡住应用的用户界面。另一个目标可能是将服务的工作负载拆分为独立的工作项并行处理，以利用高性能服务器上更多的核心，从而提升服务速度。
 
-Even in the simple example, there are many different choices for fixing the data race. A general guideline is to prefer high-level abstractions over low-level synchronization primitives whenever the environment and performance constraints allow for it. Let’s use a serial queue to add proper synchronization to the example:
+即使在这个简单的例子中，修复数据竞争也有许多不同的选择。一条通用的准则是：只要环境和性能约束允许，就优先使用高层抽象，而不是底层同步原语。我们使用一个串行队列为示例添加适当的同步：
 
 ~~~swift
 let serialQueue = DispatchQueue(label: "Results Queue")
@@ -126,12 +126,12 @@ DispatchQueue.concurrentPerform(iterations: 100) { index in
 }
 ~~~
 
-The above code establishes proper synchronization by serializing calls to `results.append`, which removes the data race. Note that the rest of the closure including `computePartialResult` still executes in parallel. This means that the order in which the partial results will appear in the `results` array may change between different runs of the program.
+上面的代码通过串行化对 `results.append` 的调用建立了适当的同步，从而消除了数据竞争。注意，闭包的其余部分（包括 `computePartialResult`）仍然并行执行。这意味着部分结果在 `results` 数组中出现的顺序可能在程序的不同运行之间发生变化。
 
-One of the main goals of Swift is to make programming simple things easy and difficult things possible. Writing efficient, multithreaded programs is one of those difficult things. Swift guarantees memory safety in the absence of data races, and allows developers to take on additional complexity when they need to. With Thread Sanitizer, developers have a tool in their tool belt that helps bring Swift’s safety and productivity to multithreaded environments.
+Swift 的主要目标之一是让简单的事情易于编写，让困难的事情成为可能。编写高效的多线程程序就是这些困难的事情之一。Swift 在没有数据竞争的前提下保证内存安全，并允许开发者在需要时承担额外的复杂性。有了 Thread Sanitizer，开发者的工具箱里就多了一件工具，帮助将 Swift 的安全性和生产力带到多线程环境中。
 
-### Questions?
+### 有问题吗？ {#questions}
 
-Please feel free to post questions about this post on the [associated thread](https://forums.swift.org/t/swift-org-blog-thread-sanitizer-for-swift-on-linux/27872) on the [Swift forums][].
+欢迎在 [Swift 论坛][Swift forums]上的[相关帖子](https://forums.swift.org/t/swift-org-blog-thread-sanitizer-for-swift-on-linux/27872)中提出关于本文的问题。
 
 [Swift forums]: https://forums.swift.org

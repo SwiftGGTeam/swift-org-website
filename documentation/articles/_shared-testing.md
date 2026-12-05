@@ -1,4 +1,4 @@
-Swift 扩展会自动渲染用于运行测试的按钮。该扩展支持 [XCTest](https://developer.apple.com/documentation/xctest) 以及
+Swift 扩展会自动渲染用于运行测试的按钮。该扩展支持 [XCTest](https://developer.apple.com/cn/documentation/xctest) 以及
 [Swift Testing](https://swiftpackageindex.com/swiftlang/swift-testing/main/documentation/testing)。
 {% if include.run_tests_image %}
 ![测试]({{ include.run_tests_image }})

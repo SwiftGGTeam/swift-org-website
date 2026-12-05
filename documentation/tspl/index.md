@@ -8,7 +8,7 @@ title: 语言参考
 
 <div class="links links-list-nostyle" markdown="1">
   - [入门指南](/getting-started/)
-  - [Apple 开发者网站上的 Swift 资源](https://developer.apple.com/swift/resources/){:target="_blank" class="link-external"}
+  - [Apple 开发者网站上的 Swift 资源](https://developer.apple.com/cn/swift/resources/){:target="_blank" class="link-external"}
 </div>
 
 ## The Swift Programming Language Book {#the-swift-programming-language-book}

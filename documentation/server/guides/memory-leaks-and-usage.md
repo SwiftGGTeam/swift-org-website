@@ -22,7 +22,7 @@ title: 调试内存泄漏与内存使用
 
 **1. 使用性能分析工具**：使用各操作系统和开发环境提供的性能分析工具来识别和分析内存使用情况。
 
-*对于 macOS*：[内存图调试器（Memory Graph Debugger）](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Inspect-the-debug-memory-graph)和 [Detect and diagnose memory issues](https://developer.apple.com/videos/play/wwdc2021/10180/) 这个视频会很有帮助。你还可以使用 [Xcode Instruments](https://help.apple.com/instruments/mac/10.0/#/dev022f987b) 工具中的各种分析工具，包括 [Allocations instrument](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Profile-your-app-using-the-Allocations-instrument)，来跟踪 Swift 代码中的内存分配和释放。
+*对于 macOS*：[内存图调试器（Memory Graph Debugger）](https://developer.apple.com/cn/documentation/xcode/gathering-information-about-memory-use#Inspect-the-debug-memory-graph)和 [Detect and diagnose memory issues](https://developer.apple.com/cn/videos/play/wwdc2021/10180/) 这个视频会很有帮助。你还可以使用 [Xcode Instruments](https://help.apple.com/instruments/mac/10.0/#/dev022f987b) 工具中的各种分析工具，包括 [Allocations instrument](https://developer.apple.com/cn/documentation/xcode/gathering-information-about-memory-use#Profile-your-app-using-the-Allocations-instrument)，来跟踪 Swift 代码中的内存分配和释放。
     
 *对于 Linux*：你可以使用 [Valgrind](https://valgrind.org/) 或 [Heaptrack](https://github.com/KDE/heaptrack) 等工具来分析你的应用程序，如下面的示例所示。尽管这些工具主要用于 C/C++ 代码，但它们也可以用于 Swift。
 
@@ -32,7 +32,7 @@ title: 调试内存泄漏与内存使用
 
 **3. 启用调试内存分配功能**：可以让你获得有关对象及其内存分配的更多信息。
     
-*在 macOS 上*：你可以使用 Xcode 启用僵尸对象（Zombie Objects），或使用 [MallocStackLogging](https://developer.apple.com/videos/play/wwdc2022/10106/) 来检测被过度释放或在释放后被访问的对象。
+*在 macOS 上*：你可以使用 Xcode 启用僵尸对象（Zombie Objects），或使用 [MallocStackLogging](https://developer.apple.com/cn/videos/play/wwdc2022/10106/) 来检测被过度释放或在释放后被访问的对象。
     
 启用僵尸对象的步骤：
 1. 打开你的 Xcode 项目。
@@ -170,7 +170,7 @@ swift demangle <mangled_symbol>
 * Valgrind 主要在 Linux 上受支持。它对其他平台（如 macOS 或 iOS）的支持可能有限或根本不存在。
 
 ### 使用 LeakSanitizer 调试内存泄漏 {#debugging-leaks-with-leaksanitizer}
-LeakSanitizer 是一个集成在 [AddressSanitizer](https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early) 中的内存泄漏检测器。要在 Swift 中启用 Address Sanitizer 并使用 LeakSanitizer 调试内存泄漏，你需要设置适当的环境变量，使用必要的选项编译你的 Swift 包，然后运行你的应用程序。
+LeakSanitizer 是一个集成在 [AddressSanitizer](https://developer.apple.com/cn/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early) 中的内存泄漏检测器。要在 Swift 中启用 Address Sanitizer 并使用 LeakSanitizer 调试内存泄漏，你需要设置适当的环境变量，使用必要的选项编译你的 Swift 包，然后运行你的应用程序。
 
 以下是具体步骤：
 
@@ -180,7 +180,7 @@ LeakSanitizer 是一个集成在 [AddressSanitizer](https://developer.apple.com/
 export ASAN_OPTIONS=detect_leaks=1
 ```
 
-3. 运行 `swift build` 并添加额外选项以启用 [Address Sanitizer](https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early)：
+3. 运行 `swift build` 并添加额外选项以启用 [Address Sanitizer](https://developer.apple.com/cn/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early)：
 ```
 swift build --sanitize=address
 ```

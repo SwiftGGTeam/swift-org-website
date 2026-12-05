@@ -1,34 +1,18 @@
 ---
 layout: new-layouts/post
 date: 2019-02-05 10:00:00
-title: Swift 5 Exclusivity Enforcement
+title: "Swift 5 的独占性强制检查"
 author: atrick
 category: "Language"
 ---
 
-The Swift 5 release enables runtime checking of "Exclusive Access to
-Memory" by default in Release builds, further enhancing Swift's
-capabilities as a safe language. In Swift 4, these runtime checks were
-only enabled in Debug builds. In this post, I'll first explain what
-this change means for Swift developers before delving into why it is
-essential to Swift's strategy for safety and performance.
+Swift 5 版本在 Release 构建中默认启用了“内存独占访问”（Exclusive Access to Memory）的运行时检查，进一步增强了 Swift 作为一门安全语言的能力。在 Swift 4 中，这些运行时检查只在 Debug 构建中启用。在这篇文章中，我会先解释这一变化对 Swift 开发者意味着什么，然后再深入探讨为什么它对 Swift 的安全与性能策略至关重要。
 
-# Background
+# 背景 {#background}
 
-To achieve [memory
-safety](https://docs.swift.org/swift-book/LanguageGuide/MemorySafety.html),
-Swift requires exclusive access to a variable in order to modify that
-variable. In essence, a variable cannot be accessed via a different
-name for the duration in which the same variable is being modified as
-an `inout` argument or as `self` within a `mutating` method.
+为了实现[内存安全](https://docs.swift.org/swift-book/LanguageGuide/MemorySafety.html)，Swift 要求修改变量时必须对该变量拥有独占访问权。本质上，当一个变量正作为 `inout` 参数、或作为 `mutating` 方法中的 `self` 被修改时，在此期间不能通过其他名称访问这个变量。
 
-In the following example, `count` is accessed for modification by
-passing it as an `inout` argument. The exclusivity violation occurs
-because the `modifier` closure both reads the captured `count`
-variable and is called within the scope of the same variable's
-modification. Inside the `modifyTwice` function, the `count` variable
-may only be safely accessed via the `value` inout argument, and within
-the `modified` closure it may only safely be accessed as `$0`.
+在下面的例子中，`count` 作为 `inout` 参数传入，因此被以修改的方式访问。之所以发生独占性冲突，是因为 `modifier` 闭包既读取了捕获的 `count` 变量，又在该变量的修改作用域内被调用。在 `modifyTwice` 函数内部，`count` 变量只能通过 `value` 这个 inout 参数安全地访问；而在 `modified` 闭包内，它只能以 `$0` 的形式被安全访问。
 
 ~~~swift
 func modifyTwice(_ value: inout Int, by modifier: (inout Int) -> ()) {
@@ -43,118 +27,56 @@ func testCount() {
 }
 ~~~
 
-As is often the case with exclusivity violations, the programmer's
-intention is somewhat ambiguous. Do they expect `count` to be printed
-as "3" or "4"? Either way, the compiler does not guarantee the
-behavior. Worse yet, compiler optimizations can produce subtly
-unpredictable behavior in the presence of such errors. To protect
-against exclusivity violations and to allow the introduction of
-language features that depend on safety guarantees, exclusivity
-enforcement was first introduced in Swift 4.0: [SE-0176: Enforce
-Exclusive Access to
-Memory](https://github.com/swiftlang/swift-evolution/blob/master/proposals/0176-enforce-exclusive-access-to-memory.md).
+正如独占性冲突中经常出现的情况一样，程序员的意图有些含糊。他们期望打印出的 `count` 是“3”还是“4”？无论哪种，编译器都不保证其行为。更糟的是，在存在此类错误时，编译器优化可能产生微妙且不可预测的行为。为了防止独占性冲突，并让依赖安全保证的语言特性得以引入，Swift 4.0 首次引入了独占性强制检查：[SE-0176: Enforce Exclusive Access to Memory](https://github.com/swiftlang/swift-evolution/blob/master/proposals/0176-enforce-exclusive-access-to-memory.md)。
 
-Compile-time (static) diagnostics catch many common exclusivity
-violations, but run-time (dynamic) diagnostics are also required to
-catch violations involving escaping closures, properties of class
-types, static properties, and global variables. Swift 4.0 provided
-both compile-time and run-time enforcement, but run-time enforcement
-was only enabled in Debug builds.
+编译时（静态）诊断可以捕获许多常见的独占性冲突，但要捕获涉及逃逸闭包、类类型的属性、静态属性和全局变量的冲突，还需要运行时（动态）诊断。Swift 4.0 同时提供了编译时和运行时的强制检查，但运行时检查只在 Debug 构建中启用。
 
-In Swift 4.1 and 4.2, compiler diagnostics were gradually strengthened
-to catch more and more of the cases in which programmers could skirt
-exclusivity rules--most notably by capturing variables in nonescaping
-closures or by converting nonescaping closures to escaping
-closures. The Swift 4.2 announcement, [Upgrading exclusive access
-warning to be an error in Swift
-4.2](https://forums.swift.org/t/upgrading-exclusive-access-warning-to-be-an-error-in-swift-4-2/12704),
-explains some of the common cases affected by the newly enforced
-exclusivity diagnostics.
+在 Swift 4.1 和 4.2 中，编译器诊断逐步增强，能够捕获越来越多程序员绕开独占性规则的情况——最典型的是在非逃逸闭包中捕获变量，或将非逃逸闭包转换为逃逸闭包。Swift 4.2 的公告 [Upgrading exclusive access warning to be an error in Swift 4.2](https://forums.swift.org/t/upgrading-exclusive-access-warning-to-be-an-error-in-swift-4-2/12704) 解释了受新的独占性诊断影响的一些常见情况。
 
-Swift 5 fixes the remaining holes in the language model and fully enforces
-that model<sup>1</sup>. Since run-time exclusivity enforcement is now enabled by
-default in Release builds, some Swift programs that previously
-appeared well-behaved, but weren't fully tested in Debug mode, could
-be affected.
+Swift 5 修补了语言模型中剩余的漏洞，并完整地强制执行该模型<sup>1</sup>。由于运行时独占性检查现在在 Release 构建中默认启用，一些以前看起来运行良好、但没有在 Debug 模式下充分测试的 Swift 程序可能会受到影响。
 
-<sup>1</sup>Some rare corner cases involving illegal code aren't yet
-diagnosed by the compiler
-([SR-8546](https://bugs.swift.org/browse/SR-8546),
-[SR-9043](https://bugs.swift.org/browse/SR-9043)).
+<sup>1</sup>一些涉及非法代码的罕见边界情况目前还不会被编译器诊断出来（[SR-8546](https://bugs.swift.org/browse/SR-8546)、[SR-9043](https://bugs.swift.org/browse/SR-9043)）。
 
-# Impact on Swift projects
+# 对 Swift 项目的影响 {#impact-on-swift-projects}
 
-Exclusivity enforcement in Swift 5 may affect an existing project in two ways:
+Swift 5 中的独占性强制检查可能从两个方面影响现有项目：
 
-1. If the project source violates Swift's exclusivity rules (see
-   [SE-0176: Enforce Exclusive Access to
-   Memory](https://github.com/swiftlang/swift-evolution/blob/master/proposals/0176-enforce-exclusive-access-to-memory.md),
-   and Debug testing failed to exercise the invalid code, then
-   executing the Release binary could trigger a runtime trap. The
-   crash will produce a diagnostic message with the string:
+1. 如果项目源码违反了 Swift 的独占性规则（参见 [SE-0176: Enforce Exclusive Access to Memory](https://github.com/swiftlang/swift-evolution/blob/master/proposals/0176-enforce-exclusive-access-to-memory.md)），而 Debug 测试又没有覆盖到这些无效代码，那么运行 Release 二进制文件时就可能触发运行时陷阱（trap）。崩溃时会产生一条包含以下字符串的诊断信息：
 
    "Simultaneous accesses to ..., but modification requires exclusive access"
 
-    A source level fix is usually straightforward. The following
-    section shows examples of common violations and fixes.
+    在源码层面修复通常很简单。下一节展示了常见冲突及其修复的示例。
 
-2. The overhead of the memory access checks could affect the
-   performance of the Release binary. The impact should be small in
-   most cases; if you see a measurable performance regression, please
-   file a bug so we know what we need to improve. As a general
-   guideline, avoid performing class property access within the most
-   performance critical loops, particularly on different objects in
-   each loop iteration. If that isn't possible, making the class
-   properties `private` or `internal` can help the compiler prove
-   that no other code accesses the same property inside the loop.
+2. 内存访问检查的开销可能会影响 Release 二进制文件的性能。在大多数情况下影响应该很小；如果你观察到可测量的性能退化，请提交 bug，以便我们知道需要改进什么。一般来说，应避免在对性能最关键的循环中访问类属性，尤其是在每次循环迭代中访问不同对象的属性。如果无法避免，将类属性声明为 `private` 或 `internal` 可以帮助编译器证明循环内没有其他代码访问同一属性。
 
-These runtime checks can be disabled via Xcode's "Exclusive Access to
-Memory" build setting, which has options for "Run-time Checks in Debug
-Builds Only" and "Compile-time Enforcement Only":
+这些运行时检查可以通过 Xcode 的“Exclusive Access to Memory”构建设置禁用，该设置提供“Run-time Checks in Debug Builds Only”和“Compile-time Enforcement Only”两个选项：
 
 <img
-  alt="Xcode exclusivity build setting"
+  alt="Xcode 独占性构建设置"
   src="/assets/images/exclusivity-blog/XcodeBuildSettings.png"
   class="exclusivity-blog" />
 
-The corresponding swiftc compiler flags are
-`-enforce-exclusivity=unchecked` and `-enforce-exclusivity=none`.
+对应的 swiftc 编译器标志是 `-enforce-exclusivity=unchecked` 和 `-enforce-exclusivity=none`。
 
-While disabling run-time checks may work around a performance
-regression, it does not mean that exclusivity violations are
-safe. Without enforcement enabled, the programmer must take
-responsibility for obeying exclusivity rules. Disabling run-time
-checks in Release builds is strongly discouraged because, if the
-program violates exclusivity, then it could exhibit unpredictable
-behavior, including crashes or memory corruption. Even if the program
-appears to function correctly today, future release of Swift could
-cause additional unpredictable behavior to surface, and security
-exploits may be exposed.
+虽然禁用运行时检查可能绕开性能退化问题，但这并不意味着独占性冲突就是安全的。在未启用强制检查的情况下，程序员必须自行负责遵守独占性规则。我们强烈不建议在 Release 构建中禁用运行时检查，因为如果程序违反了独占性，就可能表现出不可预测的行为，包括崩溃或内存损坏。即使程序如今看起来运行正常，未来的 Swift 版本也可能让更多不可预测的行为浮出水面，并可能暴露安全漏洞。
 
-# Examples
+# 示例 {#examples}
 
-The "testCount" example from the Background section violates
-exclusivity by passing a local variable as an `inout` argument while
-simultaneously capturing it in a closure. The compiler detects this at
-build time, as shown in the screen shot below:
+“背景”一节中的“testCount”示例将一个局部变量作为 `inout` 参数传递，同时又在闭包中捕获了它，从而违反了独占性。编译器会在构建时检测到这一点，如下面的截图所示：
 
 <img
-  alt="testCount error"
+  alt="testCount 错误"
   src="/assets/images/exclusivity-blog/Example1.png"
   class="exclusivity-blog" />
 
-`inout` argument violations can often be trivially fixed with the
-addition of a `let`:
+`inout` 参数冲突通常只需添加一个 `let` 就能轻松修复：
 
 ~~~swift
 let incrementBy = count
 modifyTwice(&count) { $0 += incrementBy }
 ~~~
 
-The next example may simultaneously modify `self` in a `mutating`
-method, producing unexpected behavior. The `append(removingFrom:)`
-method appends to an array by removing all the elements from another
-array:
+下一个示例可能会在 `mutating` 方法中同时修改 `self`，从而产生意外的行为。`append(removingFrom:)` 方法通过移除另一个数组中的所有元素来向数组追加元素：
 
 ~~~swift
 extension Array {
@@ -166,43 +88,32 @@ extension Array {
 }
 ~~~
 
-However, using this method to append an array to itself will do
-something unexpected — loop forever. Here, again the compiler produces
-an error at build time because "inout arguments are not allowed to
-alias each other":
+然而，用这个方法把一个数组追加到它自身，会发生意想不到的事情——无限循环。同样，编译器会在构建时报错，因为“inout arguments are not allowed to alias each other”（inout 参数不允许互为别名）：
 
 <img
-  alt="append(removingFrom:) error"
+  alt="append(removingFrom:) 错误"
   src="/assets/images/exclusivity-blog/Example2.png"
   class="exclusivity-blog" />
 
-To avoid these simultaneous modifications, the local variable can be
-copied into another `var` before being passed as an ‘inout’ to the
-mutating method:
+为了避免这种同时修改，可以先把局部变量复制到另一个 `var` 中，再将其作为“inout”参数传给 mutating 方法：
 
 ~~~swift
 var toAppend = elements
 elements.append(removingFrom: &toAppend)
 ~~~
 
-The two modifications are now on different variables, so there is no
-conflict.
+现在两次修改作用于不同的变量，因此不再有冲突。
 
-Examples of some common cases that cause build time errors can be
-found in [Upgrading exclusive access warning to be an error in Swift
-4.2](https://forums.swift.org/t/upgrading-exclusive-access-warning-to-be-an-error-in-swift-4-2/12704).
+一些会导致构建时错误的常见情况示例，可以在 [Upgrading exclusive access warning to be an error in Swift 4.2](https://forums.swift.org/t/upgrading-exclusive-access-warning-to-be-an-error-in-swift-4-2/12704) 中找到。
 
-Changing the first example to use a global rather than local variable
-prevents the compiler from raising an error at build time. Instead,
-running the program traps with the "Simultaneous access" diagnostic:
+如果把第一个示例改为使用全局变量而非局部变量，编译器就无法在构建时报错。取而代之的是，运行程序时会因“Simultaneous access”诊断而陷入陷阱：
 
 <img
-  alt="global count error"
+  alt="全局 count 错误"
   src="/assets/images/exclusivity-blog/Example3.png"
   class="exclusivity-blog" />
 
-In many cases, as shown in the next example, the conflicting accesses
-occur in separate statements.
+在许多情况下，如下一个示例所示，冲突的访问发生在不同的语句中。
 
 ~~~swift
 struct Point {
@@ -224,10 +135,7 @@ point.modifyX {
 }
 ~~~
 
-The runtime diagnostics capture the information that an access started
-at the call to `modifyX` and that a conflicting access occurred within
-the `getY` closure, along with a backtrace showing the path leading to
-the conflict:
+运行时诊断会捕获以下信息：一次访问始于对 `modifyX` 的调用，而冲突的访问发生在 `getY` 闭包中，同时还会给出展示导致冲突路径的回溯（backtrace）：
 
 ~~~
 Simultaneous accesses to ..., but modification requires exclusive access.
@@ -240,23 +148,21 @@ Current access (a read) started at:
 Fatal access conflict detected.
 ~~~
 
-Xcode first pinpoints the inner conflicting access:
+Xcode 首先定位到内层的冲突访问：
 
 <img
-  alt="Point error: inner position"
+  alt="Point 错误：内层位置"
   src="/assets/images/exclusivity-blog/Example4a.png"
   class="exclusivity-blog" />
 
-Selecting "Previous access" from the current thread's view in the
-sidebar pinpoints the outer modification:
+在侧边栏当前线程的视图中选择“Previous access”，即可定位到外层的修改：
 
 <img
-  alt="Point error: outer position"
+  alt="Point 错误：外层位置"
   src="/assets/images/exclusivity-blog/Example4b.png"
   class="exclusivity-blog" />
 
-The exclusivity violation can be avoided by copying any values that
-need to be available within the closure:
+只要把闭包内需要用到的值预先复制出来，就可以避免这一独占性冲突：
 
 ~~~swift
 let y = point.y
@@ -265,29 +171,15 @@ point.modifyX {
 }
 ~~~
 
-If this had been written without getters and setters:
+如果不使用 getter 和 setter 来写：
 
 ~~~swift
 point.x = point.y
 ~~~
 
-...then there would be no exclusivity violation, because in a simple
-assignment (with no `inout` argument scope), the modification is
-instantaneous.
+……那么就不会有独占性冲突，因为在简单赋值中（没有 `inout` 参数作用域），修改是瞬时完成的。
 
-At this point, the reader may wonder why the original example is
-considered a violation of exclusivity when two separate properties are
-written and read; `point.x` and `point.y`. Because `Point` is declared
-as a `struct`, it is considered a value type, meaning that all of its
-properties are part of a whole value, and accessing one property
-accesses the entire value. The compiler makes an exception to this rule
-when it can prove safety via a straighforward static analysis. In
-particular, when the same statement initiates accesses of two disjoint
-stored properties, the compiler avoids reporting an exclusivity
-violation. In the next example, the statement that calls `modifyX`
-first accesses `point` in order to immediately pass its property `x`
-as `inout`. The same statement accesses `point` a second time in order
-to capture it in a closure. Since the compiler can immediately see that the captured value is only used to access property `y`, there is no error.
+读到这里，你可能会疑惑：原来的示例写入和读取的是两个不同的属性 `point.x` 和 `point.y`，为什么会被视为违反独占性？因为 `Point` 被声明为 `struct`，它被视为值类型，这意味着它的所有属性都是一个整体值的一部分，访问其中一个属性就等于访问整个值。当编译器能够通过直接的静态分析证明安全时，会对这条规则做出例外处理。特别地，当同一条语句发起了对两个互不相交的存储属性的访问时，编译器不会报告独占性冲突。在下一个示例中，调用 `modifyX` 的语句首先访问 `point`，以便立即将其属性 `x` 作为 `inout` 传递。同一条语句又第二次访问 `point`，以便在闭包中捕获它。由于编译器可以立即看出被捕获的值只用于访问属性 `y`，因此不会报错。
 
 ~~~swift
 func modifyX(x: inout Int, updater: (Int)->Int) {
@@ -303,20 +195,15 @@ func testDisjointStructProperties(point: inout Point) {
 }
 ~~~
 
-Properties can be classified into three groups:
+属性可以分为三类：
 
-1. instance properties of value types
+1. 值类型的实例属性
 
-2. instance properties of reference types
+2. 引用类型的实例属性
 
-3. static and class properties on any kind of type
+3. 任何类型上的静态属性和类属性
 
-Only modifications of the first kind of property (instance properties)
-require exclusivity access to entire storage of the aggregate value as
-shown in the `struct Point` example above. The other two kinds of
-properties are enforced separately, as independent storage. If this
-example is converted to a class, the original exclusivity violation
-goes away:
+只有对第一类属性（实例属性）的修改才需要对整个聚合值的存储拥有独占访问权，如上面 `struct Point` 示例所示。另外两类属性则作为独立的存储分别进行强制检查。如果把这个示例改为类，原来的独占性冲突就消失了：
 
 ~~~swift
 class SharedPoint {
@@ -338,26 +225,13 @@ point.modifyX {
 }
 ~~~
 
-# Motivation
+# 动机 {#motivation}
 
-The combination of compile-time and run-time exclusivity checks
-described above are necessary to enforce Swift's [memory
-safety](https://docs.swift.org/swift-book/LanguageGuide/MemorySafety.html). Fully
-enforcing those rules, rather than placing the burden on programmers
-to follow the rules, helps in at least five ways:
+要实现 Swift 的[内存安全](https://docs.swift.org/swift-book/LanguageGuide/MemorySafety.html)，上述编译时与运行时独占性检查的组合是必不可少的。完整地强制执行这些规则，而不是把遵守规则的负担交给程序员，至少在五个方面有所帮助：
 
-1\. Exclusivity eliminates dangerous program interactions
-involving mutable state and action at a distance.
+1\. 独占性消除了涉及可变状态和远距离作用（action at a distance）的危险程序交互。
 
-As programs scale in size, it becomes increasingly likely for routines
-to interact in unexpected ways. The following example is similar in
-spirit to the `Array.append(removingFrom:)` example above, where
-exclusivity enforcement is needed to prevent the programmer from
-passing the same variable as both the source and destination of a
-move. But notice that, once classes are involved, it becomes much
-easier for programs to unwittingly pass the same instance of `Names`
-in both `src` and `dest` position because two variables reference the
-same object. Again, this causes an infinite loop:
+随着程序规模的增长，各个例程以意想不到的方式相互作用的可能性也越来越大。下面的示例与上文的 `Array.append(removingFrom:)` 示例本质相似，都需要独占性强制检查来防止程序员把同一个变量同时作为移动操作的源和目标。但请注意，一旦涉及类，由于两个变量可能引用同一个对象，程序就更容易在不知不觉中把同一个 `Names` 实例同时传给 `src` 和 `dest`。这同样会导致无限循环：
 
 ~~~swift
 func moveElements(from src: inout Set<String>, to dest: inout Set<String>) {
@@ -380,47 +254,23 @@ var newNames = oldNames // Aliasing naturally happens with reference types.
 moveNames(from: oldNames, to: newNames)
 ~~~
 
-[SE-0176: Enforce Exclusive Access to
-Memory](https://github.com/swiftlang/swift-evolution/blob/master/proposals/0176-enforce-exclusive-access-to-memory.md)
-describes the problem in more depth.
+[SE-0176: Enforce Exclusive Access to Memory](https://github.com/swiftlang/swift-evolution/blob/master/proposals/0176-enforce-exclusive-access-to-memory.md) 更深入地描述了这个问题。
 
-2\. Enforcement eliminates an unspecified behavior rule from the
-   language.
+2\. 强制检查从语言中消除了一条未指定行为（unspecified behavior）规则。
 
-Prior to Swift 4, exclusivity was necessary for well defined program
-behavior, but the rules were unenforced. In practice, it is easy to
-violate these rules in subtle ways, leaving programs susceptible to
-unpredictable behavior, particularly across releases of the compiler.
+在 Swift 4 之前，独占性是程序行为良好定义的必要条件，但这些规则并未被强制执行。实践中，人们很容易以微妙的方式违反这些规则，使程序容易出现不可预测的行为，尤其是在不同版本的编译器之间。
 
-3\. Enforcement is necessary for ABI stability.
+3\. 强制检查是 ABI 稳定的必要条件。
 
-Failing to fully enforce exclusivity would have an unpredictable
-impact on ABI stability. Existing binaries built without full
-enforcement may function correctly in one release but behave
-incorrectly in future versions of the compiler, standard library,
-and runtime.
+如果不能完整地强制执行独占性，将对 ABI 稳定性产生不可预测的影响。未经完整强制检查构建的现有二进制文件，可能在某个版本中运行正确，却在未来版本的编译器、标准库和运行时中表现异常。
 
-4\. Enforcement legalizes performance optimization while protecting
-   memory safety.
+4\. 强制检查在保护内存安全的同时，使性能优化合法化。
 
-A guarantee of exclusivity on `inout` parameters and `mutating`
-methods provides important information to the compiler, which it can
-use to optimize memory access and reference counting
-operations. Simply declaring an unspecified behavior rule, as
-described in point #2 above, is an insufficient guarantee for the
-compiler given that Swift is a memory safe language. Full exclusivity
-enforcement allows the compiler to optimize based on memory
-exclusivity without sacrificing memory safety.
+对 `inout` 参数和 `mutating` 方法的独占性保证为编译器提供了重要信息，编译器可以利用这些信息优化内存访问和引用计数操作。鉴于 Swift 是一门内存安全的语言，仅仅像上面第 2 点所述那样声明一条未指定行为规则，对编译器来说并不是足够的保证。完整的独占性强制检查让编译器能够基于内存独占性进行优化，而不会牺牲内存安全。
 
-5\. Exclusivity rules are needed to give the programmer control of
-   ownership and move-only types.
+5\. 独占性规则是让程序员掌控所有权（ownership）和只可移动类型（move-only type）的必要条件。
 
-The [Ownership
-Manifesto](https://github.com/apple/swift/blob/master/docs/OwnershipManifesto.md)
-intoduces the [Law of
-Exclusivity](https://github.com/apple/swift/blob/master/docs/OwnershipManifesto.md#the-law-of-exclusivity),
-and explains how it provides the basis for adding ownership and
-move-only types to the language.
+[所有权宣言（Ownership Manifesto）](https://github.com/apple/swift/blob/master/docs/OwnershipManifesto.md)引入了[独占性法则（Law of Exclusivity）](https://github.com/apple/swift/blob/master/docs/OwnershipManifesto.md#the-law-of-exclusivity)，并解释了它如何为在语言中加入所有权和只可移动类型奠定基础。
 
 <style type="text/css">
 img.exclusivity-blog {
@@ -428,13 +278,10 @@ img.exclusivity-blog {
 }
 </style>
 
-# Conclusion
+# 结语 {#conclusion}
 
-By shipping with full exclusivity enforcement enabled in Release
-builds, Swift 5 helps to eliminate bugs and security issues, ensure
-binary compatibility, and enable future optimizations and language
-features.
+Swift 5 在 Release 构建中启用了完整的独占性强制检查，这有助于消除 bug 和安全问题、确保二进制兼容性，并为未来的优化和语言特性铺平道路。
 
-# Questions?
+# 有疑问？ {#questions}
 
-Please feel free to post questions about this post on the [associated thread](https://forums.swift.org/t/swift-org-blog-swift-5-exclusivity-enforcement/20178) on the Swift forums.
+欢迎在 Swift 论坛的[相关讨论帖](https://forums.swift.org/t/swift-org-blog-swift-5-exclusivity-enforcement/20178)中就本文提出问题。

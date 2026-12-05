@@ -2,32 +2,32 @@
 layout: new-layouts/post
 published: true
 date: 2020-05-05 10:00:00
-title: Additional Linux Distributions
+title: "新增支持的 Linux 发行版"
 author: tomerd
 category: "Developer Tools"
 ---
 
-It is my pleasure to announce a new set of Linux distributions officially supported by the Swift project. [Swift.org](/download/) now offers downloadable toolchain and Docker images for the following new Linux distributions:
+我很高兴地宣布，Swift 项目正式支持一批新的 Linux 发行版。[Swift.org](/download/) 现在为以下新的 Linux 发行版提供可下载的工具链和 Docker 镜像：
 
 * Ubuntu 20.04
 * CentOS 8
 * Amazon Linux 2
 
-The above are added to the Linux platforms we already supported:
+以上发行版是在我们已经支持的 Linux 平台基础上新增的：
 
 * Ubuntu 16.04
 * Ubuntu 18.04
 
 
-## Porting work for Supporting Fedora-based Distributions
+## 为支持基于 Fedora 的发行版所做的移植工作 {#porting-work-for-supporting-fedora-based-distributions}
 
-The work to support Fedora based distributions such as CentOS and Amazon Linux included subtle changes in various components of the Swift project:
+为了支持 CentOS 和 Amazon Linux 等基于 Fedora 的发行版，Swift 项目的多个组件都做了细微的改动：
 
-* Changing minimum required version of `libcurl` so that FoundationNetworking (in swift-corelibs-foundation) can be built on unmodified older Fedora based systems
-* Teaching SwiftPM about Fedora based systems
-* Refining how the Swift platform support was built and documented which led to dropping the dependency on `libatomic` on Linux.
+* 修改 `libcurl` 的最低版本要求，使 FoundationNetworking（位于 swift-corelibs-foundation 中）可以在未经修改的较旧的基于 Fedora 的系统上构建
+* 让 SwiftPM 能够识别基于 Fedora 的系统
+* 改进 Swift 平台支持的构建方式和文档，从而在 Linux 上去掉了对 `libatomic` 的依赖。
 
-In all, the work included 9 PRs to the Swift project:
+总的来说，这项工作向 Swift 项目提交了 9 个 PR：
 
 * <https://github.com/apple/swift/pull/29581>
 * <https://github.com/apple/swift/pull/30155>
@@ -40,21 +40,21 @@ In all, the work included 9 PRs to the Swift project:
 * <https://github.com/swiftlang/swift-llbuild/pull/644>
 
 
-## How Downloadable Images are Built
+## 可下载镜像是如何构建的 {#how-downloadable-images-are-built}
 
-Swift CI has moved to use Docker to build and qualify the new Linux distributions. A Dockerfile has been created for each one of the supported distributions, and CI jobs have been created to build, test and create a signed toolchain.
+Swift CI 已改为使用 Docker 来构建和验证新的 Linux 发行版。我们为每个受支持的发行版都创建了一个 Dockerfile，并创建了相应的 CI 任务，用于构建、测试并生成经过签名的工具链。
 
-Linux build Dockerfiles are managed in  [Swift's Docker repository](https://github.com/swiftlang/swift-docker) with the goal of evolving them in the open with the community. Our plan is to continue and grow the number of Linux distributions we support, with CentOS 7, Debian and Fedora the most likely candidates to be added next.
+Linux 构建所用的 Dockerfile 在 [Swift 的 Docker 仓库](https://github.com/swiftlang/swift-docker)中管理，目标是与社区一起公开地对其进行演进。我们计划继续增加所支持的 Linux 发行版数量，接下来最有可能加入的是 CentOS 7、Debian 和 Fedora。
 
-It is important to note that the new distributions do not run automatically as part of PR testing - we continue to automatically test PRs on Ubuntu 16.04 - but you can “summon” them using the following commands:
+需要注意的是，新的发行版不会作为 PR 测试的一部分自动运行——我们仍然会在 Ubuntu 16.04 上自动测试 PR——但你可以使用以下命令“召唤”它们：
 
 * @swift-ci Please test Ubuntu 20.04
 * @swift-ci Please test CentOS 8
 * @swift-ci Please test Amazon Linux 2
 
 
-## Getting Involved
+## 参与其中 {#getting-involved}
 
-If you are interested in building Swift on Linux, come and get involved!
+如果你对在 Linux 上构建 Swift 感兴趣，欢迎参与进来！
 
-The [source is available](https://github.com/swiftlang/swift-docker), and we encourage contributions from the open source community. If you have feedback, questions or would like to discuss the project, please feel free to chat on the [Swift forums](https://forums.swift.org/c/server). If you would like to report bugs, please use [the GitHub issue tracker](https://github.com/swiftlang/swift-docker/issues). We look forward to working with you, and helping move the industry forward to a better, safer programming future.
+[源代码已公开](https://github.com/swiftlang/swift-docker)，我们鼓励开源社区做出贡献。如果你有反馈、问题，或者想讨论这个项目，欢迎在 [Swift 论坛](https://forums.swift.org/c/server)上交流。如果你想报告 bug，请使用 [GitHub issue 追踪器](https://github.com/swiftlang/swift-docker/issues)。我们期待与你合作，共同推动业界迈向更好、更安全的编程未来。

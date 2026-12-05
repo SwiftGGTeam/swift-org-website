@@ -2,34 +2,34 @@
 layout: new-layouts/post
 published: true
 date: 2024-08-21 10:00:00
-title: Introducing Oblivious HTTP support in Swift
+title: "Swift 引入 Oblivious HTTP 支持"
 author: [corybenfield]
 category: "Developer Tools"
 ---
 
-We’re excited to introduce an implementation of provisional support for Oblivious HTTP to the Swift ecosystem, with the availability of a new package called [SwiftNIO Oblivious HTTP](https://github.com/apple/swift-nio-oblivious-http).
+我们很高兴为 Swift 生态引入 Oblivious HTTP 的临时支持实现，并推出一个名为 [SwiftNIO Oblivious HTTP](https://github.com/apple/swift-nio-oblivious-http) 的新软件包。
 
-[Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html) is a protocol to allow a client to make requests of a server without the server being able to identify the source of those requests. Conventional HTTP requests can reveal identifying information about the client such as the originating IP address, and can allow multiple requests from the same client to be identified as originating from the same node. In contrast, Oblivious HTTP provides a secure mechanism for protecting identifying client information, achieved by combining HTTP message encryption with a trusted third party relay service, providing increased privacy to users without incurring a significant performance overhead.
+[Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html) 是一种协议，它允许客户端向服务器发出请求，而服务器无法识别这些请求的来源。常规的 HTTP 请求可能会暴露客户端的身份识别信息，例如源 IP 地址，并且可能让来自同一客户端的多个请求被识别为源自同一节点。相比之下，Oblivious HTTP 通过将 HTTP 消息加密与可信的第三方中继服务相结合，提供了一种保护客户端身份识别信息的安全机制，在不带来显著性能开销的情况下为用户提供更强的隐私保护。
 
-Oblivious HTTP is a vital foundational technology that supports an emerging range of privacy-preserving networking technologies, including proposals for [enhancing privacy in DNS](https://www.rfc-editor.org/rfc/rfc9230.html). At Apple, we’re also using it to enable the industry-leading privacy of Apple devices into the cloud with [Private Cloud Compute](https://security.apple.com/blog/private-cloud-compute/). Oblivious HTTP helps ensure that personally identifiable data about the requesting source is never available to the device processing the request. It also hardens the system against attempts to target an individual’s personal data requests.
+Oblivious HTTP 是一项至关重要的基础技术，它支撑着一系列新兴的隐私保护网络技术，其中包括[增强 DNS 隐私](https://www.rfc-editor.org/rfc/rfc9230.html)的提案。在 Apple，我们还借助它，通过 [Private Cloud Compute](https://security.apple.com/blog/private-cloud-compute/) 将 Apple 设备业界领先的隐私保护延伸到云端。Oblivious HTTP 有助于确保处理请求的设备永远无法获得有关请求来源的个人身份识别数据。它还能加固系统，抵御针对个人数据请求的定向攻击。
 
-## SwiftNIO Oblivious HTTP
+## SwiftNIO Oblivious HTTP {#swiftnio-oblivious-http}
 
-The package we’re releasing today is still in active development, and forms part of the [SwiftNIO project](https://github.com/apple/swift-nio) for development of maintainable high-performance network code. It supports two separate standards:
+我们今天发布的这个软件包仍在积极开发中，它是 [SwiftNIO 项目](https://github.com/apple/swift-nio)的一部分，该项目用于开发易于维护的高性能网络代码。它支持两个独立的标准：
 
-* An implementation of [RFC 9292](https://www.rfc-editor.org/rfc/rfc9292.html), which standardizes a binary representation for serializing HTTP.
-* An implementation of [RFC 9458](https://www.rfc-editor.org/rfc/rfc9458.html), which defines Oblivious HTTP itself.
+* [RFC 9292](https://www.rfc-editor.org/rfc/rfc9292.html) 的实现，该标准规范了用于序列化 HTTP 的二进制表示形式。
+* [RFC 9458](https://www.rfc-editor.org/rfc/rfc9458.html) 的实现，该标准定义了 Oblivious HTTP 本身。
 
-These two implementations can either used together or separately; they enable Swift *clients* to use services that rely on Oblivious HTTP, as well as enabling Swift *servers* to implement the specification.
+这两个实现既可以一起使用，也可以单独使用；它们让 Swift *客户端*能够使用依赖 Oblivious HTTP 的服务，也让 Swift *服务器*能够实现该规范。
 
-The package itself is split into two libraries:
+这个软件包本身分为两个库：
 
-1. The headline library `OblivousHTTP` provides an implementation of the binary HTTP encoding scheme from RFC 9292 required to implement Oblivious HTTP, as well as bindings to that scheme for SwiftNIO.
-2.  The second library `ObliviousX` provides more generalizable APIs that form the basis of the encryption scheme used by Oblivious HTTP, but which can also be applied to other encodings of your choice.
+1. 主打库 `OblivousHTTP` 提供了实现 Oblivious HTTP 所需的 RFC 9292 二进制 HTTP 编码方案的实现，以及该方案针对 SwiftNIO 的绑定。
+2.  第二个库 `ObliviousX` 提供了更通用的 API，它们构成了 Oblivious HTTP 所用加密方案的基础，但也可以应用于你选择的其他编码。
 
-### Binary HTTP Encoding
+### 二进制 HTTP 编码 {#binary-http-encoding}
 
-The Binary HTTP representation from RFC 9292 defines a mechanism to serialize and deserialize an abstract HTTP message that does not rely on a specific wire format, such as HTTP/1.1 or HTTP/2. SwiftNIO Oblivious HTTP offers a very simple serialization and deserialization API. As an example of how to use the API to serialize and deserialize:
+RFC 9292 中的二进制 HTTP 表示形式定义了一种序列化和反序列化抽象 HTTP 消息的机制，它不依赖于特定的传输格式，例如 HTTP/1.1 或 HTTP/2。SwiftNIO Oblivious HTTP 提供了非常简单的序列化和反序列化 API。下面是一个使用该 API 进行序列化和反序列化的示例：
 
 ```swift
 import ObliviousHTTP
@@ -51,11 +51,11 @@ while let message = try parser.nextMessage() {
 }
 ```
 
-### Oblivious Encapsulation
+### Oblivious 封装 {#oblivious-encapsulation}
 
-The Oblivious HTTP specification marries the binary serialization format for HTTP with an encryption scheme built on top of [Hybrid Public Key Encryption (HPKE)](https://www.rfc-editor.org/rfc/rfc9180.html). This encryption scheme is entirely general, so it may be used for any arbitrary data in addition to binary HTTP messages.
+Oblivious HTTP 规范将 HTTP 的二进制序列化格式与构建在[混合公钥加密（Hybrid Public Key Encryption，HPKE）](https://www.rfc-editor.org/rfc/rfc9180.html)之上的加密方案结合在一起。这个加密方案是完全通用的，因此除了二进制 HTTP 消息之外，它还可以用于任意数据。
 
-The `ObliviousX` library provides a complete series of APIs for working with this encapsulation scheme. They come in two flavours: single-shot functions, that implement the OHTTP scheme from RFC 9458, and streaming flavours that implement the scheme [defined in the draft chunked OHTTP specification](https://datatracker.ietf.org/doc/draft-ietf-ohai-chunked-ohttp/). As an example of the use of the one-shot APIs:
+`ObliviousX` 库为使用这种封装方案提供了一整套 API。它们有两种形式：实现 RFC 9458 中 OHTTP 方案的一次性函数，以及实现[分块 OHTTP 规范草案中所定义方案](https://datatracker.ietf.org/doc/draft-ietf-ohai-chunked-ohttp/)的流式形式。下面是使用一次性 API 的示例：
 
 ```swift
 import ObliviousX
@@ -92,15 +92,15 @@ let (deEncapsulated, context) = try decapsulator.decapsulate(
 assert(deEncapsulated == message)
 ```
 
-## What’s Next
+## 下一步 {#whats-next}
 
-This package is released in an early development stage to solicit feedback and contributions. You can get started by trying out the [SwiftNIO Oblivious HTTP library](https://github.com/apple/swift-nio-oblivious-http) on GitHub, as well as join us on [the Swift forums](https://forums.swift.org/) to discuss the library and suggest improvements.
+这个软件包以早期开发阶段的形式发布，以征集反馈和贡献。你可以先在 GitHub 上试用 [SwiftNIO Oblivious HTTP 库](https://github.com/apple/swift-nio-oblivious-http)，也欢迎你加入 [Swift 论坛](https://forums.swift.org/)，讨论这个库并提出改进建议。
 
-While the core encryption scheme is believed to work well, we’re still completing design work for the complete set of bindings for Binary HTTP and Oblivious HTTP. In addition, the following items are on our roadmap:
+虽然我们认为核心加密方案已经运行良好，但我们仍在完成二进制 HTTP 和 Oblivious HTTP 完整绑定的设计工作。此外，以下事项也在我们的路线图上：
 
-1. Producing a better binding to SwiftNIO, in the form of ChannelHandlers that can be dropped into the ChannelPipeline.
-2. Producing versions of BinaryHTTP that use [swift-http-types](https://github.com/apple/swift-http-types) instead of SwiftNIO’s types, for better composition with the rest of the Swift ecosystem and potentially remove the need to depend on SwiftNIO at all.
-3. Final support for chunked Oblivious HTTP, when that draft is finalized at the IETF.
-4. Other API tweaks to support a wider range of use cases.
+1. 以可直接放入 ChannelPipeline 的 ChannelHandler 形式，为 SwiftNIO 提供更好的绑定。
+2. 提供使用 [swift-http-types](https://github.com/apple/swift-http-types) 而非 SwiftNIO 类型的 BinaryHTTP 版本，以便更好地与 Swift 生态的其他部分组合，并有可能完全不再需要依赖 SwiftNIO。
+3. 待 IETF 最终确定分块 Oblivious HTTP 草案后，提供对它的正式支持。
+4. 其他 API 调整，以支持更广泛的使用场景。
 
-We welcome community feedback at this stage of the design process, as well as contributions in the form of pull requests and issues, as we work to refine support over the coming months and deliver greater privacy protections to the foundations of the modern internet.
+在设计过程的这一阶段，我们欢迎社区反馈，也欢迎以 pull request 和 issue 的形式参与贡献。在接下来的几个月里，我们将努力完善相关支持，为现代互联网的基础设施带来更强的隐私保护。

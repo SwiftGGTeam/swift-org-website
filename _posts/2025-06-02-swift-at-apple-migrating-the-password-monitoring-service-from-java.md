@@ -2,65 +2,65 @@
 layout: new-layouts/post
 published: true
 date: 2025-06-02 10:00:00
-title: "Swift at Apple: Migrating the Password Monitoring service from Java"
+title: "Apple 中的 Swift：将密码监控服务从 Java 迁移到 Swift"
 author: [rmondello, indravardhan, spencervd6, umeshbatra13]
 category: "Adopters"
 ---
 
-_Swift is heavily used in production for building cloud services at Apple, with incredible results. Last year, the Password Monitoring service was rewritten in Swift, handling multiple billions of requests per day from devices all over the world. In comparison with the previous Java service, the updated backend delivers a 40% increase in performance, along with improved scalability, security, and availability._
+*在 Apple，Swift 被大量用于在生产环境中构建云服务，并取得了令人惊叹的成果。去年，密码监控（Password Monitoring）服务使用 Swift 进行了重写，每天处理来自全球设备的数十亿次请求。与之前的 Java 服务相比，更新后的后端性能提升了 40%，同时还改进了可扩展性、安全性和可用性。*
 
-The Passwords app, introduced in the fall of 2024, helps users manage their passwords, passkeys, and verification codes. It allows them to store, autofill, and generate strong passwords that can be shared across all their devices, as well as share passwords with trusted contacts. One security feature included in the app is Password Monitoring, which warns users if one of their saved passwords shows up in a data leak. This feature has a server component, running on Linux-based infrastructure, that is maintained by Apple.
+“密码”应用于 2024 年秋季推出，帮助用户管理他们的密码、通行密钥和验证码。它允许用户存储、自动填充和生成可在其所有设备间共享的强密码，还可以与受信任的联系人共享密码。该应用包含的一项安全功能是密码监控，如果用户保存的某个密码出现在数据泄露中，它会向用户发出警告。这项功能有一个服务端组件，运行在基于 Linux 的基础设施上，由 Apple 维护。
 
-On a regular interval, Password Monitoring checks a user’s passwords against a continuously updated and curated list of passwords that are known to have been exposed in a leak. Importantly, this task is handled in a thoughtful, privacy-preserving way that never reveals users’ passwords to Apple. A detailed discussion of how this is done using the cryptographic private set intersection protocol is in the [Password Monitoring](https://support.apple.com/guide/security/password-monitoring-sec78e79fc3b/web) section of the [Apple Platform Security](https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf) guide.
+密码监控会定期将用户的密码与一份持续更新、经过整理的已知泄露密码列表进行比对。重要的是，这项任务以一种周到的、保护隐私的方式处理，绝不会向 Apple 泄露用户的密码。关于如何使用密码学的隐私集合求交协议来实现这一点，[Apple 平台安全](https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf)指南的[密码监控](https://support.apple.com/guide/security/password-monitoring-sec78e79fc3b/web)一节中有详细的讨论。
 
-The migration from Java to Swift was motivated by a need to scale the Password Monitoring service in a performant way. The layered encryption module used by Password Monitoring requires a significant amount of computation for each request, yet the overall service needs to respond quickly even when under high load.
+从 Java 迁移到 Swift 的动机，是需要以高性能的方式扩展密码监控服务。密码监控所使用的分层加密模块对每个请求都需要大量计算，然而即使在高负载下，整个服务也需要快速响应。
 
-## Choosing Swift for increased performance
+## 为提升性能而选择 Swift {#choosing-swift-for-increased-performance}
 
-For years, our team relied on Java to power large-scale, mission-critical services because of its proven stability and performance. However, Java’s memory management approach no longer aligns with our growing demands and efficiency goals. Instead of simply expanding hardware resources, we were seeking a more-efficient language to support our growth while reducing server overhead.
+多年来，凭借其久经验证的稳定性和性能，我们团队一直依靠 Java 来支撑大规模、关键任务型服务。然而，Java 的内存管理方式已不再符合我们日益增长的需求和效率目标。我们并不想简单地扩充硬件资源，而是在寻找一种更高效的语言，在支撑业务增长的同时降低服务器开销。
 
-Prior to seeking a replacement language, we sought ways of tuning the JVM to achieve the performance required. Java's G1 Garbage Collector (GC) mitigated some limitations of earlier collectors by introducing features like predictable pause times, region-based collection, and concurrent processing. However, even with these advancements, managing garbage collection at scale remains a challenge due to issues like prolonged GC pauses under high loads, increased performance overhead, and the complexity of fine-tuning for diverse workloads.
+在寻找替代语言之前，我们曾尝试通过调优 JVM 来达到所需的性能。Java 的 G1 垃圾回收器（GC）通过引入可预测的停顿时间、基于区域的回收和并发处理等特性，缓解了早期回收器的一些局限。然而，即便有这些进步，由于高负载下 GC 停顿时间过长、性能开销增加，以及针对多样化工作负载进行精细调优的复杂性等问题，大规模管理垃圾回收仍然是一项挑战。
 
-One of the challenges faced by our Java service was its inability to quickly provision and decommission instances due to the overhead of the JVM. The Password Monitoring service runs globally, so service load can greatly fluctuate throughout the day, even with client-side techniques to smooth over the distribution of traffic. The peak and trough of a day differ by approximately 50% regionally. To efficiently manage this, we aim to scale down when demand is low and scale up as demand peaks in different regions. A faster bootstrap time is a crucial requirement to support this dynamic scaling strategy.
+我们的 Java 服务面临的挑战之一，是由于 JVM 的开销，它无法快速地启用和停用实例。密码监控服务在全球范围内运行，因此即使采用了客户端技术来平滑流量分布，服务负载在一天中仍可能大幅波动。在各个区域，一天中的峰值和低谷相差约 50%。为了高效地应对这种情况，我们的目标是在需求低时缩容，在不同区域需求达到峰值时扩容。更快的启动时间是支持这种动态扩缩容策略的关键要求。
 
-Given the scale of our application and the volume of traffic we manage daily, the decision to transition from Java to another language was not made lightly. We evaluated our options, and found only a few languages that could help us achieve our goals. While you might expect that Apple would automatically choose Swift, we were pleasantly surprised by how well it fit the unique needs of a cloud-based service like ours. Swift has expressive syntax that was easy to learn, and could deliver the performance improvements necessary to meet the demands of our compute workloads. We decided to take a significant leap and started a rewrite of the Password Monitoring backend using Swift.
+考虑到我们应用的规模以及每天处理的流量，从 Java 迁移到另一种语言的决定并不是轻易做出的。我们评估了各种选项，发现只有少数几种语言能够帮助我们实现目标。虽然你可能以为 Apple 会理所当然地选择 Swift，但它与我们这样的云服务的独特需求如此契合，还是让我们感到惊喜。Swift 拥有易于学习、富有表现力的语法，并且能够带来满足计算负载需求所必需的性能提升。我们决定迈出重要的一步，开始使用 Swift 重写密码监控后端。
 
-## Our experience developing with Swift
+## 我们使用 Swift 进行开发的经验 {#our-experience-developing-with-swift}
 
-We began rewriting our service using [Vapor](https://vapor.codes/), a Swift web framework that provided Routing, Controller, and Content modules that we were able to build upon. Our service had additional requirements that led us to create a few custom packages with essential functionality: elliptic curve operations that are crucial for implementing [password monitoring](https://support.apple.com/guide/security/password-monitoring-sec78e79fc3b/web), auditing, configuration, error handling, and custom middleware.
+我们使用 [Vapor](https://vapor.codes/) 开始重写服务。Vapor 是一个 Swift Web 框架，它提供了我们可以在其上进行构建的 Routing、Controller 和 Content 模块。我们的服务还有一些额外的需求，因此我们创建了几个提供关键功能的自定义软件包：对实现[密码监控](https://support.apple.com/guide/security/password-monitoring-sec78e79fc3b/web)至关重要的椭圆曲线运算、审计、配置、错误处理以及自定义中间件。
 
 <div style="margin: 2em auto;">
   <img
-    alt="Password Monitoring Service Architecture."
+    alt="密码监控服务架构。"
     src="/assets/images/swift-at-apple-migrating-the-password-monitoring-service-from-java/password monitoring service.png"
     width="840" height="525"
     style="max-width: 100%; width: 100%; height: auto; margin: auto; display: block;"
   />
 </div>
 
-One of the most significant aspects of Swift that impressed us was its emphasis on [protocols](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/). In Java, we relied heavily on inheritance, which can lead to complex class hierarchies and tight coupling. Swift’s approach of protocols and generics promotes modularity and reusability by allowing classes, structs, and enums to share common protocols, enabling a more flexible and scalable codebase. This shift in mindset encouraged us to think in terms of behaviors rather than concrete classes, resulting in cleaner and more maintainable code.
+Swift 给我们留下深刻印象的最重要方面之一，是它对[协议](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/)的重视。在 Java 中，我们严重依赖继承，这可能导致复杂的类层级和紧密耦合。Swift 的协议和泛型方式允许类、结构体和枚举共享通用的协议，从而促进模块化和可复用性，让代码库更加灵活、更易扩展。这种思维方式的转变促使我们从行为而非具体类的角度思考问题，从而写出更整洁、更易维护的代码。
 
-Safety is another area where Swift takes a distinctive approach compared to Java. For example, Swift’s optional type and safe unwrapping mechanisms eliminate the need for null checks everywhere, reducing the risk of null pointer exceptions and enhancing code readability. This safety-first approach ingrained throughout Swift’s language design, whether it is deterministic deallocation, copy-on-write (CoW), or value types, makes it inherently less prone to runtime errors.
+安全性是 Swift 与 Java 相比采取独特方式的另一个领域。例如，Swift 的可选类型和安全解包机制消除了到处进行空值检查的需要，降低了空指针异常的风险，并提升了代码的可读性。这种贯穿 Swift 语言设计的安全优先理念，无论是确定性的内存释放、写时复制（CoW），还是值类型，都使它天生就不容易出现运行时错误。
 
-Swift's async/await support is a nice addition, streamlining how we handle async tasks. Previously, managing async operations often involved complex callback patterns or external libraries. Swift’s async/await syntax simplifies this process, making it more intuitive and less error-prone. We can now write async code that reads like sync code, leading to more readable, testable, and maintainable concurrency handling—especially critical in high-load, multi-threaded environments.
+Swift 对 async/await 的支持是一个很好的补充，它简化了我们处理异步任务的方式。以前，管理异步操作往往需要复杂的回调模式或外部库。Swift 的 async/await 语法简化了这个过程，使其更加直观、更不容易出错。我们现在可以编写读起来像同步代码一样的异步代码，从而让并发处理更具可读性、可测试性和可维护性——这在高负载、多线程环境中尤为关键。
 
-Overall, our experience with Swift has been overwhelmingly positive and we were able to finish the rewrite much faster than initially estimated. Swift allowed us to write smaller, less verbose, and more expressive codebases (close to 85% reduction in lines of code) that are highly readable while prioritizing safety and efficiency.
+总体而言，我们使用 Swift 的体验非常积极，并且完成重写的速度比最初估计的要快得多。Swift 让我们能够编写更小、更简洁、更具表现力的代码库（代码行数减少了近 85%），在注重安全性和效率的同时具有很高的可读性。
 
-Our service benefited from a diverse ecosystem of Swift packages, including [logging](https://github.com/apple/swift-log) frameworks, a [Cassandra](https://github.com/apple/swift-cassandra-client) client, and [crypto](https://github.com/apple/swift-crypto) libraries that were readily available. In addition to an excellent support system and tooling, Swift’s inherent emphasis on modularity and extensibility helped future-proof and simplify the integration and customizations needed for our service-specific functions.
+我们的服务受益于多样化的 Swift 软件包生态，其中包括现成可用的[日志](https://github.com/apple/swift-log)框架、[Cassandra](https://github.com/apple/swift-cassandra-client) 客户端和[密码学](https://github.com/apple/swift-crypto)库。除了出色的支持体系和工具之外，Swift 对模块化和可扩展性的内在重视，也帮助我们面向未来，简化了服务特定功能所需的集成和定制。
 
-## Takeaways for future Swift on server development
+## 对未来服务端 Swift 开发的启示 {#takeaways-for-future-swift-on-server-development}
 
-We benchmarked performance throughout the process of development and deployment, allowing us to discover the trait of the Swift programming language that delighted us the most — its efficiency.
+我们在整个开发和部署过程中都进行了性能基准测试，这让我们发现了 Swift 编程语言最令我们欣喜的特质——它的效率。
 
-Swift’s deterministic memory management led to a much lower memory threshold for our service. Not only were our initial results heartening, but after a few iterations of performance improvements, we had close to 40% throughput gain with latencies under 1 ms for 99.9% of requests on our current production hardware. Additionally, the new service had a much smaller memory footprint per instance — in the 100s of megabytes — an order of magnitude smaller compared to the 10s of gigabytes our Java implementation needed under peak load to sustain the same throughput and latencies. The service runs on Kubernetes, and the migration's efficiency improvements allowed us to release about 50% of its capacity for other workloads.
+Swift 确定性的内存管理让我们服务的内存阈值大大降低。不仅初步结果令人振奋，而且经过几轮性能改进后，在我们当前的生产硬件上，吞吐量提升了近 40%，99.9% 的请求延迟低于 1 毫秒。此外，新服务每个实例的内存占用要小得多——只有数百兆字节——比我们的 Java 实现在峰值负载下维持相同吞吐量和延迟所需的数十 GB 小了一个数量级。该服务运行在 Kubernetes 上，迁移带来的效率提升让我们释放了大约 50% 的容量，供其他工作负载使用。
 
 <div style="margin: 2em auto;">
   <img
-    alt="Resource Utilization Comparison between java vs swift."
+    alt="Java 与 Swift 的资源利用率对比。"
     src="/assets/images/swift-at-apple-migrating-the-password-monitoring-service-from-java/resource utilization.png"
     width="840" height="525"
     style="max-width: 100%; width: 100%; height: auto; margin: auto; display: block;"
   />
 </div>
 
-Our Swift implementation has run smoothly and efficiently in production, making it worth the effort we put into this migration. In addition to outperforming our previous Java-based application, Swift delivered better performance consistency, enhanced safety features, and robust reliability — all while requiring fewer resources by utilizing memory and CPU efficiently. With fewer lines of boilerplate code and more flexible design patterns that we used, we look forward to simplified maintenance of our application. Swift was a powerful choice for building fast, resilient, and maintainable applications in our high-demand environment.
+我们的 Swift 实现在生产环境中运行得平稳而高效，这次迁移所付出的努力是值得的。除了在性能上超越我们之前基于 Java 的应用之外，Swift 还带来了更好的性能一致性、更强的安全特性和稳健的可靠性——同时通过高效利用内存和 CPU，所需的资源也更少。借助更少的样板代码以及我们所采用的更灵活的设计模式，我们期待应用的维护工作得以简化。在我们这种高需求的环境中，Swift 是构建快速、有韧性且易于维护的应用的有力选择。

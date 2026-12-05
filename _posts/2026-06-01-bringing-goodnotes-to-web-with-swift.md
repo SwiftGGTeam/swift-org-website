@@ -2,7 +2,7 @@
 layout: new-layouts/post
 published: true
 date: 2026-06-01 12:00:00
-title: "Bringing Goodnotes to the web with Swift and WebAssembly"
+title: "借助 Swift 和 WebAssembly 将 Goodnotes 带到 Web"
 author: [kateinoigakukun]
 category: "Adopters"
 featured-image:
@@ -13,167 +13,167 @@ featured-image-dark:
   alt: 'Featured blog image with the screenshot of Goodnotes'
 ---
 
-_Goodnotes has been helping millions of users take handwritten notes on iPad for over a decade, earning recognition as Apple's iPad App of the Year in 2022. Today, the same Swift code that powers our iOS app also runs seamlessly in web browsers through WebAssembly, delivering the exact same ink rendering and note-taking experience users love._
+*十多年来，Goodnotes 一直帮助数百万用户在 iPad 上记手写笔记，并于 2022 年获评 Apple 年度 iPad App。如今，驱动我们 iOS 应用的同一套 Swift 代码也通过 WebAssembly 在 Web 浏览器中无缝运行，提供与用户所喜爱的完全相同的墨迹渲染和笔记体验。*
 
 <div style="max-width: 500px; margin: 30px auto;">
-  <img srcset="/assets/images/bringing-goodnotes-to-web-with-swift/goodnotes-logo-dark@2x.png 2x" alt="Goodnotes Logo" class="hide-light">
-  <img srcset="/assets/images/bringing-goodnotes-to-web-with-swift/goodnotes-logo-light@2x.png 2x" alt="Goodnotes Logo" class="hide-dark">
+  <img srcset="/assets/images/bringing-goodnotes-to-web-with-swift/goodnotes-logo-dark@2x.png 2x" alt="Goodnotes 标志" class="hide-light">
+  <img srcset="/assets/images/bringing-goodnotes-to-web-with-swift/goodnotes-logo-light@2x.png 2x" alt="Goodnotes 标志" class="hide-dark">
 </div>
 
-This journey demonstrates that Swift excels as a cross-platform language, running high-performance applications while sharing the same codebase. Every bug fix and improvement to Goodnotes benefits all our users simultaneously, regardless of which platform they use.
+这段历程表明，Swift 作为一门跨平台语言表现出色，能够在共享同一代码库的同时运行高性能应用。对 Goodnotes 的每一次 bug 修复和改进都会同时惠及我们的所有用户，无论他们使用的是哪个平台。
 
-After two years of development and over two years in production at Goodnotes, we've shown that Swift on WebAssembly is a viable, powerful approach for building complex, performance-critical web applications.
+经过两年的开发，以及在 Goodnotes 超过两年的生产环境运行，我们已经证明，基于 WebAssembly 的 Swift 是构建复杂、性能关键型 Web 应用的一种可行且强大的方案。
 
-## Why we chose Swift for the web
+## 我们为什么选择 Swift 来开发 Web {#why-we-chose-swift-for-the-web}
 
-When we decided to bring Goodnotes to the web in 2021, we faced a critical decision. After more than 10 years of development, we had accumulated millions of lines of Swift code that implemented countless refinements and optimizations for digital ink rendering, document synchronization, conflict resolution using Conflict-Free Replicated Data Types (CRDTs), and content search and document indexing.
+2021 年，当我们决定将 Goodnotes 带到 Web 时，我们面临一个关键抉择。经过 10 多年的开发，我们已经积累了数百万行 Swift 代码，其中实现了数字墨迹渲染、文档同步、基于无冲突复制数据类型（Conflict-Free Replicated Data Types，CRDT）的冲突解决，以及内容搜索和文档索引等方面无数的细节打磨与优化。
 
-We need to maintain more than 60 Frames Per Second (FPS) for real-time ink rendering, which makes performance critical. A JavaScript rewrite, Flutter, or Kotlin Multiplatform would all require rewriting our entire rendering engine from scratch, a substantial undertaking that would have delayed our web launch by years and inevitably introduced behavioral differences between platforms.
+我们需要在实时墨迹渲染中保持每秒 60 帧（FPS）以上，这使得性能至关重要。无论是用 JavaScript 重写，还是采用 Flutter 或 Kotlin Multiplatform，都需要从零开始重写整个渲染引擎，这是一项浩大的工程，会让我们的 Web 版本推迟数年发布，并且不可避免地在各平台之间引入行为差异。
 
-[SwiftWasm](https://swiftwasm.org/) emerged as the solution. This community-driven project allows Swift code to compile to WebAssembly, running in browsers with good performance. We started experimenting with SwiftWasm, building prototypes to validate the approach. Our first experiment focused on our handwriting component, a performance-critical part of Goodnotes that would serve as a good indicator of WebAssembly's capabilities. The results were promising enough that we committed to this path.
+[SwiftWasm](https://swiftwasm.org/) 成为了解决方案。这个由社区驱动的项目能让 Swift 代码编译为 WebAssembly，以良好的性能在浏览器中运行。我们开始尝试 SwiftWasm，构建原型来验证这一方案。我们的第一个实验聚焦于手写组件，这是 Goodnotes 中性能关键的部分，可以很好地检验 WebAssembly 的能力。实验结果令人满意，于是我们决定走这条路。
 
-The most compelling benefit wasn't just code reuse, but the guarantee of behavioral consistency. When users draw a stroke on their iPad and later open the same document on the web, they see exactly the same curves, the same pressure sensitivity, the same ink flow. This isn't because we carefully reimplemented the same algorithms twice: it's because it's literally the same Swift code running on both platforms.
+最有说服力的好处不仅仅是代码复用，而是行为一致性的保证。当用户在 iPad 上画下一笔，之后在 Web 上打开同一份文档时，他们会看到完全相同的曲线、相同的压感、相同的墨迹流动。这并不是因为我们小心翼翼地把同样的算法实现了两遍，而是因为两个平台上运行的确确实实是同一套 Swift 代码。
 
-## Technical architecture
+## 技术架构 {#technical-architecture}
 
 <div style="margin: 2em auto;">
   <img
-    alt="Goodnotes WebAssembly Architecture showing shared Swift code between iOS and Web platforms."
+    alt="Goodnotes WebAssembly 架构，展示了 iOS 和 Web 平台之间共享的 Swift 代码。"
     src="/assets/images/bringing-goodnotes-to-web-with-swift/code-sharing.png"
     width="840" height="525"
     style="max-width: 100%; width: 100%; height: auto; margin: auto; display: block;"
   />
-  <div style="text-align: center; font-size: smaller; margin-top: 1em;">Goodnotes Architecture: Shared Swift code between iOS and Web platforms.</div>
+  <div style="text-align: center; font-size: smaller; margin-top: 1em;">Goodnotes 架构：iOS 和 Web 平台之间共享的 Swift 代码。</div>
 </div>
 
-Our architecture is built around a clear separation between platform-specific UI components and shared business logic. This design enables us to maintain behavioral consistency while leveraging platform-native capabilities where appropriate.
+我们的架构建立在平台特定的 UI 组件与共享业务逻辑之间的清晰分离之上。这种设计让我们能够在保持行为一致性的同时，在适当的地方利用平台原生能力。
 
-### Shared core components
+### 共享核心组件 {#shared-core-components}
 
-The heart of our application consists of three main parts:
+我们应用的核心由三个主要部分组成：
 
-**Content Rendering Engine**: This handles the real-time rendering of notebook content and interactive ink strokes. We use a custom rendering engine built on low-level graphics APIs: Metal on iOS and WebGL on the web. The rendering logic is almost entirely shared, with only platform abstraction layers implemented separately for each platform.
+**内容渲染引擎**：负责笔记本内容和交互式墨迹笔画的实时渲染。我们使用基于底层图形 API 构建的自定义渲染引擎：在 iOS 上使用 Metal，在 Web 上使用 WebGL。渲染逻辑几乎完全共享，只有平台抽象层是为每个平台分别实现的。
 
-**Business Logic Layer**: Document modeling, handwriting recognition, and document indexing are all implemented in shared Swift packages.
+**业务逻辑层**：文档建模、手写识别和文档索引都在共享的 Swift 包中实现。
 
-**View Models**: Core view models that handle tool interactions and user gestures are shared across platforms.
+**视图模型**：处理工具交互和用户手势的核心视图模型在各平台间共享。
 
-### Code sharing metrics
+### 代码共享指标 {#code-sharing-metrics}
 
-Our codebase demonstrates significant code reuse:
-- **Total Web Swift codebase**: 2.2 million lines of code
-- **Shared Swift code**: 1.47 million lines (66% of the web app, 34% of the iOS app)
+我们的代码库展现了显著的代码复用：
+- **Web 端 Swift 代码总量**：220 万行代码
+- **共享的 Swift 代码**：147 万行（占 Web 应用的 66%，占 iOS 应用的 34%）
 
-While lines of code isn't the best metric, these numbers reflect the substantial business logic and rendering engine that we successfully share between platforms.
+虽然代码行数并不是最好的衡量指标，但这些数字反映了我们成功在平台之间共享的大量业务逻辑和渲染引擎。
 
-### Binary size and loading
+### 二进制大小与加载 {#binary-size-and-loading}
 
-The final WebAssembly binary is approximately 50 MB, which compresses to 12 MB with Brotli compression. We use Service Workers for efficient caching and fast load times for users.
+最终的 WebAssembly 二进制文件约为 50 MB，经 Brotli 压缩后为 12 MB。我们使用 Service Worker 实现高效缓存，为用户提供快速的加载速度。
 
-### JavaScript interoperability
+### JavaScript 互操作 {#javascript-interoperability}
 
-We use [JavaScriptKit](https://github.com/swiftwasm/JavaScriptKit) for seamless interoperability between Swift and JavaScript. This allows us to integrate with the existing web ecosystem while keeping our core logic in Swift.
+我们使用 [JavaScriptKit](https://github.com/swiftwasm/JavaScriptKit) 实现 Swift 与 JavaScript 之间的无缝互操作。这让我们能够与现有的 Web 生态集成，同时将核心逻辑保留在 Swift 中。
 
-### Platform compatibility considerations
+### 平台兼容性考量 {#platform-compatibility-considerations}
 
-When sharing code between iOS and WebAssembly targets, we encountered several important considerations:
+在 iOS 和 WebAssembly 目标之间共享代码时，我们遇到了几个重要的考量点：
 
-**Concurrency Model**: libdispatch APIs are unavailable on WebAssembly targets. We migrated from direct libdispatch usage to Swift Concurrency's [`async`/`await` and actors](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/), for better cross-platform compatibility.
+**并发模型**：libdispatch API 在 WebAssembly 目标上不可用。我们从直接使用 libdispatch 迁移到了 Swift 并发的 [`async`/`await` 和 actor](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/)，以获得更好的跨平台兼容性。
 
-**Architecture Differences**: On wasm32, Swift's `Int` has a 32-bit width. Some code assumed `Int` only held 64-bit values, so it had to be updated to use `Int64` explicitly.
+**架构差异**：在 wasm32 上，Swift 的 `Int` 宽度为 32 位。一些代码假定 `Int` 只存放 64 位的值，因此必须更新为显式使用 `Int64`。
 
-**Dependency Injection**: Network access and other I/O operations are abstracted through dependency injection, allowing us to provide platform-specific implementations while keeping the core logic shared.
+**依赖注入**：网络访问和其他 I/O 操作通过依赖注入进行抽象，使我们能够提供平台特定的实现，同时保持核心逻辑共享。
 
-### Multithreading with WASI threads
+### 使用 WASI 线程实现多线程 {#multithreading-with-wasi-threads}
 
-One of the most significant technical achievements was implementing true parallelism using [WebAssembly System Interface (WASI) Threads](https://github.com/WebAssembly/wasi-threads) with [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer). This allows us to:
+最重要的技术成果之一，是借助 [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) 和 [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer)，使用 [WebAssembly 系统接口（WASI）线程](https://github.com/WebAssembly/wasi-threads)实现了真正的并行。这让我们能够：
 
-- Run handwriting recognition in background Web Workers
-- Perform document indexing without blocking the main thread
-- Maintain smooth rendering at more than 60 FPS while processing complex operations
+- 在后台 Web Worker 中运行手写识别
+- 在不阻塞主线程的情况下执行文档索引
+- 在处理复杂操作的同时，以超过 60 FPS 的速度保持流畅渲染
 
-Swift Concurrency's [Custom Actor Executors (SE-0392)](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0392-custom-actor-executors.md) were crucial for managing the web platform's constraints. JavaScript objects are isolated to their originating thread, so we needed precise control over where our Swift actors execute. [JavaScriptKit provides several APIs](https://swiftpackageindex.com/swiftwasm/javascriptkit/0.35.0/documentation/javascripteventloop/webworkerdedicatedexecutor) to create a SerialExecutor for a dedicated Web Worker, enabling us to pin specific actors to specific Web Workers.
+Swift 并发的[自定义 actor 执行器（SE-0392）](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0392-custom-actor-executors.md)对于应对 Web 平台的限制至关重要。JavaScript 对象被隔离在创建它们的线程中，因此我们需要精确控制 Swift actor 在哪里执行。[JavaScriptKit 提供了若干 API](https://swiftpackageindex.com/swiftwasm/javascriptkit/0.35.0/documentation/javascripteventloop/webworkerdedicatedexecutor)，用于为专用的 Web Worker 创建 SerialExecutor，使我们能够将特定的 actor 固定到特定的 Web Worker 上。
 
-This architecture ensures that computationally-intensive tasks like handwriting recognition run in the background while UI operations stay on the main thread, while still allowing access to JavaScript objects inside background threads.
+这种架构确保了手写识别等计算密集型任务在后台运行，而 UI 操作保留在主线程上，同时仍然允许在后台线程中访问 JavaScript 对象。
 
-**Performance Impact**: This multithreading approach delivered a greater than 2x improvement in [Interaction to Next Paint (INP)](https://web.dev/articles/inp), significantly enhancing the UI responsiveness during complex operations.
+**性能影响**：这种多线程方案使[交互到下一次绘制（Interaction to Next Paint，INP）](https://web.dev/articles/inp)提升了 2 倍以上，显著增强了复杂操作期间的 UI 响应能力。
 
-**Security Considerations**: Modern browser security policies require [Cross-Origin Isolation to use SharedArrayBuffer](https://web.dev/articles/cross-origin-isolation-guide). While this adds some complexity to the application, it's a necessary trade-off for the performance benefits of true parallelism. For applications that can't meet these requirements, single-threaded cooperative concurrent execution remains a viable option.
+**安全考量**：现代浏览器的安全策略要求[启用跨源隔离才能使用 SharedArrayBuffer](https://web.dev/articles/cross-origin-isolation-guide)。虽然这给应用增加了一些复杂度，但为了获得真正并行带来的性能收益，这是一个必要的权衡。对于无法满足这些要求的应用，单线程的协作式并发执行仍然是一个可行的选择。
 
-## Development experience
+## 开发体验 {#development-experience}
 
-One of the most significant aspects of our Swift on WebAssembly experience was the development workflow. The tooling ecosystem is mature and powerful, providing a solid development experience.
+我们使用基于 WebAssembly 的 Swift 的经历中，最重要的方面之一是开发工作流。工具生态成熟而强大，提供了扎实的开发体验。
 
-### IDE support
+### IDE 支持 {#ide-support}
 
-We can develop using either Xcode or VS Code with SourceKit-LSP, providing full language server support including autocomplete, error checking, and refactoring capabilities.
+我们可以使用 Xcode，也可以使用搭配 SourceKit-LSP 的 VS Code 进行开发，后者提供完整的语言服务器支持，包括自动补全、错误检查和重构功能。
 
-Xcode doesn't currently have WebAssembly platform support, so code completion and other features are limited for WebAssembly-specific APIs. SourceKit-LSP, however, has Swift SDK support, so by properly configuring `.sourcekit-lsp/config.json`, you can get code completion for WebAssembly targets as well.
+Xcode 目前不支持 WebAssembly 平台，因此对于 WebAssembly 特定的 API，代码补全等功能会受到限制。不过，SourceKit-LSP 支持 Swift SDK，因此只要正确配置 `.sourcekit-lsp/config.json`，你也可以获得针对 WebAssembly 目标的代码补全。
 
-### Debugging and development tools
+### 调试与开发工具 {#debugging-and-development-tools}
 
-You can debug Swift code directly in Chrome DevTools: set breakpoints, inspect variables, and step through your Swift code as naturally as JavaScript. We developed a Chrome DevTools extension library that enables Swift-specific variable reflection and source-level debugging, building upon the existing [WebAssembly debugging capabilities](https://developer.chrome.com/docs/devtools/wasm). For more details on the enhanced DWARF extension for Swift, see the [Swift on WebAssembly debugging guide](https://swiftpackageindex.com/swiftwasm/javascriptkit/0.53.0/documentation/javascriptkit/debugging#Enhanced-DWARF-Extension-for-Swift).
+你可以直接在 Chrome DevTools 中调试 Swift 代码：设置断点、检查变量、单步执行 Swift 代码，就像调试 JavaScript 一样自然。我们在现有 [WebAssembly 调试能力](https://developer.chrome.com/docs/devtools/wasm)的基础上，开发了一个 Chrome DevTools 扩展库，支持 Swift 特定的变量反射和源码级调试。关于为 Swift 增强的 DWARF 扩展的更多细节，请参阅 [基于 WebAssembly 的 Swift 调试指南](https://swiftpackageindex.com/swiftwasm/javascriptkit/0.53.0/documentation/javascriptkit/debugging#Enhanced-DWARF-Extension-for-Swift)。
 
 <div style="margin: 2em auto;">
   <img
-    alt="Chrome DevTools debugging Swift code compiled to WebAssembly, showing breakpoints, variable inspection, and call stack."
+    alt="在 Chrome DevTools 中调试编译为 WebAssembly 的 Swift 代码，显示断点、变量检查和调用栈。"
     src="/assets/images/bringing-goodnotes-to-web-with-swift/chrome-devtools-swift.png"
     width="840" height="525"
     style="max-width: 100%; width: 100%; height: auto; margin: auto; display: block;"
   />
-  <div style="text-align: center; font-size: smaller; margin-top: 1em;">Debugging Swift code in Chrome DevTools with full source code visibility and variable inspection.</div>
+  <div style="text-align: center; font-size: smaller; margin-top: 1em;">在 Chrome DevTools 中调试 Swift 代码，可完整查看源代码并检查变量。</div>
 </div>
 
-### Performance profiling
+### 性能分析 {#performance-profiling}
 
-The existing web ecosystem provides powerful performance profiling tools. Chrome's Performance tab shows exactly where time is spent, down to individual Swift functions, and the Memory tab gives us good insight into memory usage patterns. For most performance optimization tasks, these standard tools are quite effective.
+现有的 Web 生态提供了强大的性能分析工具。Chrome 的 Performance 面板能精确显示时间花在了哪里，细化到单个 Swift 函数；Memory 面板则让我们能很好地了解内存使用模式。对于大多数性能优化任务，这些标准工具已经相当有效。
 
-For more advanced cases requiring specialized memory profiling capabilities and detailed heap analysis, the growing WebAssembly ecosystem provided the foundation for building custom tools. We developed [`wasm-memprof`](https://github.com/kateinoigakukun/wasm-memprof) for detailed heap profiling when optimizing memory usage. This tool provides insights into memory allocation patterns that aren't easily visible through standard web profiling tools.
+对于需要专门的内存分析能力和详细堆分析的更高级场景，不断发展的 WebAssembly 生态为构建自定义工具奠定了基础。我们开发了 [`wasm-memprof`](https://github.com/kateinoigakukun/wasm-memprof)，用于在优化内存使用时进行详细的堆分析。该工具能够揭示通过标准 Web 分析工具难以看到的内存分配模式。
 
 <div style="margin: 2em auto;">
   <img
-    alt="wasm-memprof performance profiling tool showing flame graph and memory allocation analysis for WebAssembly applications."
+    alt="wasm-memprof 性能分析工具，展示了 WebAssembly 应用的火焰图和内存分配分析。"
     src="/assets/images/bringing-goodnotes-to-web-with-swift/wasmmemprof.png"
     width="840" height="525"
     style="max-width: 100%; width: 100%; height: auto; margin: auto; display: block;"
   />
-  <div style="text-align: center; font-size: smaller; margin-top: 1em;">Performance profiling with wasm-memprof showing memory allocation patterns and optimization opportunities.</div>
+  <div style="text-align: center; font-size: smaller; margin-top: 1em;">使用 wasm-memprof 进行性能分析，展示内存分配模式和优化机会。</div>
 </div>
 
-## Contributing back to the community
+## 回馈社区 {#contributing-back-to-the-community}
 
-As part of our journey, we've been able to contribute back to the Swift community in meaningful ways. All WebAssembly-related changes have been upstreamed, and **the WebAssembly platform has been supported since Swift 6.2**! This means that other teams can now benefit from the same tooling and language features that made our project successful.
+在这段历程中，我们得以通过有意义的方式回馈 Swift 社区。所有与 WebAssembly 相关的改动都已合入上游，并且**从 Swift 6.2 开始已支持 WebAssembly 平台**！这意味着其他团队现在也可以受益于让我们的项目取得成功的同一套工具和语言特性。
 
-## Lessons learned
+## 经验总结 {#lessons-learned}
 
-Our experience has shown that Swift on WebAssembly is production-ready for complex applications. The language's safety features, performance characteristics, and modern concurrency model translate well to the web platform.
+我们的经验表明，基于 WebAssembly 的 Swift 已经可以用于复杂应用的生产环境。这门语言的安全特性、性能特点和现代并发模型都能很好地迁移到 Web 平台上。
 
-**For teams considering this path, here are our key recommendations:**
+**对于正在考虑这条路线的团队，以下是我们的主要建议：**
 
-- Start with a performance-critical component to validate the approach.
-- Invest in proper platform abstraction layers early.
-- Leverage Swift Concurrency for cross-platform compatibility.
-- Plan for the security requirements of SharedArrayBuffer if multithreading is needed.
-- Consider gradual adoption rather than complete rewrites for existing projects.
+- 从一个性能关键的组件开始，以验证这一方案。
+- 尽早投入构建合适的平台抽象层。
+- 利用 Swift 并发实现跨平台兼容。
+- 如果需要多线程，请提前规划 SharedArrayBuffer 的安全要求。
+- 对于现有项目，考虑逐步采用而不是完全重写。
 
-Consider using Swift for your web projects. The growing WebAssembly ecosystem and improved tooling support make this an increasingly viable option for teams looking to share code across platforms.
+不妨考虑在你的 Web 项目中使用 Swift。不断发展的 WebAssembly 生态和日益完善的工具支持，使其成为希望跨平台共享代码的团队越来越可行的选择。
 
-## Get involved with Swift on WebAssembly
+## 参与基于 WebAssembly 的 Swift {#get-involved-with-swift-on-webassembly}
 
-Swift has fulfilled its promise as a powerful, expressive language that works everywhere. From mobile devices to servers to web browsers, Swift code can run efficiently while maintaining the safety and performance characteristics that developers appreciate.
+Swift 已经兑现了它的承诺：成为一门强大、富有表现力、可以在任何地方运行的语言。从移动设备到服务器再到 Web 浏览器，Swift 代码都能高效运行，同时保持开发者所看重的安全性和性能特点。
 
-The Swift on WebAssembly ecosystem is more accessible than ever. Here's how you can get involved:
+基于 WebAssembly 的 Swift 生态比以往任何时候都更容易上手。以下是你可以参与的方式：
 
-**For Developers:**
-- Try out the [Swift on WebAssembly getting started guide](/documentation/articles/wasm-getting-started.html) and build your first web application.
-- Explore the [JavaScriptKit Hello World tutorial](https://swiftpackageindex.com/swiftwasm/javascriptkit/tutorials/javascriptkit/hello-world) for hands-on learning.
-- Use the [WebAssembly debugging guide](https://book.swiftwasm.org/getting-started/debugging.html) to set up your development environment.
+**对于开发者：**
+- 试试 [基于 WebAssembly 的 Swift 入门指南](/documentation/articles/wasm-getting-started.html)，构建你的第一个 Web 应用。
+- 通过 [JavaScriptKit Hello World 教程](https://swiftpackageindex.com/swiftwasm/javascriptkit/tutorials/javascriptkit/hello-world)进行动手学习。
+- 参照 [WebAssembly 调试指南](https://book.swiftwasm.org/getting-started/debugging.html)搭建你的开发环境。
 
-**For SwiftWasm Contributors:**
-- Participate in discussions with the [#webassembly tag on the Swift forums](https://forums.swift.org/tag/webassembly).
-- Open [issues and contribute](https://github.com/swiftwasm/swift) to improve the toolchain.
-- Share your experiences and help build the community.
+**对于 SwiftWasm 贡献者：**
+- 参与 [Swift 论坛上带有 #webassembly 标签](https://forums.swift.org/tag/webassembly)的讨论。
+- 提交 [issue 并贡献代码](https://github.com/swiftwasm/swift)，帮助改进工具链。
+- 分享你的经验，帮助建设社区。
 
-With Swift's official WebAssembly support, we've entered a new era of cross-platform development. The same language that powers iOS applications can now create web experiences that are fast, safe, and maintainable.
+随着 Swift 正式支持 WebAssembly，我们迎来了跨平台开发的新时代。驱动 iOS 应用的同一门语言，现在也可以打造快速、安全且易于维护的 Web 体验。
 
-Swift's future is increasingly cross-platform, and we're excited to see what the community builds next.
+Swift 的未来正变得越来越跨平台，我们很期待看到社区接下来会构建出什么。

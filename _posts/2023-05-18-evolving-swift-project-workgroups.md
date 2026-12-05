@@ -2,107 +2,106 @@
 layout: new-layouts/post
 published: true
 date: 2023-05-18 10:30:00
-title: Evolving the Swift Workgroups
+title: "Swift 工作组的演进"
 author: [tkremenek]
 category: "Community"
 ---
 
-Today, the Swift Core Team is announcing forward-looking changes to the structure of Swift, the work, and the people around it. These changes include new groups, names, organization, as well as inclusion as a first-class concept for each group:
+今天，Swift 核心团队宣布对 Swift 的组织结构、相关工作以及参与其中的人员进行一系列面向未来的调整。这些调整包括新的小组、名称和组织方式，并将包容性作为每个小组的一项首要理念：
 
-* We are organizing all workgroups into two tiers — steering groups and workgroups.
+* 我们将所有工作组划分为两个层级——指导小组和工作组。
 
-* We are incorporating the core mission of Diversity in Swift in all workgroups.
+* 我们将 Diversity in Swift 的核心使命融入所有工作组中。
 
-* We are creating the Ecosystem Steering Group and Contributor Experience Workgroups to provide vital support for the growing Swift developer ecosystem and community.
+* 我们将创建生态系统指导小组和贡献者体验工作组，为不断壮大的 Swift 开发者生态系统和社区提供至关重要的支持。
 
-Let's dive into the details.
+让我们深入了解细节。
 
-## Steering Groups and Workgroups
+## 指导小组和工作组 {#steering-groups-and-workgroups}
 
-Until today, the Swift project used "team" and "workgroup" interchangeably to describe groups working together on some community effort or area of responsibility.
+在此之前，Swift 项目一直混用“团队”（team）和“工作组”（workgroup）来描述共同致力于某项社区工作或某个职责领域的小组。
 
-Aside from using "team" for the Core Team, we will consistently use the term **group**.
+除了核心团队（Core Team）继续使用“团队”之外，我们将统一使用**小组**（group）这一术语。
 
-Each group will have a clear charter and focus.  Groups can also have **subgroups** that are smaller scoped units of focus under another group.
+每个小组都将有明确的章程和重点。小组也可以拥有**子小组**（subgroup），即隶属于另一个小组、关注范围更小的单元。
 
-There are two kinds of groups:
+小组分为两类：
 
-* **Steering groups** are responsible for the overall strategic direction in a broad area or a necessary process that affects the entire community.
+* **指导小组**负责某个广泛领域的整体战略方向，或负责影响整个社区的必要流程。
 
-* **Workgroups** represent functional areas of the project and drive work in a particular area.  Subgroups of workgroups help further refine tasks and deliverables.  Workgroups are long-term and focus on a specific domain.  Various active contributors lead workgroups.
+* **工作组**代表项目的各个职能领域，并推动特定领域的工作。工作组的子小组帮助进一步细化任务和交付成果。工作组是长期存在的，专注于特定领域，由多位活跃的贡献者领导。
 
-The purpose of workgroups is to provide structure to help support contributors in organizing and driving activity.  However, workgroups are only one of the ways to organize and contribute to Swift.  Most contributions and community activities begin and grow organically.  Once an effort reaches sufficient momentum and size where it could benefit from support from the Swift project, forming a workgroup for that effort makes sense.
+设立工作组的目的是提供一种结构，帮助贡献者组织和推动各项活动。然而，工作组只是组织和参与 Swift 贡献的方式之一。大多数贡献和社区活动都是自发开始并自然成长起来的。当某项工作达到足够的势头和规模，能够从 Swift 项目的支持中受益时，为它成立一个工作组就是合理的。
 
-Note that the [evolution workgroups](https://github.com/swiftlang/swift-evolution/blob/main/process.md) as described in the Swift Evolution process, can either be steering groups or workgroups.  Evolution workgroups are groups that utilize or manage the Swift Evolution process in some way to achieve their core charter.
+请注意，Swift Evolution 流程中描述的[演进工作组](https://github.com/swiftlang/swift-evolution/blob/main/process.md)既可以是指导小组，也可以是工作组。演进工作组是以某种方式使用或管理 Swift Evolution 流程来实现其核心章程的小组。
 
-### Adopting the "Groups" Terminology
+### 采用“小组”这一术语 {#adopting-the-groups-terminology}
 
-We are adjusting the names of the current groups and "teams" to match the new terminology.
+我们正在调整现有小组和“团队”的名称，以符合新的术语。
 
-Steering groups:
+指导小组：
 
-* The **Language Workgroup** becomes the **Language Steering Group**, and continues to use the Swift Evolution process to help drive the language forward. The group's membership will change over time as contributors are recognized for their active participation in helping shape the direction of the Swift language.
+* **语言工作组**更名为**语言指导小组**，并继续使用 Swift Evolution 流程来推动语言向前发展。随着贡献者因积极参与塑造 Swift 语言方向而获得认可，该小组的成员也会随时间而变化。
 
-Workgroups:
+工作组：
 
-* The **Server Workgroup**, often referred to as the "Swift on Server Workgroup," promotes the use of Swift for developing and deploying server applications.
-The workgroup has helped [incubate](/sswg/incubation-process.html) more than twenty critical server libraries, some of which the workgroup members developed together with the rest of the community.  It also published in-depth guides for developing, deploying, and troubleshooting server applications written in Swift.
+* **服务器工作组**（通常被称为“服务端 Swift 工作组”）致力于推广使用 Swift 开发和部署服务器应用。该工作组已帮助[孵化](/sswg/incubation-process.html)了二十多个关键的服务器库，其中一些是由工作组成员与社区其他成员共同开发的。它还发布了关于开发、部署和排查用 Swift 编写的服务器应用的深入指南。
 
-* The **Documentation Workgroup** helps guide the documentation experience for Swift.  The workgroup shepherds the development of [Swift-DocC](https://github.com/swiftlang/swift-docc) features that bring exciting ways to customize and enhance the experience of authored API documentation.  The group also published a revamped version of _[The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)_ book written using DocC and maintained by the open source community.
+* **文档工作组**帮助引导 Swift 的文档体验。该工作组指导 [Swift-DocC](https://github.com/swiftlang/swift-docc) 功能的开发，这些功能为自定义和增强编写的 API 文档体验带来了令人兴奋的新方式。该小组还发布了改版的 *[The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)* 一书，它使用 DocC 编写，并由开源社区维护。
 
-* The **Website Workgroup** helps guide the evolution on the [Swift.org](/) website. Since its inception, the website workgroup has helped review and integrate community-driven improvements to the website, including the introduction of server development guides in collaboration with the server workgroup, integration of the Swift Evolution dashboard, and numerous documentation and language fixes. The workgroup has also established a process for community-driven blog posts (initially piloted by the Diversity in Swift workgroup) designed to provide opportunities for community members to showcase their journey with Swift.
+* **网站工作组**帮助引导 [Swift.org](/) 网站的演进。自成立以来，网站工作组帮助审查并整合了社区推动的网站改进，包括与服务器工作组合作推出服务器开发指南、整合 Swift Evolution 仪表板，以及大量文档和语言方面的修正。该工作组还建立了一套由社区撰写博客文章的流程（最初由 Diversity in Swift 工作组试行），旨在为社区成员提供展示自己 Swift 历程的机会。
 
-* The **C++ Interoperability Workgroup** works to build and advance the interoperability support between Swift and C++, prototyping and proposing changes to Swift that go through the Swift Evolution process.
+* **C++ 互操作工作组**致力于构建和推进 Swift 与 C++ 之间的互操作支持，对 Swift 的变更进行原型设计并提出提案，这些提案会经过 Swift Evolution 流程。
 
-Overseeing the steering and workgroups is the **Swift Core Team**.  We briefly considered adjusting its name to adopt the "group" terminology, but decided to retain its "team" name because it has been in use for so long and is widely recognized by the community.  The Swift Core team, is a body that provides cohesion and strategic alignment across the Swift community's various Groups and initiatives.  The Project Lead appoints members of the Core Team to bring a mixture of experience, expertise, and leadership so the group may act as effective stewards for the Swift project and its community.  The Core Team's membership will change over time, and the size and shape will evolve with the Swift project's needs.  The Core Team does not make decisions by voting but by general consensus, with the Project Lead stepping in to resolve discussions.
+监督各指导小组和工作组的是 **Swift 核心团队**。我们曾短暂考虑过调整它的名称以采用“小组”这一术语，但最终决定保留“团队”这个名称，因为它已经使用了很长时间，并且在社区中广为人知。Swift 核心团队是一个在 Swift 社区的各个小组和各项举措之间提供凝聚力和战略一致性的机构。项目负责人（Project Lead）任命核心团队的成员，使之汇集多种经验、专业知识和领导力，从而让该小组能够有效地管理 Swift 项目及其社区。核心团队的成员会随时间变化，其规模和构成也将随着 Swift 项目的需要而演变。核心团队不通过投票做出决定，而是通过普遍共识来决定，由项目负责人出面解决讨论中的分歧。
 
-## Extending Diversity in Swift
+## 扩展 Diversity in Swift {#extending-diversity-in-swift}
 
-The Diversity in Swift Workgroup's mission is to identify pathways to contribute outside the main Swift codebase by creating intentional, concerted efforts to bring new voices to the community.  Its achievements are lasting:  we now have a community-written blog post process, mentoring programs, and specific community groups for developers to connect with others who have similar experiences and backgrounds, such as Women in Swift, Black in Swift, and Pride in Swift.
+Diversity in Swift 工作组的使命是通过有意识、协调一致的努力为社区带来新的声音，从而发掘在 Swift 主代码库之外做出贡献的途径。它取得的成果是持久的：我们现在有了由社区撰写博客文章的流程、导师计划，以及一些特定的社区小组，例如 Women in Swift、Black in Swift 和 Pride in Swift，让开发者可以与有着相似经历和背景的人建立联系。
 
-Inclusion and diversity are fundamental values in the Swift project that need to be ingrained in the project's day-to-day operation.
+包容和多元是 Swift 项目的基本价值观，需要融入项目的日常运作之中。
 
-Today, Diversity in Swift is growing as a shared responsibility throughout the Swift project structure.  Each group will designate an individual to serve in the new, rotating role of a Diversity in Swift champion.  Diversity in Swift champions across all groups will work together to guide their respective groups to participate in initiatives such as the Swift Mentorship Program and form new initiatives.  They will provide a feedback channel for members of the Swift community to discuss the topic of inclusion and diversity.
+如今，Diversity in Swift 正在成为整个 Swift 项目结构中共同承担的责任。每个小组都将指定一个人担任新设立的轮值角色——Diversity in Swift 倡导者（champion）。来自所有小组的 Diversity in Swift 倡导者将协同工作，引导各自的小组参与 Swift 导师计划等举措，并发起新的举措。他们将为 Swift 社区成员提供一个讨论包容和多元话题的反馈渠道。
 
-The current members and initiatives of the Diversity in Swift Workgroup will be spread out among the other groups and incorporated into their respective charters.  New groups formed in the future will be required to designate a Diversity in Swift champion and address how the workgroup will uphold our values of inclusion in the charter.
+Diversity in Swift 工作组的现有成员和举措将分散到其他各个小组中，并纳入它们各自的章程。未来成立的新小组都必须指定一位 Diversity in Swift 倡导者，并在章程中说明该工作组将如何坚守我们的包容价值观。
 
-## Announcing New Groups
+## 宣布成立新的小组 {#announcing-new-groups}
 
-Over the coming weeks, the Swift project will add two new groups to provide support in areas of growing momentum in the Swift project.  This overall picture of groups will look as follows:
+在接下来的几周里，Swift 项目将新增两个小组，为 Swift 项目中发展势头日益强劲的领域提供支持。整体的小组结构如下所示：
 
-![Swift Workgroups Diagram](/assets/images/evolving-workgroups-blog/community-structure.png)
+![Swift 工作组结构图](/assets/images/evolving-workgroups-blog/community-structure.png)
 
-### Ecosystem Steering Group
+### 生态系统指导小组 {#ecosystem-steering-group}
 
-Notably, we will be creating a new **Ecosystem Steering Group.**
+值得注意的是，我们将创建一个新的**生态系统指导小组**。
 
-Successful programming languages have an extensive supporting system focused on developer experience and productivity through tooling, documentation, and other development resources.
+成功的编程语言都拥有一个庞大的支持体系，通过工具、文档和其他开发资源来关注开发体验和生产力。
 
-The new Ecosystem Steering Group will focus on growing that support structure for Swift.  It will support the evolution of developer and documentation tooling, the Swift.org website, the package manager, and the package ecosystem.  The steering group will also support the work to bring Swift to additional platforms and the tooling to make creating such ports easier.  Finally, the group will support the growth of Swift in standard or industry-leading developer productivity tooling including cloud-based IDEs and continuous integration systems.
+新的生态系统指导小组将致力于为 Swift 发展这样的支持体系。它将支持开发者工具和文档工具、Swift.org 网站、包管理器以及包生态系统的演进。该指导小组还将支持把 Swift 引入更多平台的工作，以及让此类移植更加容易的工具。最后，该小组将支持 Swift 在标准的或业界领先的开发者生产力工具（包括基于云的 IDE 和持续集成系统）中的发展。
 
-A follow-up announcement will provide additional details on the charter of the Ecosystem Steering Group, its scope and responsibilities. With its charter formalized, the new steering group will form an additional set of workgroups to drive specific initiatives within its charter.  The Core Team will choose the inaugural members of the Ecosystem Steering Group.
+后续公告将进一步详细介绍生态系统指导小组的章程、范围和职责。章程正式确定后，这个新的指导小组将成立另一组工作组，以推动其章程范围内的具体举措。核心团队将选定生态系统指导小组的首批成员。
 
-### Contributor Experience Workgroup
+### 贡献者体验工作组 {#contributor-experience-workgroup}
 
-Finally, a new **Contributor Experience Workgroup** will create new pathways into the open source Swift community, including the Swift Mentorship Program and Community Groups.
+最后，一个新的**贡献者体验工作组**将为开源 Swift 社区开辟新的参与途径，包括 Swift 导师计划和社区小组。
 
-This shift in stewardship will enable the Diversity in Swift champions to focus on diversity being both at the core and pervasive throughout the project and Swift community, while the Contributor Experience group will support all forms of contributing to the Swift project.
+这种管理职责上的转变将让 Diversity in Swift 倡导者能够专注于让多元化既成为整个项目和 Swift 社区的核心，又渗透到方方面面；而贡献者体验小组将支持为 Swift 项目做贡献的所有形式。
 
-The new Contributor Experience workgroup will explore providing community members with the best support system and mechanics. Some example investments from this new workgroup will be improvements to the process and documentation for contributing code, bug reports, discussion on the Swift Forums, and more.
+新的贡献者体验工作组将探索如何为社区成员提供最好的支持体系和机制。这个新工作组的一些投入方向举例包括：改进贡献代码、提交 bug 报告、在 Swift 论坛上进行讨论等方面的流程和文档。
 
-For more details, please see the [Contributor Experience Workgroup Charter](/contributor-experience-workgroup).
+更多详细信息，请参阅[贡献者体验工作组章程](/contributor-experience-workgroup)。
 
-## Next Steps and You
+## 下一步与你 {#next-steps-and-you}
 
-If you're interested in getting involved, check out the charters of the above groups, or read about other ways to [contribute to the project](/contributing/). If you have contributed and don’t fall neatly into one of the groups above, keep going! All contributions are valuable.
+如果你有兴趣参与，请查看上述各小组的章程，或者了解[为项目做贡献](/contributing/)的其他方式。如果你已经做出了贡献，但并不完全属于上述任何一个小组，请继续下去！所有的贡献都是有价值的。
 
-If you want to keep up with these changes, we invite you to join us for the kick-off of our Contributor Meeting series, occurring quarterly. Keep an eye out for more information on the Swift forums.
+如果你想跟进这些变化，我们邀请你参加我们每季度举行一次的贡献者会议（Contributor Meeting）系列的首场活动。请留意 Swift 论坛上的更多信息。
 
-Onward!
+继续前进！
 
-### Previous Related Announcements
+### 以往的相关公告 {#previous-related-announcements}
 
-* [Documentation Workgroup announcement](/blog/documentation-workgroup/)
-* [Language Workgroup announcement](/blog/language-workgroup/)
-* [Website Workgroup announcement](/blog/website-open-source/)
-* [Server Workgroup announcement](/blog/server-api-workgroup/)
+* [文档工作组公告](/blog/documentation-workgroup/)
+* [语言工作组公告](/blog/language-workgroup/)
+* [网站工作组公告](/blog/website-open-source/)
+* [服务器工作组公告](/blog/server-api-workgroup/)

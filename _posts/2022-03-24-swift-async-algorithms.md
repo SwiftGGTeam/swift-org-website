@@ -2,30 +2,30 @@
 layout: new-layouts/post
 published: true
 date: 2022-03-24 11:00:00
-title: Introducing Swift Async Algorithms
+title: "Swift Async Algorithms 介绍"
 author: parkera
 category: "Developer Tools"
 ---
 
-As part of Swift's move toward safe, simple, and performant asynchronous programming, we are pleased to introduce a new package of algorithms for `AsyncSequence`. It is called **Swift Async Algorithms** and it is available now [on GitHub](https://github.com/apple/swift-async-algorithms).
+作为 Swift 迈向安全、简单、高性能异步编程的一部分，我们很高兴推出一个新的 `AsyncSequence` 算法包。它名为 **Swift Async Algorithms**，现已[在 GitHub 上](https://github.com/apple/swift-async-algorithms)提供。
 
-This package has three main goals:
+这个包有三个主要目标：
 
-- First-class integration with `async/await`
-- Provide a home for time-based algorithms
-- Be cross-platform and open source
+- 与 `async/await` 一流的集成
+- 为基于时间的算法提供归宿
+- 跨平台并开源
 
-## Motivation
+## 动机 {#motivation}
 
-AsyncAlgorithms is a package for algorithms that work with *values over time*. That includes those primarily about *time*, like `debounce` and `throttle`, but also algorithms about *order* like `combineLatest` and `merge`. Operations that work with multiple inputs (like `zip` does on `Sequence`) can be surprisingly complex to implement, with subtle behaviors and many edge cases to consider. A shared package can get these details correct, with extensive testing and documentation, for the benefit of all Swift apps.
+AsyncAlgorithms 是一个用于处理*随时间变化的值*的算法包。其中既包括主要与*时间*相关的算法，如 `debounce` 和 `throttle`，也包括与*顺序*相关的算法，如 `combineLatest` 和 `merge`。处理多个输入的操作（就像 `zip` 对 `Sequence` 所做的那样）实现起来可能出人意料地复杂，有许多微妙的行为和边界情况需要考虑。一个共享的包可以通过大量的测试和文档把这些细节做对，造福所有 Swift 应用。
 
-The foundation for AsyncAlgorithms is already included in Swift 5.5 in [AsyncSequence](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0298-asyncsequence.md). Swift 5.5 also brings the ability to use a natural `for/in` loop with `await` to process the values in an `AsyncSequence` and `Sequence`-equivalent API like `map` and `filter`. Structured concurrency allows us to write code where intermediate state is simply a local variable, `try` can be used directly on functions that `throw`, and generally treat the logic for asynchronous code similar to that of synchronous code.
+AsyncAlgorithms 的基础已经包含在 Swift 5.5 的 [AsyncSequence](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0298-asyncsequence.md) 中。Swift 5.5 还带来了使用自然的 `for/in` 循环配合 `await` 来处理 `AsyncSequence` 中值的能力，以及与 `Sequence` 对应的 API，如 `map` 和 `filter`。结构化并发让我们编写代码时，中间状态只是一个局部变量，`try` 可以直接用于会 `throw` 的函数，总体上可以像对待同步代码那样对待异步代码的逻辑。
 
-We believe an open source package will provide a great home for these APIs. A package gives developers flexibility in deploying across both platforms and OS versions. Development and API design will take place on [GitHub](https://github.com/apple/swift-async-algorithms) and the [Swift Forums](https://forums.swift.org/c/related-projects/swift-async-algorithms/86).
+我们相信，开源包将是这些 API 的理想归宿。包让开发者能够灵活地在不同平台和操作系统版本上部署。开发和 API 设计将在 [GitHub](https://github.com/apple/swift-async-algorithms) 和 [Swift 论坛](https://forums.swift.org/c/related-projects/swift-async-algorithms/86)上进行。
 
-## A Brief Tour
+## 快速一览 {#a-brief-tour}
 
-The package includes `AsyncSequence` versions of familiar algorithms such as:
+这个包包含一些常见算法的 `AsyncSequence` 版本，例如：
 
 * Zip
 * CombineLatest
@@ -37,7 +37,7 @@ The package includes `AsyncSequence` versions of familiar algorithms such as:
 
 -----
 
-Let's start with a look at `zip`. Like its `Sequence` counterpart, `zip` produces tuples made up of values from two different `AsyncSequence`s:
+我们先来看看 `zip`。与对应的 `Sequence` 版本一样，`zip` 会生成由两个不同 `AsyncSequence` 中的值组成的元组：
 
 ```swift
 for await (number, letter) in zip(numbers, letters) {
@@ -47,7 +47,7 @@ for await (number, letter) in zip(numbers, letters) {
 
 -----
 
-`AsyncSequence` supports `rethrows`, which means that error handling is as simple as using `try` -- the same as any other Swift code:
+`AsyncSequence` 支持 `rethrows`，这意味着错误处理就像使用 `try` 一样简单——与其他任何 Swift 代码相同：
 
 ```swift
 do {
@@ -59,11 +59,11 @@ do {
 }
 ```
 
-Other algorithms like `combineLatest` and `merge` also combine the output of several `AsyncSequence`s. Each offers a different kind of control over the type and timing of the output.
+`combineLatest` 和 `merge` 等其他算法同样会合并多个 `AsyncSequence` 的输出。每种算法都对输出的类型和时机提供了不同的控制方式。
 
 -----
 
-A fundamental difference between `Sequence` and `AsyncSequence` is the introduction of the variable of *time*. Building on top of [proposals to standardize Clock and Duration](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0329-clock-instant-duration.md), the package adds algorithms like `debounce` and `throttle`. They provide easy, out-of-the-box solutions for common operations like throwing away values that arrive too fast:
+`Sequence` 与 `AsyncSequence` 的一个根本区别在于引入了*时间*这一变量。基于[标准化 Clock 和 Duration 的提案](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0329-clock-instant-duration.md)，这个包添加了 `debounce` 和 `throttle` 等算法。它们为常见操作提供了简单、开箱即用的解决方案，例如丢弃到达过快的值：
 
 ```swift
 for await value in input.debounce(for: .seconds(0.5)) {
@@ -73,7 +73,7 @@ for await value in input.debounce(for: .seconds(0.5)) {
 
 -----
 
-It is often useful to wait for the collection of all values in a finite asynchronous sequence. This package provides initializers that do this with a single line of code:
+等待收集有限异步序列中的所有值通常很有用。这个包提供了只需一行代码就能做到这一点的构造器：
 
 ```swift
 let result = await Array(input)
@@ -81,7 +81,7 @@ let result = await Array(input)
 
 -----
 
-The `async` function is useful for combining synchronous `Sequence`s with `AsyncSequence`. Here, we use it alongside the `chain` function to add a preamble to the contents of a file:
+`async` 函数可用于将同步的 `Sequence` 与 `AsyncSequence` 结合起来。下面我们将它与 `chain` 函数一起使用，为文件内容添加一段前言：
 
 ```swift
 let preamble = [
@@ -97,39 +97,39 @@ for try await line in lines {
 }
 ```
 
-## Combine
+## Combine {#combine}
 
-Apple introduced the [Combine](https://developer.apple.com/documentation/combine/) framework in the iOS 13 and macOS 10.15 SDKs. Since then, we've had the opportunity to learn how Combine has been used in real-world scenarios. With AsyncAlgorithms, we are applying these lessons as well as embracing the new structured concurrency features of Swift.
+Apple 在 iOS 13 和 macOS 10.15 SDK 中推出了 [Combine](https://developer.apple.com/cn/documentation/combine/) 框架。从那以后，我们有机会了解 Combine 在实际场景中的使用情况。在 AsyncAlgorithms 中，我们运用了这些经验，同时拥抱了 Swift 新的结构化并发特性。
 
-Combine's API is based on the `Publisher` and `Subscriber` interfaces, with *operators* to connect between them. Its design focuses on providing a way to declaratively specify a chain of these operators, transforming data as it moves from one end to the other. This requires thinking differently about intermediate state. Sometimes this leads to call sites that are more complex than one might expect -- especially when working with single values, errors, or data that needs to be shared. `async/await`'s [Structured Concurrency](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md) provides us with a new way to express this kind of logic. We can now write asynchronous code that is split into smaller pieces and reads from top-to-bottom instead of as a series of chained transforms.
+Combine 的 API 基于 `Publisher` 和 `Subscriber` 接口，并通过*操作符*将它们连接起来。它的设计侧重于提供一种声明式地指定操作符链的方式，在数据从一端流向另一端的过程中对其进行变换。这就需要以不同的方式来思考中间状态。有时这会导致调用处比预期的更复杂——尤其是在处理单个值、错误或需要共享的数据时。`async/await` 的[结构化并发](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md)为我们提供了一种表达这类逻辑的新方式。现在，我们可以编写拆分成更小片段、从上到下阅读的异步代码，而不是一系列链式变换。
 
-We're excited about the possibilities that `async/await` and `AsyncSequence` bring to the language. We believe this package will be a great place to explore future development and evolution of higher-level APIs in this space.
+我们对 `async/await` 和 `AsyncSequence` 为语言带来的可能性感到兴奋。我们相信，这个包将是探索这一领域更高层 API 未来开发和演进的好地方。
 
-## What's Next
+## 下一步 {#whats-next}
 
-Today we are releasing a prototype version of the **Swift Async Algorithms** package. Our intent is to kickstart the project with a working implementation, then move forward with detailed design discussions on the Swift Forums. We welcome community involvement in:
+今天，我们发布了 **Swift Async Algorithms** 包的原型版本。我们的目的是以一个可用的实现来启动这个项目，然后在 Swift 论坛上推进详细的设计讨论。我们欢迎社区参与以下工作：
 
-* Early adoption of the package and feedback on the design
-* Implementation of the package
-* Implementation of the tests
-* Pitches and evolution for the future of the package
+* 尽早采用这个包并对设计提供反馈
+* 包的实现
+* 测试的实现
+* 关于这个包未来的推介（pitch）与演进
 
-We are using [GitHub Issues](https://github.com/apple/swift-async-algorithms/issues) to track bugs, feature requests, and starter tasks.
-### References
+我们使用 [GitHub Issues](https://github.com/apple/swift-async-algorithms/issues) 来跟踪 bug、功能请求和入门任务。
+### 参考资料 {#references}
 
-#### Documentation
+#### 文档 {#documentation}
 
-* [Combine](https://developer.apple.com/documentation/combine/)
+* [Combine](https://developer.apple.com/cn/documentation/combine/)
 
-#### Related Proposals
+#### 相关提案 {#related-proposals}
 
-* [Structured Concurrency](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md)
+* [结构化并发](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md)
 * [Async / Await](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0296-async-await.md)
 * [AsyncSequence](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0298-asyncsequence.md)
 * [AsyncStream](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0314-async-stream.md)
 * [Clock / Duration](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0329-clock-instant-duration.md)
 
-#### Companion Packages
+#### 配套包 {#companion-packages}
 
 * [Swift Algorithms](https://github.com/apple/swift-algorithms)
 * [Swift Collections](https://github.com/apple/swift-collections)

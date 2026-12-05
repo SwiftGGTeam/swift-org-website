@@ -279,7 +279,7 @@ _该项目可以与“在 VS Code 中集成 Swiftly”项目以及“Swift 教�
 
 _该项目可以与“在 VS Code 中集成 Swiftly”项目以及“VS Code Swift 扩展的教程模式”项目合并。_
 
-许多安装 VS Code Swift 扩展的用户可能是 Swift 和编程的新手。一个展示编程语言特性的教程模式可以让用户以交互的方式试验自己的程序，极大地提升学习体验。该教程模式可以包含来自 [Swift 编程语言（Swift Book）](https://docs.swift.org/swift-book)的示例、VS Code 版本的 [DocC 教程](https://developer.apple.com/documentation/xcode/slothcreator_building_docc_documentation_in_xcode)、[swift-testing](https://developer.apple.com/documentation/testing/) 教程，以及使用 [swift-format](https://github.com/swiftlang/swift-format) 的代码格式化教程。
+许多安装 VS Code Swift 扩展的用户可能是 Swift 和编程的新手。一个展示编程语言特性的教程模式可以让用户以交互的方式试验自己的程序，极大地提升学习体验。该教程模式可以包含来自 [Swift 编程语言（Swift Book）](https://docs.swift.org/swift-book)的示例、VS Code 版本的 [DocC 教程](https://developer.apple.com/documentation/xcode/slothcreator_building_docc_documentation_in_xcode)、[swift-testing](https://developer.apple.com/cn/documentation/testing/) 教程，以及使用 [swift-format](https://github.com/swiftlang/swift-format) 的代码格式化教程。
 
 该功能可以使用 [VS Code 演练（Walkthrough）](https://code.visualstudio.com/api/ux-guidelines/walkthroughs)模式实现，或者采用类似 [CodeTour](https://github.com/microsoft/codetour) 扩展的方式实现。
 

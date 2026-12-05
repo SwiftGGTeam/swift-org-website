@@ -2,38 +2,38 @@
 layout: new-layouts/post
 published: true
 date: 2025-03-28 6:00:00
-title: Introducing swiftly 1.0
+title: "swiftly 1.0 简介"
 author: [chris-mcgee]
 category: "Developer Tools"
 ---
 
-Today we’re delighted to introduce the first stable release of swiftly, a Swift version manager that takes the pain out of installing, managing and updating your Swift toolchain.
+今天，我们很高兴推出 swiftly 的首个稳定版本。swiftly 是一个 Swift 版本管理器，让安装、管理和更新 Swift 工具链不再令人头疼。
 
-The latest version of Swift is bundled with Xcode for writing apps for Apple platforms. But perhaps you want to install Swift on a different platform like Linux, or use a different version of the toolchain for building services or command line tools. Downloading, extracting and installing a trusted build of Swift along with the relevant dependencies for your operating system can require quite a few manual and error-prone steps.
+最新版本的 Swift 随 Xcode 一起提供，用于编写 Apple 平台的应用。但你也许想在 Linux 等其他平台上安装 Swift，或者使用不同版本的工具链来构建服务或命令行工具。下载、解压并安装可信的 Swift 构建版本，以及适用于你操作系统的相关依赖，可能需要相当多的手动步骤，而且容易出错。
 
-swiftly has been around for some years as a community-supported tool for Swift developers using Linux. With this release, we’re officially supporting it as part of the core Swift toolchain, including hosting it as part of the [Swift GitHub organization](https://github.com/swiftlang). We’ve also added macOS support to make it easier to install Swift separately from Xcode.
+多年来，swiftly 一直作为社区支持的工具，供在 Linux 上使用 Swift 的开发者使用。在这个版本中，我们正式将它作为 Swift 核心工具链的一部分提供支持，包括将它托管在 [Swift GitHub 组织](https://github.com/swiftlang)中。我们还增加了对 macOS 的支持，让你更容易独立于 Xcode 安装 Swift。
 
-## Introducing swiftly
+## swiftly 简介 {#introducing-swiftly}
 
-swiftly is the best tool to install the standalone toolchain, providing commands to install Swift on a new system, update to the latest stable version, and experiment or test with nightly snapshots or older versions. It also makes it easy to switch effortlessly between multiple installed toolchains. You can even add a file to your project repository so swiftly will use the same toolchain version for all members of your development team.
+swiftly 是安装独立工具链的最佳工具，它提供的命令可以在新系统上安装 Swift、更新到最新的稳定版本，以及试用或测试每日快照或旧版本。它还能让你在多个已安装的工具链之间轻松切换。你甚至可以在项目仓库中添加一个文件，让 swiftly 为开发团队的所有成员使用相同的工具链版本。
 
-Naturally, swiftly itself is written in Swift, and is able to update itself to the latest version.
+自然而然地，swiftly 本身也是用 Swift 编写的，并且能够将自身更新到最新版本。
 
-## Quick tour
+## 快速浏览 {#quick-tour}
 
-Let's take a look at some of the features of swiftly!
+让我们来看看 swiftly 的一些功能吧！
 
-To get started, visit [swift.org/install](/install) and install it.
+首先，访问 [swift.org/install](/install) 安装它。
 
-swiftly will provide directions after installation if there are any system packages, or shell commands needed for smooth operation of the new toolchain.
+如果为了让新工具链顺利运行还需要安装某些系统软件包或执行某些 shell 命令，swiftly 会在安装完成后给出指引。
 
-The latest Swift toolchain is installed as the default, so you can immediately use it to start a new project. For example:
+最新的 Swift 工具链会被安装为默认工具链，因此你可以立即用它来创建新项目。例如：
 
 ```
 $ swift package init
 ```
 
-The `swiftly use` command selects the default toolchain for Swift commands (e.g. `swift test`, `swift build`):
+`swiftly use` 命令用于为 Swift 命令（例如 `swift test`、`swift build`）选择默认工具链：
 
 ```
 $ swiftly use 6.0.3
@@ -43,13 +43,13 @@ Apple Swift version 6.0.3 (swiftlang-6.0.3.1.2 clang-1600.0.28.6)
 Target: arm64-apple-macosx15.0
 ```
 
-At a later point, if there’s a new release of Swift you can install it alongside the existing toolchain with the `latest` command:
+之后，如果 Swift 发布了新版本，你可以使用 `latest` 命令将其与现有工具链并行安装：
 
 ```
 $ swiftly install latest
 ```
 
-Pre-release of versions of Swift are available, including nightly "snapshot" toolchains. They can be easily listed using swiftly:
+Swift 还提供预发布版本，包括每日构建的“快照”工具链。使用 swiftly 可以轻松列出它们：
 
 ```
 $ swiftly list-available main-snapshot
@@ -60,7 +60,7 @@ main-snapshot-2025-03-25
 ...
 ```
 
-Once you’ve identified a snapshot toolchain, it can be installed using its name:
+确定要使用的快照工具链后，就可以通过它的名称进行安装：
 
 ```
 $ swiftly install main-snapshot-2025-03-25
@@ -68,7 +68,7 @@ $ swiftly install main-snapshot-2025-03-25
 Installing main-snapshot-2025-03-25
 ```
 
-Another way to temporarily use a specific version of Swift is to use the special '+' selector. With this syntax, you don't need to first switch to a different toolchain:
+临时使用某个特定版本 Swift 的另一种方式，是使用特殊的“+”选择器。使用这种语法，你无需先切换到其他工具链：
 
 ```
 $ swiftly run lldb +main-snapshot-2025-03-25
@@ -76,23 +76,22 @@ $ swiftly run lldb +main-snapshot-2025-03-25
 (lldb) _
 ```
 
-If you’re building a SwiftPM project in a team setting and want to enforce a common version of the Swift toolchain on all contributors, simply create a `.swift-version` file in the root of your project folder with the desired version (e.g. “6.0.3”).
+如果你在团队中构建 SwiftPM 项目，并希望所有贡献者都使用统一版本的 Swift 工具链，只需在项目文件夹的根目录中创建一个 `.swift-version` 文件，并写入所需的版本（例如“6.0.3”）。
 
-As swiftly is updated with new features and bug fixes, you can run `swiftly self-update` to check and install new releases.
+随着 swiftly 不断更新新功能和 bug 修复，你可以运行 `swiftly self-update` 来检查并安装新版本。
 
-## How swiftly works
+## swiftly 的工作原理 {#how-swiftly-works}
 
-By writing swiftly in Swift, we’re able to take advantage of the language’s features, support, and ecosystem of related projects. Swift comes with standard library features for working with the filesystem in its [Foundation](https://developer.apple.com/documentation/foundation/) module. For network operations [Async HTTP Client](https://github.com/swift-server/async-http-client) is there to work the HTTP requests. And to retrieve the latest Swift release, swiftly uses the [Swift OpenAPI](https://github.com/apple/swift-openapi-generator) plugin to generate the code to interact with the [swift.org](/)  website. Lastly, it takes advantage of Swift’s interoperability with C to use the existing libarchive library to work with archives. swiftly uses libarchive to extract the toolchains downloaded from the Swift website and the integration is simple.
+通过用 Swift 编写 swiftly，我们能够利用这门语言的特性、支持以及相关项目的生态。Swift 在其 [Foundation](https://developer.apple.com/cn/documentation/foundation/) 模块中提供了用于操作文件系统的标准库功能。对于网络操作，有 [Async HTTP Client](https://github.com/swift-server/async-http-client) 来处理 HTTP 请求。为了获取最新的 Swift 版本，swiftly 使用 [Swift OpenAPI](https://github.com/apple/swift-openapi-generator) 插件生成与 [swift.org](/) 网站交互的代码。最后，它利用 Swift 与 C 的互操作能力，使用现有的 libarchive 库来处理归档文件。swiftly 使用 libarchive 解压从 Swift 网站下载的工具链，集成起来非常简单。
 
-It can be challenging to build shell programs that work well across multiple platforms with minimal system dependencies; this motivated us to switch swiftly away from using a shell program to install it and become a self-installing binary application. swiftly has access to excellent argument parsing capabilities, beautiful `--help` screens, and the full standard library.
+构建能在多个平台上良好运行、且系统依赖最少的 shell 程序可能颇具挑战；这促使我们不再使用 shell 程序来安装 swiftly，而是把它变成一个能够自我安装的二进制应用。swiftly 因此可以使用出色的参数解析功能、美观的 `--help` 界面以及完整的标准库。
 
-The only remaining problem was being able to deliver the operating system and processor architecture specific binary to the users system with simplicity. The [swift.org](/) website helps with operating system detection, but it cannot reliably detect the Linux distribution. Luckily, there is the [Swift Static Linux SDK](/documentation/articles/static-linux-getting-started.html) that makes binaries that work with a wide range of distributions. The processor architecture can be determined on most unixes using `uname -m` . The result of all of this is the simplicity of a copy and paste from the website to your terminal and get started with Swift.
+唯一剩下的问题，是如何简单地将特定于操作系统和处理器架构的二进制文件交付到用户的系统上。[swift.org](/) 网站可以帮助检测操作系统，但无法可靠地检测 Linux 发行版。幸运的是，有 [Swift 静态 Linux SDK](/documentation/articles/static-linux-getting-started.html)，它生成的二进制文件可以在多种发行版上运行。在大多数 Unix 系统上，可以使用 `uname -m` 确定处理器架构。这一切的结果就是：只需从网站复制粘贴到终端，就能简单地开始使用 Swift。
 
-## Installing Swift, swiftly
+## 安装 Swift，就用 swiftly {#installing-swift-swiftly}
 
-Moving forward, swiftly will become the default way to install Swift outside of Xcode. The initial version supports macOS and a variety of Linux distributions, including Ubuntu, Debian, Fedora, Red Hat Enterprise Linux and Amazon Linux.
+今后，swiftly 将成为在 Xcode 之外安装 Swift 的默认方式。初始版本支持 macOS 和多种 Linux 发行版，包括 Ubuntu、Debian、Fedora、Red Hat Enterprise Linux 和 Amazon Linux。
 
-The [swiftly documentation](/swiftly/documentation/swiftlydocs/) provides further information about [using swiftly in a CI/CD environment](/swiftly/documentation/swiftly/automated-install), as well as setting proxy servers and custom install locations for enterprise environments. swiftly is an open source project, and so you can raise new issues or contribute pull requests at its [GitHub repository](https://github.com/swiftlang/swiftly). You can also [ask questions or discuss swiftly on the Swift Forums](https://forums.swift.org/tag/swiftly).
+[swiftly 文档](/swiftly/documentation/swiftlydocs/)提供了关于[在 CI/CD 环境中使用 swiftly](/swiftly/documentation/swiftly/automated-install) 的更多信息，以及在企业环境中设置代理服务器和自定义安装位置的方法。swiftly 是一个开源项目，你可以在它的 [GitHub 仓库](https://github.com/swiftlang/swiftly)中提交新的 issue 或贡献 pull request。你也可以[在 Swift 论坛上提问或讨论 swiftly](https://forums.swift.org/tag/swiftly)。
 
-Special thanks to Patrick Freed for creating swiftly, contributing it to the Swift organization, and his continued contributions to this valuable tool. The community is what makes Swift amazing!
-
+特别感谢 Patrick Freed 创建了 swiftly，将它贡献给 Swift 组织，并持续为这个宝贵的工具做出贡献。正是社区让 Swift 如此出色！

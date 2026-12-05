@@ -28,7 +28,7 @@ title: 使用 SwiftUI 构建 iOS 应用
 
 Xcode 为我们创建的示例代码创建了一个名为 `ContentView` 的新视图。视图是 SwiftUI 在屏幕上表示应用用户界面的方式，我们可以在其中添加自定义布局和逻辑。
 
-在 Xcode 的右侧，你会看到该代码运行的实时预览——如果你对左侧的代码进行更改，它会立即显示在预览中。如果你看不到预览，请按照[这些说明](https://developer.apple.com/documentation/swiftui/previews-in-xcode)启用它。
+在 Xcode 的右侧，你会看到该代码运行的实时预览——如果你对左侧的代码进行更改，它会立即显示在预览中。如果你看不到预览，请按照[这些说明](https://developer.apple.com/cn/documentation/swiftui/previews-in-xcode)启用它。
 
 例如，尝试将默认的 `body` 代码替换为以下内容：
 
@@ -68,7 +68,7 @@ Circle()
 
 `.blue` 颜色是几个内置选项之一，如 `.red`、`.white` 和 `.green`。这些都是外观感知的，这意味着它们会根据设备是处于深色模式还是浅色模式而略有不同。
 
-在这个蓝色圆圈上，我们将放置一个显示我们推荐活动的图标。iOS 带有数千个免费图标，称为 *SF Symbols*，你可以[下载免费应用](https://developer.apple.com/sf-symbols/)来查看所有选项。这些图标都有多种粗细可供选择，可以平滑地放大或缩小，而且许多图标还可以着色。
+在这个蓝色圆圈上，我们将放置一个显示我们推荐活动的图标。iOS 带有数千个免费图标，称为 *SF Symbols*，你可以[下载免费应用](https://developer.apple.com/cn/sf-symbols/)来查看所有选项。这些图标都有多种粗细可供选择，可以平滑地放大或缩小，而且许多图标还可以着色。
 
 在这里，我们想要一些简单漂亮的东西：我们只想在圆圈上放置一个图标。这意味着使用另一个名为 `overlay()` 的修饰符，它将一个视图放在另一个视图上。将你的代码修改为：
 

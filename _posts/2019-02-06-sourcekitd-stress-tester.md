@@ -1,144 +1,144 @@
 ---
 layout: new-layouts/post
 date: 2019-02-06 12:00:00
-title: Introducing the sourcekitd Stress Tester
+title: "sourcekitd 压力测试工具简介"
 author: nathawes
 category: "Developer Tools"
 ---
 
-Sourcekitd provides the data backing key editor features like code completion, semantic highlighting, and refactoring for Swift files in both Xcode and the recently announced [SourceKit-LSP](https://forums.swift.org/t/introducing-sourcekit-lsp/17964). To help improve its robustness, we're introducing a new tool, the sourcekitd stress tester, that over the past few months has helped find 91 reproducible sourcekitd crashes, assertion failures, and hangs. This post covers the stress tester's implementation, its deployment in Swift's CI and PR testing, and how Swift developers can run it over their own projects to help improve the Swift editing experience for everyone.
+Sourcekitd 为 Xcode 和最近发布的 [SourceKit-LSP](https://forums.swift.org/t/introducing-sourcekit-lsp/17964) 中 Swift 文件的代码补全、语义高亮和重构等关键编辑器功能提供数据支持。为了提升它的健壮性，我们推出了一个新工具——sourcekitd 压力测试工具（stress tester）。在过去几个月里，它已帮助我们发现了 91 个可复现的 sourcekitd 崩溃、断言失败和挂起问题。本文将介绍压力测试工具的实现、它在 Swift CI 和 PR 测试中的部署情况，以及 Swift 开发者如何在自己的项目上运行它，从而帮助所有人改善 Swift 的编辑体验。
 
-### Some background on sourcekitd
+### sourcekitd 的一些背景 {#some-background-on-sourcekitd}
 
-Sourcekitd is designed to work as a service and uses a request-response model to communicate with Xcode and other clients about a set of Swift source files. Before diving into how sourcekitd is being stress tested, it's helpful to understand the types of requests sourcekitd supports, the information they return, and what client features typically rely on that information. This is summarized for the subset of requests currently exercised by the stress tester in the table below:
+Sourcekitd 被设计为以服务的形式工作，它使用请求-响应模型，与 Xcode 和其他客户端就一组 Swift 源文件进行通信。在深入了解如何对 sourcekitd 进行压力测试之前，先了解 sourcekitd 支持的请求类型、它们返回的信息，以及哪些客户端功能通常依赖这些信息，会很有帮助。下表总结了压力测试工具目前所覆盖的那部分请求：
 
-| Request type | Behavior and response | Editor features |
+| 请求类型 | 行为与响应 | 编辑器功能 |
 |:-------------|:----------------------|:--------------------------|
-| EditorOpen   | Opens a Swift document with either the content provided, or the content of a file at a given path. Returns syntactic highlighting and structure information. | Syntax highlighting, code folding |
-| EditorReplaceText | Replaces a range of text in an open document with a given (possibly empty) string. Returns the updated syntactic highlighting and structure information | Syntax highlighting, code folding |
-| EditorClose | Closes an open document, freeing associated resources | |
-| CursorInfo | Returns information about a symbol occurrence at a given source position in an open document, including its type, associated documentation and applicable refactoring kinds, when compiled with the provided compiler arguments | Jump to definition, quick help, refactoring |
-| CodeComplete | Returns code completion results for a given source position in an open document when compiled with the provided compiler arguments | Code completion |
-| RangeInfo | Returns the applicable refactoring kinds for a given source range in an open document when compiled with the provided compiler arguments | Refactoring |
-| SemanticRefactoring | Returns the edits to perform for a provided refactoring kind applied at a given source position in an open document when compiled with the provided compiler arguments | Refactoring |
+| EditorOpen   | 使用所提供的内容或指定路径下文件的内容打开一个 Swift 文档。返回语法高亮和结构信息。 | 语法高亮、代码折叠 |
+| EditorReplaceText | 用给定的（可能为空的）字符串替换已打开文档中的一段文本范围。返回更新后的语法高亮和结构信息 | 语法高亮、代码折叠 |
+| EditorClose | 关闭一个已打开的文档，释放相关资源 | |
+| CursorInfo | 在使用所提供的编译器参数编译时，返回已打开文档中给定源码位置处某个符号出现的信息，包括其类型、相关文档以及适用的重构种类 | 跳转到定义、快速帮助、重构 |
+| CodeComplete | 在使用所提供的编译器参数编译时，返回已打开文档中给定源码位置处的代码补全结果 | 代码补全 |
+| RangeInfo | 在使用所提供的编译器参数编译时，返回已打开文档中给定源码范围适用的重构种类 | 重构 |
+| SemanticRefactoring | 在使用所提供的编译器参数编译时，返回在已打开文档的给定源码位置应用所提供的重构种类时需要执行的编辑 | 重构 |
 
-Within this set there are two main classes of requests: syntactic and semantic.
+在这组请求中，主要有两类：语法请求和语义请求。
 
-*Syntactic requests* include EditorOpen, EditorReplaceText and EditorClose. These are used to keep the state of a set of Swift documents the client cares about in sync with sourcekitd. Clients send them to update sourcekitd with the textual content of these documents as they are opened and edited, and in response, sourcekitd supplies up-to-date syntactic range and structure information that is typically used to implement syntax highlighting, code folding, and other syntax-aware features.
+*语法请求*包括 EditorOpen、EditorReplaceText 和 EditorClose。它们用于让客户端关心的一组 Swift 文档的状态与 sourcekitd 保持同步。当这些文档被打开和编辑时，客户端发送这些请求，把文档的文本内容更新给 sourcekitd；作为响应，sourcekitd 提供最新的语法范围和结构信息，这些信息通常用于实现语法高亮、代码折叠以及其他语法感知功能。
 
-*Semantic requests* include the remainder of the requests listed in the table above. These provide information about a particular source range (RangeInfo) or position (CursorInfo, CodeComplete, SemanticRefactoring) in one of the open documents, and require a semantic understanding of the document and its related files and modules. This is why they all take compiler arguments as input. These requests back a range of editor features including jump-to-definition, code completion, quick help and refactoring.
+*语义请求*包括上表中列出的其余请求。它们提供关于某个已打开文档中特定源码范围（RangeInfo）或位置（CursorInfo、CodeComplete、SemanticRefactoring）的信息，并且需要对该文档及其相关文件和模块有语义层面的理解。这也是它们都需要将编译器参数作为输入的原因。这些请求支撑着一系列编辑器功能，包括跳转到定义、代码补全、快速帮助和重构。
 
-### Stress testing sourcekitd
+### 对 sourcekitd 进行压力测试 {#stress-testing-sourcekitd}
 
-To help find crashes, assertion failures, hangs and other failures in sourcekitd, the latest [swift.org](/download/#snapshots) trunk development snapshot for macOS now includes the sourcekitd stress tester. If you look in the usr/bin directory, though, you'll see there are actually two new executables:
+为了帮助发现 sourcekitd 中的崩溃、断言失败、挂起及其他故障，最新的 macOS 版 [swift.org](/download/#snapshots) trunk 开发快照现已包含 sourcekitd 压力测试工具。不过，如果你查看 usr/bin 目录，会发现实际上新增了两个可执行文件：
 
-- *sk-stress-test*: the stress tester itself, and
-- *sk-swiftc-wrapper*: a helper utility that makes it easier to run the stress tester over all the files in an entire Swift project.
+- *sk-stress-test*：压力测试工具本身；
+- *sk-swiftc-wrapper*：一个辅助工具，让你可以更方便地对整个 Swift 项目中的所有文件运行压力测试工具。
 
-This section describes how these two utilities work to help find and report issues in sourcekitd. Note: while these executables are only available in the macOS toolchain at present, there are no fundamental blockers to Linux support. It just hasn't happened yet.
+本节介绍这两个工具如何协同工作，帮助发现和报告 sourcekitd 中的问题。注意：虽然这些可执行文件目前只在 macOS 工具链中提供，但支持 Linux 并没有根本性的障碍，只是还没有实现而已。
 
-#### The sourcekitd stress tester: sk-stress-test
+#### sourcekitd 压力测试工具：sk-stress-test {#the-sourcekitd-stress-tester-sk-stress-test}
 
 
 `$ sk-stress-test <options> <source-file> swiftc <compiler-arguments>`
 
 
-The stress tester takes a single Swift source file as input, along with the compiler arguments used to compile it. Based on these, it generates a sequence of sourcekitd requests to open, modify, query, and close a single Swift document. Each of these requests is sent synchronously, one after the other, failing on the first that causes sourcekitd to crash, hang, or give back a response that fails basic checks, and succeeding otherwise. When an issue is found, it outputs the necessary details to reproduce the problem, including the triggering request and the state of the open document before it was sent, as earlier EditorReplaceText requests may have modified it.
+压力测试工具接受单个 Swift 源文件以及编译它所用的编译器参数作为输入。基于这些输入，它会生成一系列 sourcekitd 请求，用来打开、修改、查询和关闭单个 Swift 文档。这些请求逐个同步发送：一旦某个请求导致 sourcekitd 崩溃、挂起，或返回的响应未能通过基本检查，测试即告失败；否则测试成功。发现问题时，它会输出复现问题所需的详细信息，包括触发问题的请求，以及发送该请求之前已打开文档的状态（因为之前的 EditorReplaceText 请求可能已经修改了文档）。
 
-Since the goal of the stress tester is to find a request that triggers a sourcekitd failure, the most interesting part of its implementation is how it decides on the sequence of requests to send. At present it generates requests based purely on the syntactic information of the provided source file according to one of four supported strategies. Which one is used is controlled by the  `--rewrite-mode` option. A common trait of these initial strategies is that they're all based around rewriting the input Swift source file in various ways or using it as-is. This has the nice effect that the issues they find happen in source code that still looks like something a Swift programmer would write and so, ostensibly, would be more likely to run into in practice. That said, we'd love to see more approaches added in future, so if it's an area that interests you, please take a look at the [project readme](https://github.com/swiftlang/swift-stress-tester/blob/master/SourceKitStressTester/README.md) for instructions on contributing.
+由于压力测试工具的目标是找到触发 sourcekitd 故障的请求，其实现中最有意思的部分就是如何决定要发送的请求序列。目前，它完全基于所提供源文件的语法信息，按照四种支持的策略之一来生成请求。使用哪种策略由 `--rewrite-mode` 选项控制。这些初始策略的一个共同特点是，它们都以各种方式重写输入的 Swift 源文件，或者直接按原样使用它。这样做的好处是，它们发现的问题所在的源代码看起来仍然像是 Swift 程序员会写出的代码，因此在实践中按理说也更有可能遇到。话虽如此，我们很希望将来能加入更多的方法。如果你对这一领域感兴趣，请查看[项目 readme](https://github.com/swiftlang/swift-stress-tester/blob/master/SourceKitStressTester/README.md) 中关于如何贡献的说明。
 
-The currently supported strategies are:
+目前支持的策略有：
 
-1. **Default (`--rewrite-mode=none`)**
+1. **默认（`--rewrite-mode=none`）**
 
-    In this mode an EditorOpen request is sent to open a Swift document with the input file's content. No EditorReplaceText requests are made, so all subsequent requests happen against the file in its original state. CursorInfo requests are made at the start of every identifier in the file, and for each request that succeeds, a SemanticRefactoring request is made at the same location for each refactoring kind (local rename, convert to trailing closure, etc.) it reports as available. RangeInfo requests are then made on the uniqued ranges of every syntactic structure in the file above the token level, i.e. every (sub-)expression, pattern, statement, clause, declaration, etc. As with CursorInfo, SemanticRefactoring requests are made in the same locations for each refactoring kind reported as being available in the response. Finally, CodeComplete requests are sent at the beginning and end of each identifier and higher-level expression, before the document is released with an EditorClose request.
+    在这种模式下，会发送一个 EditorOpen 请求，用输入文件的内容打开一个 Swift 文档。不会发出任何 EditorReplaceText 请求，因此所有后续请求都针对处于原始状态的文件。它会在文件中每个标识符的开头发出 CursorInfo 请求；对于每个成功的请求，再针对其报告为可用的每一种重构（本地重命名、转换为尾随闭包等），在同一位置发出 SemanticRefactoring 请求。然后，它会对文件中 token 层级之上的每个语法结构（即每个（子）表达式、模式、语句、子句、声明等）去重后的范围发出 RangeInfo 请求。与 CursorInfo 一样，针对响应中报告为可用的每一种重构，都会在相同位置发出 SemanticRefactoring 请求。最后，在每个标识符和更高层级表达式的开头和结尾发送 CodeComplete 请求，然后通过 EditorClose 请求释放文档。
 
-    The animation below visualizes this process for a small example file. Note that SemanticRefactoring requests are not shown, as they coincide with the locations and timing of the CursorInfo and RangeInfo requests.
+    下面的动画以一个小示例文件可视化地展示了这一过程。注意，动画中没有显示 SemanticRefactoring 请求，因为它们与 CursorInfo 和 RangeInfo 请求的位置和时机相同。
 
-    > ![Animated visualization of the default rewrite mode](/assets/images/stress-tester-blog/default.gif){:width="100%"}
+    > ![默认重写模式的动画演示](/assets/images/stress-tester-blog/default.gif){:width="100%"}
 
-    This strategy never modifies the input Swift source file, so assuming that file compiles, any failures it reports may affect users simply browsing and navigating unmodified, valid Swift code. These are generally higher-priority issues.
+    这种策略从不修改输入的 Swift 源文件，因此假设该文件可以编译，那么它报告的任何故障都可能影响到仅仅是在浏览和导航未经修改的有效 Swift 代码的用户。这些问题的优先级通常更高。
 
  2. **`--rewrite-mode=basic`**
 
-    In this mode an EditorOpen request is also sent, but with no file content. EditorReplaceText requests are instead made to introduce the content of the input Swift source file token by token from top to bottom, with various semantic requests being made before and after each token insertion based on the token's type and what higher level syntactic structures it is a part of. CursorInfo requests, for example, are made at the start positions of all identifier tokens as soon as they are introduced, while CodeComplete requests are sent immediately before inserting identifiers, and immediately after inserting identifiers and tokens that end expressions. RangeInfo requests, meanwhile, are sent for all higher-level syntactic structures, as soon as their first and last tokens have been inserted. As with the default mode, SemanticRefactoring requests are sent for each available refactoring returned from the CursorInfo and RangeInfo requests.
+    这种模式同样会发送 EditorOpen 请求，但不带任何文件内容。取而代之的是，它通过 EditorReplaceText 请求，从上到下逐个 token 地引入输入 Swift 源文件的内容，并在每次插入 token 前后，根据 token 的类型及其所属的更高层级语法结构发出各种语义请求。例如，CursorInfo 请求会在所有标识符 token 被引入后立即在其起始位置发出；而 CodeComplete 请求会在插入标识符之前立即发送，并在插入标识符以及结束表达式的 token 之后立即发送。同时，对于所有更高层级的语法结构，一旦其第一个和最后一个 token 都已插入，就会发送 RangeInfo 请求。与默认模式一样，针对 CursorInfo 和 RangeInfo 请求返回的每一种可用重构，都会发送 SemanticRefactoring 请求。
 
-    > ![Animated visualization of the basic rewrite mode](/assets/images/stress-tester-blog/basic.gif){:width="100%"}
+    > ![basic 重写模式的动画演示](/assets/images/stress-tester-blog/basic.gif){:width="100%"}
 
-    While browsing and navigating valid code is important, many sourcekitd requests like CodeComplete, are primarily invoked on Swift source files in an invalid, incomplete state. This is the simplest strategy that exercises sourcekitd on source with incomplete syntax and unresolvable identifiers.
+    虽然浏览和导航有效代码很重要，但许多 sourcekitd 请求（例如 CodeComplete）主要是在 Swift 源文件处于无效、不完整的状态时被调用的。这是在语法不完整、标识符无法解析的源码上测试 sourcekitd 的最简单策略。
 
 3. **`--rewrite-mode=concurrent`**
 
-    This mode works like the basic mode, but as if it was being run for each top-level declaration in the file concurrently. It inserts a single token of the first top-level declaration, then of the next top-level declaration, then of the next, and so on, in a round-robin-like scheme, until all tokens have been placed. Semantic requests, like CursorInfo and CodeComplete, are performed before and/or after each token is inserted, according to the same rules as the basic mode, above.
+    这种模式的工作方式与 basic 模式类似，但就好像是对文件中的每个顶层声明并发地运行一样。它先插入第一个顶层声明的一个 token，再插入下一个顶层声明的一个 token，然后是再下一个，以类似轮转（round-robin）的方式进行，直到所有 token 都放置完毕。CursorInfo 和 CodeComplete 等语义请求会按照与上述 basic 模式相同的规则，在每个 token 插入之前和/或之后执行。
 
-    > ![Animated visualization of the concurrent rewrite mode](/assets/images/stress-tester-blog/concurrent.gif){:width="100%"}
+    > ![concurrent 重写模式的动画演示](/assets/images/stress-tester-blog/concurrent.gif){:width="100%"}
 
-    As well as producing incomplete syntax, this approach also results in declarations later in the file being temporarily nested inside earlier declarations, often giving them invalid contexts.
+    这种方法不仅会产生不完整的语法，还会导致文件中靠后的声明暂时嵌套在靠前的声明内部，往往使它们处于无效的上下文中。
 
 4. **`--rewrite-mode=insideOut`**
 
-    As with the previous two modes, an initial EditorOpen request is sent with no file content, and tokens are inserted gradually via EditorReplaceText requests. The ordering in this case, though, is from the most deeply nested token in syntactic structure of the provided file, to the least. This depth is based on SwiftSyntax's syntax tree, so is quite fine-grained. In the expression `(1-2)+3`, for example, the tokens would be inserted in the following temporal order: `1`, `2`, `-`, `(`, `)`, `3`, `+`. Beyond the different insertion order, this mode otherwise works similarly the concurrent and basic modes, sending semantic requests as tokens are introduced based on both their type and the higher level structures they complete.
+    与前两种模式一样，它首先发送一个不带文件内容的 EditorOpen 请求，然后通过 EditorReplaceText 请求逐步插入 token。不过，这里的顺序是按所提供文件的语法结构，从嵌套最深的 token 到嵌套最浅的 token。这个深度基于 SwiftSyntax 的语法树，因此粒度相当细。例如，对于表达式 `(1-2)+3`，token 的插入时间顺序为：`1`、`2`、`-`、`(`、`)`、`3`、`+`。除了插入顺序不同之外，这种模式的工作方式与 concurrent 和 basic 模式类似，会在 token 被引入时，根据 token 的类型以及它们所补全的更高层级结构发送语义请求。
 
-    > ![Animated visualization of the insideOut rewrite mode](/assets/images/stress-tester-blog/insideOut.gif){:width="100%"}
+    > ![insideOut 重写模式的动画演示](/assets/images/stress-tester-blog/insideOut.gif){:width="100%"}
 
-    This approach results in fairly incomprehensible modifications and file states in its early stages, but has been quite useful in finding issues in SwiftSyntax and the recently introduced incremental parsing logic that sourcekitd uses to provide the syntactic information in the EditorOpen and EditorReplaceText requests.
+    这种方法在早期阶段会产生相当难以理解的修改和文件状态，但在发现 SwiftSyntax 以及最近引入的增量解析逻辑中的问题方面非常有用；sourcekitd 正是使用这套增量解析逻辑，在 EditorOpen 和 EditorReplaceText 请求中提供语法信息。
 
-#### Running the stress tester over an entire project: sk-swiftc-wrapper
+#### 对整个项目运行压力测试工具：sk-swiftc-wrapper {#running-the-stress-tester-over-an-entire-project-sk-swiftc-wrapper}
 
 `$ sk-swiftc-wrapper <compiler arguments>`
 
-The stress tester executable itself isn't very convenient to run over an existing project because it can only be run per file and takes explicit compiler arguments. To simplify this the toolchain includes the `sk-swiftc-wrapper` executable. This wraps and serves as drop-in replacement for the Swift compiler, `swiftc`. When invoked, it passes the compiler arguments it's given through to swiftc to compile as normal, but if the compilation succeeds, it additionally invokes the stress tester on each of the Swift source files that were compiled. To speed things up, a number of these invocations may be run in parallel, depending on the number of available processors. If any of these stress tester invocations fail, the invocation as a whole also fails.  This makes running the sourcekitd stress tester over a project as simple as setting `sk-swiftc-wrapper` as the swift compiler to use, and building. If the stress tester finds an issue, the build fails and details on the issue are included in the build output.
+压力测试工具的可执行文件本身并不便于在现有项目上运行，因为它只能逐个文件运行，而且需要显式提供编译器参数。为了简化这一过程，工具链中包含了 `sk-swiftc-wrapper` 可执行文件。它包装了 Swift 编译器 `swiftc`，并可以直接替换它。被调用时，它会把接收到的编译器参数传给 swiftc 进行正常编译；如果编译成功，它还会对每个被编译的 Swift 源文件调用压力测试工具。为了加快速度，根据可用处理器的数量，其中一些调用可能会并行运行。只要任何一次压力测试调用失败，整个调用就会失败。这样一来，在项目上运行 sourcekitd 压力测试工具就变得非常简单：只需将 `sk-swiftc-wrapper` 设置为要使用的 Swift 编译器，然后构建即可。如果压力测试工具发现了问题，构建就会失败，问题的详细信息会包含在构建输出中。
 
-### Regression and pull request testing via Swift CI
+### 通过 Swift CI 进行回归测试和 pull request 测试 {#regression-and-pull-request-testing-via-swift-ci}
 
-To help catch sourcekitd failures as they're introduced, the stress tester is now being run over the 78 open source projects in the [Swift source compatibility suite](/source-compatibility/) as part of Swift's continuous integration testing. The Swift source compatibility suite was put together to help ensure the compatibility of Swift source code as the language and compiler evolve, but its mix of Xcode and Swift Package Manager projects across a variety of domains make it a great corpus of real-world Swift code to run the stress tester over too. Swift CI is currently running the stress tester over the full suite once per week due to its long runtime, and over a smaller subset that has a faster turnaround on a continuous basis whenever sourcekitd and compiler changes are made.
+为了在 sourcekitd 故障刚被引入时就将其捕获，压力测试工具现在作为 Swift 持续集成测试的一部分，在 [Swift 源码兼容性测试套件](/source-compatibility/)中的 78 个开源项目上运行。Swift 源码兼容性测试套件的建立初衷，是在语言和编译器演进的过程中帮助确保 Swift 源代码的兼容性；而它所包含的 Xcode 和 Swift Package Manager 项目横跨多个领域，这也使它成为运行压力测试工具的一个绝佳的真实 Swift 代码语料库。由于运行时间较长，Swift CI 目前每周在完整的套件上运行一次压力测试工具；同时，每当 sourcekitd 和编译器发生变更时，还会在一个周转更快的较小子集上持续运行。
 
-Running over the Swift source compatibility suite has found 91 issues affecting sourcekitd so far, including several regressions caused by fixes to earlier issues the stress tester reported. To make it easier to catch such regressions before changes are merged, we've also added pull request testing support for running the stress tester over a subset of the source compatibility suite. Swift project contributors can run the stress tester against their changes before merging by including the @swift-ci mention below in a comment on their PR:
+到目前为止，在 Swift 源码兼容性测试套件上运行压力测试工具已经发现了 91 个影响 sourcekitd 的问题，其中包括几个因修复压力测试工具早先报告的问题而引入的回归。为了更容易在变更合并之前捕获此类回归，我们还为 pull request 测试添加了支持，可以在源码兼容性测试套件的一个子集上运行压力测试工具。Swift 项目的贡献者可以在其 PR 的评论中加入下面这条 @swift-ci 提及，在合并之前针对自己的变更运行压力测试工具：
 
 
 > **@swift-ci** please stress test
 
-To date 72 of the 91 sourcekitd issues detected by the stress tester have been fixed. These fixes of course improve the quality of sourcekitd and the editing experience, but in many cases are also improving the Swift compiler itself. This is because sourcekitd shares a lot of common code with the compiler, and exercises it over a far greater range of invalid Swift source code. Code completion, for example, is regularly invoked in the middle of making changes to one or more files, while a build is usually only triggered once those changes near completion. For the compiler, fixing these issues is often the difference between getting useful diagnostics and a segmentation fault.
+迄今为止，压力测试工具检测到的 91 个 sourcekitd 问题中，已有 72 个得到了修复。这些修复当然提升了 sourcekitd 的质量和编辑体验，但在许多情况下也改进了 Swift 编译器本身。这是因为 sourcekitd 与编译器共享大量通用代码，并且会在范围广得多的无效 Swift 源代码上运行这些代码。例如，代码补全经常在对一个或多个文件进行修改的过程中被调用，而构建通常只在这些修改接近完成时才会触发。对编译器来说，修复这些问题往往决定了你得到的是有用的诊断信息还是一个段错误（segmentation fault）。
 
-### Find and report sourcekitd crashes in your own Projects
+### 在你自己的项目中发现并报告 sourcekitd 崩溃 {#find-and-report-sourcekitd-crashes-in-your-own-projects}
 
-The projects in the source compatibility suite are a great start, but the more projects the stress tester is run over, the more issues it will be able find. It's for this reason the sourcekitd stress tester is now included in the [swift.org](/download/#snapshots) trunk development toolchains. If you work on any Swift projects (and if you're reading this blog you probably do) please try running it over them and report any failures it finds using the instructions below.  This will not only improve your own Swift editing experience in future releases, but also everyone else's.
+源码兼容性测试套件中的项目是一个很好的起点，但压力测试工具运行过的项目越多，它能发现的问题也就越多。正因如此，sourcekitd 压力测试工具现已包含在 [swift.org](/download/#snapshots) 的 trunk 开发工具链中。如果你参与开发任何 Swift 项目（既然你在读这篇博客，你很可能就是），请尝试在这些项目上运行它，并按照下面的说明报告它发现的任何故障。这不仅能改善你自己在未来版本中的 Swift 编辑体验，也能改善其他所有人的体验。
 
-#### Xcode projects
+#### Xcode 项目 {#xcode-projects}
 
-To run the stress tester over an Xcode project:
+在 Xcode 项目上运行压力测试工具：
 
-1. Download and install the latest trunk development snapshot of the Swift toolchain from [swift.org](/download/#snapshots)
-2. Open Xcode and select the downloaded toolchain via Xcode > Toolchains in the menu
-3. Open your project and navigate to the Build Settings view for your project or the particular target you would like to stress test
-4. Add a user-defined build setting `SWIFT_EXEC` with the value set to `$(TOOLCHAIN_DIR)/usr/bin/sk-swiftc-wrapper` as shown below:
+1. 从 [swift.org](/download/#snapshots) 下载并安装最新的 Swift 工具链 trunk 开发快照
+2. 打开 Xcode，通过菜单中的 Xcode > Toolchains 选择下载的工具链
+3. 打开你的项目，进入项目或你想进行压力测试的特定 target 的 Build Settings 视图
+4. 添加一个用户自定义的构建设置 `SWIFT_EXEC`，并将其值设置为 `$(TOOLCHAIN_DIR)/usr/bin/sk-swiftc-wrapper`，如下所示：
 
-    ![Add the SWIFT_EXEC custom build setting](/assets/images/stress-tester-blog/xcode.png){:width="100%"}
+    ![添加 SWIFT_EXEC 自定义构建设置](/assets/images/stress-tester-blog/xcode.png){:width="100%"}
 
-5. Start a build (⌘B) of the target you'd like to stress test and look at the build log in the Report Navigator for details on any issues it detects. Stress testing sourcekitd is an expensive operation, so expect the build to take significantly longer than usual.
-6. If any issues are detected, please follow the filing instructions below.
+5. 对你想进行压力测试的 target 启动一次构建（⌘B），并在 Report Navigator 的构建日志中查看它检测到的任何问题的详细信息。对 sourcekitd 进行压力测试是一项开销很大的操作，因此构建所需的时间预计会比平时长得多。
+6. 如果检测到任何问题，请按照下面的说明提交报告。
 
 
-#### Swift package manager projects
+#### Swift Package Manager 项目 {#swift-package-manager-projects}
 
-To run the stress tester over a Swift package manager project, you can either generate an Xcode project via `swift package --generate-xcodeproj` and follow the instructions above, or use the following instructions to run on the command line:
+要在 Swift Package Manager 项目上运行压力测试工具，你可以通过 `swift package --generate-xcodeproj` 生成一个 Xcode 项目，然后按照上面的说明操作；也可以按照下面的说明在命令行中运行：
 
-1. Download and install the latest development snapshot of the Swift toolchain from [swift.org](/download/#snapshots)
-2. Determine the path to the installed toolchain's bin directory. Depending on the installation options you chose this should be under `Library/Developer/Toolchains/<toolchain>/usr/bin` in either your home directory or the root directory.
+1. 从 [swift.org](/download/#snapshots) 下载并安装最新的 Swift 工具链开发快照
+2. 确定已安装工具链的 bin 目录路径。根据你选择的安装选项，它应该位于你的主目录或根目录下的 `Library/Developer/Toolchains/<toolchain>/usr/bin`。
 
     `$ TOOLCHAIN_BIN=/Library/Developer/Toolchains/swift-DEVELOPMENT-SNAPSHOT-2019-01-21-a.xctoolchain/usr/bin`
 
-3. Invoke the toolchain's swift executable with the build command and additionally set the `SWIFT_EXEC` environment variable to the path to `sk-swiftc-wrapper`.
+3. 使用 build 命令调用工具链中的 swift 可执行文件，并额外将 `SWIFT_EXEC` 环境变量设置为 `sk-swiftc-wrapper` 的路径。
 
     `$ SWIFT_EXEC=$TOOLCHAIN_BIN/sk-swiftc-wrapper $TOOLCHAIN_BIN/swift build`
 
-4. Check the command output for progress and detected failures. Stress testing sourcekitd is an expensive operation, so expect the build to take significantly longer than usual.
-5. If any issues are detected, see below for filing instructions.
+4. 在命令输出中查看进度和检测到的故障。对 sourcekitd 进行压力测试是一项开销很大的操作，因此构建所需的时间预计会比平时长得多。
+5. 如果检测到任何问题，请参阅下面的提交说明。
 
 
-#### Filing reports for issues found by the stress tester
+#### 为压力测试工具发现的问题提交报告 {#filing-reports-for-issues-found-by-the-stress-tester}
 
-When the stress tester detects an issue it reports details about the failure in Xcode's build log, or in the swift build invocation's command-line output. A typical issue will look something like the below, found when stress testing the SwiftSyntax project:
+当压力测试工具检测到问题时，它会在 Xcode 的构建日志或 swift build 调用的命令行输出中报告故障的详细信息。一个典型的问题看起来类似下面这样（这是在对 SwiftSyntax 项目进行压力测试时发现的）：
 
 <pre>
 Detected unexpected failure: Sourcekitd crashed
@@ -172,21 +172,21 @@ struct ByteTreeProtocolVersion {
 -- end file content ----------
 </pre>
 
-If the stress tester detects an unexpected failure like the above when running over a project, please follow the steps below to report it:
+如果压力测试工具在项目上运行时检测到类似上面这样的意外故障，请按照以下步骤报告：
 
-1. Go to [bugs.swift.org](http://bugs.swift.org/), sign up or log in to your existing account, and create a new issue.
-2. In the form that appears, include the type of failure detected and the request type that triggered it in the Summary field. For the example above this would be something like “Sourcekitd crashed making a CursorInfo request”.
-3. Copy and paste the stress tester output from the 'Detected unexpected failure' line to the 'end file content' line into the Description field.
-4. For Component, enter “Tooling”.
-5. For Environment, be sure to include the [swift.org](/) toolchain version and (if applicable) Xcode version you used. If you can, please also include details on how to access the project you ran the stress tester over (e.g. by providing a Git url to clone, or attaching the Xcode project) and any steps to take to reproduce the issue (e.g. the swift build invocation or the target and run destination you used when running the stress tester).
-6. In the attachment field, include the project if you can, as mentioned above, but if the failure was a crash, please also attach any recent crash logs under `~/Library/Logs/DiagnosticReports/SourceKitService*`
-7. Click the "Create" button to finish filing the issue, and navigate to it via the notification that appears or under "Recent Issues" in the "Issues" menu.
-8. In the "Details" section please add the label "FoundByStressTester" to help us track the quantity and kinds of issues the stress tester is finding.
+1. 前往 [bugs.swift.org](http://bugs.swift.org/)，注册或登录你现有的账户，然后创建一个新 issue。
+2. 在出现的表单中，在 Summary 字段里填写检测到的故障类型以及触发它的请求类型。对于上面的示例，可以写成类似“Sourcekitd crashed making a CursorInfo request”这样的内容。
+3. 将压力测试工具输出中从“Detected unexpected failure”一行到“end file content”一行的内容复制粘贴到 Description 字段中。
+4. Component 字段填写“Tooling”。
+5. 在 Environment 字段中，务必注明你所使用的 [swift.org](/) 工具链版本以及（如适用）Xcode 版本。如果可以的话，也请说明如何获取你运行压力测试工具的项目（例如提供可供克隆的 Git url，或附上 Xcode 项目），以及复现问题的步骤（例如运行压力测试工具时所用的 swift build 调用，或所用的 target 和运行目标）。
+6. 如上所述，如果可以的话，请在附件字段中附上项目；如果故障是崩溃，还请附上 `~/Library/Logs/DiagnosticReports/SourceKitService*` 下最近的崩溃日志。
+7. 点击“Create”按钮完成 issue 的提交，然后通过弹出的通知，或在“Issues”菜单的“Recent Issues”下找到它。
+8. 在“Details”部分，请添加标签“FoundByStressTester”，以帮助我们跟踪压力测试工具所发现问题的数量和种类。
 
-### Conclusion
+### 结语 {#conclusion}
 
-The sourcekitd stress tester is a relatively simple new testing tool for sourcekitd, but based on the issues found running over the Swift source compatibility suite and its inclusion as part of Swift's CI testing, we expect it to have a big impact on the reliability of the Swift editing experience in Xcode and SourceKit-LSP going forward. Knowing that code completion, local refactorings, and many other sourcekitd features work reliably on every token of every file of every project in the Swift source compatibility suite provides much greater confidence that changes to sourcekitd and the compiler aren't regressing this functionality. The stress tester's inclusion in the [swift.org](/) toolchains provides an avenue for yet further coverage too, as Swift developers now have a simple way to find and report sourcekitd failures in their own projects.
+sourcekitd 压力测试工具是一个相对简单的 sourcekitd 新测试工具，但基于它在 Swift 源码兼容性测试套件上发现的问题，以及它已被纳入 Swift CI 测试，我们预计它将对今后 Xcode 和 SourceKit-LSP 中 Swift 编辑体验的可靠性产生重大影响。知道代码补全、本地重构以及许多其他 sourcekitd 功能在 Swift 源码兼容性测试套件中每个项目、每个文件的每个 token 上都能可靠地工作，让我们更有信心确保对 sourcekitd 和编译器的修改不会导致这些功能出现回归。压力测试工具被纳入 [swift.org](/) 工具链，也为进一步扩大覆盖范围提供了途径，因为 Swift 开发者现在有了一种简单的方式，可以在自己的项目中发现并报告 sourcekitd 故障。
 
-# Questions?
+# 有疑问？ {#questions}
 
-Please feel free to post questions about this post on the [associated thread](https://forums.swift.org/t/swift-org-blog-introducing-the-sourcekitd-stress-tester/20228) on the Swift forums.
+欢迎在 Swift 论坛的[相关讨论帖](https://forums.swift.org/t/swift-org-blog-introducing-the-sourcekitd-stress-tester/20228)中就本文提出问题。

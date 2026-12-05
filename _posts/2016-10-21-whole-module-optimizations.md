@@ -2,32 +2,30 @@
 layout: new-layouts/post
 published: true
 date: 2016-10-21 10:00:00
-title: Whole-Module Optimization in Swift 3
+title: "Swift 3 中的全模块优化"
 author: eeckstein
 category: "Language"
 ---
 
-Whole-module optimization is an optimization mode of the Swift compiler.
-The performance win of whole-module optimization heavily depends on the project, but it can be up to two or even five times.
+全模块优化（whole-module optimization）是 Swift 编译器的一种优化模式。全模块优化带来的性能提升在很大程度上取决于具体项目，但最高可达两倍甚至五倍。
 
-Whole-module optimization can be enabled with the `-whole-module-optimization` (or `-wmo`) compiler flag, and in Xcode 8 it is turned on by default for new projects.
-Also the Swift Package Manager compiles with whole-module optimizations in release builds.
+全模块优化可以通过 `-whole-module-optimization`（或 `-wmo`）编译器标志启用，在 Xcode 8 中，新项目默认开启该选项。Swift 包管理器在 release 构建中也会使用全模块优化进行编译。
 
-So what is it about? Let’s first look at how the compiler works without whole-module optimizations.
+那么它究竟是怎么回事呢？我们先来看看在没有全模块优化的情况下编译器是如何工作的。
 
-### Modules and how to compile them
+### 模块及其编译方式 {#modules-and-how-to-compile-them}
 
-A module is a set of Swift files. Each module compiles down to a single unit of distribution—either a framework or an executable. In single-file compilation (without `-wmo`) the Swift compiler is invoked for each file in the module separately. Actually, this is what happens behind the scenes. As a user you don’t have to do this manually. It is automatically done by the compiler driver or the Xcode build system.
+模块是一组 Swift 文件。每个模块会被编译为一个单独的分发单元——框架或可执行文件。在单文件编译（不使用 `-wmo`）中，Swift 编译器会针对模块中的每个文件分别调用一次。实际上，这是在幕后发生的。作为用户，你不必手动这样做，编译器驱动程序或 Xcode 构建系统会自动完成这项工作。
 
-![single file compilation](/assets/images/wmo-blog/single-file.png)
+![单文件编译](/assets/images/wmo-blog/single-file.png)
 
-After reading and parsing a source file (and doing some other stuff, like type checking), the compiler optimizes the Swift code, generates machine code and writes an object file. Finally the linker combines all object files and generates the shared library or executable.
+在读取并解析源文件（以及完成类型检查等其他工作）之后，编译器会优化 Swift 代码、生成机器码并写出目标文件。最后，链接器将所有目标文件合并，生成共享库或可执行文件。
 
-In single-file compilation the scope of the compiler’s optimizations is just a single file. This limits cross-function optimizations, like function inlining or generic specialization, to functions which are called and defined in the same file.
+在单文件编译中，编译器优化的范围仅限于单个文件。这就把跨函数优化（例如函数内联或泛型特化）限制在了调用和定义位于同一文件中的函数上。
 
-Let’s look at an example. Let’s assume one file of our module, named utils.swift, contains a generic utility data structure `Container<T>` with a method `getElement` and this method is called throughout the module, for example in main.swift.
+我们来看一个例子。假设模块中有一个名为 utils.swift 的文件，其中包含一个泛型工具数据结构 `Container<T>`，它有一个 `getElement` 方法，并且这个方法在整个模块中都会被调用，例如在 main.swift 中。
 
-main.swift:
+main.swift：
 
 ~~~swift
 func add (c1: Container<Int>, c2: Container<Int>) -> Int {
@@ -35,7 +33,7 @@ func add (c1: Container<Int>, c2: Container<Int>) -> Int {
 }
 ~~~
 
-utils.swift:
+utils.swift：
 
 ~~~swift
 struct Container<T> {
@@ -47,20 +45,19 @@ struct Container<T> {
 }
 ~~~
 
-When the compiler optimizes main.swift it does not know how `getElement` is implemented. It just knows that it exists. So the compiler generates a call to `getElement`. On the other hand, when the compiler optimizes utils.swift, it does not know for which concrete types the function is called. So it can only generate the generic version of the function which is much slower than code which is specialized for a concrete type.
+当编译器优化 main.swift 时，它并不知道 `getElement` 是如何实现的，只知道它存在。因此编译器会生成对 `getElement` 的调用。另一方面，当编译器优化 utils.swift 时，它并不知道该函数会针对哪些具体类型被调用。因此它只能生成该函数的泛型版本，而泛型版本比针对具体类型特化的代码要慢得多。
 
-Even the simple return statement in `getElement` needs a lookup in the type’s metadata to figure out how to copy the element. It could be a simple `Int`, but it could also be a larger type, even involving some reference counting operations. The compiler just doesn’t know.
+即使是 `getElement` 中简单的 return 语句，也需要在类型的元数据中进行查找，以确定如何复制该元素。它可能是一个简单的 `Int`，也可能是一个更大的类型，甚至可能涉及一些引用计数操作。编译器就是无从得知。
 
-### Whole-module optimization
+### 全模块优化 {#whole-module-optimization}
 
-With whole-module optimization the compiler can do a lot better. When compiling with the `-wmo` option, the compiler optimizes all files of a module as a whole.
+有了全模块优化，编译器可以做得好得多。使用 `-wmo` 选项编译时，编译器会将模块的所有文件作为一个整体进行优化。
 
-![whole-module compilation](/assets/images/wmo-blog/wmo.png)
+![全模块编译](/assets/images/wmo-blog/wmo.png)
 
-This has two big advantages. First, the compiler sees the implementation of all functions in a module, so it can perform optimizations like function inlining and function specialization.
-Function specialization means that the compiler creates a new version of a function which is optimized for a specific call-context. For example, the compiler can specialize a generic function for concrete types.
+这有两大优势。首先，编译器能看到模块中所有函数的实现，因此可以执行函数内联和函数特化等优化。函数特化是指编译器为某个函数创建一个针对特定调用上下文进行优化的新版本。例如，编译器可以针对具体类型对泛型函数进行特化。
 
-In our example, the compiler produces a version of the generic `Container` which is specialized for the concrete type `Int`.
+在我们的例子中，编译器会生成一个针对具体类型 `Int` 特化的泛型 `Container` 版本。
 
 ~~~swift
 struct Container {
@@ -72,7 +69,7 @@ struct Container {
 }
 ~~~
 
-Then the compiler can inline the specialized `getElement` function into the `add` function.
+然后编译器可以将特化后的 `getElement` 函数内联到 `add` 函数中。
 
 ~~~swift
 func add (c1: Container<Int>, c2: Container<Int>) -> Int {
@@ -80,38 +77,28 @@ func add (c1: Container<Int>, c2: Container<Int>) -> Int {
 }
 ~~~
 
-This compiles down to just a few machine instructions. That’s a big difference compared to the single-file code where we had two calls to the generic `getElement` function.
+这段代码编译后只有寥寥几条机器指令。与单文件编译下需要两次调用泛型 `getElement` 函数的代码相比，差别非常大。
 
-Function specialization and inlining across files are just examples of optimizations the compiler is able to do with whole-module optimizations. Even if the compiler decides not to inline a function, it helps a lot if the compiler sees the implementation of the function.
-For example it can reason about its behavior regarding reference counting operations. With this knowledge the compiler is able to remove redundant reference counting operations around a function call.
+跨文件的函数特化和内联只是编译器在全模块优化下能够进行的优化的几个例子。即使编译器决定不内联某个函数，能够看到该函数的实现也大有帮助。例如，编译器可以推断该函数在引用计数操作方面的行为。有了这些信息，编译器就能移除函数调用前后多余的引用计数操作。
 
-The second important benefit of whole-module optimization is that the compiler can reason about all uses of non-public functions. Non-public functions can only be used within the module, so the compiler can be sure to see all references to such functions. What can the compiler do with this information?
+全模块优化的第二个重要好处是，编译器可以推断非公开函数的所有使用情况。非公开函数只能在模块内部使用，因此编译器可以确定自己看到了对这些函数的所有引用。编译器能利用这些信息做什么呢？
 
-One very basic optimization is the elimination of so called “dead” functions and methods. These are functions and methods which are never called or otherwise used. With whole-module optimizations the compiler knows if a non-public function or method is not used at all, and if that’s the case it can eliminate it.
-So why would a programmer write a function, which is not used at all? Well, this is not the most important use case for dead function elimination. Often functions become dead as a side-effect of other optimizations.
+一种非常基础的优化是消除所谓的「死」函数和方法。这些是从未被调用或以其他方式使用的函数和方法。有了全模块优化，编译器就能知道某个非公开函数或方法是否完全没有被使用，如果是这样，就可以将其消除。那么，为什么程序员会写一个完全不被使用的函数呢？其实，这并不是死函数消除最重要的使用场景。函数往往是作为其他优化的副作用而变成死函数的。
 
-Let’s assume that the `add` function is the only place where `Container.getElement` is called. After inlining `getElement`, this function is not used anymore, so it can be removed. Even if the compiler decides to not inline `getElement`, the compiler can remove the original generic version of `getElement`, because the `add` function only calls the specialized version.
+假设 `add` 函数是唯一调用 `Container.getElement` 的地方。在内联 `getElement` 之后，这个函数就不再被使用了，因此可以将其移除。即使编译器决定不内联 `getElement`，它也可以移除 `getElement` 原始的泛型版本，因为 `add` 函数只会调用特化后的版本。
 
-### Compile time
+### 编译时间 {#compile-time}
 
-With single-file compilation the compiler driver starts the compilation for each file in a separate process, which can be done in parallel. Also, files which were not modified since the last compilation don’t need to be recompiled (assuming all dependencies are also unmodified). That’s called incremental compilation.
-All this saves a lot of compile time, especially if you only make a small change.
-How does this work in whole-module compilation?
-Let’s look at how the compiler works in whole-module optimization mode in more detail.
+在单文件编译中，编译器驱动程序会为每个文件在单独的进程中启动编译，这些编译可以并行进行。此外，自上次编译以来未被修改的文件不需要重新编译（假设其所有依赖也未被修改）。这被称为增量编译。这一切都节省了大量编译时间，尤其是在你只做了很小的改动时。那么在全模块编译中这是如何运作的呢？让我们更详细地看看编译器在全模块优化模式下是如何工作的。
 
-![whole-module compilation details](/assets/images/wmo-blog/wmo-detail.png)
+![全模块编译细节](/assets/images/wmo-blog/wmo-detail.png)
 
-Internally the compiler runs in multiple phases: parser, type checking, SIL optimizations, LLVM backend.
+在内部，编译器分多个阶段运行：解析器、类型检查、SIL 优化、LLVM 后端。
 
-Parsing and type checking is very fast in most cases, and we expect it to get even faster in subsequent Swift releases.
-The SIL optimizer (SIL stands for “Swift Intermediate Language”) performs all the important Swift-specific optimizations, like generic specialization, function inlining, etc. This phase of the compiler typically takes about one third of the compilation time.
-Most of the compilation time is consumed by the LLVM backend which runs lower-level optimizations and does the code generation.
+在大多数情况下，解析和类型检查都非常快，我们预计在后续的 Swift 版本中它们会变得更快。SIL 优化器（SIL 代表「Swift 中间语言（Swift Intermediate Language）」）负责执行所有重要的 Swift 特有优化，例如泛型特化、函数内联等。编译器的这一阶段通常约占编译时间的三分之一。大部分编译时间都消耗在 LLVM 后端上，它负责运行更底层的优化并进行代码生成。
 
-After performing whole-module optimizations in the SIL optimizer the module is split again into multiple parts. The LLVM backend processes the split parts in multiple threads. It also avoids re-processing of a part if that part didn’t change since the previous build.
-So even with whole-module optimizations, the compiler is able to perform a big part of the compilation work in parallel (multi-threaded) and incrementally.
+在 SIL 优化器中完成全模块优化之后，模块会被再次拆分成多个部分。LLVM 后端在多个线程中处理这些拆分后的部分。如果某个部分自上次构建以来没有变化，它也会避免重新处理该部分。因此，即使使用全模块优化，编译器也能够以并行（多线程）和增量的方式完成很大一部分编译工作。
 
-### Conclusion
+### 结论 {#conclusion}
 
-Whole-module optimization is a great way to get maximum performance without having to worry about how to distribute Swift code across files in a module.
-If optimizations, like described above, kick in at a critical code section, performance can be up to five times better than with single-file compilation.
-And you get this high performance with much better compile times than typical to monolithic whole-program optimization approaches.
+全模块优化是获得最佳性能的好方法，而且你无需操心如何在模块的各个文件之间组织 Swift 代码。如果上述优化在关键代码段中生效，性能最多可以比单文件编译提升五倍。而且，你在获得这种高性能的同时，编译时间要比典型的整体式全程序优化方法好得多。

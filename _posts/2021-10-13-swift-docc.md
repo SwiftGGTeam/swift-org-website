@@ -1,79 +1,35 @@
 ---
 layout: new-layouts/post
-title: Swift-DocC is Now Open Source
+title: "Swift-DocC 现已开源"
 author: franklinsch
 date: 2021-10-13 10:00:00
 category: "Developer Tools"
 ---
 
-At WWDC21, Apple announced Swift-DocC, a new documentation compiler for Swift frameworks and
-packages. Swift-DocC provides an effortless way to author great documentation alongside your code,
-and generate comprehensive documentation websites for Swift codebases. It supports API docs authored
-as code comments, long-form conceptual articles written in Markdown, and even step-by-step tutorials
-with integrated images.
+在 WWDC21 上，Apple 发布了 Swift-DocC，这是一个面向 Swift 框架和包的全新文档编译器。Swift-DocC 让你可以毫不费力地在代码旁编写出色的文档，并为 Swift 代码库生成内容全面的文档网站。它支持以代码注释形式编写的 API 文档、用 Markdown 编写的长篇概念性文章，甚至还支持集成图片的分步教程。
 
-Swift-DocC is included in the Xcode 13 tools, and people are already adding more documentation
-to their code. When it was announced at WWDC21, some of the engineers mentioned that Swift-DocC will
-be released as open source. And that day is now here, with support for multiple platforms.
+Swift-DocC 包含在 Xcode 13 工具中，人们已经在为自己的代码添加更多文档了。在 WWDC21 上发布它时，一些工程师提到 Swift-DocC 将会开源。现在这一天到来了，并且它支持多个平台。
 
-Swift-DocC was developed with the following goals:
+Swift-DocC 的开发有以下目标：
 
-- **Integrate with existing development tools.** The Swift-DocC tooling was
-built to seamlessly integrate into existing developer workflows, and to work
-directly within popular coding tools and IDEs. Using Swift-DocC to author
-documentation will easily fit into the same version control process that
-developers already use.
-- **Simplify authoring rich reference documentation.** Reference documentation
-is an important resource for describing the behavior of your API, and best
-practices for third-party developers. Often the links among APIs are critical
-to explaining their use, so making these links easy to author and validate was
-a key goal.
-- **Encourage high-level technical articles.** Historically, developers
-authored and maintained high-level educational documents separately from API
-documentation, making this content less likely to be written in the first
-place, and likely to fall out of date. By providing facilities for authoring
-this high-level content right alongside the code, and for easy inter-linking of
-API and conceptual docs, the goal is to see even more conceptual documentation
-included with packages and frameworks.
-- **Add rich tutorials for new users.** Tutorials can help elevate the Swift
-ecosystem of third-party packages by making it easy to create friendly
-learning experiences, which are especially great for developers new to the
-API. Like articles, tutorials can be easily included in the main documentation
-workflow.
-- **Make it easy to connect documentation together.** It’s easier to find
-documentation when it’s well organized. Another key goal is to provide an
-intuitive way for developers to organize documentation into logical groups and
-to write links to other pages.
+- **与现有开发工具集成。** Swift-DocC 工具的构建目标是无缝集成到现有的开发者工作流中，并直接在流行的编码工具和 IDE 中使用。使用 Swift-DocC 编写文档能够轻松融入开发者已在使用的版本控制流程。
+- **简化丰富的参考文档的编写。** 参考文档是描述 API 行为以及面向第三方开发者的最佳实践的重要资源。API 之间的链接往往对解释其用法至关重要，因此让这些链接易于编写和验证是一个关键目标。
+- **鼓励编写高层次的技术文章。** 过去，开发者是将高层次的教学文档与 API 文档分开编写和维护的，这使得这类内容一开始就不太可能被写出来，而且很容易过时。通过提供直接在代码旁编写这些高层次内容的工具，以及让 API 文档和概念性文档轻松互相链接，目标是让包和框架中包含更多的概念性文档。
+- **为新用户添加丰富的教程。** 教程能让创建友好的学习体验变得容易，这对刚接触 API 的开发者尤其有帮助，从而帮助提升由第三方包组成的 Swift 生态系统。与文章一样，教程也可以很容易地纳入主要的文档工作流。
+- **让文档之间的连接变得简单。** 组织良好的文档更容易被找到。另一个关键目标是为开发者提供一种直观的方式，将文档组织成逻辑分组，并编写指向其他页面的链接。
 
-## Overview
+## 概览 {#overview}
 
-Swift-DocC encompasses tools and libraries to help developers write and
-generate documentation on many platforms, including macOS and Linux, with the
-goal to support all platforms with a Swift toolchain. The `docc` command line
-tool is already integrated in Xcode 13 and is architected in a way that
-can be integrated with other build systems such as SwiftPM. The open source
-project is composed of several components, some of which may be interesting in
-their own right for building other developer tools. The components include:
+Swift-DocC 包含一系列工具和库，帮助开发者在包括 macOS 和 Linux 在内的多个平台上编写和生成文档，目标是支持所有具备 Swift 工具链的平台。`docc` 命令行工具已经集成到 Xcode 13 中，其架构设计使它也可以集成到 SwiftPM 等其他构建系统中。这个开源项目由多个组件组成，其中一些组件本身就可能对构建其他开发者工具很有用。这些组件包括：
 
-- [**Swift-DocC**](https://github.com/swiftlang/swift-docc) — the documentation compiler tool that processes source file
-comments, standalone Markdown files, and related assets to produce a
-machine-readable JSON archive.
-- [**Swift-DocC-Render**](https://github.com/swiftlang/swift-docc-render) — a JavaScript-based web application that renders
-compiled DocC archives.
-- [**Swift-Markdown**](https://github.com/swiftlang/swift-markdown) — a library that makes it easy to parse Markdown syntax in
-Swift.
-- [**SymbolKit**](https://github.com/swiftlang/swift-docc-symbolkit) — a Swift library that parses the symbol graph files emitted by
-the Swift compiler. These files encapsulate information about a module’s APIs,
-including their documentation comments.
+- [**Swift-DocC**](https://github.com/swiftlang/swift-docc)——文档编译器工具，它处理源文件注释、独立的 Markdown 文件和相关资源，生成机器可读的 JSON 归档。
+- [**Swift-DocC-Render**](https://github.com/swiftlang/swift-docc-render)——一个基于 JavaScript 的 Web 应用，用于渲染编译后的 DocC 归档。
+- [**Swift-Markdown**](https://github.com/swiftlang/swift-markdown)——一个让你在 Swift 中轻松解析 Markdown 语法的库。
+- [**SymbolKit**](https://github.com/swiftlang/swift-docc-symbolkit)——一个解析 Swift 编译器生成的符号图（symbol graph）文件的 Swift 库。这些文件封装了模块 API 的相关信息，包括它们的文档注释。
 
-The tooling understands the Swift documentation comment syntax already popular
-within the Swift community in stand-out tools like
-[Jazzy](https://github.com/realm/jazzy) and
-[SwiftDoc](https://github.com/SwiftDocOrg/swift-doc), and in IDEs like Xcode.
-It adds some novel syntax features, too. For example, the double-backtick
-<code>``SymbolName``</code> syntax creates links between symbols. An example:
+这套工具能够理解 Swift 文档注释语法，这种语法已经在 Swift 社区中广受欢迎，被 [Jazzy](https://github.com/realm/jazzy) 和 [SwiftDoc](https://github.com/SwiftDocOrg/swift-doc) 等出色的工具以及 Xcode 等 IDE 所采用。它还加入了一些新颖的语法特性。例如，双反引号 <code>``SymbolName``</code> 语法可以在符号之间创建链接。示例如下：
 
-Source file documentation comment
+源文件中的文档注释
 
 ~~~swift
 /// A model representing a sloth.
@@ -93,56 +49,40 @@ Source file documentation comment
 public struct Sloth { … }
 ~~~
 
-Rendered website
+渲染后的网站
 
-![The rendered version of the Sloth page]({{ site.baseurl }}/assets/images/swift-docc/sloth.png){:width="100%" srcset="{{ site.baseurl }}/assets/images/swift-docc/sloth@2x.png 2x"}
+![Sloth 页面的渲染效果]({{ site.baseurl }}/assets/images/swift-docc/sloth.png){:width="100%" srcset="{{ site.baseurl }}/assets/images/swift-docc/sloth@2x.png 2x"}
 
-## What's Next?
+## 下一步计划 {#whats-next}
 
-### Integration with Swift Tools
+### 与 Swift 工具集成 {#integration-with-swift-tools}
 
-Building documentation should be as easy as building code. To that end, among
-the next steps will be to include Swift-DocC with the core Swift tools, so all
-Swift developers can easily document their code from the very beginning of a
-project.
+构建文档应该和构建代码一样简单。为此，接下来的步骤之一就是将 Swift-DocC 纳入核心 Swift 工具，让所有 Swift 开发者从项目一开始就能轻松地为代码编写文档。
 
-Like other components of the core Swift tooling, this project will follow the
-Swift Evolution process, with one of the first tasks being to design the
-integration with Swift Package Manager using extensible plug-ins. And soon,
-Swift development trunk snapshots (for a release after Swift 5.5) will include
-the Swift-DocC tools.
+与核心 Swift 工具的其他组件一样，这个项目将遵循 Swift Evolution 流程，首要任务之一就是设计如何通过可扩展的插件与 Swift Package Manager 集成。很快，Swift 开发主干快照（用于 Swift 5.5 之后的版本）就会包含 Swift-DocC 工具。
 
-To read more about the future of Swift-DocC, check out the [Swift-DocC project
-announcement post](https://forums.swift.org/t/announcing-swift-docc) in the
-forums.
+要了解更多关于 Swift-DocC 未来的信息，请查看论坛中的 [Swift-DocC 项目发布帖](https://forums.swift.org/t/announcing-swift-docc)。
 
-### Adoption
+### 推广采用 {#adoption}
 
-To get started, generated documentation for the Swift-DocC project itself is hosted at
-[swift.org/documentation](/documentation). Longer-term goals
-include adding documentation to more packages, as well as migrating
-documentation for the standard library and other documentation across
-Swift.org. This will make it even easier for the community to participate in
-documenting and teaching Swift.
+作为起步，Swift-DocC 项目本身生成的文档托管在 [swift.org/documentation](/documentation) 上。长期目标包括为更多的包添加文档，以及将标准库文档和 Swift.org 上的其他文档迁移过来。这将让社区更容易参与到 Swift 的文档编写和教学中来。
 
-## Get Involved
+## 参与进来 {#get-involved}
 
-Your experience, feedback, and contributions are greatly encouraged!
+我们非常鼓励你分享经验、反馈并做出贡献！
 
-* Get started by trying out [Swift-DocC on GitHub](https://github.com/swiftlang/swift-docc)
-* Read the Swift-DocC documentation on [swift.org/documentation](/documentation/docc) (written using Swift-DocC!)
-* Get help with using Swift-DocC in the [Using Swift forum](https://forums.swift.org/c/swift-users/15)
-* Discuss the implementation and development of Swift-DocC in the [Swift-DocC forum](https://forums.swift.org/c/development/swift-docc)
-* Watch the Apple WWDC21 sessions:
-    * [Meet DocC documentation in Xcode](https://developer.apple.com/videos/play/wwdc2021/10166/)
-    * [Host and automate your DocC documentation](https://developer.apple.com/videos/play/wwdc2021/10236/)
-    * [Elevate your DocC documentation in Xcode](https://developer.apple.com/videos/play/wwdc2021/10167/)
-    * [Build interactive tutorials using DocC](https://developer.apple.com/videos/play/wwdc2021/10235/)
-* [File a bug report](https://bugs.swift.org/) for problems you find, or ideas for improvements
-* And as always, [pull requests](https://github.com/swiftlang/swift-docc/pulls) are welcome!
+* 从试用 [GitHub 上的 Swift-DocC](https://github.com/swiftlang/swift-docc) 开始
+* 在 [swift.org/documentation](/documentation/docc) 上阅读 Swift-DocC 文档（它就是用 Swift-DocC 编写的！）
+* 在 [Using Swift 论坛](https://forums.swift.org/c/swift-users/15)中获取使用 Swift-DocC 的帮助
+* 在 [Swift-DocC 论坛](https://forums.swift.org/c/development/swift-docc)中讨论 Swift-DocC 的实现和开发
+* 观看 Apple WWDC21 的相关视频：
+    * [Meet DocC documentation in Xcode](https://developer.apple.com/cn/videos/play/wwdc2021/10166/)
+    * [Host and automate your DocC documentation](https://developer.apple.com/cn/videos/play/wwdc2021/10236/)
+    * [Elevate your DocC documentation in Xcode](https://developer.apple.com/cn/videos/play/wwdc2021/10167/)
+    * [Build interactive tutorials using DocC](https://developer.apple.com/cn/videos/play/wwdc2021/10235/)
+* 针对你发现的问题或改进想法[提交 bug 报告](https://bugs.swift.org/)
+* 一如既往，欢迎提交 [pull request](https://github.com/swiftlang/swift-docc/pulls)！
 
-### Questions?
+### 有疑问？ {#questions}
 
-Please feel free to post questions about this post on the [associated
-thread](https://forums.swift.org/t/announcing-swift-docc) on the [Swift
-forums](https://forums.swift.org/).
+欢迎在 [Swift 论坛](https://forums.swift.org/)的[相关讨论帖](https://forums.swift.org/t/announcing-swift-docc)中就本文提出问题。

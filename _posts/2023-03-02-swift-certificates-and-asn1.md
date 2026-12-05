@@ -2,60 +2,60 @@
 layout: new-layouts/post
 published: true
 date: 2023-03-07 9:00:00
-title: Introducing Swift Certificates and Swift ASN.1
+title: "Swift Certificates 和 Swift ASN.1 发布"
 author: [corybenfield]
 category: "Developer Tools"
 ---
 
-I'm excited to announce two new open source Swift packages: [swift-certificates](https://github.com/apple/swift-certificates) and [swift-asn1](https://github.com/apple/swift-asn1). Together, these libraries provide developers a faster and safer implementation of X.509 certificates, a critical technology that powers the security of TLS.
+我很高兴地宣布两个新的开源 Swift 包：[swift-certificates](https://github.com/apple/swift-certificates) 和 [swift-asn1](https://github.com/apple/swift-asn1)。这两个库共同为开发者提供了一个更快、更安全的 X.509 证书实现，而 X.509 证书正是保障 TLS 安全的一项关键技术。
 
-## X.509 and ASN.1
+## X.509 与 ASN.1 {#x509-and-asn1}
 
-### What are X.509 certificates?
+### 什么是 X.509 证书？ {#what-are-x509-certificates}
 
-X.509 certificates are a commonly-used identity format to cryptographically attest to the identity of an actor in a system. They form part of the X.509 standard for defining a public key infrastructure (PKI). X.509-style PKIs are commonly used in cases where it is necessary to delegate the authority to attest to an actor's identity to a small number of trusted parties, called Certificate Authorities.
+X.509 证书是一种常用的身份格式，用于以密码学方式证明系统中某个参与者的身份。它们是用于定义公钥基础设施（PKI）的 X.509 标准的一部分。X.509 风格的 PKI 通常用于需要将证明参与者身份的权力委托给少数受信任方（称为证书颁发机构）的场景。
 
-Most of us experience X.509 in the form of TLS certificates, but they have a wide range of other uses such as code-signing and token exchange.
+我们大多数人接触 X.509 都是以 TLS 证书的形式，但它们还有广泛的其他用途，例如代码签名和令牌交换。
 
-Server-side applications make frequent use of X.509 certificates. At a minimum, most web servers will load a TLS certificate to secure their network connections.
+服务器端应用会频繁使用 X.509 证书。至少，大多数 Web 服务器都会加载 TLS 证书来保护其网络连接。
 
-Many more complex use cases exist, from dynamically provisioning TLS certificates using [ACME](https://www.rfc-editor.org/rfc/rfc8555.html) to validating identities using x5c. This makes a fully-featured X.509 library a powerful asset for a server-side ecosystem.
+还有许多更复杂的用例，从使用 [ACME](https://www.rfc-editor.org/rfc/rfc8555.html) 动态签发 TLS 证书，到使用 x5c 验证身份。这让一个功能完备的 X.509 库成为服务器端生态系统的一项强大资产。
 
-### What is ASN.1?
+### 什么是 ASN.1？ {#what-is-asn1}
 
-The layout of the X.509 certificate type is defined using a data type definition language called ASN.1 (Abstract Syntax Notation One).
+X.509 证书类型的布局是使用一种名为 ASN.1（Abstract Syntax Notation One，抽象语法标记一）的数据类型定义语言来定义的。
 
-ASN.1 is extremely flexible and complex. Types can be defined and recursively referenced. Fields can be named and tagged. Fields can be optional or defaulted. Human readable comments can be applied, often applying further constraints on top of what ASN.1 is capable of expressing.
+ASN.1 极其灵活和复杂。类型可以被定义，也可以被递归引用。字段可以被命名和标记。字段可以是可选的，也可以有默认值。还可以附加人类可读的注释，这些注释往往会在 ASN.1 本身能够表达的约束之上再施加额外的约束。
 
-ASN.1 is the name of the format used to define the types, but there is more than one method of serializing an ASN.1 type. These methods are called “encoding rules” and there are a lot of them. The vast majority of cryptographic use cases for ASN.1 use the Distinguished Encoding Rules (DER) or the Basic Encoding Rules (BER).
+ASN.1 是用于定义类型的格式的名称，但序列化 ASN.1 类型的方法不止一种。这些方法被称为“编码规则”，而且数量众多。ASN.1 在密码学领域的绝大多数用例都使用可分辨编码规则（Distinguished Encoding Rules，DER）或基本编码规则（Basic Encoding Rules，BER）。
 
-For the certificates use case, the fact that X.509 certificates are defined in ASN.1 and serialized using DER means that in order to provide a powerful, safe, Swift-native X.509 library, we need to build out an ASN.1 library as well.
+就证书这一用例而言，由于 X.509 证书是用 ASN.1 定义并使用 DER 序列化的，这意味着为了提供一个强大、安全的 Swift 原生 X.509 库，我们还需要构建一个 ASN.1 库。
 
-## New Packages
+## 新的包 {#new-packages}
 
-### Swift ASN.1
+### Swift ASN.1 {#swift-asn1}
 
-Swift ASN.1 provides two major pieces of functionality: an implementation of the common ASN.1 currency types, and an implementation of DER serialization and deserialization. This is sufficient for implementation of the majority of the cryptographic use cases for DER, including for swift-certificates.
+Swift ASN.1 提供了两大功能：常见 ASN.1 通用类型的实现，以及 DER 序列化和反序列化的实现。这足以满足 DER 在密码学领域的大多数用例的实现需求，包括 swift-certificates。
 
-Swift ASN.1 provides these security-critical parsing and serializing services using entirely memory-safe code with low overhead.
+Swift ASN.1 使用完全内存安全且开销很低的代码，提供这些对安全至关重要的解析和序列化服务。
 
-Making this parser safe is particularly valuable as a major goal of DER parsers is to parse untrusted user input. Memory safety bugs in ASN.1 parsing commonly lead to high severity issues.
+让这个解析器变得安全尤其有价值，因为 DER 解析器的一个主要目标就是解析不受信任的用户输入。ASN.1 解析中的内存安全 bug 通常会导致高危问题。
 
-### Swift Certificates
+### Swift Certificates {#swift-certificates}
 
-Swift Certificates has been released at an early stage in order to get community feedback, so it’s missing some functionality that will be needed for widespread use. Right now it can:
+为了获得社区反馈，Swift Certificates 在早期阶段就发布了，因此它还缺少广泛使用所需的一些功能。目前它可以：
 
-1. Parse the majority of X.509 certificates that comply with RFC 5280 and are used in the Web PKI.
-2. Perform X.509 chain building.
-3. Support pluggable X.509 verification policies.
-4. Support pluggable OCSP resolution.
+1. 解析大多数符合 RFC 5280 且在 Web PKI 中使用的 X.509 证书。
+2. 执行 X.509 证书链构建。
+3. 支持可插拔的 X.509 验证策略。
+4. 支持可插拔的 OCSP 解析。
 
-Version 1.0 will be ready once the package has a sufficiently robust X.509 verifier that can safely support the WebPKI use case.
+当这个包拥有一个足够健壮、能够安全支持 WebPKI 用例的 X.509 验证器时，1.0 版本就将准备就绪。
 
-Our medium-term goal is to replace swift-nio-ssl’s BoringSSL-based X.509 implementation with Swift Certificates. This should provide substantial performance improvements to all applications using TLS and add memory safety to a substantial attack surface. We also intend to add support for Certificate Signing Requests, opening the door for more automated interaction with certificate issuance services.
+我们的中期目标是用 Swift Certificates 取代 swift-nio-ssl 中基于 BoringSSL 的 X.509 实现。这应该能为所有使用 TLS 的应用带来显著的性能提升，并为相当大的一块攻击面增加内存安全保障。我们还打算增加对证书签名请求（Certificate Signing Request）的支持，为与证书签发服务进行更自动化的交互打开大门。
 
-## Get involved
+## 参与其中 {#get-involved}
 
-Please keep an eye on the repositories ([swift-certificates](https://github.com/apple/swift-certificates), [swift-asn1](https://github.com/apple/swift-asn1)), open issues and pull requests, and try to use the code and report back.
+请关注这两个仓库（[swift-certificates](https://github.com/apple/swift-certificates)、[swift-asn1](https://github.com/apple/swift-asn1)），提交 issue 和 pull request，并尝试使用这些代码，向我们反馈。
 
-We’re really excited for what Swift Certificates can do for the Swift community, and we look forward to seeing it unlock a wide range of new use-cases and technologies.
+我们对 Swift Certificates 能为 Swift 社区带来的价值感到非常兴奋，也期待看到它开启各种新的用例和技术。

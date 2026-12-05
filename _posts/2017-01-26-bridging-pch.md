@@ -2,46 +2,33 @@
 layout: new-layouts/post
 published: true
 date: 2017-1-26 10:00:00
-title: Faster Mix-and-Match Builds with Precompiled Bridging Headers
+title: "使用预编译桥接头文件加快混编项目的构建速度"
 author: graydon
 category: "Language"
 ---
 
-An examination of build times of Xcode projects that mix Objective-C and Swift, which can contain large bridging headers, shows that the Swift compiler spends a lot of time re-processing the same bridging headers for all the Swift files in a project.
-In certain projects, each additional Swift file increases the overall build time noticeably, even when the Swift file is quite modest.
+我们考察了混合使用 Objective-C 和 Swift 的 Xcode 项目的构建时间。这类项目可能包含很大的桥接头文件（bridging header），而考察结果表明，Swift 编译器会为项目中的每个 Swift 文件重复处理同样的桥接头文件，在这上面花费了大量时间。在某些项目中，即使新增的 Swift 文件规模很小，每多一个 Swift 文件，整体构建时间也会明显增加。
 
-This post will discuss this compile-time cost, and how it is being addressed in Swift 3.1.
+本文将讨论这一编译时开销，以及 Swift 3.1 是如何解决它的。
 
-## The Problem
+## 问题 {#the-problem}
 
-Every time a Swift file in a mixed-language target is compiled, the Swift compiler parses the project's bridging header in order to make Objective-C code visible to Swift code.
-When the bridging header is large and the Swift compiler runs many times -- as in a debug configuration -- the cost of repeatedly parsing the bridging header can be a substantial part of the overall build time.
+在混合语言 target 中，每当编译一个 Swift 文件时，Swift 编译器都会解析项目的桥接头文件，以便让 Swift 代码能够看到 Objective-C 代码。当桥接头文件很大、而 Swift 编译器又要运行很多次时（比如在 debug 配置下），重复解析桥接头文件的开销可能会在整体构建时间中占据相当大的比例。
 
-## The Solution
+## 解决方案 {#the-solution}
 
-In Swift 3.1, the compiler has gained a new mode to reduce this cost: _precompiling_ bridging headers.
-When this mode is enabled, instead of repeatedly parsing the bridging header for each Swift file in a mixed-language target, the bridging header is parsed only once, and the result (a temporary "precompiled header" or "PCH" file) is cached and reused across all Swift files in the target.
-This leverages the same precompiled header technology that is used to precompile prefix headers in Objective-C and C++ code.
+在 Swift 3.1 中，编译器新增了一种降低这一开销的模式：*预编译*桥接头文件。启用该模式后，编译器不再为混合语言 target 中的每个 Swift 文件重复解析桥接头文件，而是只解析一次，并将结果（一个临时的“预编译头文件”，即“PCH”文件）缓存起来，在该 target 的所有 Swift 文件之间复用。这一模式利用了与 Objective-C 和 C++ 代码中预编译前缀头文件（prefix header）相同的预编译头文件技术。
 
-In the Swift project this mode was developed and tested against, it **reduced debug build time by 30%**. The speedup depends on the size of a project's bridging header, and the mode does not affect [whole-module-optimization builds](/blog/whole-module-optimizations).
-But it can significantly improve compile times when iterating in debug configuration.
+在开发和测试该模式所用的 Swift 项目中，它**将 debug 构建时间缩短了 30%**。提速效果取决于项目桥接头文件的大小，而且该模式不会影响[全模块优化构建](/blog/whole-module-optimizations)。但在 debug 配置下反复迭代时，它可以显著缩短编译时间。
 
-## Trying it out
+## 试用 {#trying-it-out}
 
-This mode is part of Swift 3.1 and is available in [nightly snapshots on swift.org](/download/#snapshots), as well as in [Xcode 8.3 beta](https://developer.apple.com/download/).
-It is currently experimental and must be manually enabled; in future releases, if developer feedback indicates it's working well and providing significant speedup, it will be enabled by default.
-To try it out in the meantime, install a compiler that supports it, open the build settings for your project and set "Other Swift Flags" to contain the option `-enable-bridging-pch`:
+该模式是 Swift 3.1 的一部分，可以在 [swift.org 上的每日构建快照](/download/#snapshots)以及 [Xcode 8.3 beta](https://developer.apple.com/cn/download/) 中使用。它目前还处于实验阶段，必须手动启用；在未来的版本中，如果开发者的反馈表明它运行良好并能带来显著的提速，就会默认启用。在此期间，如果你想试用它，请安装一个支持该模式的编译器，打开项目的构建设置，在“Other Swift Flags”中加入选项 `-enable-bridging-pch`：
 
-![Enabling bridging PCH](/assets/images/bridging-pch-blog/build-setting.png)
+![启用桥接 PCH](/assets/images/bridging-pch-blog/build-setting.png)
 
-## Reporting feedback
+## 反馈问题 {#reporting-feedback}
 
-If you have a project with a large bridging header, please try using this new mode.
-If you encounter problems, please file a bug in either [Swift.org's bug-tracking system](https://bugs.swift.org/) or [Apple's](https://bugreport.apple.com/).
-General feedback is also welcome by emailing the [swift-users mailing list](https://lists.swift.org/pipermail/swift-users/) mailing list, or on [Twitter](https://twitter.com/swiftlang) (mention `#SwiftBridgingPCH`).
+如果你的项目有很大的桥接头文件，请尝试使用这一新模式。如果遇到问题，请在 [Swift.org 的 bug 跟踪系统](https://bugs.swift.org/)或 [Apple 的 bug 跟踪系统](https://bugreport.apple.com/)中提交 bug。也欢迎通过 [swift-users 邮件列表](https://lists.swift.org/pipermail/swift-users/)或在 [Twitter](https://twitter.com/swiftlang) 上（请提及 `#SwiftBridgingPCH`）提供一般性反馈。
 
-> Note: Swift mailing lists have been shut down, archived, and replaced with
-> [Swift Forums](https://forums.swift.org). See
-> [the announcement here]({% post_url 2018-01-19-forums %}). A place for general
-> feedback is the [Using Swift](https://forums.swift.org/c/swift-users/)
-> category on the forums.
+> 注意：Swift 邮件列表已经关闭并归档，取而代之的是 [Swift 论坛](https://forums.swift.org)。请参阅[此公告]({% post_url 2018-01-19-forums %})。提供一般性反馈的地方是论坛中的 [Using Swift](https://forums.swift.org/c/swift-users/) 分类。

@@ -2,84 +2,48 @@
 layout: new-layouts/post
 published: true
 date: 2024-07-30 10:00:00
-title: Announcing Swift Homomorphic Encryption
+title: "Swift Homomorphic Encryption 发布"
 author: [fabian-boemer, karl-tarbe, rehan-rishi]
 category: "Developer Tools"
 ---
 
-We’re excited to announce a new open source Swift package for homomorphic
-encryption in Swift:
-[swift-homomorphic-encryption](https://github.com/apple/swift-homomorphic-encryption).
+我们很高兴地宣布推出一个新的开源 Swift 软件包，用于在 Swift 中进行同态加密：[swift-homomorphic-encryption](https://github.com/apple/swift-homomorphic-encryption)。
 
-Homomorphic encryption (HE) is a cryptographic technique that enables
-computation on encrypted data _without_ revealing the underlying unencrypted
-data to the operating process. It provides a means for clients to send encrypted
-data to a server, which operates on that encrypted data and returns a result
-that the client can decrypt. During the execution of the request, the server
-itself never decrypts the original data or even has access to the decryption
-key. Such an approach presents new opportunities for cloud services to operate
-while protecting the privacy and security of a user's data, which is obviously
-highly attractive for many scenarios.
+同态加密（Homomorphic encryption，HE）是一种密码学技术，它能够在加密数据上进行计算，而*无需*向执行运算的进程暴露底层的未加密数据。它为客户端提供了一种方式：将加密数据发送到服务器，服务器在加密数据上进行运算，并返回客户端可以解密的结果。在执行请求的过程中，服务器本身从不解密原始数据，甚至无法访问解密密钥。这种方式为云服务带来了新的机遇，使其能够在保护用户数据隐私和安全的同时运行，这在许多场景中显然极具吸引力。
 
-At Apple, we’re using homomorphic encryption in our own work; we're therefore
-delighted to share this Swift implementation in the community for others to use
-and contribute to.
+在 Apple，我们自己的工作中也在使用同态加密；因此，我们很高兴将这个 Swift 实现分享给社区，供大家使用并参与贡献。
 
-One example of how we're using this implementation in iOS 18, is the new [Live
-Caller ID
-Lookup](https://developer.apple.com/documentation/sms_and_call_reporting/getting_up-to-date_calling_and_blocking_information_for_your_app)
-feature, which provides caller ID and spam blocking services. Live Caller ID
-Lookup uses homomorphic encryption to send an encrypted query to a server that
-can provide information about a phone number without the server knowing the
-specific phone number in the request. To demonstrate this, we are also sharing
-[live-caller-id-lookup-example](https://github.com/apple/live-caller-id-lookup-example),
-which provides a functional example backend to test the Live Caller ID Lookup
-feature using homomorphic encryption.
+我们在 iOS 18 中使用这一实现的一个例子是新的[实时来电显示查询（Live Caller ID Lookup）](https://developer.apple.com/documentation/sms_and_call_reporting/getting_up-to-date_calling_and_blocking_information_for_your_app)功能，它提供来电显示和骚扰电话拦截服务。Live Caller ID Lookup 使用同态加密向服务器发送加密查询，服务器可以提供某个电话号码的相关信息，却无法知道请求中具体是哪个电话号码。为了演示这一点，我们还分享了 [live-caller-id-lookup-example](https://github.com/apple/live-caller-id-lookup-example)，它提供了一个可用的示例后端，用于测试使用同态加密的 Live Caller ID Lookup 功能。
 
-These two packages take full advantage of features such as:
-* [Swift on Server](/documentation/server/), including the Hummingbird HTTP framework and cross-platform support
-* easy benchmarking with the [Benchmark](https://github.com/ordo-one/package-benchmark) library
-* performant low-level cryptography primitives in [Swift Crypto](https://github.com/apple/swift-crypto).
+这两个软件包充分利用了以下特性：
+* [服务端 Swift](/documentation/server/)，包括 Hummingbird HTTP 框架和跨平台支持
+* 借助 [Benchmark](https://github.com/ordo-one/package-benchmark) 库轻松进行基准测试
+* [Swift Crypto](https://github.com/apple/swift-crypto) 中高性能的底层密码学原语。
 
-## Private Information Retrieval (PIR)
-Live Caller ID Lookup relies on *Private Information Retrieval (PIR)*, a form of private key-value database lookup.
-In the PIR setting, a client has a private keyword (such as a phone number) and wants to retrieve the associated value from a server.
-Because the keyword is private, the client wants to perform this lookup without the server learning the keyword.
+## 私有信息检索（PIR） {#private-information-retrieval-pir}
+Live Caller ID Lookup 依赖于*私有信息检索（Private Information Retrieval，PIR）*，这是一种私密的键值数据库查询形式。在 PIR 场景中，客户端持有一个私密关键字（例如电话号码），并希望从服务器检索与之关联的值。由于该关键字是私密的，客户端希望在执行这次查询时不让服务器得知该关键字。
 
-A trivial implementation of PIR is to have the server send the entire database to the client for local processing.
-While this does prevent the server from knowing what queries are being made, it is only feasible for small databases with infrequent updates.
+PIR 的一种简单实现是让服务器把整个数据库发送给客户端，由客户端在本地处理。虽然这确实能让服务器无法得知正在进行哪些查询，但它只适用于规模较小、更新不频繁的数据库。
 
-In contrast, our PIR implementation, which relies on homomorphic encryption, only needs to sync a small amount of database metadata with the client.
-This metadata changes infrequently, which allows efficient handling of very large databases with a high volume of updates.
+相比之下，我们基于同态加密的 PIR 实现只需要与客户端同步少量数据库元数据。这些元数据很少变化，因此能够高效处理更新量很大的超大型数据库。
 
-## Homomorphic Encryption
-As mentioned above, homomorphic encryption enables computation on encrypted data without decryption or access to the decryption key.
+## 同态加密 {#homomorphic-encryption}
+如上所述，同态加密能够在不解密、也不访问解密密钥的情况下对加密数据进行计算。
 
-A typical workflow for homomorphic encryption might be as follows:
-* The client encrypts its sensitive data and sends the result to the server.
-* The server performs computation on the ciphertext (perhaps incorporating its
-  own plaintext inputs), without learning what any ciphertext decrypts to.
-* The server sends the resulting ciphertext response to the client.
-* The client decrypts the resulting response.
+同态加密的典型工作流程可能如下：
+* 客户端加密其敏感数据，并将结果发送给服务器。
+* 服务器在密文上进行计算（可能会结合它自己的明文输入），而不会得知任何密文解密后的内容。
+* 服务器将得到的密文响应发送给客户端。
+* 客户端解密得到的响应。
 
-The Swift implementation of homomorphic encryption implements the
-Brakerski-Fan-Vercauteren (BFV) HE scheme
-([https://eprint.iacr.org/2012/078](https://eprint.iacr.org/2012/078),
-[https://eprint.iacr.org/2012/144](https://eprint.iacr.org/2012/144)). BFV
-is based on the ring learning with errors (RLWE) hardness problem, which is
-quantum resistant.
+同态加密的 Swift 实现实现了 Brakerski-Fan-Vercauteren（BFV）同态加密方案（[https://eprint.iacr.org/2012/078](https://eprint.iacr.org/2012/078)、[https://eprint.iacr.org/2012/144](https://eprint.iacr.org/2012/144)）。BFV 基于环上带错误学习（ring learning with errors，RLWE）困难问题，能够抵御量子攻击。
 
-The Live Caller ID Lookup feature requires BFV parameters
-with post-quantum 128-bit security, to provide strong security against both classical and
-potential future quantum attacks, previously explained in [https://security.apple.com/blog/imessage-pq3/](https://security.apple.com/blog/imessage-pq3/).
+Live Caller ID Lookup 功能要求 BFV 参数具备后量子 128 位安全性，以便针对经典攻击和未来可能出现的量子攻击都提供强有力的安全保障，这一点之前已在 [https://security.apple.com/blog/imessage-pq3/](https://security.apple.com/blog/imessage-pq3/) 中解释过。
 
-## Using Homomorphic Encryption
-We believe developers will find homomorphic encryption useful for a wide variety
-of standalone privacy-preserving applications both inside and outside the Apple
-ecosystem, including private set intersection, secure aggregation, and machine
-learning.
+## 使用同态加密 {#using-homomorphic-encryption}
+我们相信，开发者会发现同态加密适用于 Apple 生态系统内外各种独立的隐私保护应用，包括隐私集合求交、安全聚合和机器学习。
 
-Below is a basic example for how to use Swift Homomorphic Encryption.
+下面是一个如何使用 Swift Homomorphic Encryption 的基础示例。
 ```swift
 import HomomorphicEncryption
 
@@ -106,8 +70,6 @@ let decoded: [UInt64] = try decrypted.decode(format: .coefficient)
 precondition(decoded == values)
 ```
 
-We look forward to working with others to enhance this package: you can read more about contributing at the repositories on GitHub.
-We also encourage you to file issues to [swift-homomorphic-encryption](https://github.com/apple/swift-homomorphic-encryption/issues) and [live-caller-id-lookup-examples](https://github.com/apple/live-caller-id-lookup-example/issues) if you encounter any problems or have suggestions for improvements.
+我们期待与大家一起改进这个软件包：你可以在 GitHub 上的仓库中进一步了解如何参与贡献。如果你遇到任何问题或有改进建议，也欢迎你在 [swift-homomorphic-encryption](https://github.com/apple/swift-homomorphic-encryption/issues) 和 [live-caller-id-lookup-examples](https://github.com/apple/live-caller-id-lookup-example/issues) 中提交 issue。
 
-We’re excited to see how homomorphic encryption can empower developers and
-researchers in the Swift community to enable new use cases!
+我们非常期待看到同态加密如何助力 Swift 社区中的开发者和研究人员，开拓新的使用场景！

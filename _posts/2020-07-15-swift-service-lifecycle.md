@@ -2,26 +2,26 @@
 layout: new-layouts/post
 published: true
 date: 2020-07-15 9:00:00
-title: Introducing Swift Service Lifecycle
+title: "Swift Service Lifecycle 介绍"
 author: tomerd
 category: "Developer Tools"
 ---
 
-It is my pleasure to announce a new open source project for the Swift server ecosystem, [Swift Service Lifecycle](https://github.com/swift-server/swift-service-lifecycle). Service Lifecycle is a Swift package designed to help server applications, also known as services, manage their startup and shutdown sequences.
+我很高兴地宣布 Swift 服务端生态系统中的一个新开源项目：[Swift Service Lifecycle](https://github.com/swift-server/swift-service-lifecycle)。Service Lifecycle 是一个 Swift 软件包，旨在帮助服务端应用（也称为服务）管理其启动和关闭流程。
 
-## What is it?
+## 它是什么？ {#what-is-it}
 
-Most services have startup and shutdown workflow-logic which is often sensitive to failure and hard to get right. Startup sequences include actions like initializing thread pools, running data migrations, warming up caches, and other forms of state initialization before taking traffic or accepting events. Shutdown sequences include freeing up resources that hold on to file descriptors or other system resources that may leak if not cleared correctly.
+大多数服务都有启动和关闭的工作流逻辑，这些逻辑通常对故障很敏感，而且很难做对。启动流程包括在接收流量或接受事件之前初始化线程池、运行数据迁移、预热缓存以及其他形式的状态初始化等操作。关闭流程则包括释放那些持有文件描述符或其他系统资源的资源，如果没有正确清理，这些资源就可能泄漏。
 
-Today, server applications and frameworks must find ways to address the need on their own, which could be error prone. To make things safer and easier, Service Lifecycle codifies this common need in a safe, reusable and framework-agnostic way. It is designed to be integrated with any server framework or directly in a server application’s `main`.
+如今，服务端应用和框架必须自行设法满足这一需求，这很容易出错。为了让事情更安全、更简单，Service Lifecycle 以一种安全、可复用且与框架无关的方式将这一常见需求固化了下来。它被设计为可以与任何服务端框架集成，也可以直接在服务端应用的 `main` 中使用。
 
-## How does it work?
+## 它是如何工作的？ {#how-does-it-work}
 
-The recommended way of using this library is creating a `ServiceLifecycle` instance in your server application's `main`, and register `LifecycleTasks` with it. Upon calling the `start` function, `ServiceLifecycle`  will start these tasks in the order they were registered.
+推荐的使用方式是在服务端应用的 `main` 中创建一个 `ServiceLifecycle` 实例，并向它注册 `LifecycleTasks`。调用 `start` 函数后，`ServiceLifecycle` 会按照注册的顺序启动这些任务。
 
-By default, `ServiceLifecycle` also registers a `Signal` handler that traps `INT` and `TERM` , which are typical `Signal`s used in modern deployment platforms to communicate shutdown request. The shutdown sequence begins once the `Signal` is captured, and the `LifecycleTasks` are shut down in the reverse order they have been registered in.
+默认情况下，`ServiceLifecycle` 还会注册一个 `Signal` 处理程序来捕获 `INT` 和 `TERM`，它们是现代部署平台中用于传达关闭请求的典型 `Signal`。一旦捕获到 `Signal`，关闭流程就会开始，`LifecycleTasks` 会按照与注册顺序相反的顺序被关闭。
 
-### Example
+### 示例 {#example}
 
 ~~~swift
 // Import the package.
@@ -78,8 +78,8 @@ lifecycle.wait()
 
 
 
-## Getting Involved
+## 参与其中 {#getting-involved}
 
-If you are interested in Service Lifecycle, come and get involved!
+如果你对 Service Lifecycle 感兴趣，欢迎参与进来！
 
-The [source is available](https://github.com/swift-server/swift-service-lifecycle), and we encourage contributions from the open source community. If you have feedback, questions or would like to discuss the project, please feel free to chat on the [Swift forums](https://forums.swift.org/c/server). If you would like to report bugs, please use [the GitHub issue tracker](https://github.com/swift-server/swift-service-launcher/issues). We look forward to working with you, and helping move the industry forward to a better, safer programming future.
+[源代码已公开](https://github.com/swift-server/swift-service-lifecycle)，我们鼓励开源社区做出贡献。如果你有反馈、问题，或者想讨论这个项目，欢迎在 [Swift 论坛](https://forums.swift.org/c/server)上交流。如果你想报告 bug，请使用 [GitHub issue 追踪器](https://github.com/swift-server/swift-service-launcher/issues)。我们期待与你合作，共同推动业界迈向更好、更安全的编程未来。

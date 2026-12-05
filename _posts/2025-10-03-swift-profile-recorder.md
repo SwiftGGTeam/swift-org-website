@@ -2,53 +2,53 @@
 layout: new-layouts/post
 published: true
 date: 2025-10-06 10:00:00
-title: "Introducing Swift Profile Recorder: Identifying Performance Bottlenecks in Production"
+title: "隆重推出 Swift Profile Recorder：在生产环境中识别性能瓶颈"
 author: [weissi, mitchellallison]
 category: "Developer Tools"
 ---
 
 
-[Swift Profile Recorder](https://github.com/apple/swift-profile-recorder), an in-process sampling profiler for Swift services, is now available as an open source project.
+[Swift Profile Recorder](https://github.com/apple/swift-profile-recorder) 是一款面向 Swift 服务的进程内采样性能分析器，现已作为开源项目发布。
 
-Profiling is a powerful technique for understanding the performance, resource usage, and behavior of your applications. With Swift Profile Recorder, profiling can now be added to your Swift services by simply adding a package dependency and no additional setup. Swift Profile Recorder enables you to:
+性能分析（profiling）是理解应用性能、资源使用情况和行为的一种强大技术。借助 Swift Profile Recorder，只需添加一个包依赖、无需任何额外设置，即可为你的 Swift 服务加入性能分析功能。Swift Profile Recorder 让你能够：
 
-* **Adopt profiling without extra privileges or system dependencies**, allowing you to add profiling across a variety of compute environments with constrained permissions.
-* **Collect samples using `curl`**, allowing you to easily read profiler output via an HTTP endpoint without needing to learn specific tooling like perf, sample, DTrace, or eBPF (bpftrace).
-* **Integrate with existing tools for visualization and analysis** by supporting multiple industry-standard formats, including Linux perf script format, both the pprof file format as well as the `/debug/pprof/profile` endpoints, and also the collapsed format as used by the original FlameGraphs.
+* **无需额外权限或系统依赖即可采用性能分析**，让你可以在各种权限受限的计算环境中加入性能分析。
+* **使用 `curl` 收集样本**，让你可以通过 HTTP 端点轻松读取分析器输出，而无需学习 perf、sample、DTrace 或 eBPF（bpftrace）等特定工具。
+* **与现有的可视化和分析工具集成**，它支持多种行业标准格式，包括 Linux perf script 格式、pprof 文件格式以及 `/debug/pprof/profile` 端点，还有原始 FlameGraphs 所使用的折叠（collapsed）格式。
 
-Apple has used Swift Profile Recorder at scale for several years as a tool for operating and debugging Swift services in production. Alongside the recent announcement of [swift-parca](https://forums.swift.org/t/announcing-swift-parca-low-overhead-continuous-profiling-for-swift-on-server/81823), the Swift server ecosystem now has multiple profiling tools and approaches.
+多年来，Apple 一直在大规模使用 Swift Profile Recorder，将其作为在生产环境中运维和调试 Swift 服务的工具。加上最近发布的 [swift-parca](https://forums.swift.org/t/announcing-swift-parca-low-overhead-continuous-profiling-for-swift-on-server/81823)，Swift 服务端生态现在拥有了多种性能分析工具和方法。
 
-## What is profiling and why does it matter?
+## 什么是性能分析，为什么它很重要？ {#what-is-profiling-and-why-does-it-matter}
 
-Profiling enables you to understand where your Swift application spends its time — whether it's computing, waiting for a lock acquisition, or blocked in file I/O. Profiling is achieved by collecting samples of activity, which provide insight into how it's being used.
+性能分析让你能够了解 Swift 应用把时间花在了哪里——无论是在计算、等待获取锁，还是阻塞在文件 I/O 上。性能分析是通过收集活动样本来实现的，这些样本能让你洞察应用的运行情况。
 
-Modern operating systems have tooling available to profile your applications or even the whole system. Examples include Apple's Instruments, `sample`, and Linux's `perf`. Furthermore, there are kernel systems like DTrace or eBPF that can be used to profile your applications. 
+现代操作系统都提供了可用于分析应用乃至整个系统性能的工具，例如 Apple 的 Instruments、`sample` 以及 Linux 的 `perf`。此外，还有 DTrace 或 eBPF 等内核系统可用于分析你的应用。
 
-The community recently contributed [swift-parca](https://github.com/ordo-one/swift-parca), which plugs into Parca Agent, leveraging Parca Agent and eBPF on Linux to profile your application continuously. These samples are then aggregated on a centralized [Parca](https://www.parca.dev) server. This is a great tool which we hope many deployments can leverage today. But there are a few constraints which may impact wider adoption:
-
-
-* Special privileges are required to attach to another process or load an eBPF/DTrace program into the kernel
-* Linux distributions may require additional components to enable this functionality
-* The available profiling technologies differ significantly between operating systems
+社区最近贡献了 [swift-parca](https://github.com/ordo-one/swift-parca)，它接入 Parca Agent，利用 Linux 上的 Parca Agent 和 eBPF 对你的应用进行持续性能分析。这些样本随后会汇总到一个集中式的 [Parca](https://www.parca.dev) 服务器上。这是一个很棒的工具，我们希望许多部署环境如今就能用上它。但它存在一些限制，可能会影响更广泛的采用：
 
 
-To enable more teams to profile their applications, Swift Profile Recorder takes a different approach --- it runs from within your process, implemented as a Swift Package. This means it can profile your code even in environments where external profiling tools can't operate. You also won't need to install other system components, you won't need extra privileges, and the approach can work on different operating systems — right now Swift Profile Recorder supports macOS and Linux.
+* 附加到另一个进程或将 eBPF/DTrace 程序加载到内核中需要特殊权限
+* Linux 发行版可能需要额外的组件才能启用此功能
+* 不同操作系统上可用的性能分析技术差异很大
 
 
-## Profiling Swift services at Apple
+为了让更多团队能够分析自己应用的性能，Swift Profile Recorder 采用了一种不同的方法——它以 Swift 包的形式实现，在你的进程内部运行。这意味着即使在外部性能分析工具无法工作的环境中，它也能分析你的代码。你也不需要安装其他系统组件，不需要额外的权限，而且这种方法可以在不同的操作系统上运行——目前 Swift Profile Recorder 支持 macOS 和 Linux。
 
-Apple extensively uses Swift on server to build distributed systems providing storage and compute at a huge scale. These systems power the build and test infrastructure for the development of Apple's operating systems. Our client workloads are latency-sensitive, so we soon found a need to further instrument the code to understand performance bottlenecks.
 
-This infrastructure runs in a sandboxed environment where we don’t have access to tools such as eBPF. Additionally, components of our infrastructure run atop macOS. So we built Swift Profile Recorder to give better insights into non-optimal code.
+## Apple 如何分析 Swift 服务的性能 {#profiling-swift-services-at-apple}
 
-We use Swift Profile Recorder in two ways for the above infrastructure use case:
+Apple 大量使用 Swift 服务端来构建分布式系统，以超大规模提供存储和计算能力。这些系统支撑着 Apple 操作系统开发所用的构建和测试基础设施。我们的客户端负载对延迟很敏感，因此我们很快就发现需要对代码做进一步的插桩，以了解性能瓶颈所在。
 
-* To safely diagnose specific and isolated instances of performance regressions
-* To gather a large number of samples across all of our infrastructure to identify common patterns, also known as Continuous Profiling
+这套基础设施运行在沙盒环境中，我们无法使用 eBPF 之类的工具。此外，基础设施的部分组件运行在 macOS 之上。因此，我们构建了 Swift Profile Recorder，以便更好地洞察非最优的代码。
 
-## Getting started
+针对上述基础设施场景，我们以两种方式使用 Swift Profile Recorder：
 
-Adding Swift Profile Recorder to your application requires minimal setup:
+* 安全地诊断特定且孤立的性能退化实例
+* 在整个基础设施中收集大量样本以识别共性模式，也就是所谓的持续性能分析（Continuous Profiling）
+
+## 快速上手 {#getting-started}
+
+将 Swift Profile Recorder 添加到你的应用中只需极少的设置：
 
 ```
 // In your Package.swift
@@ -58,7 +58,7 @@ Adding Swift Profile Recorder to your application requires minimal setup:
 .product(name: "ProfileRecorderServer", package: "swift-profile-recorder")
 ```
 
-Then, in your application's main function:
+然后，在应用的 main 函数中：
 
 ```
 import ProfileRecorderServer
@@ -74,13 +74,13 @@ struct YourApp {
 }
 ```
 
-Enable profiling through environment variables:
+通过环境变量启用性能分析：
 
-Assuming you specified `configuration: .parseFromEnvironment()` you will have to set an environment variable to activate the profiling server:
+假设你指定了 `configuration: .parseFromEnvironment()`，那么你需要设置一个环境变量来激活性能分析服务器：
 
 `PROFILE_RECORDER_SERVER_URL_PATTERN=unix:///tmp/my-app-samples-{PID}.sock ./my-app`
 
-Collect samples with a simple curl command:
+用一条简单的 curl 命令收集样本：
 
 ```
 curl --unix-socket /tmp/my-app-samples-12345.sock \
@@ -89,28 +89,28 @@ curl --unix-socket /tmp/my-app-samples-12345.sock \
 ```
 
 
-## Visualization and Integration
+## 可视化与集成 {#visualization-and-integration}
 
-The generated profiles work seamlessly with popular visualization tools:
-
-
-* Speedscope ([speedscope.app](https://speedscope.app)): Drag and drop your `.perf` file for instant flame graph visualization
-* Firefox Profiler ([profiler.firefox.com](https://profiler.firefox.com)): Upload your profile for detailed timeline analysis ([example profile](https://profiler.firefox.com/public/4em11dgq8xkr1gxetzv8sfmrexam2tvvgh8c4f0/flame-graph/?globalTrackOrder=0&hiddenLocalTracksByPid=56427-03wc&localTrackOrderByPid=56427-024wc31&thread=1&timelineType=category&v=11))
-* Traditional FlameGraph tools: Use Brendan Gregg's original [FlameGraph scripts](https://github.com/brendangregg/FlameGraph) for custom visualizations
-* Many other tools compatible with the common `.perf`, `.pprof` or stack collapsed formats
-
-An example running Hummingbird's [`hello` example](https://github.com/hummingbird-project/hummingbird-examples/tree/main/hello) on macOS visualized in Speedscope can be seen below
-
-![a flamegraph showing Hummingbird's hello example running on macOS](/assets/images/2025-09-27-profile-recorder--macos-hummingbird-hello.png)
+生成的性能分析数据可以与流行的可视化工具无缝配合使用：
 
 
-Swift Profile Recorder can also be used a source to send samples to [Parca](https://parca.dev) as well as [Pyroscope](https://pyroscope.io). If your production environment allows you to install system-wide profiling using eBPF, we would recommend to use Parca Agent together with [swift-parca](https://github.com/ordo-one/swift-parca).
+* Speedscope（[speedscope.app](https://speedscope.app)）：拖放你的 `.perf` 文件，即可立即以火焰图形式可视化
+* Firefox Profiler（[profiler.firefox.com](https://profiler.firefox.com)）：上传你的性能分析数据，进行详细的时间线分析（[示例数据](https://profiler.firefox.com/public/4em11dgq8xkr1gxetzv8sfmrexam2tvvgh8c4f0/flame-graph/?globalTrackOrder=0&hiddenLocalTracksByPid=56427-03wc&localTrackOrderByPid=56427-024wc31&thread=1&timelineType=category&v=11)）
+* 传统的 FlameGraph 工具：使用 Brendan Gregg 最初的 [FlameGraph 脚本](https://github.com/brendangregg/FlameGraph)进行自定义可视化
+* 许多其他兼容常见 `.perf`、`.pprof` 或栈折叠格式的工具
+
+下面是在 macOS 上运行 Hummingbird 的 [`hello` 示例](https://github.com/hummingbird-project/hummingbird-examples/tree/main/hello)并在 Speedscope 中可视化的效果
+
+![一张火焰图，展示了在 macOS 上运行的 Hummingbird hello 示例](/assets/images/2025-09-27-profile-recorder--macos-hummingbird-hello.png)
 
 
-## Community and feedback
+Swift Profile Recorder 还可以作为数据源，将样本发送到 [Parca](https://parca.dev) 以及 [Pyroscope](https://pyroscope.io)。如果你的生产环境允许使用 eBPF 安装系统级的性能分析，我们建议将 Parca Agent 与 [swift-parca](https://github.com/ordo-one/swift-parca) 结合使用。
 
-Swift Profile Recorder is an open source project and we're eager to hear from the Swift community. Whether you're running Swift applications in Kubernetes, investigating performance issues, or simply curious about where your application spends its time, we'd love to know how Swift Profile Recorder works for you. For example, it should be possible to integrate Swift Profile Recorder into a lambda function. We look forward to hearing how you use the profiler.
 
-The project is actively developed and we welcome contributions, bug reports, and feature requests. As with any profiling tool, different applications and environments present unique challenges, and community feedback is essential for improving the profiler's effectiveness across diverse Swift codebases.
+## 社区与反馈 {#community-and-feedback}
 
-Ready to start profiling? Visit the [Swift Profile Recorder repository](https://github.com/apple/swift-profile-recorder) to get started. We also encourage you to discuss the project on the Swift forums, including asking questions about this post on the [associated thread](https://forums.swift.org/t/introducing-swift-profile-recorder-identifying-performance-bottlenecks-in-production/82536), and sharing your experiences in the [Swift Profile Recorder category](https://forums.swift.org/c/related-projects/swift-profile-recorder/124).
+Swift Profile Recorder 是一个开源项目，我们非常希望听到 Swift 社区的声音。无论你是在 Kubernetes 中运行 Swift 应用、在排查性能问题，还是只是好奇自己的应用把时间花在了哪里，我们都很想知道 Swift Profile Recorder 在你那里的使用效果。例如，应该可以将 Swift Profile Recorder 集成到 lambda 函数中。我们期待听到你如何使用这个分析器。
+
+该项目正在积极开发中，欢迎你贡献代码、报告 bug 和提出功能请求。与任何性能分析工具一样，不同的应用和环境会带来各自独特的挑战，而社区反馈对于提升分析器在各类 Swift 代码库中的有效性至关重要。
+
+准备好开始性能分析了吗？访问 [Swift Profile Recorder 仓库](https://github.com/apple/swift-profile-recorder)即可开始。我们也鼓励你在 Swift 论坛上讨论该项目，包括在[相关帖子](https://forums.swift.org/t/introducing-swift-profile-recorder-identifying-performance-bottlenecks-in-production/82536)中就本文提问，以及在 [Swift Profile Recorder 分类](https://forums.swift.org/c/related-projects/swift-profile-recorder/124)中分享你的使用经验。

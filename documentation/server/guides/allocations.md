@@ -30,7 +30,7 @@ Swift 自动在堆或栈数据结构中分配内存。
 - 使用在关键代码部分之前和之后添加时间戳等技术手动测量时间。
 - 利用 Swift 的性能分析库和框架，例如 [SwiftMetrics](https://swiftpackageregistry.com/RuntimeTools/SwiftMetrics) 或 [XCGLogger](https://github.com/XCGLogger/)。
 
-对于 macOS，你可以使用 [Xcode](https://developer.apple.com/xcode/) Instruments 中的 [Allocations instrument](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use#Profile-your-app-using-the-Allocations-instrument) 来帮助你分析和优化应用程序中的内存使用。Allocations instrument 跟踪所有堆和匿名虚拟内存分配的大小和数量，并按类别组织它们。
+对于 macOS，你可以使用 [Xcode](https://developer.apple.com/xcode/) Instruments 中的 [Allocations instrument](https://developer.apple.com/cn/documentation/xcode/gathering-information-about-memory-use#Profile-your-app-using-the-Allocations-instrument) 来帮助你分析和优化应用程序中的内存使用。Allocations instrument 跟踪所有堆和匿名虚拟内存分配的大小和数量，并按类别组织它们。
 
 如果你的生产工作负载运行在 Linux 而不是 macOS 上，那么分配数量可能会根据你的设置有很大的不同。
 

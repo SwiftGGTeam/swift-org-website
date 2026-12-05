@@ -2,21 +2,21 @@
 layout: new-layouts/post
 published: true
 date: 2022-08-18 13:00:00
-title: Server Guides Now on Swift.org
+title: "服务端指南现已登陆 Swift.org"
 author: 0xTim
 category: "Community"
 ---
 
-The [Swift Server Workgroup](/sswg/) has maintained a set of open source guides for Swift on Server development for a number of years. Now that swift.org is open source, we've [moved the guides to this site](/documentation/server/guides/).
+多年来，[Swift 服务器工作组](/sswg/)一直维护着一套关于 Swift 服务端开发的开源指南。如今 swift.org 已经开源，我们已[将这些指南迁移到本站](/documentation/server/guides/)。
 
-The guides cover a number of useful topics:
+这些指南涵盖了许多实用的主题：
 
- * [Setting up your environment](/tools)
- * [Building](/documentation/server/guides/building.html) and [testing](/documentation/server/guides/testing.html)
- * [Profiling](/documentation/server/guides/performance.html) and [deploying](/documentation/server/guides/deployment.html) (including AWS, Digital Ocean, Heroku, and GCP)
- * [Docker best practices](/documentation/server/guides/packaging.html)
- * [Debugging in production](/documentation/server/guides/llvm-sanitizers.html)
+ * [配置开发环境](/tools)
+ * [构建](/documentation/server/guides/building.html)与[测试](/documentation/server/guides/testing.html)
+ * [性能分析](/documentation/server/guides/performance.html)与[部署](/documentation/server/guides/deployment.html)（包括 AWS、Digital Ocean、Heroku 和 GCP）
+ * [Docker 最佳实践](/documentation/server/guides/packaging.html)
+ * [在生产环境中调试](/documentation/server/guides/llvm-sanitizers.html)
 
-The guides also include a section for library authors, covering best practices for log levels and approaches for adopting Swift concurrency.
+这些指南还包含一个面向库作者的部分，介绍了日志级别的最佳实践以及采用 Swift 并发的方法。
 
-If you'd like to contribute to the guides, you can [create an issue](https://github.com/swiftlang/swift-org-website/issues/new/choose) or post on [the forums](https://forums.swift.org).
+如果你想为这些指南做出贡献，可以[创建一个 issue](https://github.com/swiftlang/swift-org-website/issues/new/choose)，或者在[论坛](https://forums.swift.org)上发帖。

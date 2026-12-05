@@ -2,34 +2,34 @@
 layout: new-layouts/post
 published: true
 date: 2020-05-29 10:00:00
-title: Introducing Swift AWS Lambda Runtime
+title: "Swift AWS Lambda Runtime 介绍"
 author: tomerd
 category: "Developer Tools"
 ---
 
-It is my pleasure to announce a new open source project for the Swift Server ecosystem, [Swift AWS Lambda Runtime](https://github.com/swift-server/swift-aws-lambda-runtime/). Distributed as a Swift package, the Swift AWS Lambda Runtime is designed to help Swift developers build serverless functions for the [Amazon Web Services Lambda platform](https://aws.amazon.com/lambda/).
+我很高兴地宣布 Swift 服务端生态系统中的一个新开源项目：[Swift AWS Lambda Runtime](https://github.com/swift-server/swift-aws-lambda-runtime/)。Swift AWS Lambda Runtime 以 Swift 软件包的形式发布，旨在帮助 Swift 开发者为 [Amazon Web Services Lambda 平台](https://aws.amazon.com/lambda/)构建无服务器函数。
 
-The project is a group effort that included engineers across the Swift community, including engineers from Apple and Amazon. Notably [Fabian Fett](https://github.com/fabianfett) pioneered the work in the community and co-authored the library. As an open source library, anyone interested in contributing to the project can easily join in to help make it better.
-
-
-## Background
-
-Many modern systems have client components, like iOS, macOS or watchOS applications, as well as server components with which those clients interact. Serverless functions are often the easiest and most efficient way for client application developers to extend their applications into the cloud.
-
-[Serverless functions](https://en.wikipedia.org/wiki/Serverless_computing) are becoming an increasingly popular choice for running event-driven or otherwise ad-hoc compute tasks in the cloud. They power mission critical microservices and data intensive workloads. In many cases, serverless functions allow developers to more easily scale and control compute costs given their on-demand nature.
-
-When using serverless functions, attention must be given to resource utilization as it directly impacts the costs of the system. This is where Swift shines! With its low memory footprint, deterministic performance, and quick start time, Swift is a fantastic match for the serverless functions architecture.
-
-Combine this with Swift’s developer friendliness, expressiveness, and emphasis on safety, and we have a solution that is great for developers at all skill levels, scalable, and cost effective.
-
-Swift AWS Lambda Runtime was designed to make building Lambda functions in Swift simple and safe. The library is an implementation of the [AWS Lambda Runtime API](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html) and uses an embedded asynchronous HTTP Client that is fine-tuned for performance in the AWS Runtime context. The library provides a multi-tier API that allows building a range of Lambda functions: From quick and simple closures to complex, performance-sensitive event handlers.
+这个项目是 Swift 社区众多工程师（包括来自 Apple 和 Amazon 的工程师）共同努力的成果。特别值得一提的是，[Fabian Fett](https://github.com/fabianfett) 在社区中率先开展了这项工作，并共同编写了这个库。作为一个开源库，任何有兴趣为项目做贡献的人都可以轻松加入，帮助它变得更好。
 
 
-## How does it work?
+## 背景 {#background}
 
-### Using Closures
+许多现代系统既有客户端组件（例如 iOS、macOS 或 watchOS 应用），也有与这些客户端交互的服务端组件。对于客户端应用开发者来说，无服务器函数通常是将应用扩展到云端最简单、最高效的方式。
 
-The simplest way to use AWS Lambda Runtime is to pass in a closure, for example:
+[无服务器函数](https://en.wikipedia.org/wiki/Serverless_computing)正日益成为在云端运行事件驱动型或其他临时计算任务的热门选择。它们为关键业务微服务和数据密集型工作负载提供支持。在很多情况下，由于无服务器函数按需运行的特性，开发者能够更轻松地进行扩展并控制计算成本。
+
+使用无服务器函数时，必须关注资源利用率，因为它直接影响系统的成本。这正是 Swift 大放异彩的地方！凭借较低的内存占用、确定性的性能和快速的启动时间，Swift 与无服务器函数架构堪称绝配。
+
+再加上 Swift 对开发者的友好、出色的表达能力以及对安全性的重视，我们就得到了一个适合各个水平的开发者、可扩展且具有成本效益的解决方案。
+
+Swift AWS Lambda Runtime 的设计目标是让用 Swift 构建 Lambda 函数变得简单而安全。这个库是 [AWS Lambda Runtime API](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html) 的一个实现，并使用了一个内嵌的异步 HTTP 客户端，该客户端针对 AWS Runtime 环境下的性能进行了精细调优。这个库提供了多层次的 API，可以用来构建各种 Lambda 函数：从快速简单的闭包，到复杂且对性能敏感的事件处理程序。
+
+
+## 它是如何工作的？ {#how-does-it-work}
+
+### 使用闭包 {#using-closures}
+
+使用 AWS Lambda Runtime 最简单的方式是传入一个闭包，例如：
 
 ~~~swift
 // Import the module
@@ -42,7 +42,7 @@ Lambda.run { (context, payload: String, callback) in
 ~~~
 
 
-More commonly, the payload would be a JSON, which is modeled using `Codable`, for example:
+更常见的情况是，负载（payload）是 JSON 格式的，并使用 `Codable` 进行建模，例如：
 
 ~~~swift
 // Import the module
@@ -65,7 +65,7 @@ Lambda.run { (context, request: Request, callback) in
 ~~~
 
 
-Since Lambda functions are often triggered by events originating from the AWS platform such as [SNS](https://aws.amazon.com/sns/), [SQS](https://aws.amazon.com/sqs), or [S3](https://aws.amazon.com/s3) events,  the package also includes an `AWSLambdaEvents` module providing implementations for these common trigger event types. For example, handling a `SQS` message:
+由于 Lambda 函数通常由源自 AWS 平台的事件触发，例如 [SNS](https://aws.amazon.com/sns/)、[SQS](https://aws.amazon.com/sqs) 或 [S3](https://aws.amazon.com/s3) 事件，因此这个软件包还包含了一个 `AWSLambdaEvents` 模块，为这些常见的触发事件类型提供了实现。例如，处理一条 `SQS` 消息：
 
 ~~~swift
 // Import the modules
@@ -80,7 +80,7 @@ Lambda.run { (context, message: SQS.Message, callback) in
 ~~~
 
 
-In addition to these common trigger events, `AWSLambdaEvents` also includes abstractions for integrating Lambda functions with [APIGateway](https://aws.amazon.com/api-gateway/) - an AWS system that helps exposing Lambda function as HTTP endpoints.
+除了这些常见的触发事件之外，`AWSLambdaEvents` 还包含用于将 Lambda 函数与 [APIGateway](https://aws.amazon.com/api-gateway/) 集成的抽象。APIGateway 是一个 AWS 系统，可以帮助将 Lambda 函数暴露为 HTTP 端点。
 
 ~~~swift
 // Import the modules
@@ -95,13 +95,13 @@ Lambda.run { (context, request: APIGateway.V2.Request, callback) in
 }
 ~~~
 
-### Using EventLoopLambdaHandler
+### 使用 EventLoopLambdaHandler {#using-eventlooplambdahandler}
 
-Modeling Lambda functions as closures is both simple and safe. Swift AWS Lambda Runtime will ensure that the user-provided function is offloaded from the network processing thread to its own thread so that even if the code becomes slow or unresponsive, the underlying Lambda process can continue and interact with the Runtime engine. This safety comes at a small performance penalty from context switching between the networking and processing threads. In most cases, the simplicity and safety of using the Closure-based API is preferred over the complexity of the performance-oriented API detailed below.
+将 Lambda 函数建模为闭包既简单又安全。Swift AWS Lambda Runtime 会确保将用户提供的函数从网络处理线程转移到它自己的线程上执行，这样即使代码变慢或失去响应，底层的 Lambda 进程也能继续运行并与 Runtime 引擎交互。这种安全性的代价是网络线程和处理线程之间的上下文切换会带来少量性能损失。在大多数情况下，相比下文介绍的面向性能的 API 的复杂性，人们更倾向于选择基于闭包的 API 的简单和安全。
 
-Performance-sensitive Lambda functions may choose to use a more complex API which allows the user code to run on the same thread as the networking handlers. Swift AWS Lambda Runtime uses [SwiftNIO](https://www.github.com/apple/swift-nio) as its underlying networking engine, which means these APIs are based on SwiftNIO’s concurrency primitives like the `EventLoop` and `EventLoopFuture`.
+对性能敏感的 Lambda 函数可以选择使用更复杂的 API，它允许用户代码与网络处理程序在同一个线程上运行。Swift AWS Lambda Runtime 使用 [SwiftNIO](https://www.github.com/apple/swift-nio) 作为底层网络引擎，这意味着这些 API 基于 SwiftNIO 的并发原语，例如 `EventLoop` 和 `EventLoopFuture`。
 
-For example, handling an `SNS` message:
+例如，处理一条 `SNS` 消息：
 
 ~~~swift
 // Import the modules
@@ -125,28 +125,26 @@ Lambda.run(Handler())
 ~~~
 
 
-Beyond the cognitive complexity of using the `EventLoopFuture` based APIs, note that these APIs should be used with extra care. An `EventLoopLambdaHandler` will execute the user-provided function on the same `EventLoop` (thread) as the library’s networking engine, putting a requirement on the implementation to never block the underlying  `EventLoop`. In other words, the Lambda code should never use blocking API calls as it might prevent the library from interacting with the Lambda platform.
+除了使用基于 `EventLoopFuture` 的 API 带来的认知复杂度之外，还要注意使用这些 API 时应格外小心。`EventLoopLambdaHandler` 会在与库的网络引擎相同的 `EventLoop`（线程）上执行用户提供的函数，这就要求实现永远不能阻塞底层的 `EventLoop`。换句话说，Lambda 代码绝不应该使用阻塞式的 API 调用，因为这可能会妨碍库与 Lambda 平台进行交互。
 
 
-## Additional resources
+## 更多资源 {#additional-resources}
 
-Additional documentation and examples can be found in the project’s [readme](https://github.com/swift-server/swift-aws-lambda-runtime).
+更多文档和示例可以在项目的 [readme](https://github.com/swift-server/swift-aws-lambda-runtime) 中找到。
 
-## Project Status
+## 项目状态 {#project-status}
 
-This is the beginning of a community-driven open-source project actively seeking contributions.
-While the core API is considered stable, the API may still evolve as it gets closer to a `1.0` version.
-There are several areas which need additional attention, including but not limited to:
+这是一个社区驱动的开源项目的开端，我们正在积极寻求贡献。虽然核心 API 已被视为稳定，但在接近 `1.0` 版本的过程中，API 仍可能继续演进。有几个方面需要更多关注，包括但不限于：
 
-* Further performance tuning
-* Additional trigger events
-* Additional documentation and best practices
-* Additional examples
+* 进一步的性能调优
+* 更多的触发事件
+* 更多的文档和最佳实践
+* 更多的示例
 
-## Getting Involved
+## 参与其中 {#getting-involved}
 
-If you are interested in Swift AWS Lambda Runtime, come and get involved! The [source is available](https://github.com/swift-server/swift-aws-lambda-runtime), and we encourage contributions from the open source community. If you have feedback, questions or would like to discuss the project, please feel free to chat on the [Swift forums](https://forums.swift.org/c/server). If you would like to report bugs, please use [the GitHub issue tracker](https://github.com/swift-server/swift-aws-lambda-runtime/issues). We look forward to working with you, and helping move the industry forward to a better, safer programming future.
+如果你对 Swift AWS Lambda Runtime 感兴趣，欢迎参与进来！[源代码已公开](https://github.com/swift-server/swift-aws-lambda-runtime)，我们鼓励开源社区做出贡献。如果你有反馈、问题，或者想讨论这个项目，欢迎在 [Swift 论坛](https://forums.swift.org/c/server)上交流。如果你想报告 bug，请使用 [GitHub issue 追踪器](https://github.com/swift-server/swift-aws-lambda-runtime/issues)。我们期待与你合作，共同推动业界迈向更好、更安全的编程未来。
 
-### Questions?
+### 有问题吗？ {#questions}
 
-Please feel free to post questions about this post on the [associated thread](https://forums.swift.org/t/announcing-swift-aws-lambda-runtime/37009) on the [Swift forums](https://forums.swift.org).
+欢迎在 [Swift 论坛](https://forums.swift.org)上的[相关讨论帖](https://forums.swift.org/t/announcing-swift-aws-lambda-runtime/37009)中提出关于本文的问题。

@@ -2,30 +2,27 @@
 layout: new-layouts/post
 published: true
 date: 2026-04-08 10:00:00
-title: "Expanding Swift's IDE Support"
+title: "扩展 Swift 的 IDE 支持"
 author: [tracymiranda]
 category: 'Developer Tools'
 ---
 
-You can now write Swift in a broader range of popular IDEs, including Cursor, VSCodium, AWS’s Kiro, and Google’s Antigravity. By leveraging VS Code extension compatibility, these editors tap directly into the Open VSX Registry, where [the official Swift extension is now live](https://open-vsx.org/extension/swiftlang/swift-vscode).
+现在，你可以在更多流行的 IDE 中编写 Swift，包括 Cursor、VSCodium、AWS 的 Kiro 和 Google 的 Antigravity。借助对 VS Code 扩展的兼容性，这些编辑器可以直接接入 Open VSX Registry，而[官方 Swift 扩展现已在那里上线](https://open-vsx.org/extension/swiftlang/swift-vscode)。
 
-Swift has long supported development using [multiple IDEs](/tools/) including VS Code, Xcode, Neovim, and Emacs. Swift is also compatible with editors that implement the Language Server Protocol (LSP). This growing ecosystem of editor support is particularly significant as Swift continues to show its versatility across platforms and development environments, including agentic IDEs.
+Swift 长期以来一直支持使用[多种 IDE](/tools/) 进行开发，包括 VS Code、Xcode、Neovim 和 Emacs。Swift 还兼容实现了语言服务器协议（Language Server Protocol，LSP）的编辑器。随着 Swift 不断在各种平台和开发环境（包括智能体 IDE）中展现其多样性，这个日益壮大的编辑器支持生态显得尤为重要。
 
-## Swift on Open VSX
+## Open VSX 上的 Swift {#swift-on-open-vsx}
 
-The [Swift extension for VS Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) is now officially available on the Open VSX Registry, the vendor-neutral, open source extension registry hosted by the Eclipse Foundation. The extension adds first-class language support for projects built with Swift Package Manager, enabling seamless cross-platform development on macOS, Linux, and Windows. This milestone brings Swift support, including code completion, refactoring, full debugging support, a test explorer, as well as DocC support, to a broader ecosystem of compatible editors and allows agentic IDEs like Cursor and Antigravity to automatically install Swift, with no manual download required. 
+[VS Code 的 Swift 扩展](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)现已正式登陆 Open VSX Registry，这是一个由 Eclipse 基金会托管的、厂商中立的开源扩展注册中心。该扩展为使用 Swift Package Manager 构建的项目提供一流的语言支持，让你可以在 macOS、Linux 和 Windows 上无缝地进行跨平台开发。这一里程碑将 Swift 支持（包括代码补全、重构、完整的调试支持、测试资源管理器以及 DocC 支持）带到了更广泛的兼容编辑器生态中，并让 Cursor 和 Antigravity 等智能体 IDE 能够自动安装 Swift，无需手动下载。 
 
-<img src="/assets/images/getting-started-with-cursor-swift/swift-in-cursor.gif" alt="Swift in Cursor, powered by the Swift extension on Open VSX." title="Swift in Cursor, powered by the Swift extension on Open VSX." style="width: 100%;" />
-<p style="text-align: center;"><em>Swift in Cursor, powered by the Swift extension on Open VSX.</em></p>
+<img src="/assets/images/getting-started-with-cursor-swift/swift-in-cursor.gif" alt="Cursor 中的 Swift，由 Open VSX 上的 Swift 扩展提供支持。" title="Cursor 中的 Swift，由 Open VSX 上的 Swift 扩展提供支持。" style="width: 100%;" />
+<p style="text-align: center;"><em>Cursor 中的 Swift，由 Open VSX 上的 Swift 扩展提供支持。</em></p>
 <br/>
 
-## Get Started
+## 入门 {#get-started}
 
-To start using the Swift extension in any Open VSX-compatible editor, simply open the Extensions panel, search for ‘Swift’ and install the extension. 
+要在任何兼容 Open VSX 的编辑器中开始使用 Swift 扩展，只需打开扩展面板，搜索「Swift」并安装该扩展。 
 
-If you’re using Cursor, getting started is easier than ever. Check out our new dedicated guide: [Setting up Cursor for Swift Development](/documentation/articles/getting-started-with-cursor-swift.html). It walks you through the setup, features and includes how to configure custom Swift skills for your AI workflows. 
+如果你使用的是 Cursor，上手比以往任何时候都更容易。请查看我们新推出的专门指南：[为 Swift 开发设置 Cursor](/documentation/articles/getting-started-with-cursor-swift.html)。它会带你完成设置、介绍各项功能，还包括如何为你的 AI 工作流配置自定义 Swift 技能（skills）。 
 
-Swift now has support for a wider range of modern editors and IDEs to meet developers where they are. Download the extension, try it out in your editor of choice, and don’t forget to [share your feedback](https://open-vsx.org/extension/swiftlang/swift-vscode/reviews)! 
-
-
-
+Swift 现在支持更广泛的现代编辑器和 IDE，满足开发者在各自环境中的需求。下载该扩展，在你选择的编辑器中试用它，别忘了[分享你的反馈](https://open-vsx.org/extension/swiftlang/swift-vscode/reviews)！

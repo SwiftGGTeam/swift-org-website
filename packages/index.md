@@ -16,7 +16,7 @@ Swift 软件包生态系统拥有数千个软件包，可以帮助你处理项�
 
 创建 Swift 软件包是模块化代码的好方法，无论是供个人使用、公司内部私有使用，还是发布开源软件包供 Swift 社区使用。
 
-你可以先阅读[创建 Swift 软件包](/getting-started/library-swiftpm/)，或观看 WWDC 2019 的 [Creating Swift Packages](https://developer.apple.com/videos/play/wwdc2019/410/) 视频，或 WWDC 2022 的 [Meet Swift Package plugins](https://developer.apple.com/videos/play/wwdc2022/110359/) 视频。
+你可以先阅读[创建 Swift 软件包](/getting-started/library-swiftpm/)，或观看 WWDC 2019 的 [Creating Swift Packages](https://developer.apple.com/cn/videos/play/wwdc2019/410/) 视频，或 WWDC 2022 的 [Meet Swift Package plugins](https://developer.apple.com/cn/videos/play/wwdc2022/110359/) 视频。
 
 为了让社区其他成员更容易找到你的软件包，你可以[将其添加到 Swift Package Index](https://swiftpackageindex.com/add-a-package)。
 

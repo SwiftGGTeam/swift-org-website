@@ -1,42 +1,42 @@
 ---
 layout: new-layouts/post
 date: 2021-06-07 9:00:00
-title: Package Collections
+title: "包集合"
 author: tomerd
 category: "Community"
 ---
 
-In Swift 5.5, the Swift Package Manager adds support for package collections — bite size curated lists of packages that make it easy to discover, share and adopt packages.
+在 Swift 5.5 中，Swift Package Manager 新增了对包集合（package collection）的支持——包集合是一份份精心挑选的小型包列表，让发现、分享和采用包变得轻而易举。
 
-> At the time of this article’s publication, Swift 5.5 is available as a preview both from [Swift.org](/) and in the Xcode 13 seeds.  Swift 5.5 will be released officially later this year.
+> 在本文发布时，Swift 5.5 已经可以从 [Swift.org](/) 和 Xcode 13 测试版中以预览版的形式获取。Swift 5.5 将在今年晚些时候正式发布。
 
-The goal of package collections is to improve two key aspects of the package ecosystem:
+包集合的目标是改进包生态系统的两个关键方面：
 
-1. Discovering great packages
-2. Deciding which package is the best fit for a particular engineering task
+1. 发现优秀的包
+2. 决定哪个包最适合某项特定的工程任务
 
-Package collections embrace and promote the concept of curation. Instead of browsing through long lists of web search results, package collections narrow the selection to a small list of packages from curators you trust. Package collections serve many use cases: For example, we envision communities of Swift developers publishing collections that reflect great packages produced and used by those communities to tackle everyday tasks. Educators can also use package collections to aggregate a set of packages to go along with course materials. Enterprises can use package collections to narrow the decision space for their internal engineering teams, focusing on a trusted set of vetted packages.
+包集合推崇并倡导精选的理念。你无需在冗长的网页搜索结果中翻找，包集合会把选择范围缩小到由你信任的整理者挑选出来的一小份包列表。包集合适用于许多使用场景：例如，我们设想 Swift 开发者社区可以发布包集合，收录这些社区为处理日常任务而开发和使用的优秀包。教育工作者也可以使用包集合汇总一组配合课程材料使用的包。企业可以使用包集合为内部工程团队缩小决策范围，专注于一组经过审查、值得信赖的包。
 
 
-### Using a collection
+### 使用包集合 {#using-a-collection}
 
-Package collections are trivial to use.  You can add it using the new `package-collection add` option from the SwiftPM command line:
+包集合用起来非常简单。你可以通过 SwiftPM 命令行中新增的 `package-collection add` 选项来添加包集合：
 
 ~~~console
 $ swift package-collection add https://swiftserver.group/collection/sswg.json
 Added "Swift Server Workgroup Collection" to your package collections.
 ~~~
 
-Xcode 13 (available as a preview) also includes support for package collections using a new package collection configuration screen.
+Xcode 13（已提供预览版）也通过一个新的包集合配置界面支持包集合。
 
 
-### Collections are available today!
+### 包集合现已可用！ {#collections-are-available-today}
 
-There are new package collections already available today, and we expect others to emerge from the Swift community.
+现在已经有一些新的包集合可供使用，我们也期待 Swift 社区涌现出更多的包集合。
 
-**Swift Server Workgroup**
+**Swift 服务器工作组**
 
-[The Swift Server Workgroup](/sswg/) (part of the Swift project) has published a package collection that contains the packages incubated by the workgroup. The SSWG collection is available at:
+[Swift 服务器工作组](/sswg/)（Swift 项目的一部分）发布了一个包集合，其中包含该工作组孵化的包。SSWG 包集合的地址是：
 
 
 >  https://swiftserver.group/collection/sswg.json
@@ -44,30 +44,29 @@ There are new package collections already available today, and we expect others 
 
 **SwiftPackageIndex.com**
 
-The team behind [Swift Package Index](https://swiftpackageindex.com) website created the first implementation of dynamically generated package collections. The website allows you to download collections containing all packages created by a package owner.
-More information can be found on the website's [collection page](https://swiftpackageindex.com/package-collections).
+[Swift Package Index](https://swiftpackageindex.com) 网站背后的团队实现了第一个动态生成包集合的方案。在这个网站上，你可以下载包含某个包所有者创建的全部包的包集合。更多信息可以在该网站的[包集合页面](https://swiftpackageindex.com/package-collections)上找到。
 
-**Apple’s OSS Swift packages**
+**Apple 的开源 Swift 包**
 
-Apple has already published a package collection which includes some of the exciting Swift packages published by Apple including [Swift Argument Parser](https://github.com/apple/swift-argument-parser), [Swift Algorithms](https://github.com/apple/swift-algorithms) and [SwiftNIO](https://github.com/apple/swift-nio).
-Apple’s collection is available at:
+Apple 已经发布了一个包集合，其中包括 Apple 发布的一些令人兴奋的 Swift 包，例如 [Swift Argument Parser](https://github.com/apple/swift-argument-parser)、[Swift Algorithms](https://github.com/apple/swift-algorithms) 和 [SwiftNIO](https://github.com/apple/swift-nio)。
+Apple 的包集合地址是：
 
 
 > https://developer.apple.com/swift/packages/collections/apple.json
 
 
-Xcode 13 comes pre-configured to use the Apple package collection.  Users of Xcode can immediately try it out!
+Xcode 13 已预先配置好使用 Apple 的包集合。Xcode 用户可以立即试用！
 
 
-### Rolling your own collection
+### 创建你自己的包集合 {#rolling-your-own-collection}
 
-Package collections are simple JSON documents. As JSON files, they are easy to publish and share. You can post them to the web (or a file server), share the link, or share the JSON file directly with others.
+包集合就是简单的 JSON 文档。作为 JSON 文件，它们很容易发布和分享。你可以把它们发布到网上（或文件服务器上）并分享链接，也可以直接与他人分享 JSON 文件。
 
-**Creating the collection**
+**创建包集合**
 
-The recommended way is to use the new [package collection generator](https://github.com/swiftlang/swift-package-collection-generator/tree/main/Sources/PackageCollectionGenerator) tool.  The tool takes a list of package URLs and generates a more complete metadata set for them by parsing the packages manifest file and obtaining metadata from the SCM system where possible.
+推荐的方式是使用新的 [package collection generator](https://github.com/swiftlang/swift-package-collection-generator/tree/main/Sources/PackageCollectionGenerator) 工具。该工具接收一组包 URL，通过解析包的清单文件，并在可能的情况下从 SCM 系统获取元数据，为这些包生成一套更完整的元数据。
 
-Given the following `packages.json`
+给定以下 `packages.json`：
 
 ~~~swift
 {
@@ -80,13 +79,13 @@ Given the following `packages.json`
 }
 ~~~
 
-Running the following command:
+运行以下命令：
 
 ~~~console
 $ package-collection-generate packages.json collection.json
 ~~~
 
-Will generate a collection JSON file looks like this:
+将生成一个如下所示的包集合 JSON 文件：
 
 ~~~json
 {
@@ -125,15 +124,15 @@ Will generate a collection JSON file looks like this:
 }
 ~~~
 
-It’s that easy!
+就是这么简单！
 
-**Signing the collection**
+**为包集合签名**
 
-When generating package collections, they can be signed to establish authenticity and protect their integrity. Signing the collection is optional and users can use non-signed collections, but will be prompted for confirmation before doing so.
+生成包集合时，可以对其进行签名，以确立其真实性并保护其完整性。为包集合签名是可选的，用户也可以使用未签名的包集合，但在使用前会被提示进行确认。
 
-The recommended way to sign a collection is to use the [package collection signer](https://github.com/swiftlang/swift-package-collection-generator/tree/main/Sources/PackageCollectionSigner) tool which uses a code-signing certificate to sign the collection with.
+推荐的签名方式是使用 [package collection signer](https://github.com/swiftlang/swift-package-collection-generator/tree/main/Sources/PackageCollectionSigner) 工具，它使用代码签名证书为包集合签名。
 
-For example, using the `collection.json` we created in the previous step as input with a code-signing certificate and its private key, running the following command will create a signed version of the collection as the  `collection-signed.json` file, having the signature embedded in the output file itself.
+例如，将上一步创建的 `collection.json` 连同代码签名证书及其私钥作为输入，运行以下命令将生成包集合的签名版本 `collection-signed.json` 文件，签名直接嵌入在输出文件中。
 
 ~~~console
 $ package-collection-sign \
@@ -143,11 +142,11 @@ $ package-collection-sign \
     /certs/signing.cer
 ~~~
 
-You can find more detailed information about generating and signing collections on [SwiftPM’s documentation on the subject](https://github.com/swiftlang/swift-package-manager/blob/main/Documentation/PackageCollections.md).
+你可以在 [SwiftPM 关于这一主题的文档](https://github.com/swiftlang/swift-package-manager/blob/main/Documentation/PackageCollections.md)中找到有关生成包集合和为其签名的更详细信息。
 
-Once your collection is ready, you can choose how to distribute it. For sharing with students or a small group of collaborators, emailing the collection as an attachment could suffice. Blog authors may choose to host it on their web server and share a link. A large development team may decide to push it to their SCM system and access it from there.
+包集合准备好之后，你可以选择如何分发它。如果是与学生或一小群协作者分享，以邮件附件的形式发送包集合就足够了。博客作者可以选择将它托管在自己的 Web 服务器上并分享链接。大型开发团队则可以决定将它推送到 SCM 系统中，并从那里访问它。
 
 
-### Telling others about your collections!
+### 告诉别人你的包集合！ {#telling-others-about-your-collections}
 
-If you’ve created a generally useful collection and want to share it with the wider Swift community, the [community showcase](https://forums.swift.org/c/community-showcase/66) area of the Swift forums is an excellent way to let people know about it.
+如果你创建了一个具有普遍用途的包集合，并想与更广泛的 Swift 社区分享，Swift 论坛的[社区展示](https://forums.swift.org/c/community-showcase/66)版块是让人们了解它的绝佳途径。

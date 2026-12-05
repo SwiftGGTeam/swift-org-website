@@ -1,17 +1,17 @@
 ---
 layout: new-layouts/post
 date: 2021-05-10 10:00:00
-title: Announcing the Swift Mentorship Program
+title: "Swift 导师计划正式启动"
 author: diversity-workgroup
 category: "Community"
 ---
 
-We’re thrilled to announce the Swift Mentorship Program — a new contributor program for the Swift community and part of the [Diversity in Swift](/diversity) initiative. The Swift Mentorship Program is designed to support developers as they become active open source contributors to the Swift project, providing direct mentorship with experienced members of the community.
+我们非常激动地宣布 Swift 导师计划（Swift Mentorship Program）正式启动——这是一个面向 Swift 社区的全新贡献者计划，也是 [Diversity in Swift](/diversity) 计划的一部分。Swift 导师计划旨在通过社区中经验丰富的成员提供的直接指导，支持开发者成为 Swift 项目的活跃开源贡献者。
 
-Each mentee will have the opportunity to connect with and learn from an experienced developer within the Swift community, with the goal of them contributing code directly to an open-source project. The mentee can contribute to any open-source project written in Swift, or even in the Swift compiler itself, depending on the mentee's learning goals. Mentors and mentees will be matched based on the learning goals of the mentee and the experience of the mentor, and mentees will work with their mentor on open source contributions for 12 weeks. This program is meant to lower the barrier to entry for contributors and help build new skills in our community regardless of experience, so prior contributions to a project are not required. At the end of the mentorship program, mentee contributions and learnings will be featured in a dedicated post on the Swift.org blog.
+每位学员都将有机会与 Swift 社区中一位经验丰富的开发者建立联系并向其学习，目标是直接为开源项目贡献代码。根据学员的学习目标，学员可以为任何用 Swift 编写的开源项目做贡献，甚至可以为 Swift 编译器本身做贡献。导师和学员将根据学员的学习目标和导师的经验进行匹配，学员将与导师一起进行为期 12 周的开源贡献。这个计划旨在降低贡献者的入门门槛，帮助社区成员无论经验如何都能掌握新技能，因此不要求之前为任何项目做过贡献。导师计划结束时，学员的贡献和收获将在 Swift.org 博客上的一篇专题文章中进行介绍。
 
-The Swift Mentorship Program is also a leadership opportunity for veteran community members, particularly those who are already an open-source project maintainer or frequent contributor. If you’re passionate about lowering the barrier to entry for new contributors in our community, please consider getting involved as a mentor!
+对于资深社区成员，尤其是那些已经是开源项目维护者或经常做出贡献的人来说，Swift 导师计划也是一个发挥领导力的机会。如果你热衷于为社区中的新贡献者降低入门门槛，请考虑作为导师参与进来！
 
-Anyone 18 years and older who is interested in contributing to Swift open source is welcome to apply as a mentee; the program is not limited to students. We strongly encourage members of Women in Swift and Black in Swift to participate!
+任何年满 18 岁、有兴趣为 Swift 开源做贡献的人都欢迎申请成为学员；这个计划并不仅限于学生。我们强烈鼓励 Women in Swift 和 Black in Swift 的成员参与！
 
-You can find more information about the Swift Mentorship Program and how to participate [here](/mentorship/).
+你可以在[这里](/mentorship/)找到有关 Swift 导师计划以及如何参与的更多信息。

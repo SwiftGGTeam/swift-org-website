@@ -2,72 +2,72 @@
 layout: new-layouts/post
 published: true
 date: 2023-05-30 10:00:00
-title: Using Upcoming Feature Flags
+title: "使用即将推出的特性标志"
 author: [jamesdempsey]
 category: "Language"
 ---
 
-Beginning in Swift 5.8 you can flexibly adopt upcoming Swift features using a new compiler flag and compilation condition. This post describes the problem upcoming feature flags solve, their benefits, and how to get started using them in your projects.
+从 Swift 5.8 开始，你可以通过一个新的编译器标志和编译条件，灵活地采用即将推出的 Swift 特性。本文介绍即将推出的特性标志（upcoming feature flag）所解决的问题、它们带来的好处，以及如何在你的项目中开始使用它们。
 
-## Source-Breaking Changes
+## 破坏源码兼容性的变更 {#source-breaking-changes}
 
-Each new release of Swift adds features and capabilities. These changes go through the [Swift Evolution process](https://github.com/swiftlang/swift-evolution/blob/main/process.md) where they are proposed, discussed by the community, and accepted.
+Swift 的每个新版本都会添加新的特性和能力。这些变更会经过 [Swift Evolution 流程](https://github.com/swiftlang/swift-evolution/blob/main/process.md)：先被提出，再由社区讨论，最后被接受。
 
-One important consideration for all changes to Swift is _source compatibility_. To be source compatible, existing Swift code must continue to compile and behave as expected with new versions of the compiler.
+对 Swift 的所有变更而言，一个重要的考量是*源码兼容性*。要做到源码兼容，现有的 Swift 代码必须能在新版本的编译器下继续编译，并且行为符合预期。
 
-To help meet this strong goal, the Swift project maintains an extensive [source compatibility test suite](/documentation/source-compatibility/). Proposed changes are tested to ensure they do not introduce source-breaking changes. In addition, each evolution proposal includes a discussion of source compatibility.
+为了实现这一严格的目标，Swift 项目维护着一套庞大的[源码兼容性测试套件](/documentation/source-compatibility/)。提出的变更都会经过测试，以确保它们不会引入破坏源码兼容性的变更。此外，每份 Evolution 提案都包含对源码兼容性的讨论。
 
-On rare occasions, a proposed change that breaks source compatibility is considered important enough to be accepted. These source-breaking changes are not introduced immediately, but wait until the next major version of Swift.
+在极少数情况下，一项会破坏源码兼容性的变更被认为足够重要而被接受。这类破坏源码兼容性的变更不会立即引入，而是要等到 Swift 的下一个主版本。
 
-## An Example: Regex Literals
-One example of a source-breaking change is the syntax for Regex literals introduced in Swift 5.7.
+## 一个例子：正则表达式字面量 {#an-example-regex-literals}
+破坏源码兼容性变更的一个例子，是 Swift 5.7 中引入的正则表达式（Regex）字面量语法。
 
-The desired literal syntax is to enclose the regex pattern in forward slashes, which is the convention for regular expressions in many different tools and languages:
+理想的字面量语法是用正斜杠把正则表达式模式括起来，这也是许多不同工具和语言中正则表达式的惯例：
 ```swift
 let regex = /[a-zA-Z_][0-9a-zA-Z_]*/
 ```
-However, there are cases where this new syntax would break existing code, as detailed in [the SE-0354 proposal](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0354-regex-literals.md#source-compatibility).
+然而，在某些情况下这种新语法会破坏现有代码，详见 [SE-0354 提案](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0354-regex-literals.md#source-compatibility)。
 
-Even though the source incompatibility would not affect many projects and is not likely to be a difficult fix in affected projects, it is still a breaking change.
+尽管这种源码不兼容不会影响很多项目，而且在受影响的项目中修复起来也不太可能很困难，但它仍然是一项破坏性变更。
 
-Therefore, in Swift 5.7, regex literals only support the extended literal delimiters:
+因此，在 Swift 5.7 中，正则表达式字面量只支持扩展字面量分隔符：
 ```swift
 let regex = #/[a-zA-Z_][0-9a-zA-Z_]*/#
 ```
-The source breaking change does not come into effect until the next major language version — Swift 6.
+这项破坏源码兼容性的变更要到下一个主要语言版本——Swift 6——才会生效。
 
-However, it would be beneficial for developers to be able to opt into using the ‘bare slash’ syntax for Regex literals now, rather than wait until Swift 6.
+不过，如果开发者现在就能选择使用正则表达式字面量的“裸斜杠”语法，而不必等到 Swift 6，那会很有帮助。
 
-To allow this, when Swift 5.7 was introduced, a new compiler flag `-enable-bare-slash-regex` was added. For any target with this flag set, the Swift 6 syntax is accepted.
+为此，在推出 Swift 5.7 时，新增了一个编译器标志 `-enable-bare-slash-regex`。任何设置了该标志的 target 都会接受 Swift 6 的语法。
 
-SDKs that shipped with Xcode 14 have this flag set by default, so you may already be using this syntax.
+随 Xcode 14 发布的 SDK 默认设置了这个标志，所以你可能已经在使用这种语法了。
 
-## A Generalized Solution
-The idea of being able to adopt upcoming changes sooner rather than later is a good one. However, adding an ever-increasing number of separate compiler flags for each upcoming feature does not scale well.
+## 一种通用的解决方案 {#a-generalized-solution}
+能够尽早而不是推迟采用即将到来的变更，这个想法很好。然而，为每个即将推出的特性都添加一个单独的编译器标志，数量会不断增长，这种做法无法很好地扩展。
 
-To address this, Swift evolution proposal [SE-0362](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0362-piecemeal-future-features.md), implemented in Swift 5.8, details a generalized mechanism for enabling upcoming features.
+为了解决这个问题，在 Swift 5.8 中实现的 Swift Evolution 提案 [SE-0362](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0362-piecemeal-future-features.md) 详细规定了一种启用即将推出特性的通用机制。
 
-Instead of creating a different compiler flag for each upcoming feature, the compiler gains one new flag that is followed by the name of the feature to be enabled:
+编译器不再为每个即将推出的特性创建不同的标志，而是新增了一个标志，后面跟上要启用的特性名称：
 ```
  -enable-upcoming-feature SomeUpcomingFeature
  ```
-For example, to enable the upcoming Regex literal syntax you would use:
+例如，要启用即将推出的正则表达式字面量语法，你可以使用：
  ```
  -enable-upcoming-feature BareRegexLiteralSyntax
  ```
-In Swift Package Manager manifests you specify these using a new `SwiftSetting`:
+在 Swift Package Manager 的清单文件中，你可以使用一个新的 `SwiftSetting` 来指定它们：
 ```swift
 .enableUpcomingFeature("BareSlashRegexLiterals")
 ```
-### Checking For Features In Code
+### 在代码中检查特性 {#checking-for-features-in-code}
 
-SE-0362 also introduces a new `hasFeature()` compilation condition that checks whether a feature is enabled. This allows you to write code that uses a feature if present or uses alternate code if not present.
+SE-0362 还引入了一个新的 `hasFeature()` 编译条件，用于检查某个特性是否已启用。这让你可以编写这样的代码：如果特性存在就使用它，否则使用替代代码。
 
-You specify which feature by using its upcoming feature flag as an argument to `hasFeature()`, as shown in the example below.
+你需要把特性对应的即将推出特性标志作为参数传给 `hasFeature()` 来指定特性，如下例所示。
 
-Note that since `hasFeature()` was introduced with the Swift 5.8 compiler, earlier versions do not recognize it. You may need to check the compiler version when using it.
+注意，由于 `hasFeature()` 是在 Swift 5.8 编译器中引入的，更早的版本无法识别它。使用它时，你可能需要检查编译器版本。
 
-For example:
+例如：
 
 ```swift
 #if compiler(>=5.8)
@@ -80,38 +80,38 @@ For example:
 let regex = try NSRegularExpression(pattern: "...")
 #endif
 ```
-The section [Feature detection in source code](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0362-piecemeal-future-features.md#feature-detection-in-source-code) in SE-0362 discusses the use of `hasFeature()` in detail.
+SE-0362 中的 [Feature detection in source code](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0362-piecemeal-future-features.md#feature-detection-in-source-code) 一节详细讨论了 `hasFeature()` 的用法。
 
-## Benefits Of Enabling Upcoming Features
+## 启用即将推出特性的好处 {#benefits-of-enabling-upcoming-features}
 
-There are two significant benefits to enabling upcoming features in your code.
+在代码中启用即将推出的特性有两大好处。
 
-First, you’ll find out immediately if your code will require changes. This lets you discover the scope of any work needed and gives you the flexibility to update your code now or when it best fits your schedule.
+首先，你会立即知道你的代码是否需要修改。这让你能够了解所需工作的范围，并让你可以灵活地选择现在就更新代码，或者在最适合你日程安排的时候再更新。
 
-Second, you can start using the upcoming features right away. All new code you write incorporates these changes, easing your eventual move to the next major language version. You’ll also begin building ‘muscle memory’ and experience with the upcoming syntax and behavior.
+其次，你可以马上开始使用这些即将推出的特性。你编写的所有新代码都会包含这些变更，从而让你最终迁移到下一个主要语言版本时更加轻松。你也会开始对即将到来的语法和行为积累“肌肉记忆”和经验。
 
-## How To Enable Upcoming Features
-You enable an upcoming feature by setting the compiler flag for a given target.
+## 如何启用即将推出的特性 {#how-to-enable-upcoming-features}
+你可以通过为指定 target 设置编译器标志来启用一个即将推出的特性。
 
-To enable multiple features, use the compiler flag multiple times, once per enabled feature.
+要启用多个特性，就多次使用该编译器标志，每个要启用的特性使用一次。
 
-This allows you to adopt features in a very flexible manner, target by target, feature by feature.
+这让你能以非常灵活的方式采用特性：逐个 target、逐个特性地进行。
 
-### In Xcode
-For Xcode projects, add the compiler flags to the ‘Other Swift Flags’ build setting:
+### 在 Xcode 中 {#in-xcode}
+对于 Xcode 项目，把编译器标志添加到“Other Swift Flags”构建设置中：
 
-- In the project navigator, select the project
-- In the project editor, select the desired target or the project itself
-- Select the Build Settings tab
-- Make sure the All scope button is selected
-- Search for 'swift flags' to find the Other Swift Flags build setting
-- Double-click to add one or more `-enable-upcoming-feature` flags to the setting
+- 在项目导航器中选中项目
+- 在项目编辑器中选中所需的 target 或项目本身
+- 选择 Build Settings 标签页
+- 确保选中了 All 范围按钮
+- 搜索“swift flags”，找到 Other Swift Flags 构建设置
+- 双击，向该设置中添加一个或多个 `-enable-upcoming-feature` 标志
 
-The screenshot below shows three upcoming features being enabled:
+下面的截图显示了启用三个即将推出的特性：
 
-![Screen capture of Xcode project editor with app target, Build Settings tab, and All scope bar button selected. Displaying the Other Swift Flags build setting and a popover showing the list of flags -enable-upcoming-feature, ConciseMagicFile,  -enable-upcoming-feature, ExistentialAny,  -enable-upcoming-feature, BareSlashRegexLiterals](/assets/images/upcoming-feature-flags-blog/upcoming-feature-flags-xcode.png){: width="680"}
+![Xcode 项目编辑器的屏幕截图，选中了 app target、Build Settings 标签页和 All 范围栏按钮。图中显示了 Other Swift Flags 构建设置，以及一个列出以下标志的弹出框：-enable-upcoming-feature, ConciseMagicFile,  -enable-upcoming-feature, ExistentialAny,  -enable-upcoming-feature, BareSlashRegexLiterals](/assets/images/upcoming-feature-flags-blog/upcoming-feature-flags-xcode.png){: width="680"}
 
-If your project uses `xcconfig` configuration files, you can improve the readability of multiple settings by using a backslash to have the build setting span multiple lines:
+如果你的项目使用 `xcconfig` 配置文件，可以使用反斜杠让构建设置跨越多行，以提高多项设置的可读性：
 
 ```swift
 OTHER_SWIFT_FLAGS = $(inherited) \
@@ -120,8 +120,8 @@ OTHER_SWIFT_FLAGS = $(inherited) \
     -enable-upcoming-feature ExistentialAny
 ```
 
-### In SwiftPM Packages
-For a Swift package, enable upcoming features for a target in its `SwiftSetting` array in the package manifest:
+### 在 SwiftPM 包中 {#in-swiftpm-packages}
+对于 Swift 包，在包清单文件中 target 的 `SwiftSetting` 数组里为其启用即将推出的特性：
 
 ```swift
 .target(name: "MyTarget",
@@ -131,71 +131,71 @@ For a Swift package, enable upcoming features for a target in its `SwiftSetting`
        .enableUpcomingFeature("BareSlashRegexLiterals"),
        .enableUpcomingFeature("ExistentialAny")])
 ```
-You will also need to update the tools version specified in the manifest to 5.8 or later:
+你还需要把清单文件中指定的工具版本更新到 5.8 或更高：
 ```swift
 // swift-tools-version: 5.8
 ```
 
-## Finding Upcoming Feature Flags
+## 查找即将推出的特性标志 {#finding-upcoming-feature-flags}
 
-Use the [Swift Evolution Dashboard](/swift-evolution/) to find upcoming feature flags:
+使用 [Swift Evolution 仪表盘](/swift-evolution/)来查找即将推出的特性标志：
 
-- Filter to see all proposals with an upcoming feature flag
-- Search for upcoming feature flags by name
-- View upcoming feature flags for proposals that define one
+- 筛选出所有带有即将推出特性标志的提案
+- 按名称搜索即将推出的特性标志
+- 查看定义了即将推出特性标志的提案中的标志
 
-Each dashboard entry links to full Swift Evolution proposal where the upcoming feature flag is defined. Details on the changes that the flag enables are in the body of the proposal, typically in the _Source Compatibility_ section.
+仪表盘中的每个条目都链接到定义该即将推出特性标志的完整 Swift Evolution 提案。该标志所启用变更的详细信息位于提案正文中，通常在*Source Compatibility*一节。
 
-It’s also important to note that most changes to Swift maintain source compatibility and therefore do not have an upcoming feature flag.
+同样需要注意的是，Swift 的大多数变更都能保持源码兼容，因此并没有即将推出的特性标志。
 
-## Upcoming Feature Flags Added In Swift 5.8
+## Swift 5.8 中新增的即将推出特性标志 {#upcoming-feature-flags-added-in-swift-58}
 
-As of Swift 5.8, the current set of upcoming feature flags are:
+截至 Swift 5.8，当前的即将推出特性标志有：
 
-#### [SE-0274](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0274-magic-file.md): Concise magic file names
-The `#file` literal generates a string with the format `<module-name>/<file-name>` instead of the full file path.
+#### [SE-0274](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0274-magic-file.md)：简洁的魔法文件名 {#se-0274-concise-magic-file-names}
+`#file` 字面量会生成格式为 `<module-name>/<file-name>` 的字符串，而不是完整的文件路径。
 
-Upcoming Feature Flag: `ConciseMagicFile`
+即将推出特性标志：`ConciseMagicFile`
 
-[Read Full Details](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0274-magic-file.md#source-compatibility)
+[阅读完整详情](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0274-magic-file.md#source-compatibility)
 
-#### [SE-0286](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0286-forward-scan-trailing-closures.md): Forward-scan matching for trailing closures
-Some existing methods can be ambiguous or fail to type check when called using multiple trailing closures. In these cases, provide the closures as regular arguments.
+#### [SE-0286](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0286-forward-scan-trailing-closures.md)：尾随闭包的前向扫描匹配 {#se-0286-forward-scan-matching-for-trailing-closures}
+某些现有方法在使用多个尾随闭包调用时，可能会出现歧义或无法通过类型检查。在这些情况下，请把闭包作为普通参数传入。
 
-Upcoming Feature Flag: `ForwardTrailingClosures `
+即将推出特性标志：`ForwardTrailingClosures `
 
-[Read Full Details](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0286-forward-scan-trailing-closures.md#mitigating-the-source-compatibility-impact-swift--6)
+[阅读完整详情](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0286-forward-scan-trailing-closures.md#mitigating-the-source-compatibility-impact-swift--6)
 
-#### [SE-0335](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0335-existential-any.md): Introduce existential any
-The `any` keyword must be used when a protocol is used as an existential type.
+#### [SE-0335](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0335-existential-any.md)：引入存在类型 any {#se-0335-introduce-existential-any}
+当协议被用作存在类型时，必须使用 `any` 关键字。
 
-Example:
+示例：
 ```swift
 @protocol Drawable { }
 
 let drawable: any Drawable  // Use of 'any' keyword required
 ```
-Upcoming Feature Flag: `ExistentialAny `
+即将推出特性标志：`ExistentialAny `
 
-[Read Full Details](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0335-existential-any.md#source-compatibility)
+[阅读完整详情](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0335-existential-any.md#source-compatibility)
 
-#### [SE-0354](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0354-regex-literals.md): Regex literals
-Allows Regex literals to use forward slash as the delimiter.
+#### [SE-0354](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0354-regex-literals.md)：正则表达式字面量 {#se-0354-regex-literals}
+允许正则表达式字面量使用正斜杠作为分隔符。
 
-Example:
+示例：
 ```swift
 let regex = /[a-zA-Z_][0-9a-zA-Z_]*/
 ```
-Upcoming Feature Flag: `BareSlashRegexLiterals `
+即将推出特性标志：`BareSlashRegexLiterals `
 
-[Read Full Details](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0354-regex-literals.md#source-compatibility)
+[阅读完整详情](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0354-regex-literals.md#source-compatibility)
 
-## Get Started Today
+## 今天就开始 {#get-started-today}
 
-Enabling upcoming features gives you a flexible way to migrate your code to adopt changes coming in the next major release of Swift at your own pace, feature by feature, target by target.
+启用即将推出的特性为你提供了一种灵活的方式，让你可以按照自己的节奏，逐个特性、逐个 target 地迁移代码，以采用 Swift 下一个主版本中的变更。
 
-You can start looking into these features today in a low-risk way by creating a test branch of your project and enabling upcoming features one at a time, one target at a time.
+你今天就可以用一种低风险的方式开始研究这些特性：为项目创建一个测试分支，然后一次启用一个即将推出的特性，一次处理一个 target。
 
-Of course, on a team, code migration of this sort needs to be planned and communicated.
+当然，在团队中，这类代码迁移需要事先规划和沟通。
 
-These new capabilities in Swift 5.8 give you and your team additional lead time and flexibility to investigate, plan, and schedule any changes needed to adopt upcoming features.
+Swift 5.8 中的这些新能力为你和你的团队提供了更多的准备时间和灵活性，以便调研、规划和安排采用即将推出特性所需的任何变更。

@@ -123,8 +123,8 @@ The DocC generated content hosted on [docs.swift.org](http://docs.swift.org);
 [PackageDescription API — Swift Package Manager](https://docs.swift.org/package-manager/PackageDescription/index.html)
 
 And finally documentation on [developer.apple.com](http://developer.apple.com):
-[Swift packages | Apple Developer Documentation](https://developer.apple.com/documentation/Xcode/swift-packages)
-[PackageDescription | Apple Developer Documentation](https://developer.apple.com/documentation/PackageDescription)
+[Swift packages | Apple Developer Documentation](https://developer.apple.com/cn/documentation/Xcode/swift-packages)
+[PackageDescription | Apple Developer Documentation](https://developer.apple.com/cn/documentation/PackageDescription)
 
 There is likely to be some duplication between the Swift project and [developer.apple.com](http://developer.apple.com). But otherwise, cases like this should move towards a single source of truth.
 

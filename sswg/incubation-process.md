@@ -21,7 +21,7 @@ SSWG 将维护一个公开的"Swift 服务器生态系统"索引页面，列出�
 
 ### 构想 {#pitch}
 
-构想是对新库或工具想法的介绍。它们也可以介绍对现有工具的新功能或更改的想法。构想用于收集社区反馈，并在编写代码之前帮助确定项目的确切范围。它们应该展示如何与 SSWG 改进服务器端 Swift 的目标保持一致。构想通过在 Swift 服务器论坛区创建新主题来提交。
+构想是对新库或工具想法的介绍。它们也可以介绍对现有工具的新功能或更改的想法。构想用于收集社区反馈，并在编写代码之前帮助确定项目的确切范围。它们应该展示如何与 SSWG 改进服务端 Swift 的目标保持一致。构想通过在 Swift 服务器论坛区创建新主题来提交。
 
 ### 提案 {#proposal}
 
@@ -116,7 +116,7 @@ Swift 服务器生态系统索引页面的更改将由 SSWG 通过 Swift 服务�
 ## 最低要求 {#minimal-requirements}
 
 * 一般要求
-  * 与服务器端 Swift 特别相关
+  * 与服务端 Swift 特别相关
   * 公开访问的源代码由 github.com 或类似的 SCM 管理
     * 根据 [Swift 的指南](https://forums.swift.org/t/moving-default-branch-to-main/38515)，首选使用 `main` 作为默认分支名称
   * 采用 [Swift 行为准则](/community/#code-of-conduct)

@@ -2,17 +2,17 @@
 layout: new-layouts/post
 published: true
 date: 2026-06-23 14:00:00
-title: "Swift Package Index Update"
+title: "Swift Package Index 近况更新"
 author: [davelester]
 category: "Digest"
 ---
 
-Since its launch, [Swift Package Index](https://swiftpackageindex.com) has become an essential part of the Swift ecosystem, helping developers discover quality packages, evaluate compatibility, and make informed decisions about dependencies.
+自上线以来，[Swift Package Index](https://swiftpackageindex.com) 已经成为 Swift 生态系统中不可或缺的一部分，帮助开发者发现优质的软件包、评估兼容性，并在选择依赖时做出明智的决策。
 
-Started by Dave Verwer and Sven A. Schmidt, the project currently indexes thousands of packages and serves as a central hub for package documentation. Recently, Swift Package Index has grown alongside the Swift project's multi-platform expansion, extending its compatibility testing to encompass Linux, Android, and WebAssembly.
+该项目由 Dave Verwer 和 Sven A. Schmidt 创立，目前已收录数千个软件包，并且是软件包文档的中心枢纽。最近，随着 Swift 项目向多平台扩展，Swift Package Index 也在同步成长，将其兼容性测试扩展到了 Linux、Android 和 WebAssembly。
 
-Today, Swift Package Index announced that it has joined Apple and continues its mission:
+今天，Swift Package Index 宣布已加入 Apple，并将继续履行其使命：
 
-> Together, we're building a comprehensive package registry to serve the Swift community's evolving needs.
+> 我们将携手打造一个全面的软件包注册中心，以满足 Swift 社区不断发展的需求。
 
-Learn more by reading the [Swift Package Index announcement](https://swiftpackageindex.com/blog/swift-package-index-joins-apple).
+阅读 [Swift Package Index 的公告](https://swiftpackageindex.com/blog/swift-package-index-joins-apple)了解更多信息。

@@ -2,50 +2,33 @@
 layout: new-layouts/post
 published: true
 date: 2022-07-22 10:30:00
-title: Announcing the Documentation Workgroup
+title: "宣布成立文档工作组"
 author: franklinsch
 category: "Community"
 ---
 
-I’m thrilled to announce the formation of the Documentation Workgroup!
+我非常激动地宣布，文档工作组成立了！
 
-Documentation is an integral part of writing code and there has been a lot of
-excitement from the community around delivering great resources for crafting
-delightful documentation.
+文档是编写代码不可或缺的一部分，社区对于提供优质资源、帮助大家打造令人愉悦的文档一直抱有很大的热情。
 
-## Goals
+## 目标 {#goals}
 
-The Documentation Workgroup aims to deliver a great documentation
-experience for the Swift language and ecosystem with the following goals:
+文档工作组旨在为 Swift 语言和生态系统提供出色的文档体验，具体目标如下：
 
-* Guide development for documentation tooling such as Swift-DocC to benefit the
-  entire ecosystem
-* Define processes that govern contributions to documentation tooling
+* 指导 Swift-DocC 等文档工具的开发，使整个生态系统受益
+* 制定管理文档工具贡献的流程
 
-The workgroup will work to drive a cohesive documentation experience across
-Swift. Over time, the workgroup will help define guidelines for writing great
-documentation and participate in the documentation experience for the Swift
-language itself.
+工作组将致力于在整个 Swift 中推动一致的文档体验。随着时间推移，工作组将帮助制定编写优秀文档的指南，并参与 Swift 语言本身的文档体验建设。
 
-### Diversity in Swift
+### Diversity in Swift {#diversity-in-swift}
 
-The workgroup will actively help developers participate in
-Swift’s documentation experience with the goal of lowering the barrier to making
-technical contributions to the project. To accomplish this, the workgroup will be
-an active member of the [Swift Mentorship
-Program](/mentorship), providing
-direct guidance to members of the community. Just like other Swift workgroups,
-the Diversity in Swift team will work with the Documentation Workgroup to
-ensure the principles and interests of the entire Swift community are always
-considered.
+工作组将积极帮助开发者参与 Swift 的文档体验建设，目标是降低为项目做出技术贡献的门槛。为此，工作组将积极参与 [Swift 导师计划](/mentorship)，为社区成员提供直接指导。与其他 Swift 工作组一样，Diversity in Swift 团队将与文档工作组合作，确保始终考虑整个 Swift 社区的原则和利益。
 
-## Next Steps
+## 后续步骤 {#next-steps}
 
-To learn more and get involved with the Documentation Workgroup:
+要了解更多信息并参与文档工作组：
 
-* Read the Swift Documentation Workgroup [charter](/documentation-workgroup)
-* Discuss ideas in the
-  [Swift-DocC](https://forums.swift.org/c/development/swift-docc) forum
-* Use the [@swift-documentation-workgroup](https://forums.swift.org/new-message?groupname=swift-documentation-workgroup) handle to reach out to the workgroup
-  directly in forums
+* 阅读 Swift 文档工作组[章程](/documentation-workgroup)
+* 在 [Swift-DocC](https://forums.swift.org/c/development/swift-docc) 论坛中讨论想法
+* 在论坛中使用 [@swift-documentation-workgroup](https://forums.swift.org/new-message?groupname=swift-documentation-workgroup) 账号直接联系工作组
 

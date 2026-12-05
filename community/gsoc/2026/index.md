@@ -332,7 +332,7 @@ Swift Argument Parser 有一个[命令插件](https://github.com/apple/swift-arg
 
 **描述**
 
-[trait 是一个强大的工具](https://developer.apple.com/documentation/testing/traits)，可用于定制测试函数和测试套件。例如，你可以针对单个测试用例或测试套件指定超时和重试。如果能够全局应用某个 trait，将会特别有用。例如，用户可能希望在 CI 中以特定的超时时间运行所有测试。
+[trait 是一个强大的工具](https://developer.apple.com/cn/documentation/testing/traits)，可用于定制测试函数和测试套件。例如，你可以针对单个测试用例或测试套件指定超时和重试。如果能够全局应用某个 trait，将会特别有用。例如，用户可能希望在 CI 中以特定的超时时间运行所有测试。
 
 作为对全局作用域 trait 的初步探索，请为 Swift Testing 实现一种在运行时设置全局 trait 的配置。
 

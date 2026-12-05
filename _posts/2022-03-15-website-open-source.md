@@ -1,87 +1,67 @@
 ---
 layout: new-layouts/post
 date: 2022-03-15 9:00:00
-title: Swift.org Website is Now Open Source
+title: "Swift.org 网站现已开源"
 author: tomerd
 category: "Community"
 ---
 
-The Swift.org site has long served as the hub where developers come together to work on the open source Swift compiler, libraries, and tools.
-Today, we are happy to announce that the Swift.org website itself is also an open source project, ready for community contributions.
-With this move, the website is also expanding its mandate to better support the entire community of Swift users, not just contributors.
+长期以来，Swift.org 网站一直是开发者们齐聚一堂、共同开发开源 Swift 编译器、库和工具的中心。今天，我们很高兴地宣布，Swift.org 网站本身也成为了一个开源项目，欢迎社区贡献。借此，网站的职责也将扩展，以更好地支持整个 Swift 用户社区，而不仅仅是贡献者。
 
-To aid in this effort, a new [Swift website workgroup (SWWG)](/website-workgroup) will be formed to navigate the evolution of the website.
-It is exciting to imagine what the future of our site can become with the whole community pitching in. So let’s dive into what this all means.
+为推动这项工作，我们将成立一个新的 [Swift 网站工作组（SWWG）](/website-workgroup)来引导网站的演进。想象一下在整个社区的共同参与下，我们的网站未来会变成什么样子，真是令人兴奋。下面就来具体看看这一切意味着什么。
 
 
-## Goals for the Website
+## 网站的目标 {#goals-for-the-website}
 
-Swift.org is a collection of disparate content — everything from nightly build downloads, to community forums, documentation, and also evolution proposals for the language itself.
-As an open source project, the website goals have grown. The site should:
+Swift.org 汇集了各种各样的内容——从每日构建版本下载，到社区论坛、文档，以及语言本身的演进提案。作为一个开源项目，网站的目标也随之扩展。网站应当：
 
-* Welcome newcomers with friendly information about Swift
-* Help visitors of all skill levels get started developing with Swift
-* Document the language, libraries, and best practices
-* Announce new features, APIs, and tooling improvements
-* Provide a safe, friendly place to interact with fellow Swift developers
-* Promote activities occurring anywhere within the community
-* Support collaboration and evolution in building the Swift ecosystem
+* 以友好的 Swift 介绍信息欢迎新人
+* 帮助各种水平的访问者开始使用 Swift 进行开发
+* 为语言、库和最佳实践提供文档
+* 发布新特性、API 和工具改进
+* 提供一个安全、友好的场所，让大家与其他 Swift 开发者交流
+* 推广社区中各处开展的活动
+* 支持构建 Swift 生态系统过程中的协作与演进
 
-## Swift Website Workgroup (SWWG)
+## Swift 网站工作组（SWWG） {#swift-website-workgroup-swwg}
 
-The Swift Website Workgroup (SWWG) will have the charter to work across any tools and platforms necessary to create a truly great web experience that achieves the goals stated above.
-This includes work on the main website, as well as the forums, and documentation.
+Swift 网站工作组（SWWG）的章程是在任何必要的工具和平台上开展工作，打造真正出色、能够实现上述目标的网站体验。这包括主网站、论坛以及文档方面的工作。
 
-Anyone is welcome to contribute to the Swift.org website. All they need to do is create a pull request with a fix or improvement to the [repository](https://github.com/swiftlang/swift-org-website/) for the site.
-The maintenance of the project, and approvals for community PRs, will be handled by the SWWG, composed of people from the broad Swift community.
-There is also a [forum for folks to talk](https://forums.swift.org/c/swift-website) about the project.
+欢迎任何人为 Swift.org 网站做出贡献。只需向网站的[仓库](https://github.com/swiftlang/swift-org-website/)提交包含修复或改进的 pull request 即可。项目的维护以及社区 PR 的审批将由 SWWG 负责，SWWG 由来自广大 Swift 社区的成员组成。此外还有一个供大家讨论该项目的[论坛](https://forums.swift.org/c/swift-website)。
 
-Today, we are opening up nominations for community members who would like to serve on the [Swift Website Workgroup (SWWG)](/website-workgroup).
-The goal is to get between five and ten volunteers to manage the day-to-day review of PRs from the community, as well as direct strategy for the site.
+今天，我们开始接受希望加入 [Swift 网站工作组（SWWG）](/website-workgroup)的社区成员的提名。目标是招募五到十名志愿者，负责日常审核来自社区的 PR，并为网站制定方向和策略。
 
-Individuals who would like to join the workgroup should apply by [contacting the @swift-website-workgroup](https://forums.swift.org/new-message?groupname=swift-website-workgroup) via the Swift.org forums with your reasons for interest, and special skills that will help you serve in this capacity.
-Members of the Core Team will review applications, and may have follow-up questions before voting for the initial cadre of team members.
+希望加入工作组的人，请通过 Swift.org 论坛[联系 @swift-website-workgroup](https://forums.swift.org/new-message?groupname=swift-website-workgroup) 提交申请，说明你感兴趣的原因，以及有助于你胜任这一角色的特殊技能。核心团队成员将审核申请，在投票选出首批团队成员之前可能还会提出后续问题。
 
 
-### Diversity in Swift
+### Diversity in Swift {#diversity-in-swift}
 
-Much like other workgroups at Swift.org, the Diversity in Swift team will work with the SWWG to ensure the principles and interests of the entire Swift community are always considered. You can [read more about the Swift website workgroup (SWWG) charter here.](/website-workgroup)
-
-
-## Types of Content
-
-The Swift.org website is open for community contribution, with a public governance process.
-However, some content hosted on Swift.org follows a different publication process and isn’t open for the same kinds of contribution.
-For instance, the text of The Swift Programming Language book is available under a Creative Commons license, but the project itself isn’t open source yet.
-We intend to adopt Swift-DocC for this content, replacing the book’s current custom publication toolchain to release TSPL as an open-source project.
-
-The blog occasionally hosts posts — such as announcements — with content that cannot be openly shared before publication.
-If you have a proposed blog post you’d like to see published, we ask that you [email your draft post to `@swift-website-workgroup` using the Swift forums](https://forums.swift.org/new-message?groupname=swift-website-workgroup).
-
-By their nature, blog posts are relevant when they are published and become outdated over time.
-Pull requests to fix minor issues like typos are welcome, regardless of the post’s age.
-Significant changes to blog posts after publication should be infrequent — for example, it’s unnecessary to revise an old blog post when APIs or best practices change.
+与 Swift.org 的其他工作组一样，Diversity in Swift 团队将与 SWWG 合作，确保始终考虑整个 Swift 社区的原则和利益。你可以[在这里阅读 Swift 网站工作组（SWWG）章程的更多内容。](/website-workgroup)
 
 
-## Repository on GitHub
+## 内容类型 {#types-of-content}
 
-The Swift.org website is now publicly [available on GitHub](https://github.com/swiftlang/swift-org-website/).
-The website repository will also use [GitHub Issues](https://github.com/swiftlang/swift-org-website/issues) for issue tracking.
-We hope this will make it even easier for people to participate, and be a testbed for the rest of the Swift project to move to Issues in the future.
+Swift.org 网站向社区贡献开放，并采用公开的治理流程。不过，Swift.org 上托管的部分内容遵循不同的发布流程，并不以同样的方式开放贡献。例如，The Swift Programming Language 一书的文本以知识共享（Creative Commons）许可证提供，但该项目本身尚未开源。我们打算为这部分内容采用 Swift-DocC，取代这本书目前自定义的发布工具链，从而将 TSPL 作为开源项目发布。
 
+博客偶尔会发布一些在发表前无法公开分享内容的文章，例如公告。如果你有希望发表的博客文章，请[通过 Swift 论坛将草稿发送给 `@swift-website-workgroup`](https://forums.swift.org/new-message?groupname=swift-website-workgroup)。
 
-## Next Steps
-
-To read up on the full details of the SWWG, check out:
-
-* [Swift website workgroup charter](/website-workgroup)
-* [Swift.org website governance](/website-governance)
-* [Swift forum for website evolution](https://forums.swift.org/c/swift-website)
+就其本质而言，博客文章在发表时具有时效性，随着时间推移会逐渐过时。无论文章发表了多久，都欢迎提交修复错别字等小问题的 pull request。博客文章发表后的重大修改应当很少发生——例如，当 API 或最佳实践发生变化时，没有必要去修订旧的博客文章。
 
 
-One of the first tasks for the workgroup will be to determine the future technology stack upon which to build the site.
-For example, documentation-style pages could move to Swift-DocC. And it may be good to use a Swift-based tool to replace Jekyll.
-Other efforts may include designing new “Getting Started” content to make the site more welcoming.
+## GitHub 上的仓库 {#repository-on-github}
 
-If you would like to join the workgroup, please email your interest soon.
-The goal is to have the first cadre of members set by the end of April 2022.
+Swift.org 网站现已[在 GitHub 上公开](https://github.com/swiftlang/swift-org-website/)。网站仓库还将使用 [GitHub Issues](https://github.com/swiftlang/swift-org-website/issues) 进行问题跟踪。我们希望这能让大家更容易参与，同时也为 Swift 项目的其他部分将来迁移到 Issues 充当试验田。
+
+
+## 后续步骤 {#next-steps}
+
+要了解 SWWG 的完整细节，请查看：
+
+* [Swift 网站工作组章程](/website-workgroup)
+* [Swift.org 网站治理](/website-governance)
+* [网站演进的 Swift 论坛](https://forums.swift.org/c/swift-website)
+
+
+工作组的首要任务之一是确定构建网站所用的未来技术栈。例如，文档类页面可以迁移到 Swift-DocC。使用基于 Swift 的工具来取代 Jekyll 或许也是个好主意。其他工作可能包括设计新的“入门”内容，让网站更加友好。
+
+如果你想加入工作组，请尽快发送邮件表达你的意向。我们的目标是在 2022 年 4 月底之前确定首批成员。

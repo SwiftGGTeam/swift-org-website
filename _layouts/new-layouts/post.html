@@ -23,7 +23,7 @@ layout: new-layouts/base
     {% include authors.html authors=page.author compact=compact_flag fullwidth=true %}
 
     <time pubdate datetime="{{ page.date | date_to_xmlschema }}"
-      >{{ page.date | date: "%B %-d, %Y" }}</time
+      >{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time
     >
     {% assign featured_image = page.featured-image %} {% assign
     featured_image_dark = page.featured-image-dark %} {% if featured_image.url
