@@ -143,4 +143,4 @@ $ swift run Hello `whoami`
 
 > 要了解 Swift 包管理器，包括如何构建模块、导入依赖项以及映射系统库，请参阅本网站的 [Swift 包管理器](/documentation/package-manager)部分。
 
-> 要进一步了解包插件，请参阅[插件文档](https://docs.swiftgg.team/documentation/packagemanagerdocs/plugins)。
+> 要进一步了解包插件，请参阅[插件文档](https://docs.swiftgg.team/latest/documentation/packagemanagerdocs/plugins)。

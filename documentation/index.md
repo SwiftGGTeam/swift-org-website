@@ -1,5 +1,5 @@
 ---
 layout: page
 title: 文档
-redirect_to: https://docs.swiftgg.team/documentation/
+redirect_to: https://docs.swiftgg.team/latest/documentation/
 ---
