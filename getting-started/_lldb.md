@@ -1,4 +1,4 @@
-## 使用 LLDB 调试器
+## 使用 LLDB 调试器 {#using-the-lldb-debugger}
 
 你可以使用 LLDB 调试器来逐步运行 Swift 程序、设置断点，以及检查和修改程序状态。
 

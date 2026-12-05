@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Migrating to Swift 5
+title: 迁移到 Swift 5
 redirect_from: "/migration-guide/"
 ---
 

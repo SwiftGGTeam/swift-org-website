@@ -1,32 +1,32 @@
 ---
 redirect_from: "server/guides/deploying/ubuntu"
 layout: page
-title: Deploying on Ubuntu
+title: 在 Ubuntu 上部署
 ---
 
-Once you have your Ubuntu virtual machine ready, you can deploy your Swift app. This guide assumes you have a fresh install with a non-root user named `swift`. It also assumes both `root` and `swift` are accessible via SSH. For information on setting this up, check out the platform guides:
+准备好 Ubuntu 虚拟机后，你就可以部署你的 Swift 应用了。本指南假设你使用的是一个全新安装的系统，并且有一个名为 `swift` 的非 root 用户。本指南还假设 `root` 和 `swift` 都可以通过 SSH 访问。关于如何进行这些设置，请查看各平台的指南：
 
 - [DigitalOcean](/server/guides/deploying/digital-ocean.html)
 
-The [packaging](/server/guides/packaging.html) guide provides an overview of available deployment options. This guide takes you through each deployment option step-by-step for Ubuntu specifically. These examples will deploy SwiftNIO's [example HTTP server](https://github.com/apple/swift-nio/tree/main/Sources/NIOHTTP1Server), but you can test with your own project.
+[打包](/server/guides/packaging.html)指南概述了可用的部署选项。本指南将针对 Ubuntu，逐步带你完成每一种部署方式。这些示例将部署 SwiftNIO 的[示例 HTTP 服务器](https://github.com/apple/swift-nio/tree/main/Sources/NIOHTTP1Server)，但你也可以用自己的项目进行测试。
 
-- [Binary Deployment](#binary-deployment)
-- [Source Deployment](#source-deployment)
+- [二进制部署](#binary-deployment)
+- [源码部署](#source-deployment)
 
-## Binary Deployment
+## 二进制部署 {#binary-deployment}
 
-This section shows you how to build your app locally and deploy just the binary.
+本节介绍如何在本地构建应用，并只部署二进制文件。
 
-### Build Binaries
+### 构建二进制文件 {#build-binaries}
 
-The first step is to build your app locally. The easiest way to do this is with Docker. For this example, we'll be deploying SwiftNIO's demo HTTP server. Start by cloning the repository.
+第一步是在本地构建你的应用。最简单的方法是使用 Docker。在这个示例中，我们将部署 SwiftNIO 的演示 HTTP 服务器。首先克隆该仓库。
 
 ```sh
 git clone https://github.com/apple/swift-nio.git
 cd swift-nio
 ```
 
-Once inside the project folder, use the following command to build the app though Docker and copy all build artifacts into `.build/install`. Since this example will be deploying to Ubuntu 24.04, the `-noble` Docker image is used to build.
+进入项目文件夹后，使用以下命令通过 Docker 构建应用，并将所有构建产物复制到 `.build/install` 中。由于这个示例将部署到 Ubuntu 24.04，因此使用 `-noble` Docker 镜像进行构建。
 
 ```sh
 docker run --rm \
@@ -40,36 +40,36 @@ docker run --rm \
      cp -P /usr/lib/swift/linux/lib*so* .build/install/'
 ```
 
-> Tip: If you are building this project for production, use `swift build -c release`, see [building for production](/server/guides/building.html#building-for-production) for more information.
+> 提示：如果你是为生产环境构建此项目，请使用 `swift build -c release`，更多信息请参阅[针对生产环境构建](/server/guides/building.html#building-for-production)。
 
-Notice that Swift's shared libraries are being included. This is important since Swift is not ABI stable on Linux. This means Swift programs must run against the shared libraries they were compiled with.
+注意，这里包含了 Swift 的共享库。这一点很重要，因为 Swift 在 Linux 上不是 ABI 稳定的。这意味着 Swift 程序必须使用编译时所用的共享库来运行。
 
-After your project is built, use the following command to create an archive for easy transport to the server.
+项目构建完成后，使用以下命令创建一个归档文件，以便于传输到服务器。
 
 ```sh
 tar cvzf hello-world.tar.gz -C .build/install .
 ```
 
-Next, use `scp` to copy the archive to the deploy server's home folder.
+接下来，使用 `scp` 将归档文件复制到部署服务器的主目录。
 
 ```sh
 scp hello-world.tar.gz swift@<server_ip>:~/
 ```
 
-Once the copy is complete, login to the deploy server.
+复制完成后，登录到部署服务器。
 
 ```sh
 ssh swift@<server_ip>
 ```
 
-Create a new folder to hold the app binaries and decompress the archive.
+创建一个新文件夹来存放应用的二进制文件，并解压归档文件。
 
 ```sh
 mkdir hello-world
 tar -xvf hello-world.tar.gz -C hello-world
 ```
 
-You can now start the executable. Supply the desired IP address and port. Binding to port `80` requires sudo, so we use `8080` instead.
+现在你可以启动可执行文件了。请提供所需的 IP 地址和端口。绑定到 `80` 端口需要 sudo 权限，因此我们改用 `8080`。
 
 [TODO]: <> (Link to Nginx guide once available for serving on port 80)
 
@@ -77,94 +77,94 @@ You can now start the executable. Supply the desired IP address and port. Bindin
 ./hello-world/NIOHTTP1Server <server_ip> 8080
 ```
 
-You may need to install additional system libraries like `libxml` or `tzdata` if your app uses Foundation. The system dependencies installed by Swift's slim docker images are a [good reference](https://github.com/swiftlang/swift-docker/blob/main/6.4/ubuntu/24.04/slim/Dockerfile).
+如果你的应用使用了 Foundation，你可能需要安装额外的系统库，例如 `libxml` 或 `tzdata`。Swift 的 slim docker 镜像所安装的系统依赖项是一个[很好的参考](https://github.com/swiftlang/swift-docker/blob/main/6.4/ubuntu/24.04/slim/Dockerfile)。
 
-Finally, visit your server's IP via browser or local terminal and you should see a response.
+最后，通过浏览器或本地终端访问服务器的 IP，你应该会看到响应。
 
 ```
 $ curl http://<server_ip>:8080
 Hello world!
 ```
 
-Use `CTRL+C` to quit the server.
+使用 `CTRL+C` 退出服务器。
 
-Congratulations on getting your Swift server app running on Ubuntu!
+恭喜你在 Ubuntu 上成功运行了 Swift 服务端应用！
 
-## Source Deployment
+## 源码部署 {#source-deployment}
 
-This section shows you how to build and run your project on the deployment server.
+本节介绍如何在部署服务器上构建和运行你的项目。
 
-## Install Swift
+## 安装 Swift {#install-swift}
 
-Now that you've created a new Ubuntu server you can install Swift. You must be logged in as `root` (or separate user with `sudo` access) to do this.
+现在你已经创建了一台新的 Ubuntu 服务器，可以开始安装 Swift 了。你必须以 `root`（或具有 `sudo` 权限的其他用户）身份登录才能完成此操作。
 
 ```sh
 ssh root@<server_ip>
 ```
 
-### Swift Dependencies
+### Swift 依赖项 {#swift-dependencies}
 
-Install Swift's required dependencies.
+安装 Swift 所需的依赖项。
 
 ```sh
 sudo apt update
 sudo apt install binutils git unzip gnupg2 libc6-dev libcurl4-openssl-dev libedit2 libgcc-13-dev libpython3-dev libsqlite3-0 libstdc++-13-dev libxml2-dev libncurses-dev libz3-dev pkg-config tzdata zlib1g-dev
 ```
 
-### Download Toolchain
+### 下载工具链 {#download-toolchain}
 
-This guide will install Swift 6.4 on Ubuntu 24.04. Visit the [Ubuntu 24.04 install page](/install/linux/ubuntu/24_04/) for a link to the latest release.
+本指南将在 Ubuntu 24.04 上安装 Swift 6.4。请访问 [Ubuntu 24.04 安装页面](/install/linux/ubuntu/24_04/)获取最新版本的链接。
 
-Download and decompress the Swift toolchain.
+下载并解压 Swift 工具链。
 
 ```sh
 wget https://download.swift.org/swift-6.4.0-release/ubuntu2404/swift-6.4.0-RELEASE/swift-6.4.0-RELEASE-ubuntu24.04.tar.gz
 tar xzf swift-6.4.0-RELEASE-ubuntu24.04.tar.gz
 ```
 
-> Note: The [tarball installation guide](/install/linux/tarball/) includes information on how to verify downloads using PGP signatures.
+> 注意：[tarball 安装指南](/install/linux/tarball/)介绍了如何使用 PGP 签名验证下载的文件。
 
-### Install Toolchain
+### 安装工具链 {#install-toolchain}
 
-Move Swift somewhere easy to access. This guide will use `/swift` with each compiler version in a subfolder.
+将 Swift 移动到便于访问的位置。本指南将使用 `/swift`，每个编译器版本放在一个子文件夹中。
 
 ```sh
 sudo mkdir /swift
 sudo mv swift-6.4.0-RELEASE-ubuntu24.04 /swift/6.4.0
 ```
 
-Add Swift to `/usr/bin` so it can be executed by `swift` and `root`.
+将 Swift 添加到 `/usr/bin`，以便 `swift` 和 `root` 用户都可以执行它。
 
 ```sh
 sudo ln -s /swift/6.4.0/usr/bin/swift /usr/bin/swift
 ```
 
-Verify that Swift was installed correctly.
+验证 Swift 是否已正确安装。
 
 ```sh
 swift --version
 ```
 
-## Setup Project
+## 设置项目 {#setup-project}
 
-Now that Swift is installed, let's clone and compile your project. For this example, we'll be using SwiftNIO's [example HTTP server](https://github.com/apple/swift-nio/tree/main/Sources/NIOHTTP1Server).
+现在 Swift 已经安装好了，我们来克隆并编译你的项目。在这个示例中，我们将使用 SwiftNIO 的[示例 HTTP 服务器](https://github.com/apple/swift-nio/tree/main/Sources/NIOHTTP1Server)。
 
-First let's install SwiftNIO's system dependencies.
+首先，安装 SwiftNIO 的系统依赖项。
 
 ```sh
 sudo apt-get install zlib1g-dev
 ```
 
-### Clone & Build
+### 克隆和构建 {#clone--build}
 
-Now that we're done installing things, we can switch to a non-root user to build and run our application.
+现在我们已经完成了安装，可以切换到非 root 用户来构建和运行我们的应用程序。
 
 ```sh
 su swift
 cd ~
 ```
 
-Clone the project, then use `swift build` to compile it.
+克隆项目，然后使用 `swift build` 编译它。
 
 ```sh
 git clone https://github.com/apple/swift-nio.git
@@ -172,29 +172,29 @@ cd swift-nio
 swift build
 ```
 
-> Tip: If you are building this project for production, use `swift build -c release`, see [building for production](/server/guides/building.html#building-for-production) for more information.
+> 提示：如果你是为生产环境构建此项目，请使用 `swift build -c release`，更多信息请参阅[针对生产环境构建](/server/guides/building.html#building-for-production)。
 
-### Run
+### 运行 {#run}
 
-Once the project has finished compiling, run it on your server's IP at port `8080`.
+项目编译完成后，在服务器 IP 的 `8080` 端口上运行它。
 
 ```sh
 .build/debug/NIOHTTP1Server <server_ip> 8080
 ```
 
-If you used `swift build -c release`, then you need to run:
+如果你使用了 `swift build -c release`，则需要运行：
 
 ```sh
 .build/release/NIOHTTP1Server <server_ip> 8080
 ```
 
-Visit your server's IP via browser or local terminal and you should see a response.
+通过浏览器或本地终端访问服务器的 IP，你应该会看到响应。
 
 ```
 $ curl http://<server_ip>:8080
 Hello world!
 ```
 
-Use `CTRL+C` to quit the server.
+使用 `CTRL+C` 退出服务器。
 
-Congratulations on getting your Swift server app running on Ubuntu!
+恭喜你在 Ubuntu 上成功运行了 Swift 服务端应用！

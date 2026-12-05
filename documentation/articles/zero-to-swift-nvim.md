@@ -1,75 +1,50 @@
 ---
 layout: page
 date: 2024-06-04 15:13:07
-title: Configuring Neovim for Swift Development
+title: 配置 Neovim 进行 Swift 开发
 author: [etcwilde]
 ---
 
-[Neovim](https://neovim.io) is a modern reimplementation of _Vim_, a popular terminal-based text
-editor.
-Neovim adds new features like asynchronous operations and powerful Lua bindings
-for a snappy editing experience, in addition to the improvements _Vim_ brings to
-the original _Vi_ editor.
+[Neovim](https://neovim.io) 是 _Vim_ 的现代化重新实现，而 _Vim_ 是一款流行的基于终端的文本编辑器。除了 _Vim_ 对原始 _Vi_ 编辑器所做的改进之外，Neovim 还添加了异步操作和强大的 Lua 绑定等新功能，带来流畅的编辑体验。
 
-This article walks you through configuring Neovim for Swift development,
-providing configurations for various plugins to build a working Swift editing
-experience.
-The configuration files are built up step by step and the end of the article contains the
-fully assembled versions of those files.
-It is not a tutorial on how to use Neovim and assumes some familiarity
-with modal text editors like _Neovim_, _Vim_, or _Vi_.
-We are also assuming that you have already installed a Swift toolchain on your
-computer. If not, please see the
-[Swift installation instructions](/install).
+本文将带你逐步配置 Neovim 进行 Swift 开发，并提供多种插件的配置，以构建一个可用的 Swift 编辑环境。配置文件会一步一步地搭建起来，文章末尾提供了这些文件完整组装后的版本。本文并不是 Neovim 的使用教程，并假定你对 _Neovim_、_Vim_ 或 _Vi_ 这类模态文本编辑器有一定了解。我们还假定你已经在电脑上安装了 Swift 工具链。如果还没有，请参阅
+[Swift 安装说明](/install)。
 
-Although the article references Ubuntu 22.04, the configuration itself works on
-any operating system where a recent version of Neovim and a Swift toolchain is
-available.
+虽然本文以 Ubuntu 22.04 为例，但这套配置本身适用于任何能获取较新版本 Neovim 和 Swift 工具链的操作系统。
 
-Basic setup and configuration includes:
+基本的安装和配置包括：
 
-1. Installing Neovim.
-2. Installing `lazy.nvim` to manage our plugins.
-3. Configuring the SourceKit-LSP server.
-4. Setting up Language-Server-driven code completion with _nvim-cmp_.
-5. Setting up snippets with _LuaSnip_.
-6. Setting up the LLDB debugger.
+1. 安装 Neovim。
+2. 安装 `lazy.nvim` 来管理插件。
+3. 配置 SourceKit-LSP 服务器。
+4. 使用 _nvim-cmp_ 设置由语言服务器驱动的代码补全。
+5. 使用 _LuaSnip_ 设置代码片段。
+6. 设置 LLDB 调试器。
 
-The following sections are provided to help guide you through the setup:
+以下各节将引导你完成设置：
 
-- [Prerequisites](#prerequisites)
-- [Package Management](#packaging-with-lazynvim)
-- [Language Server Support](#language-server-support)
-    - [File Updates](#file-updating)
-- [Code Completion](#code-completion)
-- [Snippets](#snippets)
-- [Debugger Support](#debugger-support)
-- [Fully Assembled Configuration Files](#files)
+- [前提条件](#prerequisites)
+- [包管理](#packaging-with-lazynvim)
+- [语言服务器支持](#language-server-support)
+    - [文件更新](#file-updating)
+- [代码补全](#code-completion)
+- [代码片段](#snippets)
+- [调试器支持](#debugger-support)
+- [完整组装的配置文件](#files)
 
-> Tip: If you already have Neovim, Swift, and a package manager installed, you can skip to setting up [Language Server support](#language-server-support).
+> 提示：如果你已经安装了 Neovim、Swift 和包管理器，可以直接跳到设置[语言服务器支持](#language-server-support)。
 
-> Note: If you are bypassing the [Prerequisites](#prerequisites) section, make sure your
-copy of Neovim is version v0.11 or higher, or you may experience issues with some
-of the Language Server Protocol (LSP) Lua APIs.
+> 注意：如果你跳过了[前提条件](#prerequisites)一节，请确保你的 Neovim 版本为 v0.11 或更高，否则在使用某些语言服务器协议（LSP）Lua API 时可能会遇到问题。
 
-## Prerequisites
+## 前提条件 {#prerequisites}
 
-To get started, you'll need to install Neovim. The Lua
-APIs exposed by Neovim are under rapid development. We will want to take
-advantage of the recent improvements in the integrated support for Language
-Server Protocol (LSP), so we will need a fairly recent version
-of Neovim.
+首先，你需要安装 Neovim。Neovim 提供的 Lua API 正处于快速发展之中。我们希望利用其对语言服务器协议（LSP）集成支持的最新改进，因此需要一个相当新的 Neovim 版本。
 
-I'm running Ubuntu 22.04 on an `x86_64` machine. Unfortunately, the
-version of Neovim shipped in the Ubuntu 22.04 `apt` repository is too old to
-support many of the APIs that we will be using.
+我在一台 `x86_64` 机器上运行 Ubuntu 22.04。遗憾的是，Ubuntu 22.04 的 `apt` 仓库中提供的 Neovim 版本太旧，无法支持我们将要用到的许多 API。
 
-For this install, I used `snap` to install Neovim v0.9.4.
-Ubuntu 24.04 has a new enough version of Neovim, so a normal
-`apt install neovim` invocation will work.
-For installing Neovim on other operating systems and Linux distributions,
-please see the
-[Neovim install page](https://github.com/neovim/neovim/blob/master/INSTALL.md).
+在本次安装中，我使用 `snap` 安装了 Neovim v0.9.4。
+Ubuntu 24.04 中的 Neovim 版本足够新，因此直接执行 `apt install neovim` 即可。关于在其他操作系统和 Linux 发行版上安装 Neovim，请参阅
+[Neovim 安装页面](https://github.com/neovim/neovim/blob/master/INSTALL.md)。
 
 ```console
  $  sudo snap install nvim --classic
@@ -80,38 +55,29 @@ LuaJIT 2.1.1741730670
 Run "nvim -V1 -v" for more info
 ```
 
-## Getting Started
+## 入门 {#getting-started}
 
-We have working copies of Neovim and Swift on our path. While we can start with
-a `vimrc` file, Neovim is transitioning from using vimscript to Lua. Lua
-is easier to find documentation for since it's an actual programming language,
-tends to run faster, and pulls your configuration out of the main runloop so
-your editor stays nice and snappy.
-You can still use a `vimrc` with vimscript, but we'll use Lua.
+现在我们的路径中已经有了可用的 Neovim 和 Swift。虽然我们可以从 `vimrc` 文件开始，但 Neovim 正在从 vimscript 过渡到 Lua。
+Lua 是一门真正的编程语言，因此更容易找到相关文档；它通常运行得更快，并且会把你的配置从主运行循环中分离出来，让编辑器保持流畅、灵敏。你仍然可以使用基于 vimscript 的 `vimrc`，但本文将使用 Lua。
 
-The main Neovim configuration file goes in `~/.config/nvim`. The other Lua files
-go in `~/.config/nvim/lua`. Go ahead and create an `init.lua` now;
+Neovim 的主配置文件位于 `~/.config/nvim`，其他 Lua 文件位于 `~/.config/nvim/lua`。现在就来创建一个 `init.lua`：
 
 ```console
  $  mkdir -p ~/.config/nvim/lua && cd ~/.config/nvim
  $  nvim init.lua
 ```
 
-> Note: The examples below contain a GitHub link to the plugin to help you readily access the documentation. You can also explore the plugin itself.
+> 注意：下面的示例中包含插件的 GitHub 链接，方便你随时查阅文档。你也可以深入了解插件本身。
 
-## Packaging with _lazy.nvim_
+## 使用 _lazy.nvim_ 管理包 {#packaging-with-lazynvim}
 
-While it's possible to set everything up manually, using a package manager helps
-keep your packages up-to-date, and ensures that everything is installed
-correctly when copy your configuration to a new computer. Neovim also has a
-built-in plugin manager, but I have found
-[_lazy.nvim_](https://github.com/folke/lazy.nvim) to work well.
+虽然可以手动完成所有设置，但使用包管理器有助于让你的包保持最新，并确保在把配置复制到新电脑时一切都能正确安装。
+Neovim 也有内置的插件管理器，但我发现
+[_lazy.nvim_](https://github.com/folke/lazy.nvim) 很好用。
 
-We will start with a little bootstrapping script to install _lazy.nvim_ if it
-isn't installed already, add it to our runtime path, and finally configure our
-packages.
+我们先编写一个小的引导脚本：如果尚未安装 _lazy.nvim_ 就安装它，将其添加到运行时路径，最后配置我们的包。
 
-At the top of your `init.lua` write:
+在 `init.lua` 的顶部写入：
 ```lua
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -130,60 +96,46 @@ end
 vim.opt.rtp:prepend(lazypath)
 ```
 
-This snippet clones _lazy.nvim_ if it doesn't already exist, and then adds it to the
-runtime path. Now we initialize _lazy.nvim_ and tell it where to look for the plugin
-specs.
+这段代码会在 _lazy.nvim_ 不存在时将其克隆下来，然后把它添加到运行时路径中。接下来我们初始化 _lazy.nvim_，并告诉它到哪里查找插件规格（spec）。
 
 ```lua
 require("lazy").setup("plugins")
 ```
-> NOTE: If you see the error 'No specs found for module "plugins"', This is expected since we haven't added any plugins to the 'lua/plugins' directory yet.
+> 注意：如果你看到错误 'No specs found for module "plugins"'，这是正常的，因为我们还没有向 'lua/plugins' 目录添加任何插件。
 
-This configures _lazy.nvim_ to look in a `plugins/` directory under our `lua/`
-directory for each plugin. We'll also want a place to put our own non-plugin
-related configurations, so we'll stick it in `config/`. Go ahead and create
-those directories now.
+这会让 _lazy.nvim_ 在 `lua/` 目录下的 `plugins/` 目录中查找每个插件。我们还需要一个地方存放与插件无关的自定义配置，因此把它们放在 `config/` 中。现在就来创建这些目录。
 
 ```console
  $  mkdir lua/plugins lua/config
 ```
 
-See [lazy.nvim Configuration](https://lazy.folke.io/configuration) for details on configuring _lazy.nvim_.
+有关配置 _lazy.nvim_ 的详细信息，请参阅 [lazy.nvim Configuration](https://lazy.folke.io/configuration)。
 
-![_lazy.nvim_ package manager](/assets/images/zero-to-swift-nvim/Lazy.png)
+![_lazy.nvim_ 包管理器](/assets/images/zero-to-swift-nvim/Lazy.png)
 
-Note that your configuration won't look exactly like this.
-We have only installed _lazy.nvim_, so that is the only plugin that is listed on
-your configuration at the moment.
-That's not very exciting to look at, so I've added a few additional plugins to
-make it look more appealing.
+注意，你的配置看起来不会和上图完全一样。我们目前只安装了 _lazy.nvim_，所以它是你的配置中列出的唯一一个插件。那样看起来不太有意思，所以我额外添加了几个插件，让它看起来更美观一些。
 
-To check that it's working:
- - Launch Neovim.
+检查它是否正常工作：
+ - 启动 Neovim。
 
-   You should first see an error saying that there were no specs found for
-   module plugins. This just means that there aren't any plugins.
+   你首先应该会看到一个错误，提示找不到 plugins 模块的规格。这只是说明目前还没有任何插件。
 
- - Press Enter and type, `:Lazy`.
+ - 按下回车键，然后输入 `:Lazy`。
 
-   _lazy.nvim_ lists the plugins installed. There should only be one right now:
-   "lazy.nvim". This is _lazy.nvim_ tracking and updating itself.
+   _lazy.nvim_ 会列出已安装的插件。现在应该只有一个：
+   "lazy.nvim"。这是 _lazy.nvim_ 在跟踪并更新它自己。
 
- - We can manage our plugins through the _lazy.nvim_ menu.
-    - Pressing `I` will install new plugins.
-    - Pressing `U` will update installed plugins.
-    - Pressing `X` will delete any plugins that _lazy.nvim_ installed, but are
-      no longer tracked in your configuration.
+ - 我们可以通过 _lazy.nvim_ 菜单管理插件。
+    - 按 `I` 会安装新插件。
+    - 按 `U` 会更新已安装的插件。
+    - 按 `X` 会删除由 _lazy.nvim_ 安装、但已不再被你的配置跟踪的插件。
 
-## Language Server Support
+## 语言服务器支持 {#language-server-support}
 
-Language servers respond to editor requests providing language-specific support.
-Neovim has support for Language Server Protocol (LSP) built-in.
-Your configuration for each language server is installed to
-`<runtimepath>/lsp` and enabled by calling `vim.lsp.enable`.
-For more information run `:help lsp` and `:help rtp` in neovim.
+语言服务器响应编辑器的请求，提供特定于语言的支持。
+Neovim 内置了对语言服务器协议（LSP）的支持。每个语言服务器的配置都放在 `<runtimepath>/lsp` 中，并通过调用 `vim.lsp.enable` 来启用。如需了解更多信息，请在 neovim 中运行 `:help lsp` 和 `:help rtp`。
 
-Go ahead and create a new file under `nvim/lsp/sourcekit.lua` which is a runtimepath. In it, we'll start by adding the following snippet. 
+现在在 `nvim/lsp/sourcekit.lua`（这是一个运行时路径）下创建一个新文件。首先在其中添加以下代码片段。
 
 ```lua
 -- lsp/sourcekit.lua
@@ -215,33 +167,27 @@ return {
 }
 ```
 
-This informs neovim we have a new language server called sourcekit but is not enabled by default. 
-The `cmd` field should be the path to `sourcekit-lsp` if it is not in your $PATH environment variable. 
+这会告诉 neovim 我们有一个名为 sourcekit 的新语言服务器，但它默认不会启用。如果 `sourcekit-lsp` 不在你的 $PATH 环境变量中，`cmd` 字段应设为 `sourcekit-lsp` 的路径。
 
-> Adding a configuration for each LSP server
-manually is a lot of work. Neovim has a package for configuring LSP servers,
-[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig).
+> 手动为每个 LSP 服务器添加配置工作量很大。Neovim 有一个用于配置 LSP 服务器的包：
+[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)。
 
-Create a new file in `lua/config/lsp.lua` to enable the sourcekit language server.
+在 `lua/config/lsp.lua` 中创建一个新文件，用于启用 sourcekit 语言服务器。
 
 ```lua
 -- lua/config/lsp.lua
 vim.lsp.enable("sourcekit")
 ```
-Then import the configs in the `init.lua` file. 
+然后在 `init.lua` 文件中导入这些配置。
 
 ```lua
 -- init.lua
 require("config.lsp")
 ```
 
-While this gives us LSP support through SourceKit-LSP, there are no keybindings,
-so it's not very practical. Let's hook those up now.
+虽然这样就通过 SourceKit-LSP 获得了 LSP 支持，但还没有任何快捷键绑定，所以不太实用。现在就来把它们绑定上。
 
-We'll set up an auto command that fires when an LSP server attaches in the `config`
-function under where we set up the `sourcekit` server. The keybindings are
-applied to all LSP servers so you end up with a consistent experience across
-languages.
+我们将在设置 `sourcekit` 服务器的位置下方，于 `config` 函数中设置一个自动命令，在 LSP 服务器附加时触发。这些快捷键绑定会应用于所有 LSP 服务器，因此你在不同语言之间都能获得一致的体验。
 
 ```lua
 -- lua/config/lsp.lua
@@ -256,21 +202,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 ```
 
-![LSP powered live error messages](/assets/images/zero-to-swift-nvim/LSP-Error.png)
+![由 LSP 驱动的实时错误信息](/assets/images/zero-to-swift-nvim/LSP-Error.png)
 
-I've created a little example Swift package that computes [Fibonacci
-numbers](https://oeis.org/A000045) asynchronously.
-Pressing `shift` + `k` on one of the references to the `fibonacci` function
-shows the documentation for that function, along with the function signature.
-The LSP integration is also showing that we have an error in the code.
+我创建了一个小的示例 Swift 包，用于异步计算[斐波那契数](https://oeis.org/A000045)。在对 `fibonacci` 函数的某处引用上按下 `shift` + `k`，会显示该函数的文档以及函数签名。
+LSP 集成还提示我们代码中有一个错误。
 
-## Code Completion
+## 代码补全 {#code-completion}
 
-![LSP-driven autocomplete completing the Foundation module](/assets/images/zero-to-swift-nvim/LSP-Autocomplete.png)
+![由 LSP 驱动的自动补全正在补全 Foundation 模块](/assets/images/zero-to-swift-nvim/LSP-Autocomplete.png)
 
-We will use [_nvim-cmp_](https://github.com/hrsh7th/nvim-cmp) to act as the code completion mechanism.
-We'll start by telling _lazy.nvim_ to download the package and to load it lazily when we enter insert
-mode since you don't need code completion if you're not editing the file.
+我们将使用 [_nvim-cmp_](https://github.com/hrsh7th/nvim-cmp) 作为代码补全机制。首先告诉 _lazy.nvim_ 下载该包，并在进入插入模式时才延迟加载它，因为不编辑文件时并不需要代码补全。
 
 ```lua
 -- lua/plugins/codecompletion.lua
@@ -283,15 +224,10 @@ return {
 }
 ```
 
-Next, we'll configure some completion sources to provide code completion results.
-_nvim-cmp_ doesn't come with completion sources, those are additional plugins.
-For this configuration, I want results based on LSP, filepath completion, and
-the text in my current buffer. For more, the _nvim-cmp_ Wiki has a [list of
-sources](https://github.com/hrsh7th/nvim-cmp/wiki/List-of-sources).
+接下来，我们配置一些补全源来提供代码补全结果。
+_nvim-cmp_ 本身不带补全源，补全源是额外的插件。在这套配置中，我希望获得基于 LSP、文件路径补全以及当前缓冲区文本的补全结果。如需更多补全源，_nvim-cmp_ Wiki 中有一份[补全源列表](https://github.com/hrsh7th/nvim-cmp/wiki/List-of-sources)。
 
-To start, we will tell _lazy.nvim_ about the new plugins and that _nvim-cmp_ depends
-on them.
-This ensures that _lazy.nvim_ will initialize each of them when _nvim-cmp_ is loaded.
+首先，我们告诉 _lazy.nvim_ 有这些新插件，并且 _nvim-cmp_ 依赖于它们。这样可以确保在加载 _nvim-cmp_ 时，_lazy.nvim_ 会初始化其中的每一个插件。
 
 ```lua
 -- lua/plugins/codecompletion.lua
@@ -312,13 +248,7 @@ return {
 }
 ```
 
-Now we need to configure _nvim-cmp_ to take advantage of the code completion
-sources.
-Unlike many other plugins, _nvim-cmp_ hides many of its inner-workings, so
-configuring it is a little different from other plugins. Specifically, you'll
-notice the differences around setting key-bindings. We start out by requiring
-the module from within its own configuration function and will call the setup
-function explicitly.
+现在我们需要配置 _nvim-cmp_，让它利用这些代码补全源。与许多其他插件不同，_nvim-cmp_ 隐藏了很多内部工作机制，因此它的配置方式与其他插件略有不同。具体来说，你会注意到设置快捷键绑定时的差异。我们首先在它自己的配置函数中 require 该模块，并显式调用 setup 函数。
 
 ```lua
 return {
@@ -351,8 +281,7 @@ return {
 ...
 ```
 
-Using the `tab` key to select completions is a fairly popular option, so we'll
-go ahead and set that up now.
+使用 `tab` 键选择补全项是一种相当流行的做法，所以我们现在就来设置它。
 
 ```lua
 mapping = cmp.mapping.preset.insert({
@@ -374,18 +303,13 @@ mapping = cmp.mapping.preset.insert({
 }),
 ```
 
-Pressing `tab` while the completion menu is visible will select the next
-completion and `shift` + `tab` will select the previous item. The tab behavior
-falls back on whatever pre-defined behavior was there originally if the menu
-isn't visible.
+当补全菜单可见时，按 `tab` 会选择下一个补全项，按 `shift` + `tab` 会选择上一项。如果补全菜单不可见，tab 键会回退到原先预定义的行为。
 
-## Snippets
+## 代码片段 {#snippets}
 
-Snippets are a great way to improve your workflow by expanding short pieces of
-text into anything you like. Lets hook those up now. We'll use [_LuaSnip_](https://github.com/L3MON4D3/LuaSnip) as our
-snippet plugin.
+代码片段可以把简短的文本展开成任何你想要的内容，是改进工作流的好方法。现在就来设置它。我们将使用 [_LuaSnip_](https://github.com/L3MON4D3/LuaSnip) 作为代码片段插件。
 
-Create a new file in your plugins directory for configuring the snippet plugin.
+在 plugins 目录中创建一个新文件，用于配置代码片段插件。
 
 ```lua
 -- lua/plugins/snippets.lua
@@ -400,9 +324,7 @@ return {
 }
 ```
 
-Now we'll wire the snippet expansions into _nvim-cmp_. First, we'll add
-_LuaSnip_ as a dependency of _nvim-cmp_ to ensure that it gets loaded before
-_nvim-cmp_. Then we'll wire it into the tab key expansion behavior.
+现在我们把代码片段展开功能接入 _nvim-cmp_。首先，将 _LuaSnip_ 添加为 _nvim-cmp_ 的依赖，以确保它在 _nvim-cmp_ 之前加载。然后把它接入 tab 键的展开行为中。
 
 ```lua
 {
@@ -459,21 +381,16 @@ _nvim-cmp_. Then we'll wire it into the tab key expansion behavior.
 },
 ```
 
-Now our tab-key is thoroughly overloaded in super-tab fashion.
- - If the completion window is open, pressing tab selects the next item in the
-   list.
- - If you press tab over a snippet, the snippet will expand, and continuing to
-   press tab moves the cursor to the next selection point.
- - If you're neither code completing nor expanding a snippet, it will behave
-   like a normal `tab` key.
+现在，我们的 tab 键已经以 super-tab 的方式被充分重载了。
+ - 如果补全窗口已打开，按 tab 会选择列表中的下一项。
+ - 如果在代码片段上按 tab，代码片段会被展开，继续按 tab 会把光标移动到下一个选择点。
+ - 如果既不在进行代码补全，也不在展开代码片段，它的行为就和普通的 `tab` 键一样。
 
-Now we need to write up some snippets. _LuaSnip_ supports several snippet formats,
-including a subset of the popular
-[TextMate](https://macromates.com/textmate/manual/snippets),
-[Visual Studio Code](https://code.visualstudio.com/docs/editor/userdefinedsnippets) snippet format,
-and its own [Lua-based](https://github.com/L3MON4D3/LuaSnip/blob/master/Examples/snippets.lua) API.
+现在我们需要编写一些代码片段。_LuaSnip_ 支持多种代码片段格式，包括流行的
+[TextMate](https://macromates.com/textmate/manual/snippets)、
+[Visual Studio Code](https://code.visualstudio.com/docs/editor/userdefinedsnippets) 代码片段格式的一个子集，以及它自己的[基于 Lua 的](https://github.com/L3MON4D3/LuaSnip/blob/master/Examples/snippets.lua) API。
 
-Here are some snippets that I've found to be useful:
+以下是一些我觉得很有用的代码片段：
 
 ```snipmate
 snippet pub "public access control"
@@ -525,21 +442,19 @@ snippet main
   }$0
 ```
 
-Another popular snippet plugin worth mentioning is
-[UltiSnips](https://github.com/SirVer/ultisnips) which allows you to use inline
-Python while defining the snippet, allowing you to write some very powerful
-snippets.
+另一个值得一提的流行代码片段插件是
+[UltiSnips](https://github.com/SirVer/ultisnips)，它允许你在定义代码片段时使用内联 Python，从而编写出一些非常强大的代码片段。
 
-## Debugger Support
+## 调试器支持 {#debugger-support}
 
-Neovim does not natively support the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/overview). To enable debugging, we rely on two plugins: 
-- [nvim-dap](https://github.com/mfussenegger/nvim-dap.git) for the protocol client implementation.
-- [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui.git) for the debug UI in neovim.
+Neovim 并不原生支持[调试适配器协议（Debug Adapter Protocol）](https://microsoft.github.io/debug-adapter-protocol/overview)。为了启用调试功能，我们依赖两个插件：
+- [nvim-dap](https://github.com/mfussenegger/nvim-dap.git)，提供协议客户端实现。
+- [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui.git)，提供 neovim 中的调试界面。
 
-For the protocol server, we use lldb-dap which is bundled with the Swift toolchain.
+至于协议服务端，我们使用 Swift 工具链自带的 lldb-dap。
 
-### Installation
-Add both plugins to your configuration.
+### 安装 {#installation}
+将这两个插件添加到你的配置中。
 ```lua
 -- lua/plugins/debug.lua
 local function find_lldb_dap()
@@ -557,13 +472,13 @@ return {
 }
 ```
 
-We need to configure three things before debugging works end-to-end:
-- [Register lldb-dap as a debug adapter.](#register-lldb-dap)
-- [Define how Swift debug sessions are started.](#add-swift-debug-session-configurations)
-- [Setup the debug UI.](#setup-the-debug-ui)
+在调试功能完整可用之前，我们需要配置三件事：
+- [将 lldb-dap 注册为调试适配器。](#register-lldb-dap)
+- [定义如何启动 Swift 调试会话。](#add-swift-debug-session-configurations)
+- [设置调试界面。](#setup-the-debug-ui)
 
-###  Register lldb-dap
-We need to tell nvim-dap where to find the lldb-dap executable and how to launch it.
+###  注册 lldb-dap {#register-lldb-dap}
+我们需要告诉 nvim-dap 到哪里找到 lldb-dap 可执行文件，以及如何启动它。
 
 ```lua
 -- lua/plugins/debug.lua
@@ -591,8 +506,7 @@ return {
   }
 ```
 
-Let's fill in the `find_lldb_dap` helper at the top of the file. It first tries to locate the binary via 
-`xcrun`, then falls back to whatever is in your `${PATH}`.
+接下来补全文件顶部的 `find_lldb_dap` 辅助函数。它首先尝试通过 `xcrun` 定位该二进制文件，然后回退到你的 `${PATH}` 中的版本。
 
 ```lua
 -- lua/plugins/debug.lua
@@ -626,11 +540,11 @@ return {
 ```
 
 <div class="warning" markdown="1">
-Warning: The lldb-dap binary from the LLVM repository or Linux package managers is most likely not built with Swift support and will be unable to debug Swift binaries. Use the version bundled with the Swift toolchain instead.
+警告：来自 LLVM 仓库或 Linux 包管理器的 lldb-dap 二进制文件很可能在构建时没有启用 Swift 支持，因而无法调试 Swift 二进制文件。请改用 Swift 工具链自带的版本。
 </div>
 
-### Add Swift Debug Session Configurations.
-With the adapter registered, we can define how debug sessions are started. The three configurations below cover the most common workflows: Launching a program, Launching with arguments, and Attaching to a running process. You can add more configurations if needed by your workflow.
+### 添加 Swift 调试会话配置 {#add-swift-debug-session-configurations}
+注册好适配器后，我们就可以定义如何启动调试会话了。下面的三种配置涵盖了最常见的工作流程：启动程序、带参数启动程序，以及附加到正在运行的进程。如果你的工作流程需要，还可以添加更多配置。
 
 ```lua
 -- lua/plugins/debug.lua
@@ -681,18 +595,15 @@ return {
 }
 ```
 
-> NOTE: nvim-dap plugin supports additional variables such as `${file}` and `${workspaceFolder}` 
-inside configurations. Run `:help dap-configurations` in Neovim for the full list.
+> 注意：nvim-dap 插件支持在配置中使用 `${file}` 和 `${workspaceFolder}` 等额外变量。在 Neovim 中运行 `:help dap-configurations` 可查看完整列表。
 
-> NOTE: lldb-dap supports additional options such as `env` and `initCommands`. 
-See [lldb-dap's configuration reference](https://lldb.llvm.org/use/lldbdap.html#configuration-settings-reference) for the full list.
+> 注意：lldb-dap 支持 `env` 和 `initCommands` 等额外选项。完整列表请参阅 [lldb-dap 的配置参考](https://lldb.llvm.org/use/lldbdap.html#configuration-settings-reference)。
 
-### Setup The Debug UI.
+### 设置调试界面 {#setup-the-debug-ui}
 
-#### Automatically show and hide UI panes.
+#### 自动显示和隐藏界面面板 {#automatically-show-and-hide-ui-panes}
 
-By default, running `:DapContinue` shows no debug panes.
-Hook into the DAP session lifecycle to open the UI when a session starts and close it when it ends.
+默认情况下，运行 `:DapContinue` 不会显示任何调试面板。可以挂接到 DAP 会话的生命周期中，在会话开始时打开界面，在会话结束时关闭界面。
 
 ```lua
 -- lua/plugins/debug.lua
@@ -722,9 +633,9 @@ return {
   },
 }
 ```
-#### Highlight the current stopped line
+#### 高亮当前停止的行 {#highlight-the-current-stopped-line}
 
-Add a sign and highlight group so it is always clear where execution has paused.
+添加一个标记（sign）和高亮组，这样就能始终清楚地看到执行暂停在了哪里。
 
 ```lua
 --- lua/plugins/debug.lua
@@ -737,8 +648,8 @@ Add a sign and highlight group so it is always clear where execution has paused.
     ...
 ```
 
-#### Keymaps
-Let's add keyboard shortcuts for debug sessions. Feel free to change the values to your preferred shortcuts.
+#### 快捷键映射 {#keymaps}
+接下来为调试会话添加键盘快捷键。你可以随意将这些值改为自己喜欢的快捷键。
 
 ```lua
 --- lua/plugins/debug.lua
@@ -773,15 +684,12 @@ return {
 ...
 ```
 
-Start a debug session with `<leader>dc` or `:DapContinue`. After selecting a configuration,
-you should have a working debug session. Similar to the screenshot below.
+使用 `<leader>dc` 或 `:DapContinue` 启动调试会话。选择一个配置后，你应该就拥有了一个可用的调试会话，类似下面的截图。
 
-![Debugging swift code in neovim](/assets/images/zero-to-swift-nvim/DAP-debug-session.png)
+![在 neovim 中调试 swift 代码](/assets/images/zero-to-swift-nvim/DAP-debug-session.png)
 
-If you see `[?]` instead of button icons, your font does not support 
-[`codicons`](https://github.com/microsoft/vscode-codicons.git),
-which `nvim-dap` uses by default. Replace them with plain Unicode characters by
-add the the following snippet to the config.
+如果你看到的是 `[?]` 而不是按钮图标，说明你的字体不支持 `nvim-dap` 默认使用的
+[`codicons`](https://github.com/microsoft/vscode-codicons.git)。可以在配置中添加以下代码片段，将它们替换为普通的 Unicode 字符。
 
 ```lua
 -- debug/plugins/debug.lua
@@ -818,16 +726,13 @@ add the the following snippet to the config.
   ...
 ```
 
-# Conclusion
+# 总结 {#conclusion}
 
-Swift development with Neovim is a solid experience once everything is
-configured correctly. There are thousands of plugins for you to explore, this
-article gives you a solid foundation for building up your Swift development
-experience in Neovim.
+一旦一切都配置正确，使用 Neovim 进行 Swift 开发会是一种可靠的体验。还有成千上万的插件等待你去探索，本文为你在 Neovim 中打造 Swift 开发体验打下了坚实的基础。
 
-# Files
+# 文件 {#files}
 
-Here are the files for this configuration in their final form.
+以下是这套配置最终形式的各个文件。
 
 ```lua
 -- init.lua

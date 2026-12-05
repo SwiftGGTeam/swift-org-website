@@ -1,196 +1,196 @@
 ---
 redirect_from: "/gsoc2023/"
 layout: page
-title: Google Summer of Code 2023
+title: Google 编程之夏 2023
 ---
 
-Swift participated in Google Summer of Code 2023 with three accepted projects, focused on parsing, type inference and server clients. Here are the accepted projects and the project ideas we offered that year. Browse the other years on the [GSoC page](/community/gsoc/).
+Swift 参加了 Google 编程之夏（Google Summer of Code）2023，有三个项目被接受，重点是解析、类型推断和服务端客户端。以下是当年入选项目以及我们提供的项目创意。你可以在 [GSoC 页面](/community/gsoc/)浏览其他年份。
 
-Discussions from this year are tagged [`gsoc-2023`](https://forums.swift.org/tag/gsoc-2023) on the Swift forums.
+当年的讨论在 Swift 论坛上带有 [`gsoc-2023`](https://forums.swift.org/tag/gsoc-2023) 标签。
 
-## Accepted projects
+## 入选项目 {#accepted-projects}
 
-Projects accepted for Swift in Google Summer of Code 2023, as [announced on the Swift forums](https://forums.swift.org/t/64850). For an overview of the whole program, read the [Swift Summer of Code 2023 summary](/blog/summer-of-code-2023-summary/) on the Swift blog.
+Swift 在 Google 编程之夏 2023 中入选项目，详见 [Swift 论坛上的公告](https://forums.swift.org/t/64850)。如需了解整个项目的概况，请阅读 Swift 博客上的 [Swift Summer of Code 2023 总结](/blog/summer-of-code-2023-summary/)。
 
-### Key path inference and diagnostic improvements
+### Key path 推断与诊断改进 {#key-path-inference-and-diagnostic-improvements}
 
-**Contributor**: Amritpan Kaur
+**贡献者**：Amritpan Kaur
 
-**Mentor**: Pavel Yaskevich
+**导师**：Pavel Yaskevich
 
-**Blog**: [Key Path Inference and Diagnostic Improvements](/blog/summer-of-code-2023-summary/#key-path-inference-and-diagnostic-improvements)
+**博客**：[Key path 推断与诊断改进](/blog/summer-of-code-2023-summary/#key-path-inference-and-diagnostic-improvements)
 
-**Results**: [Key Path inference and diagnostic improvements - An Update](https://forums.swift.org/t/69632)
+**成果**：[Key Path inference and diagnostic improvements - An Update](https://forums.swift.org/t/69632)
 
-### Swift native implementation of a Memcached client using SwiftNIO
+### 使用 SwiftNIO 以 Swift 原生方式实现 Memcached 客户端 {#swift-native-implementation-of-a-memcached-client-using-swiftnio}
 
-**Contributor**: Delkhaz Ibrahimi
+**贡献者**：Delkhaz Ibrahimi
 
-**Mentor**: Franz Busch
+**导师**：Franz Busch
 
-**Blog**: [Swift Memcache](/blog/summer-of-code-2023-summary/#swift-memcache)
+**博客**：[Swift Memcache](/blog/summer-of-code-2023-summary/#swift-memcache)
 
-### Implement incremental re-parsing in SwiftParser
+### 在 SwiftParser 中实现增量重新解析 {#implement-incremental-re-parsing-in-swiftparser}
 
-**Contributor**: Ziyang Huang
+**贡献者**：Ziyang Huang
 
-**Mentor**: Alex Hoppen
+**导师**：Alex Hoppen
 
-**Blog**: [Implement Incremental Re-Parsing in SwiftParser](/blog/summer-of-code-2023-summary/#implement-incremental-re-parsing-in-swiftparser)
+**博客**：[在 SwiftParser 中实现增量重新解析](/blog/summer-of-code-2023-summary/#implement-incremental-re-parsing-in-swiftparser)
 
-**Results**: [My GSoC Experience](https://forums.swift.org/t/67340)
+**成果**：[My GSoC Experience](https://forums.swift.org/t/67340)
 
-## Project ideas
+## 项目创意 {#project-ideas}
 
-### Swift Dev Experience
+### Swift 开发体验 {#swift-dev-experience}
 
-#### Implement Incremental Re-Parsing in SwiftParser
+#### 在 SwiftParser 中实现增量重新解析 {#implement-incremental-re-parsing-in-swiftparser-1}
 
-**Project size**: Medium
+**项目规模**：中型
 
-**Recommended skills**
+**推荐技能**
 
-- Proficiency in Swift
-- Knowledge of parsers is a bonus, but can be acquired during the project
+- 熟练掌握 Swift
+- 了解解析器是加分项，但也可以在项目过程中学习
 
-**Description**
+**描述**
 
-The Swift parser written in C++ was able to incrementally re-parse a syntax tree after an edit, re-using syntax nodes that have not changed. This functionality was not implemented when we [re-implemented the parser to Swift](https://github.com/swiftlang/swift-syntax/tree/main/Sources/SwiftParser).
+用 C++ 编写的 Swift 解析器能够在编辑之后对语法树进行增量重新解析，复用未发生变化的语法节点。在我们[用 Swift 重新实现解析器](https://github.com/swiftlang/swift-syntax/tree/main/Sources/SwiftParser)时，并没有实现这一功能。
 
-The goal of this project is to port the old incremental re-parsing design to Swift, set up unit tests that make sure incremental re-parsing produces the same result as parsing the tree from scratch, and to expand the old incremental re-parsing design to re-use more syntax nodes.
+该项目的目标是将旧的增量重新解析设计移植到 Swift，建立单元测试以确保增量重新解析产生的结果与从头解析语法树的结果相同，并扩展旧的增量重新解析设计，以复用更多的语法节点。
 
-Note that the ability to incrementally re-parse a syntax tree has been removed from the C++ code base after SwiftParser was implemented. Check out the release/5.6 branch to view the last version of incremental parsing. This [pull request](https://github.com/swiftlang/swift/pull/16340) initially implemented incremental parsing in C++.
+请注意，在实现 SwiftParser 之后，增量重新解析语法树的能力已从 C++ 代码库中移除。可以检出 release/5.6 分支查看增量解析的最后一个版本。最初在 C++ 中实现增量解析的是这个 [pull request](https://github.com/swiftlang/swift/pull/16340)。
 
-**Expected outcomes/benefits/deliverables**
+**预期成果/收益/交付物**
 
-The goal of this project is to implement incremental re-parsing of Swift code in the new parser with a strong focus on performance to keep parsing times well below 10ms, even for files with multiple thousand lines of code
+该项目的目标是在新的解析器中实现 Swift 代码的增量重新解析，并高度关注性能，使解析时间远低于 10ms，即使对于包含数千行代码的文件也是如此
 
-**Potential mentors**
+**潜在导师**
 
 - [Alex Hoppen](https://github.com/ahoppen)
 
-### Swift/C++  Interop
+### Swift/C++ 互操作 {#swiftc--interop}
 
-#### Expand the Swift overlay for the C++ Standard Library
+#### 扩展 C++ 标准库的 Swift overlay {#expand-the-swift-overlay-for-the-c-standard-library}
 
-**Project size**: Medium
+**项目规模**：中型
 
-**Recommended skills**
+**推荐技能**
 
-- Proficiency in Swift
-- Basic knowledge in C++
+- 熟练掌握 Swift
+- 具备 C++ 基础知识
 
-**Description**
+**描述**
 
-Swift and C++ interoperability is an ongoing open-source initiative that aims to make C++ APIs convenient and safe to use from Swift (and vice versa). An important part of the project is to surface C++ standard library to Swift users through APIs that are natural to use from Swift and at the same time are safe and performant.
+Swift 与 C++ 互操作是一项正在进行的开源计划，旨在让 Swift 能够方便且安全地使用 C++ API（反之亦然）。该项目的一个重要部分，是通过在 Swift 中使用起来自然、同时又安全且高性能的 API，将 C++ 标准库呈现给 Swift 用户。
 
-The Swift overlay for the C++ standard library is a Swift module that contains Swift extensions for the C++ standard library types. In particular, it provides initializers that allows clients to convert between std types in C++ to corresponding ones in Swift e.g.  std::string to Swift.String and vice versa. As part of this project, the participant will identify more APIs where such conversion initializers can be provided and implement them. For instance, an initializer could be added to std::map that takes an instance of Swift.Dictionary as a parameter.
+C++ 标准库的 Swift overlay 是一个 Swift 模块，其中包含针对 C++ 标准库类型的 Swift 扩展。具体来说，它提供了一些构造器，允许客户端在 C++ 中的 std 类型与 Swift 中对应的类型之间进行转换，例如将 std::string 转换为 Swift.String，反之亦然。作为这个项目的一部分，参与者将找出更多可以提供此类转换构造器的 API 并实现它们。例如，可以为 std::map 添加一个以 Swift.Dictionary 实例作为参数的构造器。
 
-They will also review the API surface of commonly used C++ standard library types and improve their ergonomics when used from Swift.
+参与者还将审查常用 C++ 标准库类型的 API 表面，并改进它们在 Swift 中使用时的易用性。
 
-**Expected outcomes/benefits/deliverables**
+**预期成果/收益/交付物**
 
-Design and implementation of new C++ standard library overlay functionality that allows converting between more C++ types and Swift types, and expand the C++ std APIs that can be accessed from Swift.
+设计并实现新的 C++ 标准库 overlay 功能，支持在更多 C++ 类型与 Swift 类型之间进行转换，并扩展可从 Swift 访问的 C++ std API。
 
-**Potential mentors**
+**潜在导师**
 
 - [Egor Zhdan](https://github.com/egorzhdan)
 
-### Swift Package Manager
+### Swift 包管理器 {#swift-package-manager}
 
-#### Scripting in Swift
+#### 用 Swift 编写脚本 {#scripting-in-swift}
 
-**Project size**: Medium
+**项目规模**：中型
 
-**Recommended skills**
+**推荐技能**
 
-- Proficient with Swift and SwiftPM
-- Familiarity with scripting languages is a plus
+- 熟练使用 Swift 和 SwiftPM
+- 熟悉脚本语言是加分项
 
-**Description**
+**描述**
 
-Swift is a fun and powerful language, and people often want to use it also for their scripting needs. While writing simple scripts in Swift is possible today, it is not possible to use Swift packages in such scripts, which takes away from the full robustness of the language. In this project we will define a user-friendly syntax for expressing package dependencies in a script, a methodology to resolve such dependencies, and integrate the resolution into the Swift command line tools and REPL. Participants will participate in collaborative design, technical writing, and software development.
+Swift 是一门有趣而强大的语言，人们常常也想用它来满足编写脚本的需求。虽然现在已经可以用 Swift 编写简单的脚本，但还无法在这类脚本中使用 Swift 包，这削弱了这门语言的完整能力。在这个项目中，我们将定义一种用户友好的语法，用于在脚本中表达包依赖，制定一种解析这些依赖的方法，并将依赖解析集成到 Swift 命令行工具和 REPL 中。参与者将参与协作设计、技术写作和软件开发。
 
-- See also:
+- 另请参阅：
 
-There's a [pitch](https://forums.swift.org/t/pitch-swiftpm-support-for-swift-scripts-revision/46717) which outlines an initial design from a previous GSoC proposal that could be used as the basis of this work. It may need some polish, figuring out the details the project could aim for implementing a basic version of it.
+有一份[提案草案（pitch）](https://forums.swift.org/t/pitch-swiftpm-support-for-swift-scripts-revision/46717)概述了来自之前某个 GSoC 提案的初步设计，可以作为这项工作的基础。它可能还需要一些打磨，在厘清细节后，项目可以以实现它的基础版本为目标。
 
-**Expected outcomes/benefits/deliverables**
+**预期成果/收益/交付物**
 
-The goal of this project is to implement basic support for defining package dependencies for use in a script.
+该项目的目标是实现对在脚本中定义包依赖的基础支持。
 
-**Potential mentors**
-
-- [Boris Bügling](https://github.com/neonichu)
-
-#### Customizable package templates
-
-**Project size**: Medium
-
-**Recommended skills**
-
-- Proficient with Swift and SwiftPM
-
-**Description**
-
-SwiftPM currently supports a handful of hardcoded templates that can act as a starting point for user projects. Since there are many different needs for such templates, there should be a way to customize these templates and share them with others without having to make changes to the SwiftPM codebase itself. It could also be useful to make templates interactive, so e.g. users can pick between including tests by default or choose a set of dependencies to include. In this project, we will define a format for templates, design an API for making them interactive and integrate these into the SwiftPM commandline tool in a user-friendly way.
-
-**Expected outcomes/benefits/deliverables**
-
-- The goal of this project is to implement support for customizable package templates in the SwiftPM commandline tool.
-
-**Potential mentors**
+**潜在导师**
 
 - [Boris Bügling](https://github.com/neonichu)
 
+#### 可自定义的包模板 {#customizable-package-templates}
 
-### Swift on Server
+**项目规模**：中型
 
-#### Memcached Client
+**推荐技能**
 
-**Project size**: Medium
+- 熟练使用 Swift 和 SwiftPM
 
-**Recommended skills**
+**描述**
 
-- Basic proficiency with Swift
-- Familiarity with SwiftNIO or other event loop systems
+SwiftPM 目前支持少量硬编码的模板，可以作为用户项目的起点。由于人们对这类模板有许多不同的需求，应该有一种方式能够自定义这些模板并与他人共享，而无需修改 SwiftPM 代码库本身。让模板具备交互性也会很有用，例如用户可以选择是否默认包含测试，或者选择要包含的一组依赖。在这个项目中，我们将定义一种模板格式，设计一个让模板具备交互性的 API，并以用户友好的方式将它们集成到 SwiftPM 命令行工具中。
 
-**Description**
+**预期成果/收益/交付物**
 
-We would like to create a Swift native implementation of a [Memcached Client](https://github.com/memcached/memcached) using [SwiftNIO](https://github.com/apple/swift-nio) for the networking stack. The goal is to implement the [meta command protocol](https://github.com/memcached/memcached/wiki/MetaCommands) of Memcached to send commands and receives responses. To achieve this we need to implement the request encoding and response decoding. Furthermore, our client should support request pipelining to improve its performance.
+- 该项目的目标是在 SwiftPM 命令行工具中实现对可自定义包模板的支持。
 
-**Expected outcomes/benefits/deliverables**
+**潜在导师**
 
-The goal is to support the fundamental commands and expose as an asynchronous-first Swift API.
+- [Boris Bügling](https://github.com/neonichu)
 
-**Potential mentors**
+
+### 服务端 Swift {#swift-on-server}
+
+#### Memcached 客户端 {#memcached-client}
+
+**项目规模**：中型
+
+**推荐技能**
+
+- 基本掌握 Swift
+- 熟悉 SwiftNIO 或其他事件循环系统
+
+**描述**
+
+我们希望使用 [SwiftNIO](https://github.com/apple/swift-nio) 作为网络栈，以 Swift 原生方式实现一个 [Memcached 客户端](https://github.com/memcached/memcached)。目标是实现 Memcached 的[元命令协议](https://github.com/memcached/memcached/wiki/MetaCommands)（meta command protocol），用于发送命令和接收响应。为此，我们需要实现请求编码和响应解码。此外，我们的客户端应支持请求流水线（pipelining）以提升其性能。
+
+**预期成果/收益/交付物**
+
+目标是支持基本命令，并以异步优先的 Swift API 形式对外提供。
+
+**潜在导师**
 
 - [Franz Bunsh](https://github.com/FranzBusch)
 
 
-### Swift-DocC
+### Swift-DocC {#swift-docc}
 
-#### Swift-DocC Authoring Localization Support
+#### Swift-DocC 编写本地化文档的支持 {#swift-docc-authoring-localization-support}
 
-**Project Size**: Medium
+**项目规模**：中型
 
-**Recommended skills**
+**推荐技能**
 
-- Basic proficiency with Swift
+- 基本掌握 Swift
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**
+**描述**
 
-Swift-DocC-Render recently added support for rendering localized documentation. However, Swift-DocC currently only supports authoring documentation in a single language.
+Swift-DocC-Render 最近添加了对渲染本地化文档的支持。然而，Swift-DocC 目前只支持用单一语言编写文档。
 
-The goal of this project is to design and implement support for writing localized documentation by enhancing the Swift-DocC compiler to support localized DocC catalog inputs and produce an output that's compatible with Swift-DocC-Render's existing localization support. The participant will take part in collaborative technical design and Swift-DocC development.
+该项目的目标是设计并实现对编写本地化文档的支持：增强 Swift-DocC 编译器，使其支持本地化的 DocC catalog 输入，并生成与 Swift-DocC-Render 现有本地化支持兼容的输出。参与者将参与协作式技术设计和 Swift-DocC 的开发。
 
-**Expected outcomes/benefits/deliverables**
+**预期成果/收益/交付物**
 
-Technical design and implementation for authoring localized documentation.
+编写本地化文档的技术设计与实现。
 
-**Potential mentors**
+**潜在导师**
 
 - [Bina Maniar](https://github.com/binamaniar)
 - [Marina Aísa](https://github.com/marinaaisa)

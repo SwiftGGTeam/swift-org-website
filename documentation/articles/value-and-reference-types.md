@@ -1,42 +1,42 @@
 ---
 layout: page
 date: 2023-04-29 12:00:00
-title: Value And Reference Types In Swift
+title: Swift 中的值类型和引用类型
 author: [jamesdempsey]
 ---
 
-Types in Swift are grouped in two categories: _value types_ and _reference types_. Each behave differently and understanding the difference is an important part of understanding Swift.
+Swift 中的类型分为两类：*值类型*和*引用类型*。它们的行为各不相同，理解两者之间的区别是理解 Swift 的重要一环。
 
-If you are new to programming or coming to Swift from another language, these concepts may be new to you.
+如果你刚开始学习编程，或者从其他语言转到 Swift，这些概念对你来说可能比较陌生。
 
-Before looking at some code, here are two variations of the same scenario that illustrate the basic differences between how value types and reference types behave.
+在查看代码之前，先来看同一个场景的两种变体，它们说明了值类型和引用类型在行为上的基本区别。
 
-Imagine you are working on a document, maybe a report or a spreadsheet, and you want a friend to take a look at it. There are two common ways you might share this document with your friend:
+假设你正在编写一份文档，可能是一份报告或一张电子表格，你想请一位朋友看一看。你通常可以通过两种方式与朋友分享这份文档：
 
-1. You could email your friend a copy of the document.
+1. 你可以通过电子邮件给朋友发送一份文档副本。
 
-2. If the document was in something like Google Docs or Pages for iCloud, you could email your friend a link to the document.
+2. 如果文档存放在 Google Docs 或 Pages for iCloud 之类的服务中，你可以通过电子邮件给朋友发送该文档的链接。
 
-In both cases, your friend is able to read and make changes to your document, but there are significant differences.
+在这两种情况下，你的朋友都能够阅读和修改你的文档，但两者有着显著的区别。
 
-When you send your friend a copy, your friend has a completely separate copy of the document. They can edit the document as much as they want, but it doesn’t affect your copy at all.
+当你给朋友发送副本时，你的朋友拥有一份完全独立的文档副本。他们可以随意编辑这份文档，但这完全不会影响你的副本。
 
-When you send your friend a link, you’re not sending the actual document. You’re sending them a URL that points to the document in the cloud. Since you both have a link to the same document, whatever changes you or your friend make will be seen by both of you.
+当你给朋友发送链接时，你发送的并不是实际的文档，而是一个指向云端文档的 URL。由于你们俩拥有指向同一份文档的链接，无论你还是你的朋友做出的任何修改，你们双方都能看到。
 
-The difference in behavior between sharing a copy of a document or sharing a link to a shared document is very much like the difference in behavior between value types and reference types.
+分享文档副本与分享共享文档链接之间的行为差异，与值类型和引用类型之间的行为差异非常相似。
 
-### Value Types
-In Swift, structures, enumerations, and tuples are all value types. They behave similar to sending your friend a copy of a document.
+### 值类型 {#value-types}
+在 Swift 中，结构体、枚举和元组都是值类型。它们的行为类似于给朋友发送一份文档副本。
 
-Assigning a value to a constant or variable, or passing a value into a function or method, always makes a copy of the value.
+将一个值赋给常量或变量，或者将值传入函数或方法时，总是会生成该值的一份副本。
 
-In the code below, a `struct` of type `Document` is declared with one property `text`.
+在下面的代码中，声明了一个类型为 `Document` 的 `struct`，它有一个属性 `text`。
 
-A `Document` instance is created and assigned to myDoc.
+创建了一个 `Document` 实例并将其赋给 myDoc。
 
-When `myDoc` is assigned to the variable `friendDoc`, the original instance is copied to a new instance.
+当 `myDoc` 被赋给变量 `friendDoc` 时，原始实例被复制到一个新实例中。
 
-Since it is an independent instance, changing the `text` of `friendDoc` does not affect the `text` of `myDoc`.
+由于这是一个独立的实例，修改 `friendDoc` 的 `text` 不会影响 `myDoc` 的 `text`。
 
 ```swift
 struct Document {
@@ -52,24 +52,24 @@ print(friendDoc.text) // prints "Blah blah blah"
 print(myDoc.text) // prints "Great new article"
 ```
 
-When you send your friend a copy of a document, you are in complete control of when *your* copy changes. You never have to worry about your friend making some unexpected change to your copy of the document.
+当你给朋友发送文档副本时，*你的*副本何时发生变化完全由你掌控。你永远不必担心朋友对你的文档副本做出某些意料之外的修改。
 
-Similarly, with a value type, you never have to worry about some other part of your program changing the value.
+同样，对于值类型，你永远不必担心程序的其他部分修改这个值。
 
-### Reference Types
-In Swift, classes, actors, and closures are all reference types. They behave similar to sending your friend a link to a shared document.
+### 引用类型 {#reference-types}
+在 Swift 中，类、actor 和闭包都是引用类型。它们的行为类似于给朋友发送一个共享文档的链接。
 
-Assigning a reference type to a constant or variable, or passing it into a function or method, it is always a reference to a shared instance that is assigned or passed in.
+将引用类型赋给常量或变量，或者将其传入函数或方法时，被赋值或传入的始终是对一个共享实例的引用。
 
-The code below is identical to the example above with one small but important change. Instead of declaring a `struct` the `Document` type is now declared as a `class`.
+下面的代码与上面的示例完全相同，只有一处虽小但很重要的改动：`Document` 类型现在被声明为 `class`，而不是 `struct`。
 
-It is a small code change, but with a significant change in behavior.
+这只是一个很小的代码改动，但行为却有显著变化。
 
-Like before a `Document` instance is created and assigned to `myDoc`.
+和之前一样，创建了一个 `Document` 实例并将其赋给 `myDoc`。
 
-But now, when `myDoc` is assigned to the variable friendDoc, it is a reference to the instance that is assigned.
+但现在，当 `myDoc` 被赋给变量 friendDoc 时，被赋值的是对该实例的引用。
 
-Since it is a reference to the same instance, changing the `text` of `friendDoc` updates that shared instance including the value of `myDoc`.
+由于这是对同一个实例的引用，修改 `friendDoc` 的 `text` 会更新这个共享实例，`myDoc` 的值也随之改变。
 
 ```swift
 class Document {
@@ -89,50 +89,50 @@ print(friendDoc.text) // prints "Blah blah blah"
 print(myDoc.text) // prints "Blah blah blah"
 ```
 
-When you send your friend a link to a shared document, your friend can make changes to the document without you knowing about it. You might be relying on your document staying the same.
+当你给朋友发送共享文档的链接时，你的朋友可以在你不知情的情况下修改文档。而你可能正依赖于文档保持不变。
 
-Similarly, with a reference type, any part of your program that has a reference can make a change. Sometimes unexpected changes can lead to bugs.
+同样，对于引用类型，程序中任何持有引用的部分都可以对其进行修改。有时，意料之外的修改会导致 bug。
 
-### Local reasoning
-In the small code example above, you can read through the code line by line and see how the same reference is assigned to two different variables and how changing a property using one variables updates the instance referred to by both variables.
+### 局部推理 {#local-reasoning}
+在上面这段简短的示例代码中，你可以逐行阅读代码，看到同一个引用是如何被赋给两个不同的变量的，以及通过其中一个变量修改属性是如何更新两个变量所引用的实例的。
 
-Being able to look through code in a single spot and figure out what is going on is called _local reasoning_.
+能够只在一处查看代码就弄清楚发生了什么，这被称为*局部推理*（local reasoning）。
 
-Now imagine a larger program where different pieces of the program all have a reference to the same thing. Your code may set a value in place and rely on that value but then somewhere else, an unrelated part of your program could change the value out from under you.
+现在想象一个更大的程序，程序的不同部分都持有对同一个东西的引用。你的代码可能设置了一个值并依赖于它，但在别的地方，程序中某个不相关的部分可能会在你不知情的情况下修改这个值。
 
-The formal name for having data that can be changed from multiple places is _shared mutable state_. Shared because it can be accessed from many places in the code, mutable because it can change a.k.a. mutate, and state as a synonym for data, as in ‘the current state of things’.
+可以在多个地方被修改的数据，其正式名称是*共享可变状态*（shared mutable state）。“共享”是因为它可以在代码的许多地方被访问；“可变”是因为它可以改变（即 mutate）；“状态”则是数据的同义词，正如“事物的当前状态”中的含义。
 
-In this case, you can’t fully understand what is going on in one part of your code without understanding what might be happening at many different places in your code. You lose the ability to do local reasoning, which makes your code harder to understand and harder to debug.
+在这种情况下，如果不了解代码中许多不同地方可能发生的事情，你就无法完全理解某一部分代码中发生了什么。你失去了进行局部推理的能力，这会使代码更难理解，也更难调试。
 
-One advantage of using value types is that you can be certain no other place in your program can affect the value. You can reason about the code in front of you without needing to know what else is happening elsewhere.
+使用值类型的一个优势在于，你可以确定程序中没有其他地方能够影响这个值。你可以对眼前的代码进行推理，而无需了解其他地方正在发生什么。
 
-This makes your code easier to understand and prevents bugs from accidental or unexpected changes to shared mutable state.
+这让你的代码更容易理解，并能防止因共享可变状态发生意外或意料之外的修改而产生的 bug。
 
-### Choosing Value or Reference Types
-Going back to the example of sharing a document, it can be very useful for both you and your friend to be able to see and edit the same document.
+### 选择值类型还是引用类型 {#choosing-value-or-reference-types}
+回到分享文档的例子，让你和你的朋友都能查看和编辑同一份文档是非常有用的。
 
-Similarly, in a program, sometimes the shared mutable state that reference types provide can be very useful. Reference types aren’t inherently bad, but as described above, they do add additional complexity and possibility for error.
+同样，在程序中，引用类型所提供的共享可变状态有时也非常有用。引用类型本身并不是坏的，但如上所述，它们确实会增加额外的复杂性和出错的可能性。
 
-In general, prefer to use structs over classes. If you don’t need the behavior of a reference type, there’s no need to take on the added complexity and pitfalls.
+一般来说，应优先使用结构体而不是类。如果你不需要引用类型的行为，就没有必要承担额外的复杂性和陷阱。
 
-The article [Choosing Between Structures and Classes](https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes) describes the tradeoffs in more detail.
+[在结构体和类之间进行选择](https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes)一文更详细地介绍了其中的权衡。
 
 
-### Composing Value Types
-A common design pattern in code is _composition_ which is combining smaller elements together to create larger elements.
+### 组合值类型 {#composing-value-types}
+代码中一种常见的设计模式是*组合*（composition），即把较小的元素组合在一起，构成较大的元素。
 
-In Swift, you can easily compose value types together to create more complex value types.
+在 Swift 中，你可以轻松地将多个值类型组合在一起，创建更复杂的值类型。
 
-So you could define a struct that contains some basic types like a String, an Int, a Bool, maybe an enumeration value. Since everything in the struct is a value type, the struct behaves like a value type.
+因此，你可以定义一个结构体，其中包含一些基本类型，例如 String、Int、Bool，也许还有一个枚举值。由于结构体中的所有内容都是值类型，因此该结构体的行为也像值类型一样。
 
-You might have a type that is a more complex struct that contains an instance of the first struct and some other values. Again, since it is composed of value types, this struct is a value type.
+你可能还有一个更复杂的结构体类型，它包含第一个结构体的一个实例以及其他一些值。同样，由于它是由值类型组合而成的，这个结构体也是值类型。
 
-### Collections are Value Types
-But in Swift, composing value types doesn’t stop with structures and enumerations.
+### 集合是值类型 {#collections-are-value-types}
+但在 Swift 中，值类型的组合并不仅限于结构体和枚举。
 
-Although in many languages, collections such as arrays and dictionaries are reference types, in Swift the standard collections `Array`, `Dictionary` and `String` are all value types.
+尽管在许多语言中，数组和字典等集合是引用类型，但在 Swift 中，标准集合 `Array`、`Dictionary` 以及 `String` 都是值类型。
 
-This means a struct can contain an array of structs, maybe a dictionary of key value pairs, a set of enums. As long as everything is composed of value types, an instance of even a complex type is treated as a value.
+这意味着一个结构体可以包含一个由结构体组成的数组、一个由键值对组成的字典，或一个由枚举组成的集合。只要所有内容都由值类型组合而成，即使是复杂类型的实例也会被当作值来对待。
 
-### Conclusion
-Understanding what value types and reference types are and the differences in how they behave is an important part of learning Swift and being able to reason about your code. The choice between the two often comes down to a choice between declaring a type as a `struct` or a `class`. You can learn more about structures and class in the [Structures and Classes](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures) chapter of *The Swift Programming Language*.
+### 总结 {#conclusion}
+理解什么是值类型和引用类型，以及它们在行为上的区别，是学习 Swift 以及能够对代码进行推理的重要一环。在两者之间做选择，通常归结为将一个类型声明为 `struct` 还是 `class`。你可以在 *The Swift Programming Language* 的[结构体和类](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures)一章中了解更多关于结构体和类的内容。

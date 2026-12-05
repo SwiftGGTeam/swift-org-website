@@ -1,5 +1,5 @@
-headline: "Google Summer of Code"
-body: "Swift has participated in Google Summer of Code since 2018, mentoring contributors as they work on the compiler, standard library, tooling, and the broader Swift ecosystem. Browse the project ideas and details from each year below."
+headline: "Google 编程之夏"
+body: "Swift 自 2018 年起参与 Google Summer of Code，指导贡献者开展编译器、标准库、工具以及更广泛的 Swift 生态系统方面的工作。你可以在下方浏览每一年的项目想法和详细信息。"
 boxes: []
 link:
   text: ""

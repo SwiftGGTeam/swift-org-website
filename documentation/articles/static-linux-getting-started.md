@@ -1,166 +1,102 @@
 ---
 layout: page
 date: 2024-06-04 12:00:00
-title: Getting Started with the Static Linux SDK
+title: Static Linux SDK 入门
 author: [al45tair, incertum, etcwilde]
 ---
 
-It's well known that Swift can be used to build software for Apple
-platforms such as macOS or iOS, but Swift is also supported on other
-platforms, including Linux and Windows.
+众所周知，Swift 可以用来为 macOS 或 iOS 等 Apple 平台构建软件，但 Swift 同样支持其他平台，包括 Linux 和 Windows。
 
-Building for Linux is especially interesting because, historically,
-Linux programs written in Swift needed to ensure that a copy of the
-Swift runtime---and all of its dependencies---was installed on the
-target system.  Additionally, a program built for a particular
-distribution, or even a particular major version of a particular
-distribution, would not necessarily run on any other distribution or
-in some cases even on a different major version of the same
-distribution.
+为 Linux 构建软件尤其值得关注，因为在过去，用 Swift 编写的 Linux 程序需要确保目标系统上安装了一份 Swift 运行时——以及它的所有依赖。此外，为某个特定发行版，甚至是某个特定发行版的特定主版本构建的程序，不一定能在其他发行版上运行，在某些情况下甚至无法在同一发行版的不同主版本上运行。
 
-The Swift Static Linux SDK solves both of these problems by allowing
-you to build your program as a _fully statically linked_ executable,
-with no external dependencies at all (not even the C library), which
-means that it will run on _any_ Linux distribution as the only thing
-it depends on is the Linux system call interface.
+Swift Static Linux SDK 解决了这两个问题：它允许你将程序构建为一个*完全静态链接*的可执行文件，完全没有任何外部依赖（甚至连 C 库都不依赖）。这意味着它可以在*任何* Linux 发行版上运行，因为它唯一依赖的就是 Linux 系统调用接口。
 
-This portability comes at a cost, namely that everything your program
-depends on must be statically linked. There is no support for dynamic
-linking whatsoever — even the `dlopen()` function will not work.
+这种可移植性是有代价的，即程序所依赖的一切都必须静态链接。它完全不支持动态链接——甚至连 `dlopen()` 函数都无法使用。
 
-A result of this design choice is that the Static Linux SDK uses a
-“bring your own dependencies” model, similar to that you might be used
-to with the Swift Package Manager. You cannot use system libraries,
-but must either rely on the handful of common libraries supplied with
-the Static SDK (see below), or build any extras yourself.
+这一设计选择带来的结果是，Static Linux SDK 采用了一种“自带依赖”的模式，这与你可能已经习惯的 Swift 包管理器的模式类似。你不能使用系统库，而必须依赖 Static SDK 自带的少数几个常用库（见下文），或者自行构建其他额外的库。
 
-Additionally, the Static Linux SDK can be used from any platform
-supported by the Swift compiler and package manager; this means that
-you can develop and test your program on macOS before building and
-deploying it to a Linux-based server, whether running locally or
-somewhere in the cloud.
+此外，Static Linux SDK 可以在 Swift 编译器和包管理器所支持的任何平台上使用；这意味着你可以先在 macOS 上开发和测试程序，然后再将其构建并部署到基于 Linux 的服务器上，无论该服务器是在本地运行还是在云端。
 
-Finally, for those wondering about an equivalent for Apple platforms,
-no such static SDK exists. Building a fully static executable is not
-possible on Apple's operating systems because, unlike Linux, the
-Darwin kernel's system call table is not part of the ABI. This design
-requires all system calls to be routed through the dynamic library
-`libsystem.dylib`, fundamentally preventing a 100% statically linked
-binary.
+最后，对于想知道 Apple 平台是否有对应 SDK 的读者：并不存在这样的静态 SDK。在 Apple 的操作系统上无法构建完全静态的可执行文件，因为与 Linux 不同，Darwin 内核的系统调用表并不属于 ABI 的一部分。这种设计要求所有系统调用都必须经由动态库 `libsystem.dylib` 进行，从根本上排除了 100% 静态链接的二进制文件的可能。
 
-### Static vs Dynamic Linking
+### 静态链接与动态链接 {#static-vs-dynamic-linking}
 
-_Linking_ is the process of taking different pieces of a computer
-program and wiring up any references between those pieces.  For
-_static_ linking, generally speaking those pieces are _object files_,
-or _static libraries_ (which are really just collections of object
-files).
+*链接*是将计算机程序的不同部分组合起来，并连接这些部分之间所有引用的过程。对于*静态*链接，一般来说，这些部分是*目标文件*或*静态库*（实际上就是目标文件的集合）。
 
-For _dynamic_ linking, the pieces are _executables_ and _dynamic
-libraries_ (aka dylibs, shared objects, or DLLs).
+对于*动态*链接，这些部分是*可执行文件*和*动态库*（又称 dylib、共享对象或 DLL）。
 
-There are two key differences between dynamic and static linking:
+动态链接和静态链接之间有两个关键区别：
 
-* The time at which linking takes place.  Static linking happens when
-  you build your program; dynamic linking happens at runtime.
+* 链接发生的时间。静态链接发生在构建程序时；动态链接发生在运行时。
 
-* The fact that a static library (or _archive_) is really a collection
-  of individual object files, whereas a dynamic library is monolithic.
+* 静态库（或称*归档文件*）实际上是由一个个独立的目标文件组成的集合，而动态库则是一个整体。
 
-The latter is important because traditionally, the static linker will
-include every object explicitly listed on its command line, but it
-will _only_ include an object from a static library if doing so lets
-it resolve an unresolved symbolic reference.  If you statically link
-against a library that you do not actually use, a traditional static
-linker will completely discard that library and not include any code
-from it in your final binary.
+后一点很重要，因为传统上，静态链接器会包含其命令行中显式列出的每一个目标文件，但对于静态库中的目标文件，*只有*在它能帮助链接器解析某个未解析的符号引用时，才会被包含进来。如果你静态链接了一个实际上并未使用的库，传统的静态链接器会完全丢弃该库，最终的二进制文件中不会包含它的任何代码。
 
-In practice, things can be more complicated---the static linker may
-actually work on the basis of individual _sections_ or _atoms_ from
-your object files, so it may in fact be able to discard individual
-functions or pieces of data rather than just whole objects.
+实际情况可能更加复杂——静态链接器实际上可能以目标文件中单独的*节（section）*或*原子（atom）*为单位进行处理，因此它实际上可以丢弃单个函数或数据片段，而不仅仅是整个目标文件。
 
-### Pros and Cons of Static Linking
+### 静态链接的优缺点 {#pros-and-cons-of-static-linking}
 
-Pros of static linking:
+静态链接的优点：
 
-* No runtime overhead.
+* 没有运行时开销。
 
-* Only include code from libraries that is actually needed.
+* 只包含库中实际需要的代码。
 
-* No need for separately installed dynamic libraries.
+* 不需要单独安装动态库。
 
-* No versioning issues at runtime.
+* 运行时不存在版本问题。
 
-Cons of static linking:
+静态链接的缺点：
 
-* Programs cannot share code (higher overall memory usage).
+* 程序之间无法共享代码（整体内存占用更高）。
 
-* No way to update dependencies without rebuilding program.
+* 不重新构建程序就无法更新依赖。
 
-* Larger executables (though this can be offset by not having to
-  install separate dynamic libraries).
+* 可执行文件更大（不过不需要单独安装动态库，可以在一定程度上抵消这一点）。
 
-On Linux in particular, it's also possible to use static linking to
-completely eliminate dependencies on system libraries supplied by the
-distribution, resulting in executables that work on any distribution
-and can be installed by simply copying.
+特别是在 Linux 上，还可以利用静态链接完全消除对发行版所提供的系统库的依赖，从而得到可以在任何发行版上运行、只需简单复制即可安装的可执行文件。
 
-### Installing the SDK
+### 安装 SDK {#installing-the-sdk}
 
-#### (1) Prerequisites
+#### (1) 前提条件 {#1-prerequisites}
 
-Before starting, please note the following requirements:
+开始之前，请注意以下要求：
 
-* You need to install an open-source [Swift toolchain](/install/) from
-  swift.org.
+* 你需要从 swift.org 安装开源的 [Swift 工具链](/install/)。
 
-* If you are using macOS, note that you cannot use the toolchain
-  provided with Xcode to build programs using the SDK. Instead, you
-  must use the Swift compiler from the open-source toolchain (see
-  above).
+* 如果你使用的是 macOS，请注意不能使用 Xcode 自带的工具链来构建使用该 SDK 的程序。你必须使用开源工具链中的 Swift 编译器（见上文）。
 
-#### (2) Pre-Installation Notes
+#### (2) 安装前须知 {#2-pre-installation-notes}
 
-Please be aware of:
+请注意：
 
-* Version compatibility: The Swift toolchain must match the version of
-  the Static Linux SDK that you install.
+* 版本兼容性：Swift 工具链必须与你安装的 Static Linux SDK 的版本相匹配。
 
-* Clean installation: If you previously installed an SDK for a
-  different Swift toolchain version, remove the old one before
-  installing the new one (see management commands below).
+* 干净安装：如果你之前为其他版本的 Swift 工具链安装过 SDK，请在安装新 SDK 之前删除旧的 SDK（参见下文的管理命令）。
 
-* Checksum verification: When installing Swift SDKs from remote URLs,
-  you must pass a `--checksum` option with the corresponding checksum
-  provided by the SDK author.
+* 校验和验证：从远程 URL 安装 Swift SDK 时，必须通过 `--checksum` 选项传入 SDK 作者提供的相应校验和。
 
-* Command pattern: The installation follows the pattern described in
-  the next sections.
+* 命令模式：安装过程遵循后续章节中描述的模式。
 
-#### (3) Download and Install the Static Linux SDK
+#### (3) 下载并安装 Static Linux SDK {#3-download-and-install-the-static-linux-sdk}
 
-To obtain the Static Linux SDK:
+获取 Static Linux SDK 的方式：
 
-* Visit the swift.org [installation
-  page](/install) for complete Static Linux SDK
-  installation instructions, where you can download directly or click
-  "Copy install command".
+* 访问 swift.org 的[安装页面](/install)查看完整的 Static Linux SDK 安装说明，你可以在该页面直接下载，或点击“Copy install command”复制安装命令。
 
-* For previous releases, navigate to "Previous Releases" on the
-  installation page.
+* 如需获取以前的版本，请在安装页面中找到“Previous Releases”。
 
 
-#### (4) Installation Commands Pattern
+#### (4) 安装命令模式 {#4-installation-commands-pattern}
 
-The basic installation command follows this pattern:
+基本的安装命令遵循以下模式：
 
 ```console
 $ swift sdk install <URL-or-filename-here> [--checksum <checksum-for-archive-URL>]
 ```
 
-You can provide either a URL (with corresponding checksum) or a local
-filename where the SDK can be found.
+你可以提供一个 URL（以及相应的校验和），也可以提供 SDK 所在的本地文件名。
 
 <!--
 {% assign platform = site.data.builds.swift_releases.last.platforms | where: 'name', 'Static SDK'| first %}
@@ -172,47 +108,46 @@ filename where the SDK can be found.
 {% comment %} Generate branch information - ONLY major.minor {% endcomment %}
 -->
 
-For example, if you have installed the {{ tag }} toolchain, you would enter:
+例如，如果你安装的是 {{ tag }} 工具链，则应输入：
 
 ```console
 $ {{ command }}
 ```
 
-This will download and install the corresponding Static Linux SDK on
-your system.
+这会在你的系统上下载并安装相应的 Static Linux SDK。
 
-#### (5) Managing Installed SDKs
+#### (5) 管理已安装的 SDK {#5-managing-installed-sdks}
 
-After installation, you can manage your SDKs using these commands:
+安装完成后，你可以使用以下命令管理 SDK：
 
-List all installed SDKs:
+列出所有已安装的 SDK：
 
 ```console
 $ swift sdk list
 ```
 
-Remove an SDK:
+删除某个 SDK：
 
 ```console
 $ swift sdk remove <name-of-SDK>
 ```
 
-### Your first statically linked Linux program
+### 你的第一个静态链接 Linux 程序 {#your-first-statically-linked-linux-program}
 
-First, create a directory to hold your code:
+首先，创建一个用于存放代码的目录：
 
 ```console
 $ mkdir hello
 $ cd hello
 ```
 
-Next, ask Swift to create a new program package for you:
+接下来，让 Swift 为你创建一个新的程序包：
 
 ```console
 $ swift package init --type executable
 ```
 
-You can build and run this locally:
+你可以在本地构建并运行它：
 
 ```console
 $ swift build
@@ -223,8 +158,7 @@ $ .build/debug/hello
 Hello, world!
 ```
 
-But with the Static Linux SDK installed, you can also build Linux
-binaries for x86-64 and ARM64 machines:
+而安装了 Static Linux SDK 之后，你还可以为 x86-64 和 ARM64 机器构建 Linux 二进制文件：
 
 ```console
 $ swift build --swift-sdk x86_64-swift-linux-musl
@@ -244,7 +178,7 @@ $ file .build/aarch64-swift-linux-musl/debug/hello
 .build/aarch64-swift-linux-musl/debug/hello: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, with debug_info, not stripped
 ```
 
-These can be copied to an appropriate Linux-based system and executed:
+这些文件可以复制到合适的基于 Linux 的系统上执行：
 
 ```console
 $ scp .build/x86_64-swift-linux-musl/debug/hello linux:~/hello
@@ -252,12 +186,9 @@ $ ssh linux ~/hello
 Hello, world!
 ```
 
-### What about package dependencies?
+### 包依赖怎么办？ {#what-about-package-dependencies}
 
-Swift packages that make use of Foundation or SwiftNIO should just
-work.  If you try to use a package that uses the C library, however,
-you may have a little work to do.  Such packages often contain files
-with code like the following:
+使用 Foundation 或 SwiftNIO 的 Swift 包应该可以直接使用。不过，如果你尝试使用一个用到了 C 库的包，可能就需要做一些额外的工作。这类包通常包含类似下面这样代码的文件：
 
 ```swift
 #if os(macOS) || os(iOS)
@@ -271,18 +202,13 @@ import ucrt
 #endif
 ```
 
-The Static Linux SDK does not use Glibc; instead, it is built on top
-of an alternative C library for Linux called
-[Musl](https://musl-libc.org).  We chose this approach for two
-reasons:
+Static Linux SDK 并不使用 Glibc，而是构建在另一个名为 [Musl](https://musl-libc.org) 的 Linux C 库之上。我们选择这种方式有两个原因：
 
-1. Musl has excellent support for static linking.
+1. Musl 对静态链接有出色的支持。
 
-2. Musl is permissively licensed, which makes it easy to distribute
-   executables statically linked with it.
+2. Musl 采用宽松的许可证，因此很容易分发与其静态链接的可执行文件。
 
-If you are using such a dependency, you will therefore need to adjust
-it to import the `Musl` module instead of the `Glibc` module:
+因此，如果你使用了这样的依赖，就需要对其进行调整，让它导入 `Musl` 模块而不是 `Glibc` 模块：
 
 ```swift
 #if os(macOS) || os(iOS)
@@ -298,40 +224,19 @@ import ucrt
 #endif
 ```
 
-Occasionally there might be a difference between the way a C library
-type gets imported between Musl and Glibc; this sometimes happens if
-someone has added nullability annotations, or where a pointer type is
-using a forward-declared `struct` for which no actual definition is
-ever provided.  Usually the problem will be obvious---a function
-argument or result will be `Optional` in one case and non-`Optional`
-in another, or a pointer type will be imported as `OpaquePointer`
-rather than `UnsafePointer<FOO>`.
+在 Musl 和 Glibc 之间，C 库类型的导入方式偶尔会有所不同；这种情况有时发生在有人添加了可空性注解时，或者某个指针类型使用了前向声明、但始终没有提供实际定义的 `struct` 时。通常问题会很明显——某个函数参数或返回值在一种情况下是 `Optional`，在另一种情况下却不是 `Optional`，或者某个指针类型被导入为 `OpaquePointer` 而不是 `UnsafePointer<FOO>`。
 
-If you do find yourself needing to make these kinds of adjustments,
-you can make your [local copy](https://developer.apple.com/documentation/xcode/editing-a-package-dependency-as-a-local-package) of the package dependency editable by
-doing
+如果你确实需要进行这类调整，可以通过以下命令，将包依赖的[本地副本](https://developer.apple.com/documentation/xcode/editing-a-package-dependency-as-a-local-package)设为可编辑：
 
 ```console
 $ swift package edit SomePackage
 ```
 
-and then editing the files in the `Packages` directory that appears in
-your program's source directory.  You may wish to consider raising PRs
-upstream with any fixes you may have.
+然后编辑程序源代码目录中出现的 `Packages` 目录里的文件。你也可以考虑将所做的修复以 PR 的形式提交给上游。
 
-If your project makes use of C or C++ language libraries, you may need
-to take additional steps. The Static SDK for Linux includes a small
-handful of very common dependencies (e.g.
-[libxml2](https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home),
-[zlib](https://www.zlib.net/) and [curl](https://curl.se/)). There is
-a high bar for adding dependencies to the SDK itself, because it makes
-the SDK image larger, and means the SDK must be updated to track the
-versions of those dependencies.
+如果你的项目使用了 C 或 C++ 语言的库，可能需要执行额外的步骤。Linux 版 Static SDK 包含少数几个非常常用的依赖（例如 [libxml2](https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home)、[zlib](https://www.zlib.net/) 和 [curl](https://curl.se/)）。向 SDK 本身添加依赖的门槛很高，因为这会使 SDK 镜像变大，并且意味着 SDK 必须随这些依赖的版本一起更新。
 
-The Static SDK includes an SBOM, in [SPDX format](https://spdx.dev/),
-that you can use to determine exactly what is present in any given
-release of the Static SDK for Linux. For instance, using the `bom`
-tool, you can display the SBOM using a command like:
+Static SDK 包含一份 [SPDX 格式](https://spdx.dev/)的 SBOM（软件物料清单），你可以用它来准确了解 Linux 版 Static SDK 的任一版本中包含了哪些内容。例如，可以使用 `bom` 工具，通过类似下面的命令来显示 SBOM：
 
 ```console
 $ bom document outline ~/.swiftpm/swift-sdks/swift-6.1.2-RELEASE-static-linux-0.0.1.artifactbundle/sbom.spdx.json
@@ -359,28 +264,8 @@ $ bom document outline ~/.swiftpm/swift-sdks/swift-6.1.2-RELEASE-static-linux-0.
   └ 📄 DESCRIBES 0 Files
 ```
 
-If your project has additional C/C++ dependencies, the process is the
-same as using any static library you’ve built yourself in any other
-context. You must ensure the static library (`.a` file) is in the
-linker’s search path. Additionally, if you intend to call the
-library's functions directly from your Swift code, you must also add
-its header files to the compiler's include path. The only
-Swift-specific part is that you will need a module map for the
-library, but this is also true outside of the Static SDK for Linux
-(see [Mixing Swift and
-C++](/documentation/cxx-interop/)).
+如果你的项目还有其他 C/C++ 依赖，其处理过程与在任何其他场景中使用你自己构建的静态库相同。你必须确保静态库（`.a` 文件）位于链接器的搜索路径中。此外，如果你打算直接从 Swift 代码中调用该库的函数，还必须将其头文件添加到编译器的头文件包含路径中。唯一与 Swift 相关的部分是，你需要为该库提供一个模块映射（module map），不过在 Linux 版 Static SDK 之外也同样如此（参见 [Swift 与 C++ 混合使用](/documentation/cxx-interop/)）。
 
-Some of the dependencies bundled in the Static SDK may be pulled in by
-Swift’s runtime libraries, if you use the functionality that requires
-them — for instance, Foundation Networking uses `libcurl` and
-`libcurl` uses `libz` — but because of the way static linking works,
-you will generally only “pay for what you use”.
+如果你使用了需要某些依赖的功能，Static SDK 中捆绑的部分依赖可能会被 Swift 的运行时库引入——例如，Foundation Networking 使用了 `libcurl`，而 `libcurl` 又使用了 `libz`——但由于静态链接的工作方式，你通常只需要“为你所用的部分付出代价”。
 
-You may be able to override the versions of libraries that ship with
-the Static SDK by placing a newer build of the library earlier in the
-linker’s search path. Note however that where other libraries that
-ship with the Static SDK have been built against the library in
-question, your new build will need to be ABI compatible with the
-version that shipped in the Static SDK, since the other libraries in
-the Static SDK will have been built against the headers from the
-version that they ship with.
+你可以将某个库的更新版本放在链接器搜索路径中更靠前的位置，从而覆盖 Static SDK 自带的库版本。但请注意，如果 Static SDK 自带的其他库是基于该库构建的，那么你的新构建必须与 Static SDK 中自带的版本保持 ABI 兼容，因为 Static SDK 中的其他库是基于其自带版本的头文件构建的。

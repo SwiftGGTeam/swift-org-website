@@ -1,20 +1,20 @@
 image: /assets/images/placeholders/image_placeholder_large@2x.png
-image_alt: An alt description
-title: Tertiary Content Cards
+image_alt: 一段替代描述
+title: 三级内容卡片
 tertiary_cards:
-  - name: A title
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
     link: "#"
-  - name: A title
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
     link: "#"
-  - name: A title
-    text: Pure Swift MongoDB drive built for Server Side Swift.
+  - name: 一个标题
+    text: 为服务器端 Swift 构建的纯 Swift MongoDB 驱动。
     link_text: Lorem ipsum
     link: "#"
-  - name: A title
+  - name: 一个标题
     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     link_text: Lorem ipsum
     link: "#"

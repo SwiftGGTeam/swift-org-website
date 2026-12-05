@@ -1,461 +1,451 @@
 ---
 redirect_from: "/gsoc2022/"
 layout: page
-title: Google Summer of Code 2022
+title: Google 编程之夏 2022
 ---
 
-Swift participated in Google Summer of Code 2022 with five accepted projects, focused on DocC, SwiftSyntax and server packages. Here are the accepted projects and the project ideas we offered that year. Browse the other years on the [GSoC page](/community/gsoc/).
+Swift 参加了 Google 编程之夏（Google Summer of Code）2022，有五个项目被接受，重点是 DocC、SwiftSyntax 和服务端包。以下是当年入选项目以及我们提供的项目创意。你可以在 [GSoC 页面](/community/gsoc/)浏览其他年份。
 
-Discussions from this year are tagged [`gsoc-2022`](https://forums.swift.org/tag/gsoc-2022) on the Swift forums.
+当年的讨论在 Swift 论坛上带有 [`gsoc-2022`](https://forums.swift.org/tag/gsoc-2022) 标签。
 
-## Accepted projects
+## 入选项目 {#accepted-projects}
 
-Projects accepted for Swift in Google Summer of Code 2022, as [announced on the Swift forums](https://forums.swift.org/t/55820). For an overview of the whole program, read the [Swift Summer of Code 2022 summary](/blog/swift-summer-of-code-2022-summary/) on the Swift blog.
+Swift 在 Google 编程之夏 2022 中入选项目，详见 [Swift 论坛上的公告](https://forums.swift.org/t/55820)。如需了解整个项目的概况，请阅读 Swift 博客上的 [Swift Summer of Code 2022 总结](/blog/swift-summer-of-code-2022-summary/)。
 
-### Improving the debug output of the type inference algorithm
+### 改进类型推断算法的调试输出 {#improving-the-debug-output-of-the-type-inference-algorithm}
 
-**Contributor**: Amritpan Kaur
+**贡献者**：Amritpan Kaur
 
-**Mentor**: Pavel Yaskevich
+**导师**：Pavel Yaskevich
 
-**Blog**: [Improving the debug output of the type inference algorithm](/blog/swift-summer-of-code-2022-summary/#improving-the-debug-output-of-the-type-inference-algorithm)
+**博客**：[改进类型推断算法的调试输出](/blog/swift-summer-of-code-2022-summary/#improving-the-debug-output-of-the-type-inference-algorithm)
 
-**Results**: [Improving the Debug Output of the Type Inference Algorithm - An Update](https://forums.swift.org/t/60521)
+**成果**：[Improving the Debug Output of the Type Inference Algorithm - An Update](https://forums.swift.org/t/60521)
 
-### Kafka client package for Swift
+### 面向 Swift 的 Kafka 客户端包 {#kafka-client-package-for-swift}
 
-**Contributor**: Felix Schlegel
+**贡献者**：Felix Schlegel
 
-**Mentor**: Franz Busch
+**导师**：Franz Busch
 
-**Blog**: [Kafka client package for Swift](/blog/swift-summer-of-code-2022-summary/#kafka-client-package-for-swift)
+**博客**：[面向 Swift 的 Kafka 客户端包](/blog/swift-summer-of-code-2022-summary/#kafka-client-package-for-swift)
 
-### Bootstrapping SwiftSyntaxBuilder
+### 自举 SwiftSyntaxBuilder {#bootstrapping-swiftsyntaxbuilder}
 
-**Contributor**: Fredrik Wieczerkowski
+**贡献者**：Fredrik Wieczerkowski
 
-**Mentor**: Alex Hoppen
+**导师**：Alex Hoppen
 
-**Blog**: [Bootstrapping SwiftSyntaxBuilder](/blog/swift-summer-of-code-2022-summary/#bootstrapping-swiftsyntaxbuilder)
+**博客**：[自举 SwiftSyntaxBuilder](/blog/swift-summer-of-code-2022-summary/#bootstrapping-swiftsyntaxbuilder)
 
-### Interactive mode for ArgumentParser
+### ArgumentParser 的交互模式 {#interactive-mode-for-argumentparser}
 
-**Contributor**: Kth
+**贡献者**：Kth
 
-**Mentor**: Nate Cook
+**导师**：Nate Cook
 
-**Blog**: [Interactive mode for ArgumentParser](/blog/swift-summer-of-code-2022-summary/#interactive-mode-for-argumentparser)
+**博客**：[ArgumentParser 的交互模式](/blog/swift-summer-of-code-2022-summary/#interactive-mode-for-argumentparser)
 
-### Quick navigation in Swift-DocC Render
+### Swift-DocC Render 中的快速导航 {#quick-navigation-in-swift-docc-render}
 
-**Contributor**: Sofía Rodríguez
+**贡献者**：Sofía Rodríguez
 
-**Mentors**: Marina Aísa, Franklin Schrans, Beatriz Magalhães
+**导师**：Marina Aísa, Franklin Schrans, Beatriz Magalhães
 
-**Blog**: [Quick navigation in Swift-DocC websites](/blog/swift-summer-of-code-2022-summary/#quick-navigation-in-swift-docc-websites)
+**博客**：[Swift-DocC 网站中的快速导航](/blog/swift-summer-of-code-2022-summary/#quick-navigation-in-swift-docc-websites)
 
-**Results**: [Quick navigation in DocC Render](https://forums.swift.org/t/59550)
+**成果**：[Quick navigation in DocC Render](https://forums.swift.org/t/59550)
 
-## Project ideas
+## 项目创意 {#project-ideas}
 
-### SwiftSyntax
+### SwiftSyntax {#swiftsyntax}
 
-#### Use SwiftSyntax itself to generate SwiftSyntax’s source code
+#### 使用 SwiftSyntax 自身来生成 SwiftSyntax 的源代码 {#use-swiftsyntax-itself-to-generate-swiftsyntaxs-source-code}
 
-**Project Size**: Large (350 hours)
+**项目规模**：大型（350 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Python knowledge is beneficial but not necessary
+- 基本掌握 Swift
+- 了解 Python 会有帮助，但不是必需的
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-[SwiftSyntax](http://github.com/swiftlang/swift-syntax) heavily relies on code-generation for its syntax node definitions. These files are currently being generated using gyb, a Python-based code generation tool developed as part of the Swift compiler. SwiftSyntax itself also has code generation capabilities, which have recently been significantly improved by the introduction of [SwiftSyntaxBuilder](https://github.com/swiftlang/swift-syntax/tree/main/Sources/SwiftSyntaxBuilder).
+[SwiftSyntax](http://github.com/swiftlang/swift-syntax) 的语法节点定义在很大程度上依赖代码生成。这些文件目前是使用 gyb 生成的，gyb 是作为 Swift 编译器的一部分开发的、基于 Python 的代码生成工具。SwiftSyntax 自身也具备代码生成能力，并且最近随着 [SwiftSyntaxBuilder](https://github.com/swiftlang/swift-syntax/tree/main/Sources/SwiftSyntaxBuilder) 的引入得到了显著改进。
 
-During the Google Summer of Code project, the student will migrate the current gyb-based code generation to use SwiftSyntaxBuilder, dogfooding SwiftSyntaxBuilder inside SwiftSyntax itself. To perform the migration, the student will also make further improvements to SwiftSyntaxBuilder, with the goal of transitioning SwiftSyntaxBuilder from its current development state to be production-ready.
+在这个 Google 编程之夏项目中，学生将把当前基于 gyb 的代码生成迁移为使用 SwiftSyntaxBuilder，在 SwiftSyntax 自身内部“吃自己的狗粮”（dogfooding），使用 SwiftSyntaxBuilder。为了完成迁移，学生还将进一步改进 SwiftSyntaxBuilder，目标是让 SwiftSyntaxBuilder 从当前的开发状态过渡到可用于生产环境。
 
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Valuable real-world experience of using SwiftSyntaxBuilder and a production-ready Swift library to generate Swift code.
+获得使用 SwiftSyntaxBuilder 的宝贵实践经验，并产出一个可用于生产环境、用于生成 Swift 代码的 Swift 库。
 
-**Potential mentors**:
+**潜在导师**：
 
 Alex Hoppen
 
-### Swift on Linux and Server
+### Linux 和服务端上的 Swift {#swift-on-linux-and-server}
 
-#### Native Linux Swift installer packages (RPMs, Debs) for Swift
+#### 面向 Swift 的原生 Linux 安装包（RPM、Deb） {#native-linux-swift-installer-packages-rpms-debs-for-swift}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift and scripting languages
-- Proficient with RPMs, Debian packages and software packaging on Linux.
+- 基本掌握 Swift 和脚本语言
+- 熟练掌握 RPM、Debian 包以及 Linux 上的软件打包。
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-Installing Swift toolchain on Linux today is done by downloading tarballs, and installing the required dependencies manually. Supporting native packages like RPMs and Debian packages would make using Swift on Linux dramatically easier.  Prototype versions of such packages exist, but there is further work that needs to be done to turn them into a high quality product that the Swift community could use in production use cases.
+目前在 Linux 上安装 Swift 工具链需要下载 tarball 压缩包，并手动安装所需的依赖。支持 RPM 和 Debian 包这样的原生包，将使在 Linux 上使用 Swift 变得容易得多。这类包已有原型版本，但还需要进一步的工作，才能把它们变成 Swift 社区可以在生产场景中使用的高质量产品。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-High quality RPMs and Debian packages that follow RPM and Debian best practices.
+遵循 RPM 和 Debian 最佳实践的高质量 RPM 包和 Debian 包。
 
-**Potential mentors**:
+**潜在导师**：
 
 Tom Doron, Mishal Shah
 
 
-#### Backtraces support for Swift on Linux
+#### Linux 上的 Swift 回溯支持 {#backtraces-support-for-swift-on-linux}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with backtrace mechanisms in C++ or other languages
-- Optionally, some familiarity with libraries like backtrace_symbols, libbacktrace, backward-cpp etc.
-- Basic proficiency with C++ and Swift
+- 基本掌握 C++ 或其他语言中的回溯机制
+- 可选：对 backtrace_symbols、libbacktrace、backward-cpp 等库有一定了解
+- 基本掌握 C++ 和 Swift
 
-**Expected difficulty**: Medium / Hard
+**预期难度**：中等/困难
 
-**Description**:
+**描述**：
 
-Today, Swift does not produce backtraces when a process crashes on Linux, which could hinder users ability to troubleshoot production issues. To address the need, the Swift server workgroup has created a library which relies on private APIs and is a stop gap solution. The goal of this project is to design and prototype a high quality solution that can be integrated into the Swift runtime.
+目前，在 Linux 上进程崩溃时，Swift 不会生成回溯信息，这可能会妨碍用户排查生产环境中的问题。为了满足这一需求，Swift 服务端工作组创建了一个依赖私有 API 的库，作为权宜之计。该项目的目标是设计一个可以集成到 Swift 运行时中的高质量解决方案并实现其原型。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Swift produces quality backtraces when a process crashes on Linux.
+在 Linux 上进程崩溃时，Swift 能够生成高质量的回溯信息。
 
-**Potential mentors**:
+**潜在导师**：
 
-Tom Doron, or Dario Rexin
+Tom Doron 或 Dario Rexin
 
-#### Kafka client package
+#### Kafka 客户端包 {#kafka-client-package}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Nice to have: Kafka experience
-- Nice to have: experience with wrapping C APIs from Swift
+- 基本掌握 Swift
+- 加分项：有 Kafka 经验
+- 加分项：有在 Swift 中封装 C API 的经验
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-Kafka is a widely used distributed event streaming platform for high-performance data pipelines. Since the Swift on Server ecosystem is becoming more mature and with the recent introduction of Concurrency features in the language, we want to provide a Kafka client in Swift that allows to produce and consume messages. This client should vend native Swift APIs that leverage the new Concurrency features. Furthermore, the client should use librdkafka (https://github.com/edenhill/librdkafka) and wrap its C APIs.
+Kafka 是一个广泛使用的分布式事件流平台，用于构建高性能数据管道。随着 Swift 服务端生态日趋成熟，加上语言中最近引入了并发特性，我们希望提供一个用 Swift 编写的 Kafka 客户端，用于生产和消费消息。该客户端应提供利用新并发特性的原生 Swift API。此外，该客户端应使用 librdkafka（https://github.com/edenhill/librdkafka）并封装其 C API。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Implementation of a native Swift package wrapping librdkafka that vends Swift APIs using Concurrency features.
+实现一个封装 librdkafka 的原生 Swift 包，并提供使用并发特性的 Swift API。
 
-**Potential mentors**:
+**潜在导师**：
 
 Franz-Joseph Busch
 
-### Swift Package Manager
+### Swift 包管理器 {#swift-package-manager}
 
-#### Improve CLI User Experience
+#### 改进 CLI 用户体验 {#improve-cli-user-experience}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Experience with CLI based systems
+- 基本掌握 Swift
+- 有基于 CLI 的系统的使用经验
 
-**Expected difficulty**: Easy
+**预期难度**：简单
 
-**Description**:
+**描述**：
 
-SwiftPM is used in two main ways: As a library integrated into Xcode and as a command line tool. The CLI user experience can be improved by adopting modern presentation techniques about concurrent processes such as build, tests and download progress. SwiftPM already has most of the required information available for presentation, and this work is focused on the design and implementation of a better UX/UI for this information.
+SwiftPM 主要有两种使用方式：作为集成到 Xcode 中的库，以及作为命令行工具。通过采用现代的展示技术来呈现构建、测试和下载进度等并发进程，可以改进 CLI 的用户体验。SwiftPM 已经具备了展示所需的大部分信息，这项工作的重点是为这些信息设计并实现更好的 UX/UI。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Better user experience of using SwiftPM as a CLI tool.
+将 SwiftPM 作为 CLI 工具使用时获得更好的用户体验。
 
-**Potential mentors**:
+**潜在导师**：
 
 Boris Beugling, Anders Bertelrund, Tom Doron
 
 
-### Software Bill of Materials
+### 软件物料清单 {#software-bill-of-materials}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Experience with dependency management systems
+- 基本掌握 Swift
+- 有依赖管理系统的使用经验
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-Software Bill of Material (aka SBOM) is a technique for sharing dependency versions between different projects. This technique is useful for larger systems that span across multiple repositories, share same core dependencies, and need to align the versions of these core dependencies system wide.
+软件物料清单（Software Bill of Material，又称 SBOM）是一种在不同项目之间共享依赖版本的技术。这种技术对于跨越多个仓库、共享相同核心依赖、并需要在整个系统范围内统一这些核心依赖版本的大型系统非常有用。
 
-See more:
+了解更多：
 
 * [https://en.wikipedia.org/wiki/Software_bill_of_materials](https://en.wikipedia.org/wiki/Software_bill_of_materials)
 * [https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#bill-of-materials-bom-poms](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#bill-of-materials-bom-poms)
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-* Support BOM as new dependency type in SwiftPM, helping companies that build large systems with Swift.
-* Produce BOM artifact from a resolved dependencies graph.
+* 在 SwiftPM 中支持将 BOM 作为一种新的依赖类型，帮助使用 Swift 构建大型系统的公司。
+* 根据已解析的依赖图生成 BOM 产物。
 
 
-**Potential mentors**:
+**潜在导师**：
 
 Boris Beugling, Anders Bertelrund, Tom Doron
 
 
-#### Package creation command and templates support for SwiftPM
+#### SwiftPM 的包创建命令与模板支持 {#package-creation-command-and-templates-support-for-swiftpm}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
+- 基本掌握 Swift
 
-**Expected difficulty**: Easy
+**预期难度**：简单
 
-**Description**: SwiftPM includes a simple system for creating new packages, which is good for trivial use cases, but not flexible enough for more sophisticated development scenarios. To extend this feature, we can adopt a template driven system, potentially based on SwiftPM's plugin system.
+**描述**：SwiftPM 包含一个用于创建新包的简单系统，它适用于简单的使用场景，但对于更复杂的开发场景则不够灵活。为了扩展这一功能，我们可以采用一个模板驱动的系统，它可能基于 SwiftPM 的插件系统。
 
-See more:
+了解更多：
 
 * [https://forums.swift.org/t/pitch-new-command-for-package-creation-and-package-templates](https://forums.swift.org/t/pitch-new-command-for-package-creation-and-package-templates/47874)
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Users can define their own templates or plugins for deciding how the package creation sub-system works.
+用户可以定义自己的模板或插件，来决定包创建子系统的工作方式。
 
-**Potential mentors**:
+**潜在导师**：
 
 Boris Beugling, Anders Bertelrund, Tom Doron
 
-### Swift-DocC
+### Swift-DocC {#swift-docc}
 
-Swift-DocC is the documentation compiler for Swift, read more about it here: [Swift-DocC is Now Open Source](/blog/swift-docc/).
+Swift-DocC 是 Swift 的文档编译器，可以在这里阅读更多相关内容：[Swift-DocC 现已开源](/blog/swift-docc/)。
 
-#### Swift-DocC support for diffing documentation archives
+#### Swift-DocC 对比较文档归档差异的支持 {#swift-docc-support-for-diffing-documentation-archives}
 
-**Project Size**: Large (350 hours)
+**项目规模**：大型（350 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Familiarity with Swift-DocC and developer tooling.
+- 基本掌握 Swift
+- 熟悉 Swift-DocC 和开发者工具。
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-Currently, DocC supports publishing documentation for a single version of a framework. However, as frameworks evolve, their APIs and documentation content do as well. To help framework authors and users better keep track of changes in a framework, this project explores new functionality to produce diff data that can be used by DocC’s web renderer to present API changes and documentation changes UI. The participant will take part in collaborative technical design and Swift-DocC compiler development.
+目前，DocC 支持为框架的单个版本发布文档。然而，随着框架的演进，其 API 和文档内容也会随之变化。为了帮助框架作者和用户更好地跟踪框架中的变更，这个项目将探索新的功能，生成差异数据，供 DocC 的 Web 渲染器用来在界面中展示 API 变更和文档变更。参与者将参与协作式技术设计和 Swift-DocC 编译器的开发。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Technical design and implementation for emitting diff data when compiling documentation.
+在编译文档时生成差异数据的技术设计与实现。
 
 
-**Potential mentors**:
+**潜在导师**：
 
 Franklin Schrans
 
 
-#### Quick navigation in DocC Render
+#### DocC Render 中的快速导航 {#quick-navigation-in-docc-render}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Proficient with web technologies such as JavaScript and CSS
-- Basic familiarity with Swift-DocC and developer tooling
+- 熟练掌握 JavaScript 和 CSS 等 Web 技术
+- 基本熟悉 Swift-DocC 和开发者工具
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
 
-**Description**:
+**描述**：
 
-The new Swift-DocC sidebar provides an easy to get a bird’s-eye of a framework’s documentation content, this project explores adding a quick navigation UI to jump to a symbol using keyboard shortcuts, similar to how IDEs support jumping to symbols. The participant will take part in collaborative UI/UX design and Swift-DocC Render web development.
+新的 Swift-DocC 侧边栏让人可以轻松地鸟瞰一个框架的文档内容。这个项目将探索添加一个快速导航界面，用于通过键盘快捷键跳转到某个符号，类似于 IDE 对跳转到符号的支持。参与者将参与协作式 UI/UX 设计和 Swift-DocC Render 的 Web 开发。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-UX design, technical design, and implementation for a quick navigation UI in documentation websites.
+文档网站中快速导航界面的 UX 设计、技术设计与实现。
 
-**Potential mentors**:
+**潜在导师**：
 
 Marina Aisa, Beatriz Magalhaes
 
 
-### Swift Standard Library / Packages
+### Swift 标准库/包 {#swift-standard-library--packages}
 
-#### Swift ArgumentParser: Interactive mode
+#### Swift ArgumentParser：交互模式 {#swift-argumentparser-interactive-mode}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- An interest in command line tools
+- 基本掌握 Swift
+- 对命令行工具感兴趣
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-ArgumentParser provides a straightforward way to declare command-line interfaces in Swift, with the dual goals of making it (1) fast and easy to create (2) high-quality, user-friendly CLI tools. For this project, we would design and implement an interactive mode for tools built using ArgumentParser that prompts for any required arguments not given in the initial command. This work would need to allow partial initialization of types, and could include features like validation and auto-completion for user input.
+ArgumentParser 提供了一种在 Swift 中声明命令行界面的简单方式，其双重目标是让创建 CLI 工具 (1) 快速而简单，以及让这些工具 (2) 高质量且用户友好。在这个项目中，我们将为使用 ArgumentParser 构建的工具设计并实现一种交互模式，对初始命令中未给出的任何必需参数进行提示。这项工作需要支持类型的部分初始化，并且可以包括对用户输入的校验和自动补全等功能。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-Design, implementation, and tests of an interactive CLI.
+交互式 CLI 的设计、实现与测试。
 
 
-**Potential mentors**:
+**潜在导师**：
 
 Nate Cook
 
-### Swift
+### Swift {#swift}
 
-#### Improving Debug Output Of The Type Inference Algorithm
+#### 改进类型推断算法的调试输出 {#improving-debug-output-of-the-type-inference-algorithm}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with C++
+- 基本掌握 C++
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
 
-**Description**:
+**描述**：
 
-Swift’s type inference algorithm, implemented by the constraint solver, supports printing of debug information while type-checking an expression. This data in intended to help compiler developers to understand how/when/what types have been inferred, what restrictions have been applied, and what overload choices have been used in each attempt to reach a solution. Unfortunately, for a complex expression, the constraint solver would produce a lot of output which makes it very hard or sometimes impossible to work with, even for experienced compiler developers, because there were too many choices that the solver had to make and a lot of irrelevant information provided for each one of them.
+Swift 的类型推断算法由约束求解器实现，它支持在对表达式进行类型检查时打印调试信息。这些数据旨在帮助编译器开发者理解推断出了哪些类型、如何以及何时推断出这些类型，应用了哪些限制，以及在每次尝试求解时使用了哪些重载选择。遗憾的是，对于复杂的表达式，约束求解器会产生大量输出，即使是经验丰富的编译器开发者也很难甚至有时无法使用这些输出，因为求解器需要做出的选择太多，而且为每个选择都提供了大量无关信息。
 
-The goal of this project is to make the output of the constraint solver human friendly by including only the important information for understanding the source of each inferred type and errors that were encountered, and changing the format and presentation of the output in general and for each of its components.
+该项目的目标是让约束求解器的输出对人类更友好：只包含理解每个推断类型的来源以及所遇到的错误所需的重要信息，并从整体上以及对其每个组成部分改变输出的格式和展示方式。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-The new and improved debug output of the constraint solver which is much easier to work with for both experienced compiler developers and newcomers to the project.
+全新改进的约束求解器调试输出，无论对经验丰富的编译器开发者还是项目新人，都更容易使用。
 
-**Potential mentors**:
+**潜在导师**：
 
 Pavel Yaskevich
 
 
-### Swift and C++ Interoperability
+### Swift 与 C++ 互操作 {#swift-and-c-interoperability}
 
-Swift and C++ interoperability is an ongoing open-source project that aims to make Swift APIs convenient to use from C++ (and vice versa). It's spearheaded
-by the [Swift and C++ interoperability workgroup](https://forums.swift.org/c/development/c-interoperability/82).
+Swift 与 C++ 互操作是一个正在进行的开源项目，旨在让 C++ 能够方便地使用 Swift API（反之亦然）。它由 [Swift 与 C++ 互操作工作组](https://forums.swift.org/c/development/c-interoperability/82)牵头。
 
-#### Bridging Swift Error Handling Model to C++
+#### 将 Swift 错误处理模型桥接到 C++ {#bridging-swift-error-handling-model-to-c}
 
-**Project Size**: Large (350 hours)
+**项目规模**：大型（350 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Basic proficiency with C++ (advanced knowledge of C++ is not required)
+- 基本掌握 Swift
+- 基本掌握 C++（不需要 C++ 高级知识）
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-This project builds upon the ongoing open-source effort for exposing Swift APIs to C++, by adding support for exposing functions that `throw` Swift errors to C++, and by providing C++ classes that let users handle Swift `Error` values from C++.
+这个项目建立在正在进行的、将 Swift API 暴露给 C++ 的开源工作之上，它将支持把会 `throw` Swift 错误的函数暴露给 C++，并提供让用户在 C++ 中处理 Swift `Error` 值的 C++ 类。
 
-This project has two primary aspects. At first, the participant will need to extend the C++ interface generator for a Swift module to emit C++ interfaces for Swift
-functions that `throw`, and a C++ class that represents Swift's `Error` type. Then, the participant will need to implement a C++ exception class that wraps around
-the `Error` type, and a C++ class that resembles the proposed [std::expected class](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0323r4.html), to provide error handling for clients that don't use C++ exceptions. The participant will need to write test cases to verify the implementation. The participant will also need to interact with the Swift open-source community when working on the implementation.
+这个项目主要包括两个方面。首先，参与者需要扩展 Swift 模块的 C++ 接口生成器，使其为会 `throw` 的 Swift 函数生成 C++ 接口，并生成一个表示 Swift `Error` 类型的 C++ 类。然后，参与者需要实现一个封装 `Error` 类型的 C++ 异常类，以及一个类似于所提议的 [std::expected 类](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0323r4.html)的 C++ 类，为不使用 C++ 异常的客户端提供错误处理。参与者需要编写测试用例来验证实现。在进行实现时，参与者还需要与 Swift 开源社区进行交流。
 
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-- The participant will learn more about Swift's error handling model, C++ error handling model, and working with an open-source compiler codebase.
-- Enable C++ users to call Swift functions that can throw. Enable C++ users to examine error values produced by Swift.
+- 参与者将更多地了解 Swift 的错误处理模型、C++ 的错误处理模型，以及如何在开源编译器代码库中工作。
+- 让 C++ 用户能够调用可能抛出错误的 Swift 函数。让 C++ 用户能够检查 Swift 产生的错误值。
 
 
-**Potential mentors**:
+**潜在导师**：
 
 Alex Lorenz
 
 
-#### Bridging Swift Enums With Associated Values to C++
+#### 将带有关联值的 Swift 枚举桥接到 C++ {#bridging-swift-enums-with-associated-values-to-c}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Recommended skills**:
+**推荐技能**：
 
-- Basic proficiency with Swift
-- Basic proficiency with C++ (advanced knowledge of C++ is not required)
+- 基本掌握 Swift
+- 基本掌握 C++（不需要 C++ 高级知识）
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-This project builds upon the ongoing open-source effort for exposing Swift APIs to C++, by adding support for exposing enumerations with associated values to C++. These enumerations are [documented in the Swift language guide](https://docs.swift.org/swift-book/LanguageGuide/Enumerations.html#ID148).
+这个项目建立在正在进行的、将 Swift API 暴露给 C++ 的开源工作之上，它将支持把带有关联值的枚举暴露给 C++。这类枚举在 [Swift 语言指南中有相关说明](https://docs.swift.org/swift-book/LanguageGuide/Enumerations.html#ID148)。
 
-The participant will need to extend the C++ interface generator for a Swift module to emit a C++ class that represents Swift enumerations with associated types. The generator will also need to be extended to emit the C++ member functions that allow the following operations in C++:
+参与者需要扩展 Swift 模块的 C++ 接口生成器，使其生成一个表示带有关联类型的 Swift 枚举的 C++ 类。还需要扩展该生成器，使其生成支持在 C++ 中进行以下操作的 C++ 成员函数：
 
-- switch over the enumeration cases
-- check if the enum is of a specific case
-- extract the payload of the associated value of the case
+- 对枚举成员进行 switch
+- 检查枚举是否为某个特定成员
+- 提取该成员关联值的载荷
 
-The participant will need to write test cases to verify the implementation. The participant will also need to interact with the Swift open-source community when working on the implementation.
+参与者需要编写测试用例来验证实现。在进行实现时，参与者还需要与 Swift 开源社区进行交流。
 
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-- The participant will learn more about Swift's enums with associated types, and working with an open-source compiler codebase.
-- Enable C++ users to create and examine Swift enumerations with associated values.
-- Enable C++ users to pass Swift enumerations with associated values to C++, and vice versa.
+- 参与者将更多地了解 Swift 中带有关联类型的枚举，以及如何在开源编译器代码库中工作。
+- 让 C++ 用户能够创建和检查带有关联值的 Swift 枚举。
+- 让 C++ 用户能够将带有关联值的 Swift 枚举传递给 C++，反之亦然。
 
-**Potential mentors**:
+**潜在导师**：
 
 Alex Lorenz
 
-#### Providing Swift overlays for C++ standard library types
+#### 为 C++ 标准库类型提供 Swift overlay {#providing-swift-overlays-for-c-standard-library-types}
 
-**Project Size**: Medium (175 hours)
+**项目规模**：中型（175 小时）
 
-**Skills required**:
+**所需技能**：
 
-- Basic proficiency with Swift
-- Basic proficiency with C++ (advanced knowledge of C++ is not required)
+- 基本掌握 Swift
+- 基本掌握 C++（不需要 C++ 高级知识）
 
-**Expected difficulty**: Medium
+**预期难度**：中等
 
-**Description**:
+**描述**：
 
-Swift and C++ interoperability is an ongoing open-source initiative
-that aims to make C++ APIs convenient to use from Swift (and vice versa). It's spearheaded
-by the Swift and C++ interoperability workgroup (https://forums.swift.org/g/cxx-interop-workgroup, https://forums.swift.org/c/development/c-interoperability/82).
-This project builds upon the ongoing effort for exposing C++ APIs to Swift,
-by providing some Swift overlays for the C++ standard library types, like std::string
-and std::vector.
+Swift 与 C++ 互操作是一项正在进行的开源计划，旨在让 Swift 能够方便地使用 C++ API（反之亦然）。它由 Swift 与 C++ 互操作工作组（https://forums.swift.org/g/cxx-interop-workgroup, https://forums.swift.org/c/development/c-interoperability/82）牵头。这个项目建立在正在进行的、将 C++ API 暴露给 Swift 的工作之上，它将为 C++ 标准库类型（如 std::string 和 std::vector）提供一些 Swift overlay。
 
-The participant will need to write Swift code to provide conformances to standard Swift protocols such as Collection for several C++ standard library types, like the following ones:
+参与者需要编写 Swift 代码，为若干 C++ 标准库类型提供对 Collection 等标准 Swift 协议的遵循，例如以下类型：
 
 - `std::string`
 - `std::vector`
 - `std::map`
 - `std::set`
 
-These conformances should be built as a separate overlay module, similar to the Darwin overlay and made available in Swift toolchains. The participant will need to modify the CMake build scripts to enable building and packaging the overlay module.
-The participant will need to write test cases to verify the implementation and also need to interact with the Swift open-source community to obtain and respond to code reviews while working on the implementation.
+这些协议遵循应构建为一个单独的 overlay 模块（类似于 Darwin overlay），并在 Swift 工具链中提供。参与者需要修改 CMake 构建脚本，以支持构建和打包该 overlay 模块。参与者需要编写测试用例来验证实现，并且在进行实现时还需要与 Swift 开源社区交流，以获得代码审查并对其做出回应。
 
-**Expected outcomes/benefits/deliverables**:
+**预期成果/收益/交付物**：
 
-The participant will learn more about Swift's type system, the Swift standard library protocols, and the C++ standard library types like `std::string` and `std::vector`. The participant will also learn more about  working with an open-source compiler codebase.
+参与者将更多地了解 Swift 的类型系统、Swift 标准库协议，以及 `std::string` 和 `std::vector` 等 C++ 标准库类型。参与者还将更多地了解如何在开源编译器代码库中工作。
 
-Successful implementation of this project would enable Swift users to use certain C++ standard library types such as std::vector with APIs vended by the Swift standard library. E.g., this would enable iterating over a `std::vector` with a Swift for-in loop or invoking a compactMap method on it.
+成功实现这个项目，将使 Swift 用户能够通过 Swift 标准库提供的 API 来使用某些 C++ 标准库类型（例如 std::vector）。例如，这将支持使用 Swift 的 for-in 循环遍历 `std::vector`，或者在它上面调用 compactMap 方法。
 
-**Potential mentors**:
+**潜在导师**：
 
-Egor Zhdan and Alex Lorenz
-
+Egor Zhdan 和 Alex Lorenz

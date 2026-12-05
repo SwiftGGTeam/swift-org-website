@@ -1,14 +1,14 @@
-title: "Get involved"
-description: "Interested in contributing to Swift through GSoC? Start here."
+title: "参与其中"
+description: "有兴趣通过 GSoC 为 Swift 做贡献吗？从这里开始。"
 columns: 2
 cards:
-  - title: "GSoC on the Swift Forums"
-    content: "Discuss project ideas and connect with mentors in the GSoC category on the Swift Forums."
+  - title: "Swift 论坛上的 GSoC"
+    content: "在 Swift 论坛的 GSoC 分类中讨论项目想法并与导师建立联系。"
     links:
-      - text: "Visit the GSoC category"
+      - text: "访问 GSoC 分类"
         url: "https://forums.swift.org/c/development/gsoc/98"
-  - title: "Contributing to Swift"
-    content: "Learn best practices for contributing code and other contributions to the Swift project."
+  - title: "为 Swift 做贡献"
+    content: "了解为 Swift 项目贡献代码及其他贡献的最佳实践。"
     links:
-      - text: "Contribution Guide"
+      - text: "贡献指南"
         url: "/contributing"

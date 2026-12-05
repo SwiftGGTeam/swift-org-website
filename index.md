@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: Swift Programming Language
+title: Swift 编程语言
 ---
 
 <div class="animation-container">
@@ -13,13 +13,13 @@ title: Swift Programming Language
 </div>
 <section id="what-is-swift" class="section">
     <div class="hero-content">
-        <h1 class="title-0">Swift is the powerful, flexible,<br /> multiplatform programming language.</h1>
-        <div class="sub-text"><h2>Fast. Expressive. Safe.</h2></div>
-        <a href="/install/" data-text="Install">Install</a>
-        <p>Tools for Linux, macOS, and Windows</p>
-        <h2>Create using Swift</h2>
+        <h1 class="title-0">Swift 是一款强大的跨平台通用编程语言。<br /> 新手易学，专家称心。</h1>
+        <div class="sub-text"><h2>快速、现代、安全，写起代码乐无边。</h2></div>
+        <a href="/install/" data-text="安装">安装</a>
+        <p>适用于 Linux、macOS 和 Windows 的工具</p>
+        <h2>使用 Swift 创造</h2>
     </div>
-    <nav aria-label="Get started with Swift">
+    <nav aria-label="开始使用 Swift">
         <ul class="primary-links">
             {% for item in site.data.new-data.landing.get-started-primary %}
             <li>
@@ -52,7 +52,7 @@ title: Swift Programming Language
 <section id="pillar-1" class="section pillar">
     <div class="pillar-wrapper content-wrapper">
         <p class="pillar-intro">
-            Swift is designed to be the language you reach for at every layer of the software stack. Whether you are building embedded firmware, full-featured mobile apps, or internet-scale services, Swift delivers expressive language features and APIs, performance control when you need it, and strong safety guarantees.
+            Swift 旨在成为你在软件栈每一层都会选择的语言。无论你是在构建嵌入式固件、功能完备的移动应用，还是互联网规模的服务，Swift 都能提供富有表现力的语言特性和 API、在需要时对性能的掌控，以及强大的安全保障。
         </p>
     </div>
     {% for callout in pillar1_callouts %}

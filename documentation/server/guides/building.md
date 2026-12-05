@@ -6,12 +6,12 @@ title: 构建系统
 
 推荐使用 [Swift 包管理器](/documentation/package-manager/)来构建服务端应用程序。SwiftPM 提供了一个跨平台的基础架构来构建 Swift 代码，并且非常适合把一个代码库编辑和运行在多个 Swift 平台上。
 
-## 构建
+## 构建 {#building}
 SwiftPM 可以从命令行工作，同时也集成在 Xcode 中。
 
 你可以通过在终端运行 `swift build` 来构建你的代码，或者在 Xcode 中触发构建操作。
 
-### 通过 Docker 使用
+### 通过 Docker 使用 {#docker-usage}
 Swift 二进制文件是特定于架构的，因此在 macOS 上运行构建命令将创建一个 macOS 二进制文件，类似地，在 Linux 上运行命令将创建一个 Linux 二进制文件。
 
 许多 Swift 开发者使用 macOS 进行开发，这使他们能够利用 Xcode 中提供的出色工具。然而，大多数服务端应用程序被设计为在 Linux 上运行。
@@ -28,15 +28,15 @@ Swift 二进制文件是特定于架构的，因此在 macOS 上运行构建命�
 
 上述命令将使用最新的 Swift Docker 镜像运行构建，并使用绑定安装到 Mac 上的源代码。
 
-### 调试与发布模式
+### 调试与发布模式 {#debug-vs-release-mode}
 默认情况下，SwiftPM 将构建应用程序的调试版本。请注意，调试版本不适合在生产环境中运行，因为它们的速度要慢得多。要构建应用程序的发布版本，请运行 `swift build -c release`。
 
-### 查找二进制文件
+### 查找二进制文件 {#locating-binaries}
 可以部署的二进制文件在 Linux 上位于 `.build/x86_64-unknown-linux`，在 macOS 上位于 `.build/x86_64-apple-macosx`。
 
 SwiftPM 可以使用 `swift build --show-bin-path -c release` 来显示完整的二进制路径。
 
-### 针对生产环境构建
+### 针对生产环境构建 {#building-for-production}
 
 - 通过使用  `swift build -c release` 在发布模式下构建生产环境代码。运行以调试模式编译的代码将严重损害性能。
 

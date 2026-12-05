@@ -1,26 +1,19 @@
-The Swift extension automatically detects your installed Swift toolchain.
-However, it also provides a command called `Swift: Select Toolchain...` which
-can be used to select between toolchains if you have multiple installed.
+Swift 扩展会自动检测你已安装的 Swift 工具链。不过，它还提供了一个名为 `Swift: Select Toolchain...` 的命令，如果你安装了多个工具链，可以用它在这些工具链之间进行选择。
 
 <div class="warning" markdown="1">
-This is an advanced feature used to configure {{ include.editor_name }} with a toolchain other
-than the default on your machine. It is recommended to use `xcode-select` on
-macOS or `swiftly` on Linux to switch between toolchains globally.
+这是一项高级功能，用于为 {{ include.editor_name }} 配置一个不同于你机器上默认工具链的工具链。建议在 macOS 上使用 `xcode-select`，在 Linux 上使用 `swiftly` 来全局切换工具链。
 </div>
 
-You may be prompted to select where to configure this new path. Your options are
-to:
+系统可能会提示你选择在哪里配置这个新路径。你可以选择：
 
-- Save it in User Settings
-- Save it in Workspace Settings
+- 保存到用户设置（User Settings）
+- 保存到工作区设置（Workspace Settings）
 
-Keep in mind that Workspace Settings take precedence over User Settings:
+请记住，工作区设置的优先级高于用户设置：
 
-![Settings selection](/assets/images/getting-started-with-vscode-swift/toolchain-selection/configuration.png)
+![设置选择](/assets/images/getting-started-with-vscode-swift/toolchain-selection/configuration.png)
 
-The Swift extension will then prompt you to reload the extension in order to
-pick up the new toolchain. You must do so, otherwise the extension will not
-function correctly.{% if include.reload_image %}
+随后，Swift 扩展会提示你重新加载扩展，以便使用新的工具链。你必须重新加载，否则扩展将无法正常工作。{% if include.reload_image %}
 
-![Reload {{ include.editor_name }} warning]({{ include.reload_image }})
+![重新加载 {{ include.editor_name }} 的警告]({{ include.reload_image }})
 {% endif %}

@@ -1,16 +1,16 @@
 image: /assets/images/placeholders/image_placeholder_large@2x.png
-image_alt: An alt description
-title: Primary Content Cards
+image_alt: 一段替代描述
+title: 主要内容卡片
 primary_cards:
   - name: Lorem
     logo: /assets/images/placeholders/image_placeholder_large@2x.png
-    logo_alt: Lorem logo
-    text: Lorem provides a safe, performant and easy to use foundation to build HTTP servers, backends and APIs in Swift.
+    logo_alt: Lorem 标志
+    text: Lorem 为使用 Swift 构建 HTTP 服务器、后端和 API 提供了安全、高性能且易于使用的基础。
     link_text: Lorem
     link: /
   - name: Ipsum
-    logo_alt: An alt description
+    logo_alt: 一段替代描述
     logo: /assets/images/placeholders/image_placeholder_large@2x.png
-    text: Ipsum is a lightweight, flexible modern web application framework that runs on top of a SwiftNIO based server implementation. It is designed to require the minimum number of dependencies.
+    text: Ipsum 是一个轻量、灵活的现代 Web 应用框架，运行在基于 SwiftNIO 的服务器实现之上。它的设计目标是尽可能减少所需的依赖项。
     link_text: Ipsum
     link: /

@@ -21,7 +21,7 @@ tkremenek:
     gravatar: b6520643611a05fd040d0abcee3c883c
     email: kremenek@apple.com
     github: tkremenek
-    about: "Ted Kremenek is a member of the Swift Core Team and manages the Languages and Runtimes group at Apple."
+    about: "Ted Kremenek 是 Swift 核心团队成员，负责管理 Apple 的语言与运行时团队。"
 
 ematejska:
     name: Ewa Matejska
@@ -33,7 +33,7 @@ twostraws:
     gravatar: a16d66fdf58b8ac3738db189a9f5b222
     email: paul@hackingwithswift.com
     github: twostraws
-    about: "Paul Hudson is the creator of Hacking with Swift, and a member of the Diversity in Swift workgroup."
+    about: "Paul Hudson 是 Hacking with Swift 的创建者，也是 Swift 多元化工作组的成员。"
 
 seabaylea:
     name: Chris Bailey
@@ -50,13 +50,13 @@ kateinoigakukun:
     name: Yuta Saito
     email: yuta@goodnotes.com
     github: kateinoigakukun
-    about: "Yuta Saito is a Software Engineer at Goodnotes, working on WebAssembly platform support in Swift."
+    about: "Yuta Saito 是 Goodnotes 的软件工程师，致力于 Swift 的 WebAssembly 平台支持。"
 
 eeckstein:
     name: Erik Eckstein
     email: eeckstein@apple.com
     github: eeckstein
-    about: "Erik Eckstein is member of the Swift team at Apple.  He has worked on various aspects of the Swift compiler's optimization pipeline."
+    about: "Erik Eckstein 是 Apple Swift 团队的成员。他参与过 Swift 编译器优化流水线的多个方面的工作。"
 
 krilnon:
     name: Kyle Murray
@@ -86,13 +86,13 @@ natecook1000:
     email: natecook@apple.com
     github: natecook1000
     gravatar: 5f463dd4e7af28b64ad8f0e032ee82dc
-    about: "Nate Cook is a member of the Swift standard library team at Apple."
+    about: "Nate Cook 是 Apple Swift 标准库团队的成员。"
 
 kubamracek:
     name: Kuba Mracek
     email: mracek@apple.com
     github: kubamracek
-    about: "Kuba Mracek is a member of Apple's compiler team, focusing on Embedded Swift and using Swift for systems programming."
+    about: "Kuba Mracek 是 Apple 编译器团队的成员，专注于嵌入式 Swift 以及使用 Swift 进行系统编程。"
 
 airspeedswift:
     name: Ben Cohen
@@ -109,7 +109,7 @@ shahmishal:
     email: mishal_shah@apple.com
     github: shahmishal
     gravatar: 231cec2cc45a272aa5b341b413fdc2ed
-    about: "Mishal Shah is part of the Swift Core Team, the Swift Ecosystem steering group, and the Swift Website workgroup, among other roles. He oversees a team focused on compiler developer experience tooling at Apple."
+    about: "Mishal Shah 是 Swift 核心团队、Swift 生态系统指导小组和 Swift 网站工作组等组织的成员。他在 Apple 负责一个专注于编译器开发者体验工具的团队。"
 
 mikeash:
     name: Mike Ash
@@ -128,13 +128,13 @@ milseman:
     email: milseman@apple.com
     github: milseman
     gravatar: e54661d4315ba730cb1c49bac05e1145
-    about: "Michael Ilseman is an engineer on the Swift Standard Library team at Apple."
+    about: "Michael Ilseman 是 Apple Swift 标准库团队的工程师。"
 
 lorentey:
     name: Karoy Lorentey
     email: klorentey@apple.com
     github: lorentey
-    about: "Karoy Lorentey is an engineer on the Swift Standard Library team at Apple."
+    about: "Karoy Lorentey 是 Apple Swift 标准库团队的工程师。"
 
 atrick:
     name: Andrew Trick
@@ -165,247 +165,247 @@ xedin:
     name: Pavel Yaskevich
     email: pyaskevich@apple.com
     github: xedin
-    about: "Pavel Yaskevich works on the Swift team at Apple, focusing on semantic analysis."
+    about: "Pavel Yaskevich 在 Apple 的 Swift 团队工作，专注于语义分析。"
 
 tanner:
     name: Tanner Nelson
     github: tanner0101
-    about: "Tanner Nelson is member of the Swift Server Workgroup and creator of the Vapor web framework."
+    about: "Tanner Nelson 是 Swift 服务端工作组成员，也是 Vapor Web 框架的创建者。"
 
 stephentyrone:
     name: Steve Canon
     github: stephentyrone
-    about: "Steve Canon is a member of Apple’s Swift Standard Library team. Previously he spent a decade working on Apple’s math library and the Accelerate framework."
+    about: "Steve Canon 是 Apple Swift 标准库团队的成员。此前他在 Apple 的数学库和 Accelerate 框架上工作了十年。"
 
 bitjammer:
     name: Ashley Garland
     email: acgarland@apple.com
     github: bitjammer
     gravatar: 16d6907db8e31495729e94a232d159fd
-    about: "Ashley Garland is a member of Apple's Developer Publications Authoring Tools team.  She previously worked on the Swift Standard Library and Compiler, including Markup, Reflection, Syntax, and Migrator libraries."
+    about: "Ashley Garland 是 Apple 开发者出版物创作工具（Developer Publications Authoring Tools）团队的成员。她此前从事 Swift 标准库和编译器的工作，包括 Markup、Reflection、Syntax 和 Migrator 库。"
 
 corybenfield:
     name: Cory Benfield
     email: lukasa@apple.com
     github: Lukasa
-    about: "Cory Benfield is a member of a team developing foundational server-side Swift libraries as part of Apple‘s Cloud Services division, and is a core developer on SwiftNIO."
+    about: "Cory Benfield 是 Apple 云服务部门中一个开发基础服务端 Swift 库的团队的成员，也是 SwiftNIO 的核心开发者。"
 
 slavapestov:
     name: Slava Pestov
     email: spestov
     github: slavapestov
-    about: "Slava Pestov is a member of the Swift compiler team at Apple."
+    about: "Slava Pestov 是 Apple Swift 编译器团队的成员。"
 
 tomerd:
     name: Tom Doron
     email: tomer@apple.com
     github: tomerd
     gravatar: 3cb408ef512103925c4fe709bf3f3b11
-    about: "Tom Doron is a member of the Swift Core Team and the Swift Server Workgroup. He manages a team working on server-side Swift libraries at Apple."
+    about: "Tom Doron 是 Swift 核心团队和 Swift 服务端工作组的成员。他在 Apple 管理一个开发服务端 Swift 库的团队。"
 
 ktoso:
     name: Konrad ‘ktoso’ Malawski
     email: ktoso@apple.com
     github: ktoso
     gravatar: 03cb20b97f6a14701c24c4e088b6af87
-    about: "Konrad is part of the Swift language team and Swift on Server Workgroup, where he works on language and runtime features with particular interest in supporting server and distributed computing use-cases, and expanding the Swift ecosystem."
+    about: "Konrad 是 Swift 语言团队和 Swift 服务端工作组的成员，从事语言和运行时特性的工作，尤其关注对服务器和分布式计算用例的支持，以及扩展 Swift 生态系统。"
 
 compnerd:
     name: Saleem Abdulrasool
     email: compnerd@compnerd.org
     github: compnerd
-    about: "Saleem Abdulrasool is a member of the Swift Core Team and a Software Engineer at The Browser Company, and previously worked at Google Brain, Facebook, and Microsoft, and currently focuses on cross-platform and embedded Swift."
+    about: "Saleem Abdulrasool 是 Swift 核心团队成员，也是 The Browser Company 的软件工程师，此前曾在 Google Brain、Facebook 和 Microsoft 工作，目前专注于跨平台和嵌入式 Swift。"
 
 hborla:
     name: Holly Borla
     email: hborla@apple.com
     github: hborla
     gravatar: b3e284dd808123c26f476d75da0b5b3c
-    about: "Holly Borla is a member of the Swift Core Team and Language Steering Group, and the engineering manager of the Swift language team at Apple."
+    about: "Holly Borla 是 Swift 核心团队和语言指导小组的成员，也是 Apple Swift 语言团队的工程经理。"
 
 krstnfx:
     name: Kristina Fox
     github: krstnfx
     gravatar: 5e142f580e63beae5db6a7ba25e9162c
-    about: "Kristina Fox is an iOS engineering manager on the health team at Apple, and a member of the Diversity in Swift and Swift.org website workgroups."
+    about: "Kristina Fox 是 Apple 健康团队的 iOS 工程经理，也是 Swift 多元化工作组和 Swift.org 网站工作组的成员。"
 
 yim-lee:
     name: Yim Lee
     email: yim.lee@apple.com
     github: yim-lee
     gravatar: 6c6eb474fd49bcafa7a8ba7d91ad06e0
-    about: "Yim Lee is an engineer on the Swift team at Apple, developing foundational server-side technologies with focus on distributed systems."
+    about: "Yim Lee 是 Apple Swift 团队的工程师，致力于开发基础的服务端技术，专注于分布式系统。"
 
 franklinsch:
     name: Franklin Schrans
     email: fschrans@apple.com
     github: franklinsch
     gravatar: 0207e0cc0ed5247a65e635fa4d1ed5b9
-    about: "Franklin Schrans is a member of the Swift-DocC team at Apple."
+    about: "Franklin Schrans 是 Apple Swift-DocC 团队的成员。"
 
 parkera:
     name: Tony Parker
     email: anthony.parker@apple.com
     github: parkera
-    about: "Tony Parker manages teams at Apple working on Foundation, Swift packages, and the Swift Standard Library."
+    about: "Tony Parker 在 Apple 管理负责 Foundation、Swift 包和 Swift 标准库的团队。"
 
 android-workgroup:
     name: The Android workgroup
-    about: "The Android workgroup works toward furthering Swift on Android."
+    about: "Android 工作组致力于推动 Swift 在 Android 上的发展。"
 
 ecosystem-steering-group:
     name: The Ecosystem Steering Group
-    about: "The Ecosystem Steering Group guides the evolution of the Swift ecosystem, including libraries, tools, and platform support."
+    about: "生态系统指导小组指导 Swift 生态系统的演进，包括库、工具和平台支持。"
 
 diversity-workgroup:
     name: The Diversity in Swift workgroup
-    about: "The Diversity in Swift workgroup is a group of volunteers working to make our community more approachable and inclusive."
+    about: "Swift 多元化工作组是一个由志愿者组成的小组，致力于让我们的社区更加平易近人、更具包容性。"
 
 0xTim:
     name: Tim Condon
     email: tim@brokenhands.io
     github: 0xTim
     gravatar: c8678b78a2c1c113302ce686f13435d1
-    about: "Tim Condon sits on the SSWG (Swift Server Workgroup) and is part of the Vapor Core Team"
+    about: "Tim Condon 是 SSWG（Swift 服务端工作组）成员，也是 Vapor 核心团队的一员"
 
 devanshimodha:
     name: Devanshi Modha
     github: devanshimodha
-    about: "Devanshi is an iOS engineer and a member of the Diversity in Swift workgroup."
+    about: "Devanshi 是一名 iOS 工程师，也是 Swift 多元化工作组的成员。"
 
 tingbecker:
     name: Ting Becker
     github: teekachu
-    about: "Ting (Tee) is a self-taught developer and an iOS engineer on the Retail Store Apps team at Apple."
+    about: "Ting（Tee）是一名自学成才的开发者，也是 Apple 零售店应用团队的 iOS 工程师。"
 
 ronavitzur:
     name: Ron Avitzur
     github: RonAvitzur
-    about: "Ron Avitzur is the author of the Pacific Tech Graphing Calculator"
+    about: "Ron Avitzur 是 Pacific Tech Graphing Calculator 的作者"
 
 fbernutz:
     name: Feli Bernutz
     gravatar: 97e98bcaf45715adc2fedabd3c5c1289
     github: fbernutz
-    about: "Feli Bernutz is an iOS engineer at Spotify."
+    about: "Feli Bernutz 是 Spotify 的 iOS 工程师。"
 
 hishnash:
     name: Matthaus Woolard
     gravatar: e64eb1d7af21b8a05976f003f2d70b20
     github: hishnash
-    about: "Matthaus Woolard is a data scientist, software engineer and co-founder of Nil Coalescing."
+    about: "Matthaus Woolard 是一名数据科学家、软件工程师，也是 Nil Coalescing 的联合创始人。"
 
 natpanferova:
     name: Natalia Panferova
     gravatar: 0cac4017be2dd8a7d8f7b1d276395a92
     github: nataliapanferova
-    about: "Natalia Panferova is an iOS and macOS engineer and co-founder of Nil Coalescing."
+    about: "Natalia Panferova 是一名 iOS 和 macOS 工程师，也是 Nil Coalescing 的联合创始人。"
 
 adam-fowler:
     name: Adam Fowler
     email: adamfowler71@gmail.com
     github: adam-fowler
-    about: "Adam Fowler is an open source developer and is a member of the SSWG (Swift Server Workgroup)."
+    about: "Adam Fowler 是一名开源开发者，也是 SSWG（Swift 服务端工作组）的成员。"
 
 danieleggert:
     name: Daniel Eggert
     email: deggert@apple.com
     gravatar: dcda0a6799a6cf53879fca308db01edf
     github: danieleggert
-    about: "Daniel Eggert is a member of the team at Apple working on Mail for iOS and macOS."
+    about: "Daniel Eggert 是 Apple 负责 iOS 和 macOS 版“邮件”应用的团队成员。"
 
 rjmccall:
     name: John McCall
     github: rjmccall
-    about: "John McCall is an engineer on the Apple Swift team and member of the Language Steering Group."
+    about: "John McCall 是 Apple Swift 团队的工程师，也是语言指导小组的成员。"
 
 amartini:
     name: Alex Martini
     email: amartini@apple.com
     github: amartini51
-    about: "Alex Martini is a member of the Developer Publications team at Apple."
+    about: "Alex Martini 是 Apple 开发者出版物（Developer Publications）团队的成员。"
 
 daveverwer:
     name: Dave Verwer
     gravatar: 8a70777dc92ec5cacc67ae417edc4be9
     github: daveverwer
-    about: "Dave Verwer works at Apple on the Swift Package Index, which he co-founded before joining Apple."
+    about: "Dave Verwer 在 Apple 从事 Swift Package Index 的工作，他在加入 Apple 之前联合创办了 Swift Package Index。"
 
 svenaschmidt:
     name: Sven A. Schmidt
     gravatar: 291bc7d4b4d1aa0624248398074f5b24
     github: finestructure
-    about: "Sven A. Schmidt is an independent software developer and the co-creator of the Swift Package Index."
+    about: "Sven A. Schmidt 是一名独立软件开发者，也是 Swift Package Index 的联合创建者。"
 
 alexandersandberg:
     name: Alexander Sandberg
     email: hi@alexandersandberg.com
     github: alexandersandberg
-    about: "Alexander Sandberg is a Senior Mobile Engineer at SoFi and an indie app developer who served four years in the Swift Website Workgroup."
+    about: "Alexander Sandberg 是 SoFi 的高级移动工程师，也是一名独立应用开发者，曾在 Swift 网站工作组任职四年。"
 
 jamesdempsey:
     name: James Dempsey
     gravatar: 15947d27758dc90df81fd42c4a387bbb
     email: dempsey@tapas-software.net
     github: dempseyatgithub
-    about: "James Dempsey is an iOS and macOS developer, technical trainer, and a member of the Swift Website Workgroup."
+    about: "James Dempsey 是一名 iOS 和 macOS 开发者、技术培训师，也是 Swift 网站工作组的成员。"
 
 honzadvorsky:
     name: Honza Dvorsky
     email: honza@apple.com
     github: czechboy0
-    about: "Honza Dvorsky works on foundational Swift server libraries at Apple, and is a maintainer of Swift OpenAPI Generator and Swift Configuration."
+    about: "Honza Dvorsky 在 Apple 从事基础 Swift 服务端库的工作，是 Swift OpenAPI Generator 和 Swift Configuration 的维护者。"
 
 simonjbeaumont:
     name: Si Beaumont
     email: beaumont@apple.com
     github: simonjbeaumont
-    about: "Si Beaumont is a member of a team developing foundational server-side Swift libraries as part of Apple’s Services Engineering division, and is a core developer on Swift OpenAPI Generator."
+    about: "Si Beaumont 是 Apple 服务工程部门中一个开发基础服务端 Swift 库的团队的成员，也是 Swift OpenAPI Generator 的核心开发者。"
 
 guoyezhang:
     name: Guoye Zhang
     email: guoye_zhang@apple.com
     github: guoye-zhang
-    about: "Guoye Zhang is a member of the team at Apple working on Foundation networking, HTTP, and other internet technologies."
+    about: "Guoye Zhang 是 Apple 负责 Foundation 网络、HTTP 及其他互联网技术的团队成员。"
 
 erickinnear:
     name: Eric Kinnear
     email: ekinnear@apple.com
     github: ekinnear
-    about: "Eric Kinnear is a member of the team at Apple working on Foundation networking, HTTP, and other internet technologies."
+    about: "Eric Kinnear 是 Apple 负责 Foundation 网络、HTTP 及其他互联网技术的团队成员。"
 
 al45tair:
     name: Alastair Houghton
     email: ahoughton@apple.com
     gravatar: 4481fa93eb8710047ed4e11a3ac533c8
     github: al45tair
-    about: "Alastair Houghton works on the Swift and Objective-C language runtimes at Apple."
+    about: "Alastair Houghton 在 Apple 从事 Swift 和 Objective-C 语言运行时的工作。"
 
 FranzBusch:
     name: Franz Busch
     email: f.busch@apple.com
     github: FranzBusch
     gravatar: 3b34dbe9f3870b0e9bf1f4cb0750fa3d
-    about: "Franz Busch is a member of the Ecosystem Steering Group and the Swift Server Workgroup. He works in a team developing foundational server-side Swift libraries at Apple."
+    about: "Franz Busch 是生态系统指导小组和 Swift 服务端工作组的成员。他在 Apple 的一个团队中开发基础的服务端 Swift 库。"
 
 adrian-prantl:
     name: Adrian Prantl
     gravatar: 09d425d65431edfdb8ce3bbb2f2e2bf0
     email: aprantl@apple.com
     github: adrian-prantl
-    about: "Adrian Prantl manages the Debugger+Compiler Integration team at Apple. He works on debug info in the compiler and the Swift plugin in LLDB."
+    about: "Adrian Prantl 在 Apple 管理调试器与编译器集成（Debugger+Compiler Integration）团队。他负责编译器中的调试信息以及 LLDB 中的 Swift 插件。"
 
 augustonoronha:
     name: Augusto Noronha
     email: anoronha@apple.com
     github: augusto2112
-    about: "Augusto Noronha works on Swift debugging and is a member of the Debugger Compiler Integration team at Apple."
+    about: "Augusto Noronha 从事 Swift 调试相关工作，是 Apple 调试器与编译器集成（Debugger Compiler Integration）团队的成员。"
 
 kastiglione:
     name: Dave Lee
     email: davelee@apple.com
     github: kastiglione
-    about: "Dave Lee works on Swift debugging as a member of the Debugger Compiler Integration team at Apple."
+    about: "Dave Lee 作为 Apple 调试器与编译器集成（Debugger Compiler Integration）团队的成员，从事 Swift 调试相关工作。"
 
 etcwilde:
     name: Evan Wilde
@@ -416,7 +416,7 @@ ahoppen:
     name: Alex Hoppen
     email: ahoppen@apple.com
     github: ahoppen
-    about: Alex Hoppen works on the Swift team at Apple, focusing on parsing-related technologies like SourceKit, swift-syntax and code completion.
+    about: "Alex Hoppen 在 Apple 的 Swift 团队工作，专注于 SourceKit、swift-syntax 和代码补全等与解析相关的技术。"
 
 dkoski:
     name: David Koski
@@ -437,31 +437,31 @@ simanerush:
     name: Sima Nerush
     email: sima_nerush@apple.com
     github: simanerush
-    about: "Sima Nerush is a member of the SwiftUI team at Apple, and a Swift compiler contributor."
+    about: "Sima Nerush 是 Apple SwiftUI 团队的成员，也是 Swift 编译器的贡献者。"
 
 rauhul:
     name: Rauhul Varma
     email: rauhul@apple.com
     github: rauhul
-    about: "Rauhul Varma works on Advanced Prototyping in the Platform Architecture group at Apple."
+    about: "Rauhul Varma 在 Apple 平台架构部门从事高级原型设计（Advanced Prototyping）工作。"
 
 hassila:
     name: Joakim Hassila
     email: jocke@ordo.one
     gravatar: d6ff2f8e32e6155569a312295bce0ec8
     github: hassila
-    about: "Joakim Hassila is the CTO of Ordo One, which builds high performance distributed trading systems written in Swift running on Linux and macOS."
+    about: "Joakim Hassila 是 Ordo One 的 CTO，该公司使用 Swift 构建运行在 Linux 和 macOS 上的高性能分布式交易系统。"
 
 davidswift:
     name: david-swift
     github: david-swift
-    about: "David is a student interested in Swift and the GNOME Project."
+    about: "David 是一名对 Swift 和 GNOME 项目感兴趣的学生。"
 
 joannis:
     name: Joannis Orlandos
     email: joannis@orlandos.nl
     github: joannis
-    about: Joannis is the chair of the Android Workgroup, member of the Server Workgroup and maintainer of Hummingbird.
+    about: "Joannis 是 Android 工作组的主席、服务端工作组的成员，也是 Hummingbird 的维护者。"
 
 matthewbastien:
     name: Matthew Bastien
@@ -474,32 +474,32 @@ plemarquand:
 fabian-boemer:
     name: Fabian Boemer
     github: fboemer
-    about: "Fabian Boemer is on the team at Apple working on Swift Homomorphic Encryption and other privacy-preserving technologies."
+    about: "Fabian Boemer 是 Apple 负责 Swift 同态加密（Swift Homomorphic Encryption）及其他隐私保护技术的团队成员。"
 
 rehan-rishi:
     name: Rehan Rishi
     github: rehanrishi21
-    about: "Rehan Rishi is the engineering manager for the team at Apple working on Swift Homomorphic Encryption and other privacy-preserving technologies."
+    about: "Rehan Rishi 是 Apple 负责 Swift 同态加密（Swift Homomorphic Encryption）及其他隐私保护技术团队的工程经理。"
 
 karl-tarbe:
     name: Karl Tarbe
     github: karulont
-    about: "Karl Tarbe is on the team at Apple working on Swift Homomorphic Encryption and other privacy-preserving technologies."
+    about: "Karl Tarbe 是 Apple 负责 Swift 同态加密（Swift Homomorphic Encryption）及其他隐私保护技术的团队成员。"
 
 owen-voorhees:
     name: Owen Voorhees
     github: owenv
-    about: "Owen Voorhees is a member of the team at Apple working on Swift Build."
+    about: "Owen Voorhees 是 Apple 负责 Swift Build 的团队成员。"
 
 adam-ward:
     name: Adam Ward
-    about: "Adam Ward is a member of the team at Apple working on Swift tooling."
+    about: "Adam Ward 是 Apple 负责 Swift 工具的团队成员。"
 
 george-barnett:
     name: George Barnett
     email: gbarnett@apple.com
     github: glbrntt
-    about: "George Barnett is a member of a team developing Swift server networking libraries in Apple's Cloud Services organisation."
+    about: "George Barnett 是 Apple 云服务部门中一个开发 Swift 服务端网络库的团队的成员。"
 
 gus-cairo:
     name: Gus Cairo
@@ -508,17 +508,17 @@ gus-cairo:
 vrylko:
     name: Vojtěch Rylko
     github: vojtarylko
-    about: "Vojtěch Rylko is responsible for development and operations of Things Cloud at Cultured Code."
+    about: "Vojtěch Rylko 在 Cultured Code 负责 Things Cloud 的开发和运维。"
 
 wjainek:
     name: Werner Jainek
     github: wjainek
-    about: "Werner Jainek is Co-Founder and CEO at Cultured Code."
+    about: "Werner Jainek 是 Cultured Code 的联合创始人兼 CEO。"
 
 chris-mcgee:
     name: Chris McGee
     github: cmcgee1024
-    about: "Chris McGee is on the team at Apple working on Swift Package Manager, and Swiftly."
+    about: "Chris McGee 是 Apple 负责 Swift 包管理器和 Swiftly 的团队成员。"
 
 parispittman:
     name: Paris Pittman
@@ -527,7 +527,7 @@ parispittman:
 marcprux:
     name: Marc Prud'hommeaux
     github: marcprux
-    about: "Marc Prud'hommeaux was a founding member of the Swift Android workgroup."
+    about: "Marc Prud'hommeaux 是 Swift Android 工作组的创始成员。"
 
 maxdesiatov:
     name: Max Desiatov
@@ -536,152 +536,152 @@ maxdesiatov:
 rmondello:
     name: Ricky Mondello
     github: rmondello
-    about: "Ricky Mondello is a member of the engineering team at Apple working on the Passwords app, passkeys, and other authentication technologies."
+    about: "Ricky Mondello 是 Apple 负责“密码”应用、通行密钥及其他身份验证技术的工程团队成员。"
 
 indravardhan:
     name: Indravardhan Singh Shaktawat
     github: indravardhan
-    about: "Indravardhan Singh Shaktawat is a member of the engineering team at Apple working on Password Monitoring and other Security Services."
+    about: "Indravardhan Singh Shaktawat 是 Apple 负责密码监控（Password Monitoring）及其他安全服务的工程团队成员。"
 
 spencervd6:
     name: Spencer Van Dyke
     github: spencervd6
-    about: "Spencer Van Dyke is a member of the engineering team at Apple working on Password Monitoring and other Security Services."
+    about: "Spencer Van Dyke 是 Apple 负责密码监控（Password Monitoring）及其他安全服务的工程团队成员。"
 
 umeshbatra13:
     name: Umesh Batra
     github: umeshbatra13
-    about: "Umesh Batra is a member of the engineering team at Apple working on Password Monitoring and other Security Services."
+    about: "Umesh Batra 是 Apple 负责密码监控（Password Monitoring）及其他安全服务的工程团队成员。"
 
 incertum:
     name: Melissa Kilby
     email: mkilby@apple.com
     github: incertum
-    about: "Melissa Kilby works on the Swift for Linux Server team at Apple."
+    about: "Melissa Kilby 在 Apple 的 Swift for Linux Server 团队工作。"
 
 weissi:
     name: Johannes Weiss
     email: johannesweiss@apple.com
     github: weissi
-    about: "Johannes Weiss works on Distributed Systems in Swift at Apple."
+    about: "Johannes Weiss 在 Apple 从事 Swift 分布式系统的工作。"
 
 mitchellallison:
     name: Mitchell Allison
     email: mitchell_allison@apple.com
     github: mitchellallison
-    about: "Mitchell Allison works on Distributed Systems in Swift at Apple."
+    about: "Mitchell Allison 在 Apple 从事 Swift 分布式系统的工作。"
 
 kelvin:
     name: Tien Quoc (Kelvin) Bui
     email: tien-quoc.bui@epita.fr
     github: tienquocbui
-    about: "Kelvin is a Google Summer of Code 2025 code contributor, where he worked on improving the console output for Swift Testing."
+    about: "Kelvin 是 Google Summer of Code 2025 的代码贡献者，在此期间他致力于改进 Swift Testing 的控制台输出。"
 
 stmontgomery:
     name: Stuart Montgomery
     email: smontgomery@apple.com
     github: stmontgomery
-    about: "Stuart is a member of the Testing Workgroup and manages the Swift Testing Frameworks team at Apple."
+    about: "Stuart 是测试工作组的成员，在 Apple 管理 Swift 测试框架团队。"
 
 ahmedelrefaey:
     name: Ahmed Elrefaey
     email: a7med.mahmoud2004@gmail.com
     github: a7medev
-    about: "Ahmed is a software developer at Luciq. During Google Summer of Code 2025, he worked on improving the display of Swift documentation during code completion in SourceKit-LSP and VS Code."
+    about: "Ahmed 是 Luciq 的软件开发者。在 Google Summer of Code 2025 期间，他致力于改进 SourceKit-LSP 和 VS Code 中代码补全时 Swift 文档的显示效果。"
 
 mads:
     name: Mads Odgaard
     email: mads@madsodgaard.com
     github: madsodgaard
-    about: "Mads is a Tech Lead at Frameo. During Google Summer of Code 2025, he worked on bringing JNI support to the jextract tool which is part of the Swift Java interoperability project."
+    about: "Mads 是 Frameo 的技术负责人。在 Google Summer of Code 2025 期间，他致力于为 jextract 工具（Swift Java 互操作项目的一部分）引入 JNI 支持。"
 
 priyambada:
     name: Priyambada Roul
     email: priyaroul99@gmail.com
     github: roulpriya
-    about: "Priyambada is a software developer based in Bangalore, working at Cashfree Payments. When she's not coding, she enjoys Bharatanatyam dance, painting, sculpting with clay, and experimenting with side projects on GitHub."
+    about: "Priyambada 是一名常驻班加罗尔的软件开发者，就职于 Cashfree Payments。不写代码的时候，她喜欢跳婆罗多舞、绘画、黏土雕塑，以及在 GitHub 上尝试各种业余项目。"
 
 heckj:
     name: Joe Heck
     email: j_heck@apple.com
     github: heckj
     gravatar: 34fa393a8013e04c03deff379ac0a6f3ea7a23c5861a6f7410b409974218f5d2
-    about: "Joe Heck works on Swift as part of the Open Source Program Office at Apple."
+    about: "Joe Heck 作为 Apple 开源项目办公室（Open Source Program Office）的一员从事 Swift 相关工作。"
 
 davelester:
     name: Dave Lester
     github: davelester
     gravatar: "376decb8be2d1c50df06daf50ef3b6b5"
-    about: "Dave Lester is a Senior Product Manager at Apple and member of the Swift website workgroup."
+    about: "Dave Lester 是 Apple 的高级产品经理，也是 Swift 网站工作组的成员。"
 
 doug_gregor:
     name: Doug Gregor
     github: DougGregor
-    about: "Doug Gregor is a member of the Language Steering Group and works on the Swift compiler and runtime."
+    about: "Doug Gregor 是语言指导小组的成员，从事 Swift 编译器和运行时的工作。"
 
 timsneath:
     name: Tim Sneath
     github: timsneath
-    about: "Tim Sneath works on developer tools and frameworks at Apple."
+    about: "Tim Sneath 在 Apple 从事开发者工具和框架的工作。"
 
 nicksloan:
     name: Nick Sloan
     github: nicksloan
     gravatar: "8e28bdba3005737d98f9e96e25355a8f9c277f20985d190d441187fca7f72002"
-    about: "Nick Sloan is a software developer and engineering leader at Studioworks and a partner at Sloates & Coan."
+    about: "Nick Sloan 是 Studioworks 的软件开发者和工程负责人，也是 Sloates & Coan 的合伙人。"
 
 gbraden:
     name: Gabe Braden
     email: g_braden@apple.com
     github: thePianoKid
-    about: "Gabe is a developer on the cross platform IDE team at Apple"
+    about: "Gabe 是 Apple 跨平台 IDE 团队的开发者"
 
 vladimir_kukushkin:
     name: Vladimir Kukushkin
     email: kukushechkin@apple.com
     github: kukushechkin
-    about: "Vladimir Kukushkin works on foundational Swift server libraries at Apple, and is a maintainer of Swift System Metrics."
+    about: "Vladimir Kukushkin 在 Apple 从事基础 Swift 服务端库的工作，是 Swift System Metrics 的维护者。"
 
 danieljilg:
     name: Daniel Jilg
     email: daniel@telemetrydeck.com
     github: winsmith
-    about: "Daniel Jilg is the co-founder of TelemetryDeck, a privacy-first analytics platform built entirely on Swift."
+    about: "Daniel Jilg 是 TelemetryDeck 的联合创始人，这是一个完全基于 Swift 构建、隐私优先的分析平台。"
 
 karenchu:
     name: Karen Chu
     email: karenchu@apple.com
     github: karenhchu
-    about: "Karen Chu focuses on Swift's open source community initiatives as part of Apple's Open Source Program Office."
+    about: "Karen Chu 作为 Apple 开源项目办公室（Open Source Program Office）的一员，专注于 Swift 开源社区的各项计划。"
 
 tracymiranda:
     name: Tracy Miranda
     github: tracymiranda
-    about: "Tracy is a member of the Build and Packaging Workgroup and works on Swift tooling at Apple."
+    about: "Tracy 是构建与打包工作组的成员，在 Apple 从事 Swift 工具的工作。"
 
 numist:
     name: Scott Perry
     email: numist@apple.com
     github: numist
     gravatar: 23c0fdb3d2e6705bd9b6e38231e22ce6d91174292711b5334e86acf216d029e8
-    about: "Scott Perry is a member of Apple's Security team, focusing on Swift adoption."
+    about: "Scott Perry 是 Apple 安全团队的成员，专注于 Swift 的采用。"
 
 mikaelacaron:
     name: Mikaela Caron
     github: mikaelacaron
-    about: "Mikaela Caron is a Senior iOS Engineer and member of the Swift Ecosystem Steering Group, building her own apps and sharing her experience on social media."
+    about: "Mikaela Caron 是一名高级 iOS 工程师，也是 Swift 生态系统指导小组的成员，她开发自己的应用，并在社交媒体上分享经验。"
 
 swifteves:
     name: Adrian Eves
     github: swifteves
-    about: "Adrian Eves is an iOS developer and community organizer passionate about accessibility, indie apps, and bringing Apple developers together."
+    about: "Adrian Eves 是一名 iOS 开发者和社区组织者，热衷于无障碍、独立应用，以及将 Apple 开发者们聚集在一起。"
 
 sliemeobn:
     name: Simon Leeb
     github: sliemeobn
-    about: "Simon is a software developer, co-founder and CTO of a logistics software company, and a part-time open-source developer in the Swift ecosystem."
+    about: "Simon 是一名软件开发者，是一家物流软件公司的联合创始人兼 CTO，同时也是 Swift 生态系统中的兼职开源开发者。"
 
 samkhouri:
     name: Sam Khouri
     github: bkhouri
-    about: "Sam is a contributor to Swift Package Manager and is a member of the Contributor Experience Workgroup, where he helps organize the Swift Google Summer of Code program."
+    about: "Sam 是 Swift 包管理器的贡献者，也是贡献者体验工作组的成员，他协助组织 Swift 的 Google Summer of Code 项目。"

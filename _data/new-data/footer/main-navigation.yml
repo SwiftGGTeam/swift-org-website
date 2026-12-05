@@ -1,10 +1,10 @@
-- title: Docs
-  link: https://docs.swift.org/latest/documentation/
-- title: Community
+- title: 文档
+  link: /documentation/
+- title: 社区
   link: /community/
-- title: Packages
+- title: 软件包
   link: /packages/
-- title: Blog
+- title: 博客
   link: /blog/
-- title: Install
+- title: 安装
   link: /install/

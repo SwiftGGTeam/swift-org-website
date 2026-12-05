@@ -13,15 +13,15 @@
     <div class="release-box section">
       <div class="content">
         <div class="code-box content-wrapper">
-          <h2>Container</h2>
+          <h2>容器</h2>
           <p class="body-copy">
-            Official container images are available for compiling and running Swift on a variety of distributions.
+            官方提供了可在多种发行版上编译和运行 Swift 的容器镜像。
           </p>
           <div class="link-wrapper">
             <a href="https://hub.docker.com/_/swift" class="body-copy">{{ platform.docker }}</a>
           </div>
           <div class="link-wrapper">
-            <a href="/install/linux/docker" class="body-copy">Instructions</a>
+            <a href="/install/linux/docker" class="body-copy">安装说明</a>
           </div>
         </div>
       </div>
@@ -29,15 +29,15 @@
     <div class="release-box section">
       <div class="content">
         <div class="code-box content-wrapper">
-          <h2>Tarball</h2>
+          <h2>Tarball 压缩包</h2>
           <p class="body-copy">
-            Tarball packages (.tar.gz)
+            Tarball 压缩包（.tar.gz）
           </p>
           <div class="link-wrapper">
             {%- for arch in platform.archs -%}
             <div class="link-group">
               <a class="body-copy" href="https://download.swift.org/{{ tag_downcase }}/{{ platform_release_name_url }}{% if arch != "x86_64" %}-{{ arch }}{% endif %}/{{ tag }}/{{ tag }}-{{ platform_name }}{% if arch != "x86_64" %}-{{ arch }}{% endif %}.tar.gz" class="cta-secondary">
-                Download ({{ arch }})
+                下载（{{ arch }}）
               </a> |
               <a class="body-copy" href="https://download.swift.org/{{ tag_downcase }}/{{ platform_release_name_url }}{% if arch != "x86_64" %}-{{ arch }}{% endif %}/{{ tag }}/{{ tag }}-{{ platform_name }}{% if arch != "x86_64" %}-{{ arch }}{% endif %}.tar.gz.sig" >
                 {{- arch -}}
@@ -46,7 +46,7 @@
             {%- endfor -%}
           </div>
           <div class="link-wrapper">
-            <a href="/install/linux/tarball" class="body-copy">Instructions</a>
+            <a href="/install/linux/tarball" class="body-copy">安装说明</a>
           </div>
         </div>
       </div>
@@ -72,10 +72,10 @@
           <div class="code-box content-wrapper">
             <h2>RPM</h2>
             <p class="body-copy">
-              RPM Package Manager (Experimental use only)
+              RPM 包管理器（仅供实验性使用）
             </p>
             <div class="link-wrapper">
-              <a href="/install/linux/rpm" class="body-copy">Instructions</a>
+              <a href="/install/linux/rpm" class="body-copy">安装说明</a>
             </div>
           </div>
         </div>
@@ -85,24 +85,24 @@
   <div class="release-box section">
     <div class="content">
         <details class="download">
-        <summary>Previous Releases</summary>
+        <summary>历史版本</summary>
         {% include install/_older-releases.md platform=include.platform %}
         </details>
     </div>
   </div>
   {% endif %}
-  <h2 id="development-snapshots" class="html-header-with-anchor">Development Snapshots</h2>
+  <h2 id="development-snapshots" class="html-header-with-anchor">开发版快照</h2>
   <div>
-    <p class="content-copy">Swift snapshots are prebuilt binaries that are automatically created from the branch. These snapshots are not official releases. They have gone through automated unit testing, but they have not gone through the full testing that is performed for official releases.</p>
+    <p class="content-copy">Swift 快照是从分支自动创建的预构建二进制文件。这些快照不是正式发布版本。它们已经通过了自动化单元测试，但没有经过正式发布版本所需的完整测试流程。</p>
   </div>
   <div>
     <p class="content-copy">
-      <a class="content-link" href="/install/linux/tarball">Instructions (Tarball)</a>
+      <a class="content-link" href="/install/linux/tarball">安装说明（Tarball）</a>
     </p>
   </div>
   <div>
     <p class="content-copy">
-      <a class="content-link" href="/install/linux/docker">Instructions (Docker)</a>
+      <a class="content-link" href="/install/linux/docker">安装说明（Docker）</a>
     </p>
   </div>
   <div class="releases-grid">
@@ -115,14 +115,14 @@
           </p>
           <div class="link-wrapper">
             <div class="link-group">
-              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}/{{ development_builds.first.dir }}/{{ development_builds.first.download }}" class="body-copy">Download (x86_64)</a> |
-              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}/{{ development_builds.first.dir }}/{{ development_builds.first.download_signature }}" class="body-copy">Signature (PGP)</a>
+              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}/{{ development_builds.first.dir }}/{{ development_builds.first.download }}" class="body-copy">下载（x86_64）</a> |
+              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}/{{ development_builds.first.dir }}/{{ development_builds.first.download_signature }}" class="body-copy">签名（PGP）</a>
             </div>
           </div>
           <div class="link-wrapper">
             <div class="link-group">
-              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds.first.dir }}/{{ aarch64_development_builds.first.download }}" class="body-copy">Download (aarch64)</a> |
-              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds.first.dir }}/{{ aarch64_development_builds.first.download_signature }}" class="body-copy">Signature (PGP)</a>
+              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds.first.dir }}/{{ aarch64_development_builds.first.download }}" class="body-copy">下载（aarch64）</a> |
+              <a href="https://download.swift.org/{{ include.branch_dir }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds.first.dir }}/{{ aarch64_development_builds.first.download_signature }}" class="body-copy">签名（PGP）</a>
             </div>
           </div>
           <div class="link-wrapper">
@@ -141,14 +141,14 @@
           </p>
           <div class="link-wrapper">
             <div class="link-group">
-              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}/{{ development_builds_2.first.dir }}/{{ development_builds_2.first.download }}"  class="body-copy">Download (x86_64)</a> |
-              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}/{{ development_builds_2.first.dir }}/{{ development_builds_2.first.download_signature }}" class="body-copy">Signature (PGP)</a>
+              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}/{{ development_builds_2.first.dir }}/{{ development_builds_2.first.download }}"  class="body-copy">下载（x86_64）</a> |
+              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}/{{ development_builds_2.first.dir }}/{{ development_builds_2.first.download_signature }}" class="body-copy">签名（PGP）</a>
             </div>
           </div>
           <div class="link-wrapper">
             <div class="link-group">
-              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds_2.first.dir }}/{{ aarch64_development_builds_2.first.download }}" class="body-copy">Download (aarch64)</a> |
-              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds_2.first.dir }}/{{ aarch64_development_builds_2.first.download_signature }}" class="body-copy">Signature (PGP)</a>
+              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds_2.first.dir }}/{{ aarch64_development_builds_2.first.download }}" class="body-copy">下载（aarch64）</a> |
+              <a href="https://download.swift.org/{{ include.branch_dir_2 }}/{{ platform_release_name_url }}-aarch64/{{ aarch64_development_builds_2.first.dir }}/{{ aarch64_development_builds_2.first.download_signature }}" class="body-copy">签名（PGP）</a>
             </div>
           </div>
           <div class="link-wrapper">
@@ -162,7 +162,7 @@
   <div class="release-box section">
     <div class="content">
         <details class="download">
-        <summary>Previous Snapshots (main)</summary>
+        <summary>历史快照（main）</summary>
         {% include install/_older_snapshots.md builds=development_builds name=platform platform_dir=platform_release_name_url branch_dir=branch_dir %}
         </details>
     </div>
@@ -171,23 +171,23 @@
   <div class="release-box section">
     <div class="content">
         <details class="download">
-        <summary>Previous Snapshots ({{ include.development_2 }})</summary>
+        <summary>历史快照（{{ include.development_2 }}）</summary>
         {% include install/_older_snapshots.md builds=development_builds_2 name=platform platform_dir=platform_release_name_url branch_dir=branch_dir_2 %}
         </details>
     </div>
   </div>
   {% endif %}
-  <h3>Static Linux SDK</h3>
+  <h3>静态 Linux SDK</h3>
   <div>
     <p class="content-copy">
-      <a class="content-link" href="/documentation/articles/static-linux-getting-started.html">Instructions</a>
+      <a class="content-link" href="/documentation/articles/static-linux-getting-started.html">使用说明</a>
     </p>
   </div>
   {% include new-includes/components/static-linux-sdk-dev.html %}
-  <h3>Swift SDK for WebAssembly</h3>
+  <h3>适用于 WebAssembly 的 Swift SDK</h3>
   <div>
     <p class="content-copy">
-      <a class="content-link" href="/documentation/articles/wasm-getting-started.html">Instructions</a>
+      <a class="content-link" href="/documentation/articles/wasm-getting-started.html">使用说明</a>
     </p>
   </div>
   {% include new-includes/components/wasm-sdk-dev.html %}

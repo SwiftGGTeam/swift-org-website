@@ -1,119 +1,74 @@
 ---
 layout: page
-title: Mixing Swift and C++
+title: 混合使用 Swift 与 C++
 official_url: https://swift.org/documentation/cxx-interop/
 redirect_from:
 - /documentation/cxx-interop.html
 ---
 
-## Table of Contents
+## 目录 {#table-of-contents}
 {:.no_toc}
 
 * TOC
 {:toc}
 
-## Introduction
+## 简介 {#introduction}
 
-C++ interoperability is a new feature in Swift 5.9. 
-A great variety of C++ APIs can be called directly from Swift, and select Swift APIs can be used from C++.
+C++ 互操作性是 Swift 5.9 中的一项新特性。大量 C++ API 可以直接在 Swift 中调用，部分 Swift API 也可以在 C++ 中使用。
 
-This document is the reference guide describing how to mix Swift and C++. It
-describes how C++ APIs get imported into Swift, and provides examples showing
-how various C++ APIs can be used in Swift. It also describes how Swift APIs
-get exposed to C++, and provides examples showing how the exposed Swift APIs
-can be used from C++.
+本文档是介绍如何混合使用 Swift 与 C++ 的参考指南。它描述了 C++ API 如何被导入到 Swift 中，并通过示例展示如何在 Swift 中使用各种 C++ API。它还描述了 Swift API
+如何暴露给 C++，并通过示例展示如何在 C++ 中使用这些暴露出来的 Swift API。
 
 * * *
 
 <div class="info" markdown="1">
-C++ interoperability is an actively evolving feature of Swift.
-It currently supports interoperation between a subset of language features.
-The [status page](status) provides an
-overview of the currently supported interoperability features, and
-lists the [existing constraints](status#constraints-and-limitations) as well.
+C++ 互操作性是 Swift 中一项仍在积极演进的特性。目前它支持部分语言特性之间的互操作。[状态页面](status)概述了当前支持的互操作性特性，同时列出了[现有的约束](status#constraints-and-limitations)。
 
-Future releases of Swift might change how Swift and C++
-interoperate,
-as the Swift community gathers feedback from real world adoption of C++
-interoperability in mixed Swift and C++ codebases.
-Please provide the feedback that you have on the
-[Swift forums](https://forums.swift.org/c/development/c-interoperability/), or
-by filing an [issue on GitHub](https://github.com/swiftlang/swift/issues/new/choose).
-Future changes to the design or functionality of C++ interoperability will not
-break code in existing codebases [by default](#source-stability-guarantees-for-mixed-language-codebases).
+随着 Swift 社区从 C++ 互操作性在 Swift 与 C++ 混合代码库中的实际应用中收集反馈，未来的 Swift 版本可能会改变 Swift 与 C++
+的互操作方式。如有任何反馈，请在
+[Swift 论坛](https://forums.swift.org/c/development/c-interoperability/)上提出，或[在 GitHub 上提交 issue](https://github.com/swiftlang/swift/issues/new/choose)。未来对 C++ 互操作性设计或功能的更改，[默认](#source-stability-guarantees-for-mixed-language-codebases)不会破坏现有代码库中的代码。
 </div>
 
-## Overview
+## 概述 {#overview}
 
-This section provides a high-level overview of how to mix Swift and C++. You can
-get started by [enabling C++ interoperability](#enabling-c-interoperability) in
-Swift. You will then want to understand how Swift
-[imports C++ headers](#importing-c-into-swift), and how the imported C++
-types and functions are [represented by the Swift compiler](#working-with-imported-c-apis).
-After that, you will want to look over the follow-up sections that describe
-[how to use](#using-c-types-and-functions-in-swift) the imported C++ APIs in Swift.
-You should also take a look at how Swift APIs
-[can be exposed](#exposing-swift-apis-to-c) to the rest of your C++ codebase.
-If you're interested in using Swift APIs from C++, you will definitely want
-to look over the follow-up sections that describe
-[how to use](#using-swift-types-and-functions-from-c) the exposed Swift APIs in C++.
+本节从宏观层面概述如何混合使用 Swift 与 C++。你可以先在 Swift 中[启用 C++ 互操作性](#enabling-c-interoperability)。接着，你需要了解 Swift 如何[导入 C++ 头文件](#importing-c-into-swift)，以及导入的 C++
+类型和函数是如何[由 Swift 编译器表示的](#working-with-imported-c-apis)。之后，你需要浏览后续章节，了解[如何在 Swift 中使用](#using-c-types-and-functions-in-swift)导入的 C++ API。你还应该了解如何将 Swift API
+[暴露给](#exposing-swift-apis-to-c)你的 C++ 代码库的其余部分。如果你有兴趣在 C++ 中使用 Swift API，那么一定要浏览后续章节，了解[如何在 C++ 中使用](#using-swift-types-and-functions-from-c)暴露出来的 Swift API。
 
-### Enabling C++ Interoperability
+### 启用 C++ 互操作性 {#enabling-c-interoperability}
 
-Swift code interoperates with C and Objective-C APIs by default.
-You must enable interoperability with C++ if you want to use
-C++ APIs from Swift, or expose Swift APIs to C++.
+Swift 代码默认可以与 C 和 Objective-C API 互操作。如果你想在 Swift 中使用 C++ API，或将 Swift API 暴露给 C++，就必须启用与 C++ 的互操作性。
 
-The following guides describe how C++ interoperability can be enabled when
-working with a specific build system or IDE:
+以下指南介绍了在使用特定构建系统或 IDE 时如何启用 C++ 互操作性：
 
-- [Read how to use C++ APIs from Swift in a Swift package](project-build-setup#mixing-swift-and-c-using-swift-package-manager)
-- [Read how to mix Swift and C++ in an Xcode project](project-build-setup#mixing-swift-and-c-using-xcode)
+- [了解如何在 Swift 包中从 Swift 使用 C++ API](project-build-setup#mixing-swift-and-c-using-swift-package-manager)
+- [了解如何在 Xcode 项目中混合使用 Swift 与 C++](project-build-setup#mixing-swift-and-c-using-xcode)
 
-Other build systems can enable C++ interoperability by passing in the required
-flag to the Swift compiler:
+其他构建系统可以通过向 Swift 编译器传递所需的标志来启用 C++ 互操作性：
 
-- [Read how to enable C++ interoperability when invoking Swift compiler directly](project-build-setup#mixing-swift-and-c-using-other-build-systems)
+- [了解在直接调用 Swift 编译器时如何启用 C++ 互操作性](project-build-setup#mixing-swift-and-c-using-other-build-systems)
 
-### Importing C++ into Swift
+### 将 C++ 导入 Swift {#importing-c-into-swift}
 
-Header files are commonly used to describe the public interface of a
-C++ library. They contain type and template definitions, and also
-declarations for functions and methods, whose bodies are often placed into
-implementation files that are then compiled by the C++ compiler.
+头文件通常用于描述 C++ 库的公共接口。它们包含类型和模板的定义，以及函数和方法的声明，而这些函数和方法的函数体通常放在实现文件中，再由 C++ 编译器进行编译。
 
-The Swift compiler embeds the [Clang](https://clang.llvm.org/) compiler.
-This allows Swift to import C++ header files using
-[Clang modules](https://clang.llvm.org/docs/Modules.html). Clang modules
-provide a more robust and efficient semantic model of C++ headers as
-compared to the preprocessor-based model of directly including the contents of
-header files using the `#include` directive.
+Swift 编译器内嵌了 [Clang](https://clang.llvm.org/) 编译器。这使得 Swift 能够使用
+[Clang 模块](https://clang.llvm.org/docs/Modules.html)导入 C++ 头文件。与使用 `#include` 指令直接引入头文件内容的、基于预处理器的模型相比，
+Clang 模块为 C++ 头文件提供了更健壮、更高效的语义模型。
 
-> Swift currently cannot import
-> [C++ modules](https://en.cppreference.com/w/cpp/language/modules)
-> introduced in the C++20 language standard.
+> Swift 目前无法导入 C++20 语言标准中引入的
+> [C++ 模块](https://en.cppreference.com/w/cpp/language/modules)。
 
-### Creating a Clang Module
+### 创建 Clang 模块 {#creating-a-clang-module}
 
-In order for Swift to import a Clang module, it needs to find a
-`module.modulemap` file that describes how a collection of C++ headers maps
-to a Clang module.
+为了让 Swift 能够导入 Clang 模块，它需要找到一个
+`module.modulemap` 文件，该文件描述了一组 C++ 头文件如何映射到一个 Clang 模块。
 
-Some IDEs and build systems can generate a module map file for a
-C++ build target automatically.
-Swift Package Manager automatically generates a module map file
-when it [finds an umbrella header](project-build-setup#importing-headers-from-a-c-package-target)
-in a C++ target. Xcode automatically generates a module map file for a
-framework target, with the module map referencing framework's public headers.
-In other cases you might be required to create a module
-map manually.
+一些 IDE 和构建系统可以为 C++ 构建 target
+自动生成模块映射文件。当 Swift 包管理器在 C++ target 中[找到伞头文件（umbrella header）](project-build-setup#importing-headers-from-a-c-package-target)时，会自动生成模块映射文件。Xcode 会为
+framework target 自动生成模块映射文件，该模块映射会引用 framework 的公共头文件。在其他情况下，你可能需要手动创建模块映射。
 
-The recommended way to manually create a module map is to list all the header
-files from a specific C++ target that you want to make available to Swift.
-For example, let's say we want to create a module map for a C++
-library `forestLib`. This library has two header files: `forest.h` and `tree.h`.
-In this case we can follow the recommended approach and create a module map
-that has two `header` directives:
+手动创建模块映射的推荐方式是：列出特定 C++ target 中所有你希望提供给 Swift 的头文件。例如，假设我们要为 C++ 库 `forestLib` 创建模块映射。该库有两个头文件：`forest.h` 和 `tree.h`。在这种情况下，我们可以按照推荐的方式，创建一个包含两条 `header` 指令的模块映射：
 
 ```shell
 module forestLib {
@@ -124,15 +79,9 @@ module forestLib {
 }
 ```
 
-The `export *` directive is another
-recommended addition to the module map.
-It ensures that the types from Clang modules imported
-into the `forestLib` module are visible to Swift as well.
+`export *` 指令是另一项推荐添加到模块映射中的内容。它确保导入到 `forestLib` 模块中的 Clang 模块里的类型对 Swift 同样可见。
 
-The module map file should be placed right next to the header files it
-references.
-For example, in the `forestLib` library, the module map would
-go into the `include` directory:
+模块映射文件应当紧挨着它所引用的头文件放置。例如，在 `forestLib` 库中，模块映射应当放在 `include` 目录中：
 
 ~~~ shell
 forestLib
@@ -144,23 +93,18 @@ forestLib
 └── tree.cpp
 ~~~
 
-Now that `forestLib` has a module map, Swift can import it when
-C++ interoperability is enabled. In order for Swift to find the `forestLib`
-module, the build system must pass the import path flag (`-I`) that
-points to `forestLib/include` when it's invoking the Swift compiler.
+现在 `forestLib` 有了模块映射，在启用 C++ 互操作性时，
+Swift 就可以导入它了。为了让 Swift 找到 `forestLib`
+模块，构建系统在调用 Swift 编译器时，必须传入指向
+`forestLib/include` 的导入路径标志（`-I`）。
 
-For more information on the syntax and the semantics of module map files, please
-see Clang's
-[module map language documentation](https://clang.llvm.org/docs/Modules.html#module-map-language).
+有关模块映射文件语法和语义的更多信息，请参阅 Clang 的[模块映射语言文档](https://clang.llvm.org/docs/Modules.html#module-map-language)。
 
-### Working with Imported C++ APIs
+### 使用导入的 C++ API {#working-with-imported-c-apis}
 
-The Swift compiler represents the imported C++ types and functions
-using Swift declarations once a Clang module is imported. This allows Swift code
-to use C++ types and functions as if they were Swift types and functions.
+一旦导入了 Clang 模块，Swift 编译器就会使用 Swift 声明来表示导入的 C++ 类型和函数。这使得 Swift 代码可以像使用 Swift 类型和函数一样使用 C++ 类型和函数。
 
-For example, Swift can represent the following C++ enumeration and
-the following C++ class from the `forestLib` library:
+例如，Swift 可以表示 `forestLib` 库中的以下 C++ 枚举和 C++ 类：
 
 ```c++
 enum class TreeKind {
@@ -177,7 +121,7 @@ private:
 };
 ```
 
-A Swift enumeration is used internally by the Swift compiler to represent `TreeKind`:
+Swift 编译器在内部使用一个 Swift 枚举来表示 `TreeKind`：
 
 ```swift
 enum TreeKind : Int32 {
@@ -187,7 +131,7 @@ enum TreeKind : Int32 {
 }
 ```
 
-A Swift structure is used internally by the Swift compiler to represent `Tree`:
+Swift 编译器在内部使用一个 Swift 结构体来表示 `Tree`：
 
 ```
 struct Tree {
@@ -195,8 +139,8 @@ struct Tree {
 }
 ```
 
-Such structure can be used directly in Swift, just like any other Swift
-structure:
+这样的结构体可以直接在 Swift 中使用，就像其他任何 Swift
+结构体一样：
 
 ```swift
 import forestLib
@@ -204,38 +148,22 @@ import forestLib
 let tree = Tree(.Oak)
 ```
 
-Swift uses C++ types and
-calls C++ functions directly, without any kind of indirection or wrapping.
-In the example shown above,
-Swift directly calls the C++ constructor for class `Tree`, and stores the
-resulting object directly into the `tree` variable.
+Swift 直接使用 C++ 类型、直接调用 C++ 函数，没有任何形式的间接调用或包装。在上面的示例中，
+Swift 直接调用类 `Tree` 的 C++ 构造函数，并将得到的对象直接存储到 `tree` 变量中。
 
-A subsequent section of this guide provides more details on
-[how to use](#using-c-types-and-functions-in-swift) the imported C++ APIs in Swift.
+本指南的后续章节将更详细地介绍[如何在 Swift 中使用](#using-c-types-and-functions-in-swift)导入的 C++ API。
 
-### Exposing Swift APIs to C++
+### 将 Swift API 暴露给 C++ {#exposing-swift-apis-to-c}
 
-In addition to importing and using C++ APIs, the Swift compiler is also
-capable of exposing Swift APIs from a Swift module to C++. This makes it
-possible to gradually integrate Swift into an existing C++ codebase.
+除了导入和使用 C++ API 之外，Swift 编译器还能够将 Swift 模块中的 Swift API 暴露给 C++。这使得将 Swift 逐步集成到现有的 C++ 代码库中成为可能。
 
-Swift APIs can be accessed by including a header
-file that the build system generates when building a Swift module.
-Some build systems generate the header automatically.
-Xcode can automatically generate the header file for a framework or an App target.
-Other build configurations
-can generate the header manually by following the steps
-outlined on the
-[project and build setup page](project-build-setup#generating-c-header-with-exposed-swift-apis).
-Swift functions can take C++ types as parameters. When using these Swift APIs from C++,
-the headers for C++ types in the Swift function signatures need to be included
-before including the generated interoperability header.
+可以通过引入构建系统在构建 Swift 模块时生成的头文件来访问 Swift API。一些构建系统会自动生成该头文件。
+Xcode 可以为 framework 或 App target 自动生成该头文件。其他构建配置可以按照[项目与构建设置页面](project-build-setup#generating-c-header-with-exposed-swift-apis)
+中列出的步骤手动生成该头文件。
+Swift 函数可以接受 C++ 类型作为参数。在 C++ 中使用这些 Swift API 时，需要先引入 Swift 函数签名中所用 C++ 类型的头文件，再引入生成的互操作头文件。
 
-The generated header uses C++ types and functions
-to represent Swift types and functions. When C++ interoperability is enabled,
-Swift generates C++ bindings for all the supported public types and functions
-in a Swift module. For example, the following Swift function can be called
-from C++:
+生成的头文件使用 C++ 类型和函数来表示 Swift 类型和函数。启用 C++ 互操作性后，
+Swift 会为 Swift 模块中所有受支持的公共类型和函数生成 C++ 绑定。例如，下面的 Swift 函数可以在 C++ 中调用：
 
 ```swift
 // Swift module 'forestRenderer'
@@ -246,11 +174,7 @@ public func renderTreeToAscii(_ tree: Tree) -> String {
 }
 ```
 
-An inline C++ function that calls the implementation of `renderTreeToAscii`
-directly will be present in the header generated by the Swift compiler for the
-`forestRenderer` module. It can be called from C++ code once the C++
-file includes the generated header. Since the Swift API refers to `Tree`, a
-type defined in C++, we need to include `Tree.hpp` before the generated header:
+Swift 编译器为 `forestRenderer` 模块生成的头文件中，会包含一个直接调用 `renderTreeToAscii` 实现的内联 C++ 函数。一旦 C++ 文件引入了生成的头文件，就可以在 C++ 代码中调用它。由于该 Swift API 引用了 `Tree`（一个在 C++ 中定义的类型），我们需要在引入生成的头文件之前先引入 `Tree.hpp`：
 
 ```c++
 #include "Tree.hpp"
@@ -263,70 +187,46 @@ void printTreeArt(const Tree &tree) {
 }
 ```
 
-The [C++ interoperability status page](status#supported-swift-apis)
-describes which Swift language constructs and standard library types can be
-exposed to C++. Some unsupported Swift APIs are mapped
-to empty unavailable C++ declarations in the generated header, so you'll get an
-error in the C++ code when you try to use something that's not exposed to C++.
+[C++ 互操作性状态页面](status#supported-swift-apis)
+描述了哪些 Swift 语言结构和标准库类型可以暴露给 C++。一些不受支持的 Swift API 会在生成的头文件中被映射为空的、不可用的 C++ 声明，因此当你试图使用未暴露给 C++ 的内容时，
+C++ 代码中会产生错误。
 
-### Source Stability Guarantees for Mixed-Language Codebases
+### 混合语言代码库的源代码稳定性保证 {#source-stability-guarantees-for-mixed-language-codebases}
 
-The way Swift interoperates with C++ is still evolving. Some changes
-in future releases of Swift will require source changes in mixed
-Swift and C++ codebases
-that have already adopted C++ interoperability. However, Swift will not
-force you to adopt new or evolved C++ interoperability features when adopting
-a new version of the Swift toolchain. To make that possible, future Swift releases
-will provide multiple compatibility versions of C++
-interoperability, just like Swift provides support for multiple compatibility
-versions of the base Swift language. This means that a project using the current
-compatibility version of C++ interoperability will be insulated from any changes
-made in subsequent releases, and it can move to newer compatibility versions
-at its own pace.
+Swift 与 C++ 的互操作方式仍在演进中。未来 Swift 版本中的一些更改将要求已经采用 C++ 互操作性的
+Swift 与 C++ 混合代码库修改源代码。不过，在你采用新版本的 Swift 工具链时，
+Swift 不会强迫你采用新的或演进后的 C++ 互操作性特性。为此，未来的 Swift 版本将提供多个 C++ 互操作性兼容版本，就像 Swift 为基础 Swift 语言提供多个兼容版本的支持一样。这意味着使用当前
+C++ 互操作性兼容版本的项目，将不受后续版本中任何更改的影响，并且可以按照自己的节奏迁移到更新的兼容版本。
 
-## Using C++ Types and Functions in Swift
+## 在 Swift 中使用 C++ 类型和函数 {#using-c-types-and-functions-in-swift}
 
-A wide array of C++ types and functions can be used directly from Swift.
-This section goes over the fundamentals of how the supported types and
-functions can be used from Swift.
+大量 C++ 类型和函数可以直接在 Swift 中使用。本节介绍在 Swift 中使用受支持的类型和函数的基础知识。
 
-### Calling C++ Functions
+### 调用 C++ 函数 {#calling-c-functions}
 
-C++ functions from imported modules can be called using the
-familiar function call syntax from Swift. For example, this C++ function
-is available in Swift:
+可以使用 Swift 中熟悉的函数调用语法来调用导入模块中的 C++ 函数。例如，下面这个 C++ 函数可以在 Swift 中使用：
 
 ```c++
 void printWelcomeMessage(const std::string &name);
 ```
 
-Swift code can call such function as if it was a regular Swift function:
+Swift 代码可以像调用普通 Swift 函数一样调用该函数：
 
 ```swift
 printWelcomeMessage("Thomas")
 ```
 
-### C++ Structures and Classes are Value Types by Default
+### C++ 结构体和类默认是值类型 {#c-structures-and-classes-are-value-types-by-default}
 
-Swift maps C++ structures and classes to Swift `struct` types by default.
-Swift considers them to be
-[value types](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures#Structures-and-Enumerations-Are-Value-Types). This means that they're always copied
-when they're passed around in your Swift code.
+Swift 默认将 C++ 结构体和类映射为 Swift 的 `struct` 类型。
+Swift 将它们视为[值类型](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures#Structures-and-Enumerations-Are-Value-Types)。这意味着在 Swift 代码中传递它们时，它们总是会被复制。
 
-The special members of a C++ structure or class type are used by Swift when it
-needs to perform a copy of a value or dispose of a value when it goes out of
-scope. If the C++ type has a copy
-constructor, Swift will use it when a value of such type is copied in
-Swift. And if the C++ type has a destructor, Swift will call the destructor when
-a Swift value of such type is destroyed.
+当 Swift 需要复制一个值，或在值离开作用域时销毁它，会使用 C++ 结构体或类类型的特殊成员函数。如果 C++ 类型有拷贝构造函数，在 Swift 中复制该类型的值时，Swift 就会使用它。如果 C++ 类型有析构函数，在销毁该类型的 Swift 值时，
+Swift 就会调用该析构函数。
 
-C++ structures and classes with a deleted copy constructor are represented as
-non-copyable Swift types (`~Copyable`). If a C++ type has a valid copy
-constructor, it is still possible to make it non-copyable in Swift by annotating
-it with a `SWIFT_NONCOPYABLE` macro.
+拷贝构造函数被删除的 C++ 结构体和类，会被表示为不可复制的 Swift 类型（`~Copyable`）。如果某个 C++ 类型有有效的拷贝构造函数，仍然可以通过使用 `SWIFT_NONCOPYABLE` 宏对其进行标注，使其在 Swift 中成为不可复制类型。
 
-For example, this `FileDescriptor` has an implicit copy constructor. Annotating it with `SWIFT_NONCOPYABLE`
-makes Swift import it as `~Copyable`, while leaving the type copyable in C++.
+例如，下面的 `FileDescriptor` 有一个隐式拷贝构造函数。使用 `SWIFT_NONCOPYABLE` 对其进行标注，会使 Swift 将其导入为 `~Copyable`，同时在 C++ 中该类型仍然是可复制的。
 
 ```c++
 struct SWIFT_NONCOPYABLE FileDescriptor {
@@ -334,13 +234,9 @@ struct SWIFT_NONCOPYABLE FileDescriptor {
 };
 ```
 
-A type annotated with `SWIFT_NONCOPYABLE` must still be movable in C++. This may
-require explicitly declaring the move constructor in cases where it would
-otherwise be implicitly deleted.
+使用 `SWIFT_NONCOPYABLE` 标注的类型在 C++ 中仍然必须是可移动的。在移动构造函数原本会被隐式删除的情况下，可能需要显式声明移动构造函数。
 
-Class templates may need more control over how copyability is determined for each specialization. 
-Consider this `ResourceWrapper`, which provides a copy constructor
-that copies its underlying resource:
+类模板可能需要更精细地控制每个特化的可复制性是如何确定的。以下面的 `ResourceWrapper` 为例，它提供了一个会复制其底层资源的拷贝构造函数：
 
 ```c++
 template <typename T>
@@ -351,17 +247,13 @@ struct ResourceWrapper {
 };
 ```
 
-By default, Swift imports every specialization of `ResourceWrapper`
-as `Copyable`, since it has a copy constructor.
-Applying `SWIFT_NONCOPYABLE` has the opposite effect: every specialization gets
-imported as `~Copyable`.
+默认情况下，由于 `ResourceWrapper` 有拷贝构造函数，
+Swift 会将它的每个特化都导入为 `Copyable`。应用 `SWIFT_NONCOPYABLE` 则会产生相反的效果：每个特化都会被导入为 `~Copyable`。
 
-Alternatively, there are two ways to make `ResourceWrapper`'s copyability
-depend on the template arguments.
+此外，还有两种方式可以让 `ResourceWrapper` 的可复制性取决于模板实参。
 
-**1. Constrain the copy constructor with a [`requires` clause](https://en.cppreference.com/cpp/language/requires) (since C++20).** 
-This is the idiomatic C++ approach and is preferred when concepts are available. 
-Instantiations of `ResourceWrapper` where `std::is_copy_constructible_v<T>` is true will be imported as `Copyable`, and as `~Copyable` otherwise:
+**1. 使用 [`requires` 子句](https://en.cppreference.com/cpp/language/requires)约束拷贝构造函数（C++20 起）。**
+这是符合 C++ 惯用法的方式，在可以使用 concept 时应优先采用。对于 `std::is_copy_constructible_v<T>` 为 true 的 `ResourceWrapper` 实例化，会被导入为 `Copyable`，否则会被导入为 `~Copyable`：
 
 ```c++
 template <typename T>
@@ -373,12 +265,9 @@ struct ResourceWrapper {
 };
 ```
 
-**2. Annotate the template with `SWIFT_COPYABLE_IF`.** 
-When `requires` is not an option, you can annotate the template 
-with `SWIFT_COPYABLE_IF` and list the template parameters that 
-determine copyability. 
-The specialization is imported as `Copyable` only when every listed parameter is
-itself imported as `Copyable`:
+**2. 使用 `SWIFT_COPYABLE_IF` 标注模板。**
+当无法使用 `requires` 时，你可以使用 `SWIFT_COPYABLE_IF`
+标注模板，并列出决定可复制性的模板形参。只有当列出的每个形参本身都被导入为 `Copyable` 时，该特化才会被导入为 `Copyable`：
 
 ```c++
 template <typename T>
@@ -389,24 +278,16 @@ struct SWIFT_COPYABLE_IF(T) ResourceWrapper {
 };
 ```
 
-For multiple parameters, list each one that participates. For example:
-`SWIFT_COPYABLE_IF(T1, T2)`.
+如果有多个形参，请列出每个参与决定的形参。例如：
+`SWIFT_COPYABLE_IF(T1, T2)`。
 
-All of the above describes how Swift imports a C++ type as a value type. 
-Some C++ types, however, are always passed around using a pointer 
-or a reference.
-As such it might not make sense to map them to value types in Swift. These
-types can be annotated in C++ to instruct the Swift compiler to map them to
-[reference types in Swift instead](#mapping-c-types-to-swift-reference-types).
+以上内容描述了 Swift 如何将 C++ 类型导入为值类型。然而，有些 C++ 类型总是通过指针或引用来传递。因此，将它们映射为 Swift 中的值类型可能并不合理。可以在 C++ 中对这些类型进行标注，指示 Swift 编译器将它们[映射为 Swift 中的引用类型](#mapping-c-types-to-swift-reference-types)。
 
-### Constructing C++ Types from Swift
+### 在 Swift 中构造 C++ 类型 {#constructing-c-types-from-swift}
 
-Public constructors inside C++ structures and classes
-that aren't copy or move constructors
-become initializers in Swift.
+C++ 结构体和类中非拷贝、非移动构造函数的公共构造函数，会成为 Swift 中的构造器。
 
-For example, all three constructors of the C++ `Color` class are
-available in Swift:
+例如，C++ `Color` 类的全部三个构造函数都可以在 Swift 中使用：
 
 ```c++
 class Color {
@@ -420,8 +301,8 @@ public:
 };
 ```
 
-The `Color` constructors shown above become initializers in Swift.
-Swift code can call them to create a value of type `Color`:
+上面展示的 `Color` 构造函数会成为 Swift 中的构造器。
+Swift 代码可以调用它们来创建 `Color` 类型的值：
 
 ```swift
 let theEmptiness = Color()
@@ -429,90 +310,61 @@ let oceanBlue = Color(0.0, 0.0, 1.0)
 let seattleGray = Color(0.7)
 ```
 
-### Accessing Data Members of a C++ Type
+### 访问 C++ 类型的数据成员 {#accessing-data-members-of-a-c-type}
 
-The public data members of C++ structures and classes become properties
-in Swift. For example, the data members of the `Color` class shown above
-can be accessed just like any other Swift property:
+C++ 结构体和类的公共数据成员会成为 Swift 中的属性。例如，上面展示的 `Color` 类的数据成员可以像其他任何 Swift 属性一样被访问：
 
 ```swift
 let color: Color = getRandomColor()
 print("Today I'm feeling \(color.red) red but also \(color.blue) blue")
 ```
 
-### Calling C++ Member Functions
+### 调用 C++ 成员函数 {#calling-c-member-functions}
 
-Member functions inside C++ structures and classes become methods in
-Swift.
+C++ 结构体和类中的成员函数会成为 Swift 中的方法。
 
-#### Constant Member Functions Are `nonmutating`
+#### 常量成员函数是 `nonmutating` 的 {#constant-member-functions-are-nonmutating}
 
-Constant member functions become `nonmutating` Swift methods, whereas
-member function without a `const` qualifier become `mutating` Swift methods.
-For example, this member function in the C++ `Color` class
-is considered to be a `mutating` method in Swift:
+常量成员函数会成为 `nonmutating` 的 Swift 方法，而没有 `const` 限定符的成员函数会成为 `mutating` 的 Swift 方法。例如，C++ `Color` 类中的这个成员函数在 Swift 中被视为 `mutating` 方法：
 
 ```c++
 void Color::invert() { ... }
 ```
 
-Mutable `Color` values can call `invert`:
+可变的 `Color` 值可以调用 `invert`：
 
 ```swift
 var red = Color(1.0, 0.0, 0.0)
 red.invert() // red becomes yellow.
 ```
 
-Constant `Color` values cannot call `invert`.
+常量 `Color` 值不能调用 `invert`。
 
-On the other hand, this constant member function is not a `mutating` method in
-Swift:
+另一方面，下面这个常量成员函数在 Swift 中不是 `mutating` 方法：
 
 ```c++
 Color Color::inverted() const { ... }
 ```
 
-Therefore constant `Color` values can call `inverted`:
+因此常量 `Color` 值可以调用 `inverted`：
 
 ```swift
 let darkGray = Color(0.2, 0.2, 0.2)
 let veryLightGray = darkGray.inverted()
 ```
 
-#### Constant Member Functions Must Not Mutate the Object
+#### 常量成员函数不得修改对象 {#constant-member-functions-must-not-mutate-the-object}
 
-The Swift compiler assumes that constant member functions do not
-mutate the instance that `this` points to. A violation of this assumption by a
-C++ member function could lead to Swift code not observing the mutation
-of the instance pointed to by `this` and using the original value of such
-instance for the rest of the Swift code execution.
+Swift 编译器假定常量成员函数不会修改 `this` 所指向的实例。如果 C++ 成员函数违反了这一假定，可能会导致 Swift 代码观察不到 `this` 所指向实例的修改，并在后续的 Swift 代码执行中一直使用该实例的原始值。
 
-C++ permits the mutation of `mutable` fields in constant member functions.
-Constant member functions in structures or classes with such fields
-still become `nonmutating` methods in Swift. Swift doesn't know which
-constant functions mutate the object, and which don't, so for the sake
-of better API usability Swift still assumes that such functions do not
-mutate the object. You should avoid calling constant member functions
-that mutate `mutable` fields from Swift, unless they're explicitly annotated with a `SWIFT_MUTATING` macro.
+C++ 允许在常量成员函数中修改 `mutable` 字段。在含有此类字段的结构体或类中，常量成员函数在 Swift 中仍然会成为 `nonmutating` 方法。Swift 并不知道哪些常量函数会修改对象、哪些不会，因此为了更好的 API 易用性，Swift 仍然假定此类函数不会修改对象。你应当避免在 Swift 中调用会修改 `mutable` 字段的常量成员函数，除非它们已显式使用 `SWIFT_MUTATING` 宏进行标注。
 
-The `SWIFT_MUTATING` macro allows you to explicitly annotate constant member
-functions that do mutate the object. Such functions then become `mutating`
-methods in Swift.
+`SWIFT_MUTATING` 宏允许你显式标注那些确实会修改对象的常量成员函数。这样，此类函数就会成为 Swift 中的 `mutating`
+方法。
 
-#### Member Functions Returning References Are Unsafe by Default
+#### 返回引用的成员函数默认是不安全的 {#member-functions-returning-references-are-unsafe-by-default}
 
-Member functions that return references, pointers, or
-certain structures/classes that contain references or pointers
-often return a reference that points inside of `this`, the object
-used to call the function.
-Such member functions are considered to be unsafe in Swift,
-as the returned reference
-is not associated with the owning object which can get
-destroyed while the reference is still in use. Swift automatically
-renames such member functions in order to emphasize their unsafety.
-Their Swift name is prefixed
-with two underscores and suffixed with `Unsafe`. For example, the following
-member function becomes the `__getRootTreeUnsafe` method in Swift:
+返回引用、指针，或返回某些包含引用或指针的结构体/类的成员函数，通常会返回一个指向 `this`（即用于调用该函数的对象）内部的引用。此类成员函数在 Swift 中被视为不安全的，因为返回的引用并没有与其所属对象相关联，而所属对象可能会在引用仍在使用时被销毁。Swift 会自动重命名此类成员函数，以强调其不安全性。它们的 Swift 名称会加上两个下划线作为前缀，并加上 `Unsafe` 作为后缀。例如，下面的成员函数在 Swift 中会成为 `__getRootTreeUnsafe` 方法：
 
 ```c++
 class Forest {
@@ -525,16 +377,11 @@ private:
 };
 ```
 
-The set of rules that determine which functions are unsafe, and the
-recommended guidelines for calling such methods safely from Swift
-are documented in an upcoming section that describes how to
-[safely work with C++ references and view types in Swift](#working-with-c-references-and-view-types-in-swift).
+决定哪些函数是不安全的一系列规则，以及在 Swift 中安全调用此类方法的推荐准则，记录在后面介绍如何[在 Swift 中安全地使用 C++ 引用和视图类型](#working-with-c-references-and-view-types-in-swift)的章节中。
 
-#### Overloaded Member Functions
+#### 重载的成员函数 {#overloaded-member-functions}
 
-C++ allows member functions to be overloaded based on their `const` qualifier.
-For example, the `Forest` class can have two `getRootTree` members, that differ
-only in their constness and their return type:
+C++ 允许根据 `const` 限定符重载成员函数。例如，`Forest` 类可以有两个 `getRootTree` 成员，它们仅在常量性和返回类型上有所不同：
 
 ```c++
 class Forest {
@@ -548,31 +395,24 @@ private:
 };
 ```
 
-The two `getRootTree` member functions become methods in Swift. Swift
-renames the `mutating` method to avoid having two ambiguous methods with
-the same name and arguments, when it finds that the type already has a
-`nonmutating` method with the same Swift name. The rename appends
-the `Mutating` suffix to the name of the `mutating` method.
-This rename is done before the safety of the method is taken into account.
-In the example shown above,
-the two `getRootTree` member functions become
-`__getRootTreeUnsafe` and `__getRootTreeMutatingUnsafe` methods in Swift,
-because they return a reference that points into the `Forest` object.
+这两个 `getRootTree` 成员函数都会成为 Swift 中的方法。当 Swift
+发现该类型已经有一个具有相同 Swift 名称的 `nonmutating` 方法时，会重命名 `mutating` 方法，以避免出现两个名称和参数都相同、有歧义的方法。重命名会在 `mutating` 方法的名称后追加 `Mutating` 后缀。这一重命名发生在考虑方法的安全性之前。在上面的示例中，由于这两个 `getRootTree` 成员函数返回的引用指向 `Forest` 对象内部，它们在 Swift 中会成为
+`__getRootTreeUnsafe` 和 `__getRootTreeMutatingUnsafe` 方法。
 
-#### Virtual Member Functions
+#### 虚成员函数 {#virtual-member-functions}
 
-Virtual methods of C++ value types cannot be called from Swift. This is similar
-to C++, where you can only call virtual methods on a pointer or a reference.
+无法在 Swift 中调用 C++ 值类型的虚方法。这与
+C++ 类似，在 C++ 中你只能通过指针或引用调用虚方法。
 
-#### Static Member Functions
+#### 静态成员函数 {#static-member-functions}
 
-Static C++ member functions become `static` Swift methods.
+C++ 静态成员函数会成为 `static` 的 Swift 方法。
 
-#### Bool Conversion Operator
+#### bool 转换运算符 {#bool-conversion-operator}
 
-When a C++ type defines a bool conversion operator (`operator bool()`), Swift
-represents it as an initializer `Bool(fromCxx:)`. This allows converting a C++
-object to a `Bool` value in Swift:
+当 C++ 类型定义了 bool 转换运算符（`operator bool()`）时，Swift
+会将其表示为构造器 `Bool(fromCxx:)`。这样就可以在 Swift 中将 C++
+对象转换为 `Bool` 值：
 
 ```c++
 class Connection {
@@ -588,19 +428,15 @@ if Bool(fromCxx: conn) {
 }
 ```
 
-Swift **does not** implicitly convert C++ types with `operator bool` to `Bool`.
-The conversion using `Bool(fromCxx:)` is always explicit in Swift.
+Swift **不会**将带有 `operator bool` 的 C++ 类型隐式转换为 `Bool`。在 Swift 中，使用 `Bool(fromCxx:)` 的转换始终是显式的。
 
-### Accessing Inherited Members from Swift
+### 在 Swift 中访问继承的成员 {#accessing-inherited-members-from-swift}
 
-A C++ class or structure becomes a standalone type in Swift. Its
-relationship with base C++ classes is not preserved in Swift.
-Swift tries its best to provide access to the members inherited from base
-classes of a C++ type. The public member functions and data members from a
-C++ base class become methods and properties in Swift, as if they
-were defined in the specific class itself.
+C++ 类或结构体在 Swift 中会成为一个独立的类型。它与
+C++ 基类之间的关系在 Swift 中不会被保留。
+Swift 会尽力提供对 C++ 类型从基类继承而来的成员的访问。C++ 基类的公共成员函数和数据成员会成为 Swift 中的方法和属性，就好像它们是在该类自身中定义的一样。
 
-For example, the following two C++ classes become two distinct Swift structures:
+例如，下面两个 C++ 类会成为两个不同的 Swift 结构体：
 
 ```c++
 class Plant {
@@ -616,8 +452,7 @@ public:
 };
 ```
 
-The `Fern` Swift structure gets an additional method named `water`, that
-calls member function `water` in the `Plant` C++ class:
+`Fern` Swift 结构体会获得一个名为 `water` 的额外方法，该方法会调用 `Plant` C++ 类中的成员函数 `water`：
 
 ```swift
 struct Plant {
@@ -631,11 +466,9 @@ struct Fern {
 }
 ```
 
-### Using C++ Enumerations
+### 使用 C++ 枚举 {#using-c-enumerations}
 
-Scoped C++ enumerations become Swift enumerations with raw values.
-All of their cases get mapped to Swift cases as well. For example,
-the following C++ enumeration is available in Swift:
+有作用域的 C++ 枚举会成为带有原始值的 Swift 枚举。它们的所有枚举项也都会映射为 Swift 的 case。例如，下面的 C++ 枚举可以在 Swift 中使用：
 
 ```c++
 enum class TreeKind {
@@ -645,7 +478,7 @@ enum class TreeKind {
 };
 ```
 
-It is represented in Swift as the following enumeration:
+它在 Swift 中表示为下面的枚举：
 
 ```swift
 enum TreeKind : Int32 {
@@ -655,7 +488,7 @@ enum TreeKind : Int32 {
 }
 ```
 
-It can be used just like any other `enum` in Swift:
+它可以像 Swift 中其他任何 `enum` 一样使用：
 
 ```swift
 func isConiferous(treeKind: TreeKind) -> Bool {
@@ -666,8 +499,7 @@ func isConiferous(treeKind: TreeKind) -> Bool {
 }
 ```
 
-Unscoped C++ enumerations become Swift structures. For example, the following
-unscoped `enum` becomes a Swift structure:
+无作用域的 C++ 枚举会成为 Swift 结构体。例如，下面这个无作用域的 `enum` 会成为一个 Swift 结构体：
 
 ```c++
 enum MushroomKind {
@@ -677,8 +509,8 @@ enum MushroomKind {
 }
 ```
 
-The cases of unscoped C++ enumerations become
-variables outside of the Swift structure:
+无作用域 C++ 枚举的枚举项会成为
+Swift 结构体之外的变量：
 
 ```swift
 struct MushroomKind : Hashable, Equatable, RawRepresentable {
@@ -691,21 +523,19 @@ var Portobello: MushroomKind { get }
 var Button: MushroomKind { get }
 ```
 
-### Using C++ Type Aliases
+### 使用 C++ 类型别名 {#using-c-type-aliases}
 
-A C++ `using` or `typedef` declaration becomes a `typealias` in Swift.
-For instance, the following `using` declaration becomes a `CustomString`
-type in Swift:
+C++ 的 `using` 或 `typedef` 声明会成为 Swift 中的 `typealias`。例如，下面的 `using` 声明会成为 Swift 中的 `CustomString`
+类型：
 
 ```c++
 using CustomString = std::string;
 ```
 
-### Using Class Templates
+### 使用类模板 {#using-class-templates}
 
-An instantiated specialization of a class or structure template is mapped
-to a distinct type in Swift. For example, the following uninstantiated
-C++ class template is not available in Swift by itself:
+类模板或结构体模板的已实例化特化会被映射为 Swift 中一个独立的类型。例如，下面这个未实例化的
+C++ 类模板本身在 Swift 中是不可用的：
 
 ```c++
 template<class T, class U>
@@ -718,12 +548,9 @@ public:
 };
 ```
 
-However,
-an instantiated specialization of a class template is available in Swift.
-it is treated like
-a regular C++ structure or class when it is mapped into Swift. For
-example, the `Fraction<int, float>` template specialization becomes a
-Swift structure:
+不过，类模板的已实例化特化在 Swift 中是可用的。在映射到 Swift 时，它会被当作普通的 C++ 结构体或类来处理。例如，
+`Fraction<int, float>` 模板特化会成为一个
+Swift 结构体：
 
 ```swift
 struct Fraction<CInt, Float> {
@@ -734,71 +561,58 @@ struct Fraction<CInt, Float> {
 }
 ```
 
-A function that returns a specialization like `Fraction<int, float>`
-is available in Swift:
+返回 `Fraction<int, float>` 这类特化的函数可以在 Swift 中使用：
 
 ```c++
 Fraction<int, float> getMagicNumber();
 ```
 
-Such function can be called from Swift like any other Swift function:
+此类函数可以像其他任何 Swift 函数一样在 Swift 中调用：
 
 ```
 let magicNum = getMagicNumber()
 print(magicNum.numerator, magicNum.denominator)
 ```
 
-A C++ type alias can refer to a specific specialization of a
-class template. For example, in order to construct
-`Fraction<int, float>` from Swift, you first want to create a
-C++ type alias that refers to such template specialization:
+C++ 类型别名可以引用类模板的某个特定特化。例如，为了在 Swift 中构造
+`Fraction<int, float>`，你首先需要创建一个引用该模板特化的 C++ 类型别名：
 
 ```c++
 // Bring `Fraction<int, float>` type to Swift with a C++ `using` declaration.
 using MagicFraction = Fraction<int, float>;
 ```
 
-Then you can use this type alias directly from Swift:
+然后你就可以直接在 Swift 中使用这个类型别名：
 
 ```swift
 let oneEights = MagicFraction(1, 8.0)
 print(oneEights.numerator)
 ```
 
-A [follow-up section of this document](#conforming-class-template-to-swift-protocol)
-describes how Swift generics and protocol extensions can be used to write
-generic Swift code that works with any specialization of a class template.
+[本文档的后续章节](#conforming-class-template-to-swift-protocol)
+介绍了如何使用 Swift 泛型和协议扩展编写适用于类模板任意特化的泛型 Swift 代码。
 
-## Customizing How C++ Maps to Swift
+## 自定义 C++ 到 Swift 的映射方式 {#customizing-how-c-maps-to-swift}
 
-The defaults that determine how C++ types and functions map to Swift can be
-changed by annotating a specific C++
-function or type with one of the provided customization macros. For example,
-you can choose to provide a different Swift name for a specific C++
-function using the `SWIFT_NAME` macro.
+可以使用所提供的自定义宏之一来标注特定的 C++
+函数或类型，从而改变决定 C++ 类型和函数如何映射到 Swift 的默认规则。例如，你可以使用 `SWIFT_NAME` 宏为特定的 C++
+函数提供不同的 Swift 名称。
 
-The `<swift/bridging>` header defines the customization macros that can be used
-to annotate C++ functions and types. This header ships with the
-Swift toolchain.
+`<swift/bridging>` 头文件定义了可用于标注 C++ 函数和类型的自定义宏。该头文件随
+Swift 工具链一起提供。
 
-> On Apple and Linux platforms both the system's C++ compiler and
-> the Swift compiler should find this header automatically.
-> On other platforms, like Windows, you might
-> need to add additional header search path flags (`-I`) to your C++ and Swift
-> compiler invocations to make sure that this header is found.
+> 在 Apple 和 Linux 平台上，系统的 C++ 编译器和
+> Swift 编译器都应该能够自动找到该头文件。
+> 在其他平台（例如 Windows）上，你可能
+> 需要在 C++ 和 Swift 编译器调用中添加额外的头文件搜索路径标志（`-I`），
+> 以确保能够找到该头文件。
 
-This section describes just two of the customization macros from
-the `<swift/bridging>` header. The other customization macros and their
-behavior are documented in the subsequent sections in this document.
-The [complete list](#list-of-customization-macros-in-swiftbridging) of all the
-customization macros is provided in the appendix.
+本节只介绍 `<swift/bridging>` 头文件中的两个自定义宏。其他自定义宏及其行为会在本文档的后续章节中介绍。附录中提供了所有自定义宏的[完整列表](#list-of-customization-macros-in-swiftbridging)。
 
-### Renaming C++ APIs in Swift
+### 在 Swift 中重命名 C++ API {#renaming-c-apis-in-swift}
 
-The `SWIFT_NAME` macro provides a different name for C++
-types and functions in Swift. C++ types can be renamed by specifying the Swift
-type name inside of the `SWIFT_NAME` macro. For example,
-the following C++ class gets renamed to `CxxLibraryError` structure in Swift:
+`SWIFT_NAME` 宏可以为 C++
+类型和函数在 Swift 中提供不同的名称。可以通过在 `SWIFT_NAME` 宏中指定 Swift 类型名来重命名 C++ 类型。例如，下面的 C++ 类在 Swift 中会被重命名为 `CxxLibraryError` 结构体：
 
 ```c++
 class Error {
@@ -806,9 +620,7 @@ class Error {
 } SWIFT_NAME(CxxLibraryError);
 ```
 
-When renaming a function, you need to specify the Swift function name
-(including argument labels) inside of the `SWIFT_NAME` macro.
-For example, the following C++ function gets renamed to `send` in Swift:
+重命名函数时，需要在 `SWIFT_NAME` 宏中指定 Swift 函数名（包括实参标签）。例如，下面的 C++ 函数在 Swift 中会被重命名为 `send`：
 
 ```c++
 #include <swift/bridging>
@@ -816,17 +628,16 @@ For example, the following C++ function gets renamed to `send` in Swift:
 void sendCopy(const std::string &) SWIFT_NAME(send(_:));
 ```
 
-You must use the new name when calling such function from Swift:
+在 Swift 中调用此类函数时，必须使用新名称：
 
 ```swift
 send("Hello, this is Swift!")
 ```
 
-### Mapping Getters and Setters to Computed Properties
+### 将 getter 和 setter 映射为计算属性 {#mapping-getters-and-setters-to-computed-properties}
 
-The `SWIFT_COMPUTED_PROPERTY` macro maps a C++ getter and setter member
-function to a computed property in Swift. For example, the following getter
-and setter pair is mapped to a single `treeKind` computed property in Swift:
+`SWIFT_COMPUTED_PROPERTY` 宏会将 C++ 的 getter 和 setter 成员函数映射为 Swift 中的计算属性。例如，下面这对 getter
+和 setter 在 Swift 中会被映射为单个 `treeKind` 计算属性：
 
 ```c++
 #include <swift/bridging>
@@ -840,7 +651,7 @@ public:
 };
 ```
 
-Such property can be mutated in Swift as it has a setter:
+由于该属性有 setter，因此可以在 Swift 中修改它：
 
 ```swift
 func makeNotAConiferousTree(tree: inout Tree) {
@@ -848,35 +659,30 @@ func makeNotAConiferousTree(tree: inout Tree) {
 }
 ```
 
-Both the getter and setter need to operate on the same underlying C++ type for
-this transformation to be successful in Swift.
+getter 和 setter 必须操作同一个底层 C++ 类型，这一转换才能在 Swift 中成功进行。
 
-It's possible to map just the getter to a computed property, a setter is not
-required for this transformation to work.
+也可以只将 getter 映射为计算属性，这一转换并不要求必须有 setter。
 
-## Extending C++ Types in Swift
+## 在 Swift 中扩展 C++ 类型 {#extending-c-types-in-swift}
 
-Swift [extensions](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions)
-can add new functionality to C++ types in Swift. They can also
-conform an existing C++ type to a Swift protocol.
+Swift [扩展](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions)
+可以在 Swift 中为 C++ 类型添加新功能。它们还可以让现有的 C++ 类型遵循 Swift 协议。
 
-> Extensions can add new functionality to a C++ type, but they can't override
-> existing functionality of a C++ type.
+> 扩展可以为 C++ 类型添加新功能，但不能重写
+> C++ 类型的现有功能。
 
-### Conforming C++ Type to Swift Protocol
+### 让 C++ 类型遵循 Swift 协议 {#conforming-c-type-to-swift-protocol}
 
-Swift protocol conformance can be added to a C++ type retroactively
-(after the type has been defined). Such conformance enables the
-following use cases in Swift:
+可以追溯地（在类型定义之后）为 C++ 类型添加
+Swift 协议遵循。这样的遵循使得
+Swift 中可以实现以下用例：
 
-- Generic Swift functions and types
-[constrained by protocols](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics#Type-Constraints)
- can work with a conforming C++ value.
-- A [protocol type](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols#Protocols-as-Types)
- can represent a conforming C++ value.
+- [受协议约束](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics#Type-Constraints)的泛型 Swift 函数和类型可以使用遵循协议的 C++ 值。
+- [协议类型](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols#Protocols-as-Types)
+ 可以表示遵循协议的 C++ 值。
 
-For example, a Swift extension can add
-`Hashable` conformance to the C++ class `Tree`:
+例如，Swift 扩展可以为 C++ 类 `Tree` 添加
+`Hashable` 遵循：
 
 ```swift
 extension Tree: Hashable {
@@ -890,7 +696,7 @@ extension Tree: Hashable {
 }
 ```
 
-Such conformance then lets you use `Tree` as a key in a Swift dictionary:
+这样的遵循让你可以将 `Tree` 用作 Swift 字典的键：
 
 ```swift
 let treeEmoji: Dictionary<Tree, String> = [
@@ -899,11 +705,9 @@ let treeEmoji: Dictionary<Tree, String> = [
 ]
 ```
 
-### Conforming Class Template to Swift Protocol
+### 让类模板遵循 Swift 协议 {#conforming-class-template-to-swift-protocol}
 
-A Swift extension can add protocol conformance to a specific class template
-specialization in Swift. For example, instantiated
-specializations of the following class template are available in Swift:
+Swift 扩展可以在 Swift 中为类模板的某个特定特化添加协议遵循。例如，下面这个类模板的已实例化特化在 Swift 中是可用的：
 
 ```c++
 template<class T>
@@ -921,8 +725,8 @@ SerializedInt getSerializedInt();
 SerializedFloat getSerializedFloat();
 ```
 
-Such template specializations can conform to a protocol using a Swift
-`extension`:
+这些模板特化可以通过 Swift `extension`
+遵循某个协议：
 
 ```swift
 // Swift module 'Serialization'
@@ -936,15 +740,10 @@ protocol Deserializable {
 extension SerializedInt: Deserializable {}
 ```
 
-In the example above `SerializedInt` conforms to the `Deserializable` protocol.
-However, other specializations of the class template, like `SerializedFloat`,
-do not conform to `Deserializable`.
+在上面的示例中，`SerializedInt` 遵循了 `Deserializable` 协议。但是，该类模板的其他特化（例如 `SerializedFloat`）并不遵循 `Deserializable`。
 
-The `SWIFT_CONFORMS_TO_PROTOCOL` customization macro from the `<swift/bridging>`
-header can be used to conform all specializations of a class template to
-a Swift protocol automatically. For example, the
-definition of the `SerializedValue` class template can be annotated with
-`SWIFT_CONFORMS_TO_PROTOCOL`:
+可以使用 `<swift/bridging>` 头文件中的 `SWIFT_CONFORMS_TO_PROTOCOL` 自定义宏，让类模板的所有特化自动遵循某个 Swift 协议。例如，可以使用 `SWIFT_CONFORMS_TO_PROTOCOL` 标注
+`SerializedValue` 类模板的定义：
 
 ```c++
 template<class T>
@@ -957,11 +756,7 @@ public:
 } SWIFT_CONFORMS_TO_PROTOCOL(Serialization.Deserializable);
 ```
 
-The `SWIFT_CONFORMS_TO_PROTOCOL` annotation makes all specializations,
-like `SerializedInt` and `SerializedFloat`,
-conform to `Deserializable` automatically in Swift. This makes it possible
-to add functionality to all specializations of a class
-template in Swift, by using a protocol extension:
+`SWIFT_CONFORMS_TO_PROTOCOL` 标注会让所有特化（例如 `SerializedInt` 和 `SerializedFloat`）在 Swift 中自动遵循 `Deserializable`。这样就可以在 Swift 中通过协议扩展，为类模板的所有特化添加功能：
 
 ```swift
 extension Deserializable {
@@ -973,9 +768,7 @@ extension Deserializable {
 }
 ```
 
-This also lets you use any
-specialization in constrained generic code without any additional explicit
-conformances:
+这也让你可以在受约束的泛型代码中使用任意特化，而无需任何额外的显式遵循：
 
 ```swift
 func printDeserialized<T: Deserializable>(_ item: T) {
@@ -988,16 +781,14 @@ printDeserialized(getSerializedInt())
 printDeserialized(getSerializedFloat())
 ```
 
-### Accessing Private C++ Members in Swift
+### 在 Swift 中访问 C++ 私有成员 {#accessing-private-c-members-in-swift}
 
-By default, `private` and `protected` members of a C++ type are not accessible from Swift.
-The `SWIFT_PRIVATE_FILEID` annotation lets you designate a specific Swift file where
-extensions of the annotated C++ type may access its non-public members.
-This is useful when writing a Swift wrapper around a C++ type that needs to access
-`private` or `protected` implementation details.
+默认情况下，C++ 类型的 `private` 和 `protected` 成员无法在 Swift 中访问。
+`SWIFT_PRIVATE_FILEID` 标注让你可以指定一个特定的 Swift 文件，在该文件中，被标注 C++ 类型的扩展可以访问其非公共成员。当你编写一个需要访问 `private` 或 `protected` 实现细节的
+C++ 类型的 Swift 包装器时，这会很有用。
 
-For example, suppose you want to write a Swift wrapper that accesses the private
-members of `DataBuffer`:
+例如，假设你想编写一个访问 `DataBuffer` 私有成员的
+Swift 包装器：
 
 ```c++
 #include <swift/bridging>
@@ -1010,8 +801,7 @@ private:
 } SWIFT_PRIVATE_FILEID("MyModule/DataBufferExt.swift");
 ```
 
-Extensions of `DataBuffer` declared in `MyModule/DataBufferExt.swift` may access
-the private `count` field and `resize` method:
+在 `MyModule/DataBufferExt.swift` 中声明的 `DataBuffer` 扩展可以访问私有的 `count` 字段和 `resize` 方法：
 
 ```swift
 // MyModule/DataBufferExt.swift
@@ -1023,55 +813,34 @@ extension DataBuffer {
 }
 ```
 
-Outside of extensions, or in any other Swift file, these members remain inaccessible.
+在扩展之外，或在其他任何 Swift 文件中，这些成员仍然不可访问。
 
-Only one `SWIFT_PRIVATE_FILEID` annotation is allowed per C++ type.
-The file ID passed to `SWIFT_PRIVATE_FILEID` uses the format `"ModuleName/filename.swift"`.
-The directory path of the file within the module does not matter —
-a file at `Sources/helpers/DataBufferExt.swift` compiled in `MyModule`
-matches `"MyModule/DataBufferExt.swift"`.
+每个 C++ 类型只允许有一个 `SWIFT_PRIVATE_FILEID` 标注。传给 `SWIFT_PRIVATE_FILEID` 的文件 ID 使用 `"ModuleName/filename.swift"` 格式。文件在模块中的目录路径无关紧要——
+在 `MyModule` 中编译的 `Sources/helpers/DataBufferExt.swift` 文件可以匹配 `"MyModule/DataBufferExt.swift"`。
 
-Both `private` and `protected` C++ members are imported as `private` members in Swift.
-Derived C++ types can access `protected` base members as long as they are also
-annotated with `SWIFT_PRIVATE_FILEID`.
+C++ 的 `private` 和 `protected` 成员在 Swift 中都会被导入为 `private` 成员。派生的 C++ 类型可以访问基类的 `protected` 成员，前提是它们也使用了 `SWIFT_PRIVATE_FILEID` 进行标注。
 
-## Working with C++ Containers
+## 使用 C++ 容器 {#working-with-c-containers}
 
-C++ container types, like the [`std::vector`](https://en.cppreference.com/w/cpp/container/vector) class
-template,
-typically provide iterator-based APIs for users in C++.
-Using a C++ iterator is [unsafe](#do-not-use-c-iterators-in-swift)
-in Swift, as such use is not
-associated with its owning container which can get destroyed
-while the iterator is still in use.
-Instead of relying on C++ iterators, Swift automatically
-conforms some C++ container types to protocols that:
+C++ 容器类型（例如 [`std::vector`](https://en.cppreference.com/w/cpp/container/vector) 类模板）通常在 C++ 中为用户提供基于迭代器的 API。在 Swift 中使用 C++ 迭代器是[不安全的](#do-not-use-c-iterators-in-swift)，因为这种用法并没有与其所属容器相关联，而所属容器可能会在迭代器仍在使用时被销毁。
+Swift 不依赖 C++ 迭代器，而是会自动让某些 C++ 容器类型遵循以下协议，这些协议：
 
-- Allow safe access to the underlying container in Swift using standard Swift
-  APIs.
-- Provide a way to convert a C++ container to a Swift collection type.
+- 允许在 Swift 中使用标准 Swift
+  API 安全地访问底层容器。
+- 提供将 C++ 容器转换为 Swift 集合类型的方法。
 
-These protocols and their conformance rules are described below.
-The recommended approach for using C++ containers that conform to these
-protocols is summarized in a
-[follow-up section](#recommended-approach-for-using-c-containers).
+下面介绍这些协议及其遵循规则。[后续章节](#recommended-approach-for-using-c-containers)总结了使用遵循这些协议的 C++ 容器的推荐方式。
 
-### Some C++ Containers Are Swift Collections
+### 部分 C++ 容器是 Swift 集合 {#some-c-containers-are-swift-collections}
 
-Swift conforms C++ containers that provide random access to their
-elements, like `std::vector`, to Swift's `RandomAccessCollection` protocol
-automatically. For example, the `std::vector` container returned by this
-function is conformed to the `RandomAccessCollection` protocol
-automatically by Swift:
+Swift 会自动让提供元素随机访问的 C++ 容器（例如 `std::vector`）遵循 Swift 的 `RandomAccessCollection` 协议。例如，下面这个函数返回的 `std::vector` 容器会由 Swift 自动遵循 `RandomAccessCollection` 协议：
 
 ```c++
 std::vector<Tree> getEnchantedTrees();
 ```
 
-The conformance to `RandomAccessCollection` makes it possible to traverse
-through the container's elements safely in Swift, using familiar control
-flow statements like the `for-in` loop. Collection methods like `map`
-and `filter` are also available:
+遵循 `RandomAccessCollection` 使得在 Swift 中可以使用熟悉的控制流语句（例如 `for-in` 循环）安全地遍历容器中的元素。`map`
+和 `filter` 等集合方法也可以使用：
 
 ```swift
 let trees = getEnchantedTrees()
@@ -1086,9 +855,8 @@ for tree in trees {
 let oakTrees = getEnchantedTrees().filter { $0.kind == .Oak }
 ```
 
-Swift’s count property returns the number of elements in such collection.
-Swift’s subscript operator can be used to access a specific element in the collection as well.
-This makes it possible to mutate individual elements in the C++ container:
+Swift 的 count 属性会返回此类集合中元素的数量。
+Swift 的下标运算符也可以用于访问集合中的特定元素。这使得修改 C++ 容器中的单个元素成为可能：
 
 ```swift
 var trees = getEnchantedTrees()
@@ -1097,67 +865,53 @@ for i in 0..<trees.count {
 }
 ```
 
-A C++ container that conforms to `RandomAccessCollection` can be easily
-converted into a Swift collection type, like `Array`:
+遵循 `RandomAccessCollection` 的 C++ 容器可以很容易地转换为 Swift 集合类型，例如 `Array`：
 
 ```swift
 let treesArray = Array<Tree>(getEnchantedTrees())
 ```
 
-Swift **does not** convert C++ container types to Swift collection types
-automatically. Any conversion from a C++ container type, like `std::vector`,
-to a Swift collection type, like `Array`, is explicit in Swift.
+Swift **不会**自动将 C++ 容器类型转换为 Swift 集合类型。在 Swift 中，从 C++ 容器类型（例如 `std::vector`）到 Swift 集合类型（例如 `Array`）的任何转换都是显式的。
 
-#### Performance Constraints of Automatic Collection Conformance
+#### 自动集合遵循的性能约束 {#performance-constraints-of-automatic-collection-conformance}
 
-Swift currently does not provide explicit performance guarantees when
-using C++ containers that conform to `RandomAccessCollection`. Swift
-will most likely make a deep copy of the container when:
+在使用遵循 `RandomAccessCollection` 的 C++ 容器时，
+Swift 目前不提供明确的性能保证。在以下情况下，Swift
+很可能会对容器进行深拷贝：
 
-- The container is used in a `for-in` loop.
-- The container is used with methods like `filter` and `reduce` whose
-  implementation comes from Swift's `Sequence` protocol.
+- 在 `for-in` 循环中使用该容器。
+- 对该容器使用 `filter`、`reduce` 等方法，而这些方法的实现来自 Swift 的 `Sequence` 协议。
 
-This constraint is tracked on the [status page](status#performance-constraints).
-Several strategies for working around this constraint are
-[presented below](#using-c-containers-in-performance-sensitive-swift-code).
+[状态页面](status#performance-constraints)会跟踪这一约束。[下文](#using-c-containers-in-performance-sensitive-swift-code)
+介绍了绕过这一约束的几种策略。
 
-#### Conformance Rules for Random Access C++ Collections
+#### 随机访问 C++ 集合的遵循规则 {#conformance-rules-for-random-access-c-collections}
 
-The following two conditions must be satisfied in order for a C++ container
-type to automatically conform to `RandomAccessCollection` in Swift:
+C++ 容器类型必须满足以下两个条件，才能在 Swift 中自动遵循 `RandomAccessCollection`：
 
-- The C++ container type must have `begin` and `end` member functions. Both
-  functions must be constant and must return the same iterator type.
-- The C++ iterator type must satisfy the
+- C++ 容器类型必须有 `begin` 和 `end` 成员函数。这两个函数都必须是常量函数，并且必须返回相同的迭代器类型。
+- C++ 迭代器类型必须满足
   [`RandomAccessIterator`](https://en.cppreference.com/w/cpp/named_req/RandomAccessIterator)
-  C++ requirement. It must be possible to advance it using `operator +=` in C++
-  and also to subscript into it using `operator []` in C++.
-- The C++ iterator type must be comparable using `operator ==`.
+  C++ 要求。必须能够在 C++ 中使用 `operator +=` 使其前进，也必须能够在 C++ 中使用 `operator []` 对其进行下标访问。
+- C++ 迭代器类型必须能够使用 `operator ==` 进行比较。
 
-When these conditions are satisfied, Swift conforms the Swift structure
-that represents the underlying C++ container type to
-the `CxxRandomAccessCollection` protocol, which adds the
-`RandomAccessCollection` conformance.
+满足这些条件时，Swift 会让表示底层 C++ 容器类型的
+Swift 结构体遵循
+`CxxRandomAccessCollection` 协议，该协议会添加
+`RandomAccessCollection` 遵循。
 
-### C++ Containers Can Be Converted to Swift Collections
+### C++ 容器可以转换为 Swift 集合 {#c-containers-can-be-converted-to-swift-collections}
 
-The sequential C++ container types that do not provide random access to their
-elements are automatically
-conformed to the `CxxConvertibleToCollection` protocol in Swift.
-For example, the `std::set` container returned by this
-function is conformed to the `CxxConvertibleToCollection` protocol
-automatically by Swift:
+不提供元素随机访问的顺序 C++ 容器类型，在 Swift 中会自动遵循 `CxxConvertibleToCollection` 协议。例如，下面这个函数返回的 `std::set` 容器会由 Swift 自动遵循 `CxxConvertibleToCollection` 协议：
 
 ```c++
 std::set<int> getWinningNumers();
 ```
 
-The conformance to `CxxConvertibleToCollection` makes it possible
-to easily convert a C++ container to a Swift collection type, like
-`Array` or `Set`. For example, the `std::set` returned
-by `getWinningNumers` can be converted to both a Swift `Array` and
-a Swift `Set`:
+遵循 `CxxConvertibleToCollection` 使得可以很容易地将 C++ 容器转换为 Swift 集合类型，例如
+`Array` 或 `Set`。例如，`getWinningNumers` 返回的 `std::set`
+既可以转换为 Swift 的 `Array`，也可以转换为
+Swift 的 `Set`：
 
 ```swift
 let winners = getWinningNumers()
@@ -1167,43 +921,32 @@ for number in Array(winners) {
 let setOfWinners = Set(winners)
 ```
 
-C++ containers that automatically conform to the `CxxRandomAccessCollection`
-protocol also automatically conform to the `CxxConvertibleToCollection`
-protocol.
+自动遵循 `CxxRandomAccessCollection`
+协议的 C++ 容器，也会自动遵循 `CxxConvertibleToCollection`
+协议。
 
-#### Conformance Rules for `CxxConvertibleToCollection` Protocol
+#### `CxxConvertibleToCollection` 协议的遵循规则 {#conformance-rules-for-cxxconvertibletocollection-protocol}
 
-The following two conditions must be satisfied
-in order for a C++ container type to automatically conform to
-`CxxConvertibleToCollection` in Swift:
+C++ 容器类型必须满足以下两个条件，才能在 Swift 中自动遵循
+`CxxConvertibleToCollection`：
 
-- The C++ container type must have `begin` and `end` member functions.
-  Both functions must be constant and must return the same iterator type.
-- The C++ iterator type must satisfy the
-  [`InputIterator`](https://en.cppreference.com/w/cpp/named_req/InputIterator) C++ requirement.
-  It must be possible to increment it using `operator ++` in C++ and also to
-  dereference it using `operator *` in C++.
-- The C++ iterator type must be comparable using `operator ==`.
+- C++ 容器类型必须有 `begin` 和 `end` 成员函数。这两个函数都必须是常量函数，并且必须返回相同的迭代器类型。
+- C++ 迭代器类型必须满足
+  [`InputIterator`](https://en.cppreference.com/w/cpp/named_req/InputIterator) C++ 要求。必须能够在 C++ 中使用 `operator ++` 使其递增，也必须能够在 C++ 中使用 `operator *` 对其解引用。
+- C++ 迭代器类型必须能够使用 `operator ==` 进行比较。
 
-### Using Associative Container C++ Types in Swift
+### 在 Swift 中使用 C++ 关联容器类型 {#using-associative-container-c-types-in-swift}
 
-Associative C++ container types, like `std::map`, provide efficient access
-to stored elements using a lookup key.
-The `find` member function that performs such lookup is unsafe in Swift. Instead
-of using `find`, Swift automatically conforms associative containers from the
-C++ standard library to the `CxxDictionary` protocol. Such conformance lets
-you use the subscript operator when working with an associative C++
-container in Swift. For example, the `std::unordered_map` returned by this
-function is conformed to the `CxxDictionary` protocol automatically by Swift:
+C++ 关联容器类型（例如 `std::map`）可以通过查找键高效地访问所存储的元素。执行此类查找的 `find` 成员函数在 Swift 中是不安全的。Swift
+不使用 `find`，而是会自动让 C++ 标准库中的关联容器遵循 `CxxDictionary` 协议。这样的遵循让你在 Swift 中使用 C++ 关联容器时可以使用下标运算符。例如，下面这个函数返回的 `std::unordered_map`
+会由 Swift 自动遵循 `CxxDictionary` 协议：
 
 ```c++
 std::unordered_map<std::string, std::string>
 getAirportCodeToCityMappings();
 ```
 
-The returned `std::unordered_map` value can be used like a dictionary in Swift,
-with the subscript returning
-a value stored in the container, or `nil` if such value doesn't exist:
+返回的 `std::unordered_map` 值可以像 Swift 中的字典一样使用，其下标会返回容器中存储的值，如果该值不存在则返回 `nil`：
 
 ```swift
 let mapping = getAirportCodeToCityMappings();
@@ -1212,41 +955,30 @@ if let dubCity = mapping["DUB"] {
 }
 ```
 
-The provided subscript calls the container's `find` method safely inside of its
-implementation.
+所提供的下标会在其实现内部安全地调用容器的 `find`
+方法。
 
-Associative C++ containers can be converted to a Swift sequential collection
-type like `Array`, when you need to manually traverse through their elements
-in Swift.
+当你需要在 Swift 中手动遍历 C++ 关联容器的元素时，可以将它们转换为 Swift 的顺序集合类型，例如 `Array`。
 
-Swift does not conform custom associative C++ containers
-to `CxxDictionary` automatically. A manually written Swift `extension`
-can be used to add the `CxxDictionary` conformance
-retroactively for a custom associative container type.
+Swift 不会自动让自定义的 C++ 关联容器遵循 `CxxDictionary`。可以通过手动编写 Swift `extension`，为自定义关联容器类型追溯地添加
+`CxxDictionary` 遵循。
 
-### Recommended Approach for Using C++ Containers
+### 使用 C++ 容器的推荐方式 {#recommended-approach-for-using-c-containers}
 
-The following summary outlines the current recommended approach for how
-to use C++ containers in Swift:
+下面总结了目前在 Swift 中使用 C++ 容器的推荐方式：
 
-- Use `for-in` loop to traverse through a C++ container that conforms to `RandomAccessCollection`.
-- Use collection APIs like `map` or `filter` when working with a C++
-  container that conforms to `RandomAccessCollection`.
-- Use the subscript operator to access a specific element in a C++ container
-  that conforms to `RandomAccessCollection`
-- Convert other sequential containers to Swift collections if you'd
-  like to traverse through their elements, or if you'd like to
-  use collection APIs like `map` or `filter`.
-- Use the subscript operator from the `CxxDictionary` protocol when looking
-  up values in an associative C++ container.
+- 使用 `for-in` 循环遍历遵循 `RandomAccessCollection` 的 C++ 容器。
+- 在使用遵循 `RandomAccessCollection` 的 C++
+  容器时，使用 `map` 或 `filter` 等集合 API。
+- 使用下标运算符访问遵循 `RandomAccessCollection` 的
+  C++ 容器中的特定元素
+- 如果你想遍历其他顺序容器的元素，或者想使用 `map` 或 `filter` 等集合 API，请将它们转换为 Swift 集合。
+- 在 C++ 关联容器中查找值时，使用 `CxxDictionary` 协议提供的下标运算符。
 
-#### Using C++ Containers in Performance Sensitive Swift Code
+#### 在性能敏感的 Swift 代码中使用 C++ 容器 {#using-c-containers-in-performance-sensitive-swift-code}
 
-Swift's current `for-in` loop makes a deep copy of the C++
-container when traversing through its elements. You can avoid
-this copy by using the `forEach` method provided by the `CxxConvertibleToCollection`
-protocol. For example, the `std::vector<Tree>` container returned by
-`getEnchantedTrees` can be traversed using the `forEach` method in Swift:
+目前，Swift 的 `for-in` 循环在遍历 C++ 容器的元素时，会对容器进行深拷贝。你可以使用 `CxxConvertibleToCollection`
+协议提供的 `forEach` 方法来避免这次拷贝。例如，`getEnchantedTrees` 返回的 `std::vector<Tree>` 容器可以在 Swift 中使用 `forEach` 方法进行遍历：
 
 ```swift
 let trees = getEnchantedTrees()
@@ -1256,36 +988,25 @@ trees.forEach { tree in
 }
 ```
 
-### Best Practices for Working with C++ Containers in Swift
+### 在 Swift 中使用 C++ 容器的最佳实践 {#best-practices-for-working-with-c-containers-in-swift}
 
-#### Do Not Use C++ Iterators in Swift
+#### 不要在 Swift 中使用 C++ 迭代器 {#do-not-use-c-iterators-in-swift}
 
-As outlined at the start of this section, using C++ iterators is unsafe in
-Swift. It's easy to misuse C++ iterators, for instance:
+正如本节开头所述，在 Swift 中使用 C++ 迭代器是不安全的。
+C++ 迭代器很容易被误用，例如：
 
-- it's easy to use an iterator after the C++ container is destroyed.
-- it's easy to dereference an iterator that has advanced past the container's
-  last element.
+- 很容易在 C++ 容器被销毁后继续使用迭代器。
+- 很容易对已经越过容器最后一个元素的迭代器进行解引用。
 
-You should use protocols like `CxxRandomAccessCollection`,
-`CxxConvertibleToCollection` and `CxxDictionary` when working with C++ containers
-instead of relying on C++ iterator APIs.
+在使用 C++ 容器时，你应当使用 `CxxRandomAccessCollection`、
+`CxxConvertibleToCollection` 和 `CxxDictionary` 等协议，而不是依赖 C++ 迭代器 API。
 
-Member functions inside of C++ container types that return C++ iterators are
-marked unsafe in Swift, just like
-[member functions that return references](#member-functions-returning-references-are-unsafe-by-default).
-Other C++ APIs, like top-level functions that take or return iterators could
-still be directly available in Swift.
-You should avoid using such functions in Swift.
+C++ 容器类型中返回 C++ 迭代器的成员函数，在 Swift 中会被标记为不安全，就像[返回引用的成员函数](#member-functions-returning-references-are-unsafe-by-default)一样。其他 C++ API，例如接受或返回迭代器的顶层函数，仍然可能直接在 Swift 中可用。你应当避免在 Swift 中使用此类函数。
 
-#### Borrow C++ Containers When Calling Swift Functions
+#### 调用 Swift 函数时借用 C++ 容器 {#borrow-c-containers-when-calling-swift-functions}
 
-C++ container types become value types in Swift. This means that
-Swift calls the container's copy constructor, which in turn copies all the
-elements, every time a copy is made in Swift. For example,
-Swift will copy all of the elements from a `std::vector<int>` represented
-by the `CxxVectorOfInt` type into a new `vector` whenever it's passed into
-this Swift function:
+C++ 容器类型在 Swift 中会成为值类型。这意味着每次在 Swift 中进行复制时，Swift 都会调用容器的拷贝构造函数，进而复制所有元素。例如，每当将由 `CxxVectorOfInt` 类型表示的 `std::vector<int>`
+传入下面这个 Swift 函数时，Swift 都会将其所有元素复制到一个新的 `vector` 中：
 
 ```swift
 func takesVectorType(_ : CxxVectorOfInt) {
@@ -1296,12 +1017,10 @@ let vector = createCxxVectorOfInt()
 takesVectorType(vector) // 'vector' is copied here.
 ```
 
-Swift's upcoming
-[parameter ownership modifiers](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0377-parameter-ownership-modifiers.md),
-which will be provided in an upcoming Swift release, will let you avoid copies
-when passing immutable values to functions. Mutable values can be passed
-by `inout` to a Swift function, which lets you avoid a deep copy of
-the C++ container:
+Swift 即将推出的[形参所有权修饰符](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0377-parameter-ownership-modifiers.md)
+将在即将发布的 Swift 版本中提供，它可以让你在将不可变值传给函数时避免拷贝。可变值可以通过
+`inout` 传给 Swift 函数，这样可以避免对
+C++ 容器进行深拷贝：
 
 ```swift
 func mutatesVectorType(_ : inout CxxVectorOfInt) {
@@ -1312,49 +1031,28 @@ var vector = createCxxVectorOfInt()
 takesVectorType(&vector) // 'vector' is not copied!
 ```
 
-## Mapping C++ Types to Swift Reference Types
+## 将 C++ 类型映射为 Swift 引用类型 {#mapping-c-types-to-swift-reference-types}
 
-By default, Swift imports C++ `class` and `struct` types as Swift structures
-with [value semantics](#c-structures-and-classes-are-value-types-by-default).
-This works well for small, self-contained types that are typically copied by value.
-Some C++ types, however, are designed around identity and shared ownership rather
-than value semantics. For these types, you can use customization macros from the
-`<swift/bridging>` header to instruct Swift to import them as **foreign reference
-types**.
+默认情况下，Swift 会将 C++ 的 `class` 和 `struct` 类型导入为具有[值语义](#c-structures-and-classes-are-value-types-by-default)的 Swift 结构体。这对于通常按值复制的、小型且自包含的类型非常适用。然而，有些 C++ 类型是围绕标识（identity）和共享所有权而设计的，而不是围绕值语义。对于这些类型，你可以使用
+`<swift/bridging>` 头文件中的自定义宏，指示 Swift 将它们导入为**外部引用类型（foreign reference type）**。
 
-Foreign reference types are imported with reference semantics that resemble
-Swift classes: variables hold references to the same underlying object,
-modifications are visible through every reference, and a `let`-declared
-reference can still call non-`const` C++ methods. Pointers and references to a
-foreign reference type in C++ bridge directly to the Swift reference type,
-rather than to an `UnsafePointer` variant.
+外部引用类型在导入时具有类似于 Swift 类的引用语义：变量持有对同一底层对象的引用，通过任何一个引用所做的修改都对所有引用可见，并且用 `let` 声明的引用仍然可以调用非 `const` 的 C++ 方法。C++ 中指向外部引用类型的指针和引用会直接桥接为 Swift 引用类型，而不是某种 `UnsafePointer` 变体。
 
-Types that are never stack-allocated and are predominantly passed by raw
-pointer (`*`), C++ reference (`&` or `&&`), or smart pointer (such as
-`std::unique_ptr` or `std::shared_ptr`) are natural candidates for being
-imported as reference types. Reference types also frequently delete the copy
-constructor to prevent accidental value copies that would bypass reference
-counting.
+从不在栈上分配、并且主要通过裸指针（`*`）、C++ 引用（`&` 或 `&&`）或智能指针（例如 `std::unique_ptr` 或 `std::shared_ptr`）传递的类型，天然适合被导入为引用类型。引用类型通常还会删除拷贝构造函数，以防止意外的值拷贝绕过引用计数。
 
-Swift supports three foreign reference type variants, declared by applying one
-of the following customization macros from `<swift/bridging>`:
+Swift 支持三种外部引用类型变体，通过应用
+`<swift/bridging>` 中的以下自定义宏之一来声明：
 
-- [`SWIFT_SHARED_REFERENCE`](#shared-reference-types) for reference-counted
-  types.
-- [`SWIFT_IMMORTAL_REFERENCE`](#immortal-reference-types) for persistent
-  objects like singletons.
-- [`SWIFT_UNSAFE_REFERENCE`](#unsafe-reference-types) for types whose lifetime
-  is managed manually outside of Swift.
+- [`SWIFT_SHARED_REFERENCE`](#shared-reference-types)：用于引用计数类型。
+- [`SWIFT_IMMORTAL_REFERENCE`](#immortal-reference-types)：用于单例等持久存在的对象。
+- [`SWIFT_UNSAFE_REFERENCE`](#unsafe-reference-types)：用于生命周期在 Swift 之外手动管理的类型。
 
-Applying more than one of these annotations to a single C++ type is an error.
+对同一个 C++ 类型应用多个这类标注是错误的。
 
-### Shared Reference Types
+### 共享引用类型 {#shared-reference-types}
 
-**Shared** reference types are reference-counted objects with custom retain
-and release operations. The `SWIFT_SHARED_REFERENCE` macro takes two arguments,
-naming the retain and release operations that Swift calls when copying and
-dropping references. Prefix a name with `.` to refer to a member function of
-the annotated type:
+**共享**引用类型是带有自定义 retain
+和 release 操作的引用计数对象。`SWIFT_SHARED_REFERENCE` 宏接受两个实参，分别指定 Swift 在复制和丢弃引用时调用的 retain 和 release 操作。在名称前加上 `.` 前缀，可以引用被标注类型的成员函数：
 
 ```c++
 struct Image {
@@ -1367,13 +1065,7 @@ private:
 } SWIFT_SHARED_REFERENCE(.doRetain, .doRelease);
 ```
 
-Swift imports `Image` as a reference type. The retain operation is called when
-Swift copies a reference, and the release operation is called when a reference
-goes out of scope. The type is expected to maintain its own reference count,
-usually by storing an intrusive reference count. When the last reference is
-dropped, the release operation is responsible for freeing all memory and
-resources owned by the object. A typical implementation increments and
-decrements an intrusive count:
+Swift 会将 `Image` 导入为引用类型。当 Swift 复制一个引用时，会调用 retain 操作；当一个引用离开作用域时，会调用 release 操作。该类型应当自行维护其引用计数，通常是通过存储一个侵入式引用计数来实现。当最后一个引用被丢弃时，release 操作负责释放该对象拥有的所有内存和资源。典型的实现会递增和递减一个侵入式计数：
 
 ```c++
 void Image::doRetain() const {
@@ -1385,9 +1077,7 @@ void Image::doRelease() const {
 }
 ```
 
-The retain and release operations may also be provided as free functions
-rather than member functions. Each free function must take a single argument,
-a pointer to the foreign reference type or to one of its base classes:
+retain 和 release 操作也可以以自由函数而非成员函数的形式提供。每个自由函数都必须只接受一个实参，即指向该外部引用类型或其某个基类的指针：
 
 ```c++
 void retainImage(Image *img);
@@ -1398,8 +1088,7 @@ struct Image {
 } SWIFT_SHARED_REFERENCE(retainImage, releaseImage);
 ```
 
-Either way, Swift calls the retain and release operations automatically; the
-programmer does not call them directly:
+无论哪种方式，Swift 都会自动调用 retain 和 release 操作；程序员不需要直接调用它们：
 
 ```swift
 let img = createImage(1920, 1080)
@@ -1408,37 +1097,28 @@ print(img.height()) // Prints "1080".
 // `img` is released here when it goes out of scope.
 ```
 
-#### Calling Conventions when Returning Shared Reference Types from C++ to Swift
+#### 从 C++ 向 Swift 返回共享引用类型时的调用约定 {#calling-conventions-when-returning-shared-reference-types-from-c-to-swift}
 
-When a C++ function returns a shared reference type, Swift needs to know
-whether the returned value is already retained for the caller, or whether the
-caller is expected to retain it. C and C++ functions that return shared
-references follow one of two ownership conventions: a function may retain the
-value before returning it (called `+1` or "retained"), or expect the caller
-to retain the value if it needs to extend the object's lifetime (called `+0`
-or "unretained").
+当 C++ 函数返回共享引用类型时，Swift 需要知道返回值是否已经为调用方 retain 过，还是需要由调用方来 retain。返回共享引用的 C 和 C++ 函数遵循以下两种所有权约定之一：函数可能会在返回之前 retain 该值（称为 `+1` 或 “retained”），也可能期望调用方在需要延长对象生命周期时自行 retain 该值（称为 `+0`
+或 “unretained”）。
 
-Since ownership conventions are not part of a function's type signature,
-functions returning shared reference types should be explicitly annotated with
-either `SWIFT_RETURNS_RETAINED` or `SWIFT_RETURNS_UNRETAINED`. For example, a
-factory function that returns a newly allocated object with a reference count
-of 1 should be annotated with `SWIFT_RETURNS_RETAINED`:
+由于所有权约定并不是函数类型签名的一部分，返回共享引用类型的函数应当显式使用
+`SWIFT_RETURNS_RETAINED` 或 `SWIFT_RETURNS_UNRETAINED` 进行标注。例如，返回引用计数为 1 的新分配对象的工厂函数应当使用 `SWIFT_RETURNS_RETAINED` 进行标注：
 
 ```c++
 SWIFT_RETURNS_RETAINED
 Image *createImage(int width, int height);
 ```
 
-A function that returns an existing reference without retaining it should be
-annotated with `SWIFT_RETURNS_UNRETAINED`:
+返回现有引用而不对其进行 retain 的函数，应当使用 `SWIFT_RETURNS_UNRETAINED` 进行标注：
 
 ```c++
 SWIFT_RETURNS_UNRETAINED
 Image *mostRecentImage();
 ```
 
-These annotations ensure that the appropriate `retain` and `release`
-operations are inserted at the language boundary:
+这些标注可以确保在语言边界处插入适当的 `retain` 和 `release`
+操作：
 
 ```swift
 let owned = createImage(1920, 1080)
@@ -1450,15 +1130,10 @@ let unowned = mostRecentImage()
 unowned.width()
 ```
 
-Without an annotation, Swift cannot tell whether the returned object needs to
-be retained. An extraneous retain leaks memory; a missing retain may free the
-object while it is still in use. Calling unannotated functions that return a
-shared reference type currently triggers a compiler warning; in a future Swift
-release it will become a compilation error.
+如果没有标注，Swift 就无法判断返回的对象是否需要被 retain。多余的 retain 会导致内存泄漏；缺少 retain 则可能在对象仍在使用时就将其释放。目前，调用返回共享引用类型但未经标注的函数会触发编译器警告；在未来的 Swift
+版本中，这将成为编译错误。
 
-A type that consistently uses the same ownership convention can be annotated
-with `SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT`, eliminating the need to
-annotate every function returning that type:
+始终使用同一种所有权约定的类型，可以使用 `SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT` 进行标注，从而无需标注每一个返回该类型的函数：
 
 ```c++
 struct Connection {
@@ -1467,21 +1142,12 @@ struct Connection {
   SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT;
 ```
 
-With this annotation, all functions returning `Connection *` are assumed to
-return `+0` unless explicitly annotated with `SWIFT_RETURNS_RETAINED`.
-A symmetric `SWIFT_RETURNED_AS_RETAINED_BY_DEFAULT` annotation is not yet
-implemented.
+有了这个标注，所有返回 `Connection *` 的函数都会被假定为返回 `+0`，除非显式使用 `SWIFT_RETURNS_RETAINED` 进行标注。与之对称的 `SWIFT_RETURNED_AS_RETAINED_BY_DEFAULT` 标注尚未实现。
 
-#### Calling Conventions when Passing Shared Reference Types from Swift to C++
+#### 从 Swift 向 C++ 传递共享引用类型时的调用约定 {#calling-conventions-when-passing-shared-reference-types-from-swift-to-c}
 
-When Swift passes a shared reference type to a C++ function, the Swift
-compiler guarantees that the passed value is alive for the duration of the
-call. Swift retains ownership of the value; the argument is passed at `+0`,
-with no transfer of ownership. The C++ function should not assume that it has
-ownership of the value, and must perform a retain explicitly if it needs to
-extend the object's lifetime beyond the call. The C++ function is responsible
-for ensuring that the value pointed to by the parameter remains alive during
-and at the end of the function call.
+当 Swift 将共享引用类型传给 C++ 函数时，Swift
+编译器会保证所传递的值在调用期间一直存活。Swift 保留该值的所有权；实参以 `+0` 传递，不发生所有权转移。C++ 函数不应假定自己拥有该值的所有权，如果需要将对象的生命周期延长到调用之后，就必须显式执行 retain。C++ 函数有责任确保形参所指向的值在函数调用期间以及调用结束时保持存活。
 
 ```swift
 let img = createImage(1920, 1080)
@@ -1496,30 +1162,25 @@ void receiveImage(Image *img) {
 }
 ```
 
-If the argument is an `inout` (non-`const` reference) as shown below:
+如果实参是如下所示的 `inout`（非 `const` 引用）：
 
 ```c++
 void replaceImage(Image *&x);
 ```
 
-it is imported in Swift as:
+它在 Swift 中会被导入为：
 
 ```swift
 func replaceImage(_ x: inout Image)
 ```
 
-The C++ function may overwrite the value of the argument with a new value.
-The C++ function is responsible for releasing the old value, and for ensuring
-that the new value is properly retained so that the Swift caller owns the new
-value when the function returns. These rules are necessary to safely and
-correctly pass shared references between Swift and C++, and they match the
-general conventions for managing shared objects that use reference counting.
+C++ 函数可以用新值覆盖实参的值。
+C++ 函数负责 release 旧值，并确保新值已被正确 retain，以便在函数返回时由 Swift 调用方拥有新值。这些规则是在 Swift 与 C++ 之间安全、正确地传递共享引用所必需的，并且与管理使用引用计数的共享对象的通用约定一致。
 
-#### Constructing Shared Reference Types from Swift
+#### 在 Swift 中构造共享引用类型 {#constructing-shared-reference-types-from-swift}
 
-If a shared reference type has a public constructor, Swift imports it as an
-initializer that allocates memory with the type's `operator new` and calls the
-C++ constructor:
+如果共享引用类型有公共构造函数，Swift 会将其导入为一个构造器，该构造器使用该类型的 `operator new` 分配内存，并调用
+C++ 构造函数：
 
 ```c++
 struct Document {
@@ -1529,22 +1190,17 @@ struct Document {
 } SWIFT_SHARED_REFERENCE(.doRetain, .doRelease);
 ```
 
-Like any other function that returns a shared reference type, the constructor
-should be annotated with an ownership annotation. `SWIFT_RETURNS_RETAINED` is
-the typical choice for a constructor, since the constructor returns a newly
-created object that the caller owns.
+与其他任何返回共享引用类型的函数一样，构造函数也应当使用所有权标注进行标注。对于构造函数，`SWIFT_RETURNS_RETAINED` 是典型的选择，因为构造函数返回的是由调用方拥有的、新创建的对象。
 
-Swift code can then call `Document`'s initializer like any other Swift type:
+然后，Swift 代码就可以像使用其他任何 Swift 类型一样调用 `Document` 的构造器：
 
 ```swift
 let doc = Document(10)
 print(doc.pageCount()) // Prints "10".
 ```
 
-C++ static factory methods can also be exposed as Swift initializers by
-applying the `SWIFT_NAME` macro. The number of underscore placeholders or
-parameter labels in `init(...)` must match the number of parameters of the
-factory function:
+通过应用 `SWIFT_NAME` 宏，C++ 静态工厂方法也可以作为 Swift 构造器暴露出来。
+`init(...)` 中下划线占位符或形参标签的数量必须与工厂函数的形参数量一致：
 
 ```c++
 struct Canvas {
@@ -1560,22 +1216,14 @@ let canvas = Canvas(width: 800, height: 600)
 print(canvas.width()) // Prints "800".
 ```
 
-If a C++ constructor and a user-annotated static factory have identical
-parameter signatures, Swift favors the static factory when resolving
-initializer calls. This is useful when you want to use a custom allocator, or
-when you want to disable direct construction entirely and expose only
-factories.
+如果 C++ 构造函数与用户标注的静态工厂具有相同的形参签名，Swift 在解析构造器调用时会优先选择静态工厂。当你想使用自定义分配器，或者想完全禁止直接构造、只暴露工厂方法时，这会很有用。
 
-#### Inheritance and Virtual Member Functions
+#### 继承与虚成员函数 {#inheritance-and-virtual-member-functions}
 
-A C++ class that inherits from a foreign reference type is itself a foreign
-reference type. This lets every type in a class hierarchy share a single
-intrusive reference counting implementation.
+继承自外部引用类型的 C++ 类本身也是外部引用类型。这使得类层次结构中的每个类型都可以共享同一个侵入式引用计数实现。
 
-The base class from which a derived type inherits its foreign reference type
-annotation is its **FRT base**. A derived class uses the retain and release
-functions specified by its FRT base, so there is no need to re-annotate each
-derived class:
+派生类型从中继承外部引用类型标注的基类，称为它的 **FRT 基类（FRT base）**。派生类使用其 FRT 基类所指定的 retain 和 release
+函数，因此无需为每个派生类重新标注：
 
 ```c++
 struct Shape {
@@ -1597,9 +1245,8 @@ struct Rectangle : Shape {
 };
 ```
 
-`Shape`'s destructor is virtual so that `release` can delete through the base
-pointer. `Circle` and `Rectangle` inherit `Shape`'s `SWIFT_SHARED_REFERENCE`
-annotation, including its `retain` and `release` operations:
+`Shape` 的析构函数是虚函数，这样 `release` 才能通过基类指针执行 delete。`Circle` 和 `Rectangle` 继承了 `Shape` 的 `SWIFT_SHARED_REFERENCE`
+标注，包括其 `retain` 和 `release` 操作：
 
 ```swift
 let circle = Circle(5.0)
@@ -1609,14 +1256,9 @@ print(rect.width()) // Prints "3.0".
 print(rect.height()) // Prints "4.0".
 ```
 
-Virtual methods, including pure virtual methods, can be called on foreign
-reference type instances and dispatch dynamically as expected. Casting
-between base and derived foreign reference types is not yet supported by
-Swift.
+虚方法（包括纯虚方法）可以在外部引用类型的实例上调用，并会按预期进行动态派发。Swift 目前尚不支持在基类与派生类外部引用类型之间进行类型转换。
 
-The curiously recurring template pattern (CRTP) is also a common way to
-implement an FRT base. Using CRTP avoids the need for a virtual destructor by
-statically downcasting to the derived type before deleting:
+奇异递归模板模式（CRTP）也是实现 FRT 基类的常见方式。使用 CRTP 时，会在 delete 之前静态向下转型为派生类型，从而无需虚析构函数：
 
 ```c++
 template<typename Derived>
@@ -1635,23 +1277,15 @@ struct CRTPCircle : CRTPShape<CRTPCircle> {
 };
 ```
 
-The annotation on the template base class is inherited by each derived class
-through its template instantiation.
+模板基类上的标注会通过模板实例化被每个派生类继承。
 
-The retain and release operations of an FRT base can be overridden by
-re-annotating a derived class with its own `SWIFT_SHARED_REFERENCE`. The
-derived class then becomes the FRT base for itself and any further
-descendants. `SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT` follows the same
-inheritance rules: derived classes inherit the default ownership convention
-of their FRT base, and a derived class that overrides its FRT base should
-re-specify the default if desired.
+可以通过为派生类重新标注其自身的 `SWIFT_SHARED_REFERENCE`，来覆盖 FRT 基类的 retain 和 release 操作。这样，该派生类就成为其自身及其后续所有子孙类的 FRT 基类。`SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT` 遵循相同的继承规则：派生类会继承其 FRT 基类的默认所有权约定，而覆盖了 FRT 基类的派生类如有需要，应当重新指定该默认约定。
 
-`SWIFT_IMMORTAL_REFERENCE` and `SWIFT_UNSAFE_REFERENCE` follow the same
-inheritance semantics as `SWIFT_SHARED_REFERENCE`, except that retain and
-release operations are no-ops when the FRT base is immortal or unsafe.
+`SWIFT_IMMORTAL_REFERENCE` 和 `SWIFT_UNSAFE_REFERENCE` 遵循与
+`SWIFT_SHARED_REFERENCE` 相同的继承语义，只是当 FRT 基类是 immortal 或 unsafe 时，
+retain 和 release 操作是空操作。
 
-A class that inherits from multiple foreign reference type bases with
-different retain and release functions is ambiguous and rejected:
+如果一个类继承自多个外部引用类型基类，而这些基类具有不同的 retain 和 release 函数，那么它是有歧义的，会被拒绝：
 
 ```c++
 struct A { ... } SWIFT_SHARED_REFERENCE(.retainA, .releaseA);
@@ -1659,17 +1293,14 @@ struct B { ... } SWIFT_SHARED_REFERENCE(.retainB, .releaseB);
 struct C : A, B { ... }; // Error: ambiguous FRT base.
 ```
 
-The ambiguity can be resolved by providing an explicit overriding annotation
-on the derived class:
+可以通过在派生类上提供显式的覆盖标注来消除这种歧义：
 
 ```c++
 struct CC : A, B { ... } SWIFT_SHARED_REFERENCE(.retainC, .releaseC); // OK
 struct CA : A, B { ... } SWIFT_SHARED_REFERENCE(.retainA, .releaseA); // OK
 ```
 
-The same rule applies to diamond inheritance, where a derived class is
-invalid if it has multiple instances of the same FRT base, unless the base is
-inherited virtually:
+同样的规则也适用于菱形继承：如果派生类拥有同一个 FRT 基类的多个实例，那么它是无效的，除非该基类是通过虚继承继承的：
 
 ```c++
 struct B : A { ... };
@@ -1681,17 +1312,11 @@ struct VC : virtual A { ... };
 struct VD : VB, VC { ... }; // OK: VB and VC share the same virtual A instance.
 ```
 
-An overriding annotation on a derived class is always authoritative: it opts
-out of the inheritance inference logic, and can also be used to work around
-compiler limitations while the implementation of foreign reference type
-inheritance is refined.
+派生类上的覆盖标注始终具有最终决定权：它会退出继承推断逻辑，并且在外部引用类型继承的实现仍在完善期间，也可以用来绕过编译器的限制。
 
-#### Exposing C++ Shared Reference Types back from Swift
+#### 从 Swift 反向暴露 C++ 共享引用类型 {#exposing-c-shared-reference-types-back-from-swift}
 
-C++ can call into Swift APIs that take or return C++ shared reference types.
-This section explains the conventions for incrementing and decrementing
-reference counts when passing such references across the language boundary.
-Consider the following Swift APIs:
+C++ 可以调用接受或返回 C++ 共享引用类型的 Swift API。本节说明在跨语言边界传递此类引用时，递增和递减引用计数的约定。请看下面的 Swift API：
 
 ```swift
 public func takeImage(_ x: Image) { ... }
@@ -1699,27 +1324,24 @@ public func takeImage(_ x: Image) { ... }
 public func returnImage() -> Image { ... }
 ```
 
-For `takeImage`, the compiler automatically inserts calls to retain and
-release for `x` as necessary to satisfy the semantics of owned/guaranteed
-calling conventions. The C++ caller must guarantee that `x` is alive for the
-duration of the call.
+对于 `takeImage`，编译器会根据需要自动为 `x` 插入 retain 和
+release 调用，以满足 owned/guaranteed
+调用约定的语义。C++ 调用方必须保证 `x` 在调用期间一直存活。
 
-Functions returning a shared reference type, such as `returnImage`, transfer
-ownership of the returned value to the caller. The C++ caller of such a
-function is responsible for releasing the object.
+返回共享引用类型的函数（例如 `returnImage`）会将返回值的所有权转移给调用方。此类函数的 C++ 调用方负责 release 该对象。
 
-#### Bridging Smart Pointers to Shared Reference Types
+#### 将智能指针桥接为共享引用类型 {#bridging-smart-pointers-to-shared-reference-types}
 
-C++ codebases often pass and store reference-counted objects through smart pointers. The `SWIFT_REFCOUNTED_PTR` annotation makes such smart pointers ergonomic in Swift by:
+C++ 代码库经常通过智能指针传递和存储引用计数对象。`SWIFT_REFCOUNTED_PTR` 标注通过以下方式让这类智能指针在 Swift 中更易于使用：
 
-- importing C++ APIs that take or return the smart pointer **by value** as if they used the underlying reference type, and
-- introducing an `asReference` property that converts to the underlying Swift reference type.
+- 将**按值**接受或返回该智能指针的 C++ API 导入为如同它们使用的是底层引用类型一样；以及
+- 引入一个 `asReference` 属性，用于转换为底层的 Swift 引用类型。
 
-Its argument names an accessor that returns a raw pointer (or lvalue reference) to the wrapped object — a member function name prefixed with `.`, or a free function. The accessor's return type determines the underlying reference type, which must be a `SWIFT_SHARED_REFERENCE`, and the accessor must not change the reference count.
+它的实参指定一个访问器，该访问器返回指向被包装对象的裸指针（或左值引用）——可以是以 `.` 为前缀的成员函数名，也可以是自由函数。访问器的返回类型决定了底层引用类型，该类型必须是 `SWIFT_SHARED_REFERENCE`，并且访问器不得改变引用计数。
 
-The smart pointer must also provide a constructor taking a raw pointer or an lvalue reference to the pointee. The constructor must retain its argument (taken at `+0`). If both forms exist, Swift selects the pointer-taking constructor for implicit bridging.
+该智能指针还必须提供一个接受裸指针或指向被指对象的左值引用的构造函数。该构造函数必须 retain 其实参（实参以 `+0` 传入）。如果两种形式都存在，Swift 会选择接受指针的构造函数进行隐式桥接。
 
-For example:
+例如：
 
 ```c++
 class SharedObject : IntrusiveReferenceCounted<SharedObject> {
@@ -1744,7 +1366,7 @@ struct SWIFT_REFCOUNTED_PTR(.getPtr) Ref {
 using RefOfShared = Ref<SharedObject>;
 ```
 
-Functions taking or returning the smart pointer by value are bridged:
+按值接受或返回该智能指针的函数会被桥接：
 
 ```c++
 RefOfShared makeRef();
@@ -1756,13 +1378,13 @@ let obj: SharedObject = makeRef()   // makeRef() returns SharedObject in Swift
 useRef(obj)                         // useRef takes SharedObject in Swift
 ```
 
-Functions that take the smart pointer by reference (`Ref<T>&`, `const Ref<T>&`, or `Ref<T>&&`) are not bridged.
+按引用（`Ref<T>&`、`const Ref<T>&` 或 `Ref<T>&&`）接受该智能指针的函数不会被桥接。
 
-By default, smart pointers are assumed nullable, so `asReference` and bridged signatures use optional reference types. If both the constructor's parameter and the accessor's return type are `_Nonnull`, Swift treats the smart pointer as non-null and bridged signatures use the underlying reference type directly.
+默认情况下，智能指针被假定为可空的，因此 `asReference` 和桥接后的签名会使用可选引用类型。如果构造函数的形参和访问器的返回类型都是 `_Nonnull`，Swift 会将该智能指针视为非空，桥接后的签名会直接使用底层引用类型。
 
-For class templates, the annotation applies to each concrete instantiation, not to the template pattern itself.
+对于类模板，该标注会应用于每个具体的实例化，而不是模板本身。
 
-Conversions are available in Swift with `asReference` and the smart pointer's initializer:
+在 Swift 中可以使用 `asReference` 和智能指针的构造器进行转换：
 
 ```swift
 func f(_ r: RefOfShared) {
@@ -1771,19 +1393,14 @@ func f(_ r: RefOfShared) {
 }
 ```
 
-### Immortal Reference Types
+### 永生引用类型 {#immortal-reference-types}
 
-**Immortal** reference types are not designed to be managed individually by
-the program. Objects of these types are allocated and then intentionally
-"leaked" without tracking their uses, such as singletons, global objects, and
-static instances. Sometimes these objects are not truly immortal: for
-example, they may be arena-allocated, with an expectation that they will only
-be referenced from other objects within the arena. Nonetheless, they are not
-expected to be individually managed, so Swift imports them as unmanaged
-classes with no retain or release operations.
+**永生（immortal）**引用类型并不是为了让程序单独管理而设计的。这类类型的对象在分配之后会被有意地
+“泄漏”，而不跟踪其使用情况，例如单例、全局对象和静态实例。有时这些对象并不是真正永生的：例如，它们可能是在 arena 中分配的，并预期只会被
+arena 中的其他对象引用。尽管如此，它们并不需要被单独管理，因此 Swift 会将它们导入为不带 retain 或 release 操作的非托管类。
 
-To specify that a C++ type is an immortal reference type, apply the
-`SWIFT_IMMORTAL_REFERENCE` annotation. For example:
+要指定某个 C++ 类型是永生引用类型，请应用
+`SWIFT_IMMORTAL_REFERENCE` 标注。例如：
 
 ```c++
 struct EventLog {
@@ -1792,22 +1409,17 @@ struct EventLog {
 } SWIFT_IMMORTAL_REFERENCE;
 ```
 
-As with shared references, the immortal reference returned by `shared()` is
-imported as `EventLog`, rather than as a pointer or as `UnsafePointer<EventLog>`:
+与共享引用一样，`shared()` 返回的永生引用会被导入为 `EventLog`，而不是指针或 `UnsafePointer<EventLog>`：
 
 ```swift
 let log = EventLog.shared()
 log.log("Application started")
 ```
 
-### Unsafe Reference Types
+### 不安全引用类型 {#unsafe-reference-types}
 
-`SWIFT_UNSAFE_REFERENCE` behaves like `SWIFT_IMMORTAL_REFERENCE` at runtime,
-also skipping retain and release operations. The difference is that
-`SWIFT_UNSAFE_REFERENCE` is intended for types whose lifetimes are managed
-manually outside of Swift, rather than for objects that live for the duration
-of the program. This is appropriate for objects managed by an arena
-allocator, objects owned by C code, or otherwise not reference-counted.
+`SWIFT_UNSAFE_REFERENCE` 在运行时的行为与 `SWIFT_IMMORTAL_REFERENCE` 相同，同样会跳过 retain 和 release 操作。区别在于，
+`SWIFT_UNSAFE_REFERENCE` 适用于生命周期在 Swift 之外手动管理的类型，而不是在整个程序运行期间都存活的对象。它适用于由 arena 分配器管理的对象、由 C 代码拥有的对象，或其他不使用引用计数的对象。
 
 ```c++
 struct RenderTarget {
@@ -1822,34 +1434,23 @@ print(target.width()) // Prints "1024".
 print(target.height()) // Prints "768".
 ```
 
-Under [strict memory safety mode](safe-interop), uses of unsafe reference
-types require the `unsafe` expression keyword. Use `SWIFT_UNSAFE_REFERENCE`
-only when the object's lifetime is well-understood and managed outside of
-Swift.
+在[严格内存安全模式](safe-interop)下，使用不安全引用类型需要使用 `unsafe` 表达式关键字。只有当对象的生命周期易于理解并且在 Swift 之外进行管理时，才应使用 `SWIFT_UNSAFE_REFERENCE`。
 
-## Using C++ Standard Library from Swift
+## 在 Swift 中使用 C++ 标准库 {#using-c-standard-library-from-swift}
 
-This section describes how to import the C++ standard library, and how
-to use the types provided by it in Swift.
+本节介绍如何导入 C++ 标准库，以及如何在 Swift 中使用它所提供的类型。
 
-### Importing C++ Standard Library
+### 导入 C++ 标准库 {#importing-c-standard-library}
 
-Swift can import the platform's C++ standard library, by importing
-the `CxxStdlib` module.
-The `std` namespace becomes `std` enumeration in Swift. The functions and types
-inside of the `std` namespace become nested types and static functions in
-the `std` Swift enumeration.
+Swift 可以通过导入 `CxxStdlib` 模块来导入平台的 C++ 标准库。
+`std` 命名空间在 Swift 中会成为 `std` 枚举。`std` 命名空间中的函数和类型会成为 `std` Swift 枚举中的嵌套类型和静态函数。
 
-The status page contains a
-[list of the supported C++ standard libraries](status#c-standard-library-support),
-that describes which C++ standard libraries are supported on the
-platforms supported by Swift.
+状态页面包含一份[受支持的 C++ 标准库列表](status#c-standard-library-support)，其中描述了在 Swift 所支持的平台上支持哪些 C++ 标准库。
 
-### Using `std::string`
+### 使用 `std::string` {#using-stdstring}
 
-The `std::string` C++ type becomes a structure in Swift. It conforms to
-the `ExpressibleByStringLiteral` protocol, so it can be initialized directly
-using a string literal in Swift:
+C++ 类型 `std::string` 在 Swift 中会成为一个结构体。它遵循
+`ExpressibleByStringLiteral` 协议，因此在 Swift 中可以直接使用字符串字面量对其进行初始化：
 
 ```swift
 import CxxStdlib
@@ -1857,30 +1458,29 @@ import CxxStdlib
 let s: std.string = "Hello C++ world!"
 ```
 
-Swift `String` can be easily converted to a C++ `std::string`:
+Swift `String` 可以很容易地转换为 C++ `std::string`：
 
 ```swift
 let swiftString = "This is " + "a Swift string"
 let cxxString = std.string(swiftString)
 ```
 
-The same conversion can be made in the opposite direction, going from a C++
-`std::string` to a Swift `String`:
+也可以进行反方向的转换，即从 C++
+`std::string` 转换为 Swift `String`：
 
 ```swift
 let cxxString = std.string("This is a C++ string")
 let swiftString = String(cxxString)
 ```
 
-Swift does not convert C++ `std::string` type to Swift's `String` type
-automatically.
+Swift 不会自动将 C++ `std::string` 类型转换为 Swift 的 `String`
+类型。
 
-### Using `std::optional`
+### 使用 `std::optional` {#using-stdoptional}
 
-The `std::optional<T>` C++ type becomes a structure in Swift. Swift does not
-automatically bridge it to Swift's `Optional<T>` type. Instead, you can use the
-`Optional(fromCxx:)` initializer to convert a C++ `std::optional<T>` value to a
-Swift `Optional<T>`:
+C++ 类型 `std::optional<T>` 在 Swift 中会成为一个结构体。Swift 不会自动将其桥接为 Swift 的 `Optional<T>` 类型。不过，你可以使用
+`Optional(fromCxx:)` 构造器将 C++ `std::optional<T>` 值转换为
+Swift `Optional<T>`：
 
 ```c++
 #include <optional>
@@ -1892,12 +1492,9 @@ std::optional<int> findMagicNumber();
 let maybeMagic: Int? = Optional(fromCxx: findMagicNumber())
 ```
 
-### Using `std::function`
+### 使用 `std::function` {#using-stdfunction}
 
-`std::function` can be constructed from a Swift closure by calling its
-initializer. This is useful when working with C++ APIs that take a callback as a
-`std::function` parameter. The closure is allowed to capture variables from its
-surrounding context. For example:
+可以通过调用 `std::function` 的构造器，用 Swift 闭包来构造它。在使用以 `std::function` 形参接受回调的 C++ API 时，这会很有用。该闭包可以捕获其上下文中的变量。例如：
 
 ```c++
 void registerCallback(std::function<int(int)> callback);
@@ -1908,8 +1505,8 @@ let multiplier: Int32 = 3
 registerCallback(.init { x in x * multiplier })
 ```
 
-A `std::function` value returned from C++ can be invoked from Swift through the
-`callAsFunction()` method, or using the equivalent `()` call syntax:
+从 C++ 返回的 `std::function` 值，可以在 Swift 中通过
+`callAsFunction()` 方法调用，也可以使用等价的 `()` 调用语法调用：
 
 ```c++
 std::function<int(int)> getCallback();
@@ -1920,60 +1517,32 @@ let callback = getCallback()
 let result = callback(42)              // shorthand for callback.callAsFunction(42)
 ```
 
-## Working with C++ References and View Types in Swift
+## 在 Swift 中使用 C++ 引用和视图类型 {#working-with-c-references-and-view-types-in-swift}
 
 <div class="info" markdown="1">
-Swift 6.2 introduces a new [safe interoperability](/documentation/cxx-interop/safe-interop)
-mode, which makes it possible to use C/C++ pointers and specific view types,
-such as `std::span`, safely from Swift. We recommend enabling safe
-interoperability mode, since it provides stronger safety guarantees. The
-features described in the following section can still be used in cases where the
-safe interoperability features do not apply or are overly restrictive, e.g. for
-APIs returning C++ references. 
+Swift 6.2 引入了一种新的[安全互操作](/documentation/cxx-interop/safe-interop)
+模式，使得在 Swift 中可以安全地使用 C/C++ 指针和特定的视图类型（例如 `std::span`）。我们建议启用安全互操作模式，因为它提供了更强的安全保证。在安全互操作特性不适用或限制过多的情况下（例如返回 C++ 引用的 API），仍然可以使用下一节中描述的特性。
 </div>
 
-As outlined
-[earlier](#member-functions-returning-references-are-unsafe-by-default),
-member functions that return references, pointers, or certain structures/classes that
-contain references or pointers are considered to be unsafe in Swift.
-Such member functions often return references or view
-types that point back inside of the `this` object, or into memory owned by the
-`this` object. In such cases, the
-lifetime of the object the returned reference or view points to is said to be **dependent**
-on the lifetime
-of its owning object (the `this` object passed to the member function).
-C++ currently doesn't specify which member functions
-return dependent references or views, and which member functions return
-completely independent references or views.
-Therefore
-Swift assumes that any reference or any view
-type returned by a member function is dependent on the `this` object.
+正如[前文](#member-functions-returning-references-are-unsafe-by-default)所述，返回引用、指针，或返回某些包含引用或指针的结构体/类的成员函数，在 Swift 中被视为不安全的。此类成员函数通常返回指回 `this` 对象内部，或指向 `this` 对象所拥有内存的引用或视图类型。在这种情况下，返回的引用或视图所指向对象的生命周期被称为**依赖于**
+其所属对象（即传给该成员函数的 `this` 对象）的生命周期。
+C++ 目前并未规定哪些成员函数返回依赖性的引用或视图，哪些成员函数返回完全独立的引用或视图。因此，
+Swift 会假定成员函数返回的任何引用或任何视图类型都依赖于 `this` 对象。
 
-Dependent references and view types are unsafe in Swift, as the
-reference or view is not associated with its owning object. Thus the owning object
-can get destroyed while the reference is still in use. Because of this unsafety,
-and the assumption that all such references and views are dependent, Swift
-renames such member functions to emphasize their unsafety and to discourage
-their use in Swift.
+依赖性的引用和视图类型在 Swift 中是不安全的，因为引用或视图并没有与其所属对象相关联。因此，所属对象可能会在引用仍在使用时被销毁。由于这种不安全性，以及所有此类引用和视图都被假定为依赖性的，Swift
+会重命名此类成员函数，以强调其不安全性，并不鼓励在 Swift 中使用它们。
 
-This section describes the exact rules used by Swift to determine which
-member functions return dependent references or view types, and suggests
-approaches for how to write Swift wrappers that call such member functions
-safely from Swift. It also introduces two new customization macros that
-can be applied to C++ code to instruct Swift to treat some member functions
-it thinks are unsafe as safe instead.
+本节介绍 Swift 用来判断哪些成员函数返回依赖性引用或视图类型的确切规则，并就如何编写在 Swift 中安全调用此类成员函数的 Swift 包装器给出建议。本节还会介绍两个新的自定义宏，可以将它们应用于 C++ 代码，指示 Swift 将某些它认为不安全的成员函数视为安全的。
 
-### C++ Types Considered to Be References or View Types by Swift
+### 被 Swift 视为引用或视图类型的 C++ 类型 {#c-types-considered-to-be-references-or-view-types-by-swift}
 
-Swift assumes that a C++ member function that returns one of the following
-types is unsafe in Swift:
+Swift 假定返回以下任一类型的 C++ 成员函数在 Swift 中是不安全的：
 
-- C++ reference
-- Raw pointer
-- C++ class or structure without a user-defined copy constructor,
-  that contains a field whose type is in this list, recursively.
+- C++ 引用
+- 裸指针
+- 没有用户定义拷贝构造函数、并且（递归地）包含类型属于此列表的字段的 C++ 类或结构体。
 
-For example, the following two C++ structures are view types in Swift's eyes:
+例如，在 Swift 看来，下面两个 C++ 结构体都是视图类型：
 
 ```c++
 struct PairIntRefs {
@@ -1992,21 +1561,14 @@ struct BagOfValues {
 };
 ```
 
-The rules outlined above define a **heuristic** that Swift uses to detect
-member functions that likely return a dependent reference or view type.
-This heuristic doesn't guarantee that all C++ member functions that return
-dependent references or views will be detected by Swift, and therefore
-some member functions that return dependent references or views could
-appear to be safe in Swift.
+上述规则定义了一种**启发式方法**，Swift 用它来检测可能返回依赖性引用或视图类型的成员函数。这种启发式方法并不能保证 Swift 会检测到所有返回依赖性引用或视图的 C++ 成员函数，因此某些返回依赖性引用或视图的成员函数在 Swift 中可能看起来是安全的。
 
-### Safely Accessing References with Dependent Lifetime
+### 安全地访问具有依赖生命周期的引用 {#safely-accessing-references-with-dependent-lifetime}
 
-The recommended approach to calling member functions that return a reference
-or a view type with a dependent lifetime is to wrap them in a Swift API
-that returns a copy of the referenced object.
+调用返回具有依赖生命周期的引用或视图类型的成员函数时，推荐的方式是将它们包装在一个返回被引用对象副本的
+Swift API 中。
 
-For example, consider the `Forest` class whose `getRootTree` members
-return references:
+例如，请看 `Forest` 类，它的 `getRootTree` 成员返回的是引用：
 
 ```c++
 class Forest {
@@ -2020,15 +1582,9 @@ private:
 };
 ```
 
-As outlined [earlier](#overloaded-member-functions), both of these member
-functions become `__getRootTreeUnsafe` and `__getRootTreeMutatingUnsafe` methods
-in Swift. Such methods are not meant be called directly in your code. Instead,
-you should write a wrapper that achieves the desired objective without
-exposing the dependent reference, that can then be used throughout
-your Swift codebase. For example, lets say you want to inspect the underlying
-`rootTree` value in Swift. You can add a wrapper that allows your Swift codebase
-to inspect the `rootTree` by extending the `Forest` class in Swift
-and adding a `rootTree` computed property that returns a `Tree` value:
+正如[前文](#overloaded-member-functions)所述，这两个成员函数在 Swift 中会成为 `__getRootTreeUnsafe` 和 `__getRootTreeMutatingUnsafe` 方法。这些方法并不打算在你的代码中直接调用。相反，你应当编写一个包装器，在不暴露依赖性引用的情况下实现所需的目标，然后在整个
+Swift 代码库中使用该包装器。例如，假设你想在 Swift 中查看底层的
+`rootTree` 值。你可以在 Swift 中扩展 `Forest` 类，添加一个返回 `Tree` 值的 `rootTree` 计算属性，从而提供一个让 Swift 代码库能够查看 `rootTree` 的包装器：
 
 ```swift
 import forestLib
@@ -2044,13 +1600,9 @@ extension Forest {
 }
 ```
 
-The `borrowing` ownership modifier used above is a
-[new addition](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0377-parameter-ownership-modifiers.md)
-in Swift 5.9. Some development versions of Swift 5.9 might not allow you to
-use `borrowing` for copyable C++ types like `Forest`. In such cases, prior
-to the release of Swift 5.9, you can
-use a `mutating` method call chain instead to safely copy the `Tree` returned
-by `getRootTree` instead:
+上面使用的 `borrowing` 所有权修饰符是 Swift 5.9 中的[新增特性](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0377-parameter-ownership-modifiers.md)。某些 Swift 5.9 的开发版本可能不允许你对 `Forest` 这类可复制的 C++ 类型使用 `borrowing`。在这种情况下，在
+Swift 5.9 发布之前，你可以改用 `mutating` 方法调用链，安全地复制 `getRootTree` 返回的
+`Tree`：
 
 ```swift
 import forestLib
@@ -2067,28 +1619,19 @@ extension Forest {
 }
 ```
 
-### Using Methods That Return References and Views with Independent Lifetime
+### 使用返回具有独立生命周期的引用和视图的方法 {#using-methods-that-return-references-and-views-with-independent-lifetime}
 
-Some C++ member functions that return a reference or a view type might
-return a reference whose lifetime is independent from the `this` object. Swift
-will still assume that such member functions are unsafe. To change that, you can
-annotate your C++ code to instruct Swift to either:
-- Assume that a particular C++ member function returns a completely independent
-  reference or view. Such member function is then assumed to be safe.
-- Assume that a particular C++ class or structure is **self contained**. All
-  member functions that return such self contained types are then assumed to be safe.
+某些返回引用或视图类型的 C++ 成员函数，可能会返回生命周期独立于 `this` 对象的引用。Swift
+仍然会假定此类成员函数是不安全的。要改变这一点，你可以对 C++ 代码进行标注，指示 Swift：
+- 假定某个特定的 C++ 成员函数返回完全独立的引用或视图。这样，该成员函数就会被假定为安全的。
+- 假定某个特定的 C++ 类或结构体是**自包含的（self contained）**。这样，所有返回此类自包含类型的成员函数都会被假定为安全的。
 
-#### Annotating Methods Returning Independent References or Views
+#### 标注返回独立引用或视图的方法 {#annotating-methods-returning-independent-references-or-views}
 
-The `SWIFT_RETURNS_INDEPENDENT_VALUE` customization macro from the
-`<swift/bridging>` header can be added to a C++ member functions, to let
-Swift know that it doesn't return a dependent reference or a
-dependent view. Such member function is then assumed to be safe in Swift.
+可以将 `<swift/bridging>` 头文件中的 `SWIFT_RETURNS_INDEPENDENT_VALUE` 自定义宏添加到 C++ 成员函数上，让
+Swift 知道它不会返回依赖性引用或依赖性视图。这样，该成员函数在 Swift 中就会被假定为安全的。
 
-For example, the `getName` member function in the `NatureLibrary` C++ class
-is a great candidate for `SWIFT_RETURNS_INDEPENDENT_VALUE`, as its definition
-clearly shows that it returns a pointer to a constant static string literal, that's not
-stored within the `NatureLibrary` object itself:
+例如，`NatureLibrary` C++ 类中的 `getName` 成员函数就非常适合使用 `SWIFT_RETURNS_INDEPENDENT_VALUE`，因为它的定义清楚地表明，它返回的是指向一个常量静态字符串字面量的指针，而该字面量并不存储在 `NatureLibrary` 对象自身之中：
 
 ```c++
 class NatureLibrary {
@@ -2099,43 +1642,30 @@ public:
 };
 ```
 
-#### Annotating C++ Structures or Classes as Self Contained
+#### 将 C++ 结构体或类标注为自包含的 {#annotating-c-structures-or-classes-as-self-contained}
 
-The `SWIFT_SELF_CONTAINED` customization macro from the
-`<swift/bridging>` header can be added to a C++ structure or class, to let
-Swift know that it's not a view type.  All member functions that return such self contained type are then assumed to be safe in Swift.
+可以将 `<swift/bridging>` 头文件中的 `SWIFT_SELF_CONTAINED` 自定义宏添加到 C++ 结构体或类上，让
+Swift 知道它不是视图类型。这样，所有返回此类自包含类型的成员函数在 Swift 中都会被假定为安全的。
 
-## Accessing Swift APIs from C++
+## 在 C++ 中访问 Swift API {#accessing-swift-apis-from-c}
 
-Swift compiler can generate a header file that contains C++ types and
-functions that represent the Swift types and functions defined in a
-Swift module.
-Such header file can then be included from C++ code, letting
-you use Swift types and call Swift functions from C++.
+Swift 编译器可以生成一个头文件，其中包含表示
+Swift 模块中所定义的 Swift 类型和函数的
+C++ 类型和函数。然后，C++ 代码可以引入该头文件，从而让你在 C++ 中使用 Swift 类型并调用 Swift 函数。
 
-Swift considers all public types and functions defined in a
-Swift module as eligible to be exposed to C++ when generating the
-generated header file.
-However, not all public types and functions can be represented in C++ yet.
-The exact rules that determine which Swift types and functions currently get
-exposed to C++ in the generated header are described in the
-[following status page section](status#supported-swift-apis).
+在生成该头文件时，Swift 会将 Swift 模块中定义的所有公共类型和函数都视为有资格暴露给 C++ 的内容。然而，目前并非所有公共类型和函数都能在 C++ 中表示。决定哪些 Swift 类型和函数当前会在生成的头文件中暴露给 C++ 的确切规则，记录在[状态页面的这一节](status#supported-swift-apis)中。
 
-## Using Swift Types and Functions from C++
+## 在 C++ 中使用 Swift 类型和函数 {#using-swift-types-and-functions-from-c}
 
-A wide array of Swift types and functions gets exposed to C++.
-This section goes over the fundamentals of how the exposed Swift types and
-functions can be used from C++.
+大量 Swift 类型和函数会被暴露给 C++。本节介绍在 C++ 中使用所暴露的 Swift 类型和函数的基础知识。
 
-### Calling Swift Functions
+### 调用 Swift 函数 {#calling-swift-functions}
 
-Top-level Swift functions that are exposed to C++ become `inline` C++ functions
-in the generated header. The C++ functions are placed in the C++ `namespace`
-that represents the Swift module. The body of such C++ function calls the native
-Swift function directly from C++, without using any kind of indirection.
+暴露给 C++ 的顶层 Swift 函数会在生成的头文件中成为 `inline` C++ 函数。这些 C++ 函数位于表示该 Swift 模块的
+C++ `namespace` 中。此类 C++ 函数的函数体会在 C++ 中直接调用原生
+Swift 函数，不使用任何形式的间接调用。
 
-For example, the following Swift function gets exposed to C++ in the generated
- header:
+例如，下面的 Swift 函数会在生成的头文件中暴露给 C++：
 
 ```swift
 // Swift module 'Greeter'
@@ -2145,8 +1675,7 @@ public func printWelcomeMessage(_ name: String) {
 }
 ```
 
-C++ code can call `printWelcomeMessage` after including the generated
-header:
+C++ 代码在引入生成的头文件后，就可以调用 `printWelcomeMessage`：
 
 ```c++
 #include <Greeter-Swift.h>
@@ -2156,29 +1685,21 @@ void cPlusPlusCallsSwift() {
 }
 ```
 
-### Using Swift Structures In C++
+### 在 C++ 中使用 Swift 结构体 {#using-swift-structures-in-c}
 
-Swift structures that are exposed to C++ become final C++ classes in the
-generated header. Top-level structures are placed in the C++ `namespace`
-that represents the Swift module. The exposed initializers, methods and
-properties defined inside of the Swift structure become members of the
-C++ class.
+暴露给 C++ 的 Swift 结构体会在生成的头文件中成为 final C++ 类。顶层结构体位于表示该 Swift 模块的 C++ `namespace`
+中。在 Swift 结构体内部定义的、所暴露的构造器、方法和属性会成为该 C++ 类的成员。
 
-The C++ class that represents a Swift structure is copyable. Its copy
-constructor copies the underlying Swift value into a new value. The destructor
-of the C++ class destroys the underlying Swift value.
+表示 Swift 结构体的 C++ 类是可复制的。它的拷贝构造函数会将底层的 Swift 值复制到一个新值中。该 C++ 类的析构函数会销毁底层的 Swift 值。
 
-Currently C++ classes that represent Swift structures cannot be moved
-in C++ using `std::move`.
+目前，在 C++ 中无法使用 `std::move` 移动表示 Swift 结构体的 C++ 类。
 
-#### Creating a Swift Structure in C++
+#### 在 C++ 中创建 Swift 结构体 {#creating-a-swift-structure-in-c}
 
-The exposed initializers of a Swift structure become static `init` member
-functions in the C++ class. The C++ code can then call one of such functions
-to create an instance of the structure in C++.
+Swift 结构体所暴露的构造器会成为 C++ 类中的静态 `init` 成员函数。C++ 代码可以调用其中某个函数，在 C++ 中创建该结构体的实例。
 
-For example, Swift exposes the `MountainPeak` structure shown below in the
-generated header:
+例如，Swift 会在生成的头文件中暴露下面所示的
+`MountainPeak` 结构体：
 
 ```swift
 // Swift module 'Landscape'
@@ -2194,8 +1715,7 @@ public struct MountainPeak {
 }
 ```
 
-The `init` static member function from the `MountainPeak` C++ class can
-be used to create a `MountainPeak` instance in C++:
+可以使用 `MountainPeak` C++ 类中的 `init` 静态成员函数在 C++ 中创建 `MountainPeak` 实例：
 
 ```c++
 #include <Landscape-Swift.h>
@@ -2206,23 +1726,16 @@ void createMountainRange() {
 }
 ```
 
-### Using Swift Classes in C++
+### 在 C++ 中使用 Swift 类 {#using-swift-classes-in-c}
 
-Swift classes that are exposed to C++ become C++ classes in the
-generated header. Top-level classes are placed in the C++ `namespace`
-that represents the Swift module. The exposed initializers, methods and
-properties defined inside of the Swift class become members of the
-C++ class.
+暴露给 C++ 的 Swift 类会在生成的头文件中成为 C++ 类。顶层类位于表示该 Swift 模块的 C++ `namespace`
+中。在 Swift 类内部定义的、所暴露的构造器、方法和属性会成为该 C++ 类的成员。
 
-The C++ class that represents a Swift class is copyable and movable.
-Its copy and move constructors, and its destructor obey the rules of Swift's
-[automatic reference
-counting](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting)
-(ARC) model that allows the program to release the Swift class instance when it's no
-longer referenced.
+表示 Swift 类的 C++ 类是可复制且可移动的。它的拷贝构造函数、移动构造函数以及析构函数都遵循 Swift 的[自动引用计数](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting)
+（ARC）模型，该模型允许程序在 Swift 类实例不再被引用时将其释放。
 
-For example, Swift exposes the `MountainRange` class shown below in the
-generated header:
+例如，Swift 会在生成的头文件中暴露下面所示的
+`MountainRange` 类：
 
 ```swift
 // Swift module 'Landscape'
@@ -2244,8 +1757,8 @@ public func render(mountainRange: MountainRange) {
 }
 ```
 
-A `MountainRange` instance can then be passed around in C++ safely. ARC
-will release it once it's no longer in use:
+这样，`MountainRange` 实例就可以在 C++ 中安全地传递。一旦它不再被使用，
+ARC 就会将其释放：
 
 ```c++
 #include <Landscape-Swift.h>
@@ -2259,31 +1772,25 @@ void renderSierras() {
 }
 ```
 
-The inheritance hierarchy of Swift classes is represented using a C++
-inheritance hierarchy formed by the C++ classes that represent the
-exposed Swift classes.
+Swift 类的继承层次结构，使用由表示所暴露 Swift 类的
+C++ 类所构成的 C++
+继承层次结构来表示。
 
-### Using Swift Enumerations in C++
+### 在 C++ 中使用 Swift 枚举 {#using-swift-enumerations-in-c}
 
-Swift enumerations that are exposed to C++ become C++ classes in the
-generated header. Top-level enumerations are placed in the C++ `namespace`
-that represents the Swift module. The exposed initializers, methods and
-properties defined inside of the Swift enumeration become members of the
-C++ class.
+暴露给 C++ 的 Swift 枚举会在生成的头文件中成为 C++ 类。顶层枚举位于表示该 Swift 模块的 C++ `namespace`
+中。在 Swift 枚举内部定义的、所暴露的构造器、方法和属性会成为该 C++ 类的成员。
 
-The C++ class that represents a Swift enumeration is copyable. Its copy
-constructor copies the underlying Swift value into a new value. The destructor
-of the C++ class destroys the underlying Swift value. Currently C++
-classes that represent Swift enumerations cannot be moved in C++ using
-`std::move`.
+表示 Swift 枚举的 C++ 类是可复制的。它的拷贝构造函数会将底层的 Swift 值复制到一个新值中。该 C++ 类的析构函数会销毁底层的 Swift 值。目前，在 C++ 中无法使用
+`std::move` 移动表示 Swift 枚举的 C++
+类。
 
-The enumeration cases become `static inline` constant C++ data members in the
-C++ class that represents the enum. These members let you:
-- Construct a Swift enumeration that is set to the specific case value in C++.
-- Switch over a Swift enumeration using a `switch` statement in C++.
+枚举的各个 case 会成为表示该枚举的 C++ 类中的
+`static inline` 常量 C++ 数据成员。这些成员让你可以：
+- 在 C++ 中构造一个被设置为特定 case 值的 Swift 枚举。
+- 在 C++ 中使用 `switch` 语句对 Swift 枚举进行分支判断。
 
-For example, the following Swift enumeration is exposed in the generated
-header:
+例如，下面的 Swift 枚举会在生成的头文件中被暴露：
 
 ```swift
 // Swift module 'Landscape'
@@ -2294,10 +1801,7 @@ public enum VolcanoStatus {
 }
 ```
 
-A `VolcanoStatus` instance can be constructed from C++, by using
-`operator()` on one of its members that represents an enumeration case.
-You can also reference such member in the `case` condition inside of a
-`switch` statement in C++:
+可以在 C++ 中对 `VolcanoStatus` 表示某个枚举 case 的成员使用 `operator()`，来构造 `VolcanoStatus` 实例。你也可以在 C++ `switch` 语句的 `case` 条件中引用此类成员：
 
 ```c++
 #include <Landscape-Swift.h>
@@ -2313,24 +1817,16 @@ VolcanoStatus invertVolcanoStatus(VolcanoStatus status) {
 }
 ```
 
-The `unknownDefault` C++ member allows you to write an exhaustive C++ `switch`
-for a resilient Swift enumeration, as such enumeration might get more cases in
-the future that the C++ code does not know about.
+`unknownDefault` C++ 成员让你可以为弹性（resilient）Swift 枚举编写穷尽的 C++ `switch`，因为这类枚举将来可能会增加
+C++ 代码所不知道的新 case。
 
-#### Using Enumerations with Associated Values
+#### 使用带有关联值的枚举 {#using-enumerations-with-associated-values}
 
-Swift allows an enumeration to associate a set of values with a particular
-case. Enumerations whose cases have one associated
-value, or no associated values, get exposed to C++. They become C++ classes
-in the
-generated header. The interface of such C++ class closely resembles the
-interface of a class generated for a Swift enumeration without associated
-values. Such classes also contain additional getter member functions, that let
-you extract the associated value stored in the enumeration once you determine
-which case the enumeration is set to.
+Swift 允许枚举将一组值与某个特定的
+case 相关联。各 case 带有一个关联值或不带关联值的枚举会被暴露给 C++。它们会在生成的头文件中成为
+C++ 类。此类 C++ 类的接口与为不带关联值的 Swift 枚举所生成的类的接口非常相似。此类类还包含额外的 getter 成员函数，让你在确定枚举被设置为哪个 case 之后，可以提取存储在枚举中的关联值。
 
-For example, the following Swift enumeration with associated values is
-exposed in the generated header:
+例如，下面这个带有关联值的 Swift 枚举会在生成的头文件中被暴露：
 
 ```swift
 // Swift module 'Landscape'
@@ -2341,8 +1837,7 @@ public enum LandmarkIdentifier {
 }
 ```
 
-The value associated with one of the cases of `LandmarkIdentifier` can be
-extracted by calling the appropriate getter method in C++:
+可以在 C++ 中调用相应的 getter 方法，提取与 `LandmarkIdentifier` 某个 case 相关联的值：
 
 ```c++
 #include <Landscape-Swift.h>
@@ -2361,29 +1856,26 @@ void printLandmarkIdentifier(LandmarkIdentifier identifier) {
 }
 ```
 
-A new `LandmarkIdentifier` instance can be constructed from C++ as well:
+也可以在 C++ 中构造新的 `LandmarkIdentifier` 实例：
 
 ```c++
 auto newLandmarkId = LandmarkIdentifier::id(1234);
 ```
 
-### Calling Swift Methods
+### 调用 Swift 方法 {#calling-swift-methods}
 
-Swift methods become member functions in C++.
+Swift 方法会成为 C++ 中的成员函数。
 
-Swift structures and enumerations have `mutating` and `nonmutating` methods.
-`Nonmutating` methods become constant member functions in C++.
+Swift 结构体和枚举有 `mutating` 和 `nonmutating` 方法。
+`Nonmutating` 方法会成为 C++ 中的常量成员函数。
 
-### Accessing Swift Properties in C++
+### 在 C++ 中访问 Swift 属性 {#accessing-swift-properties-in-c}
 
-Both stored and computed properties become getter and setter member functions
-in C++. The getter is a constant member function that returns the value of
-the Swift property. Mutable properties have a setter in C++ as well. The
-setter is a member function and should not be invoked on immutable instances
-of a Swift value type.
+存储属性和计算属性都会成为 C++ 中的 getter 和 setter 成员函数。
+getter 是一个返回该 Swift 属性值的常量成员函数。可变属性在 C++ 中还有一个 setter。
+setter 是一个成员函数，不应在 Swift 值类型的不可变实例上调用。
 
-For example, the following Swift structure is exposed to C++
-in the generated header:
+例如，下面的 Swift 结构体会在生成的头文件中暴露给 C++：
 
 ```swift
 public struct LandmarkLocation {
@@ -2392,20 +1884,15 @@ public struct LandmarkLocation {
 }
 ```
 
-C++ code can then call `getLatitude` and `getLongitude` member functions
-to access the stored property values.
+然后，C++ 代码可以调用 `getLatitude` 和 `getLongitude` 成员函数来访问存储属性的值。
 
-## Using Swift Standard Library Types from C++
+## 在 C++ 中使用 Swift 标准库类型 {#using-swift-standard-library-types-from-c}
 
-Several Swift standard library types can be used in C++. This section
-describes how to use the
-[supported Swift standard library types](status#supported-swift-standard-library-types)
-in C++.
+有几种 Swift 标准库类型可以在 C++ 中使用。本节介绍如何在 C++ 中使用[受支持的 Swift 标准库类型](status#supported-swift-standard-library-types)。
 
-### Using Swift `String` in C++
+### 在 C++ 中使用 Swift `String` {#using-swift-string-in-c}
 
-Swift's `String` type is exposed to C++. It can be initialized directly
-using a string literal in C++:
+Swift 的 `String` 类型会被暴露给 C++。在 C++ 中可以直接使用字符串字面量对其进行初始化：
 
 ```c++
 #include <SwiftLibrary-Swift.h>
@@ -2415,7 +1902,7 @@ void createSwiftString() {
 }
 ```
 
-A C++ `std::string` can be easily converted to a Swift `String`:
+C++ `std::string` 可以很容易地转换为 Swift `String`：
 
 ```c++
 void callSwiftAPI(const std::string &stringValue) {
@@ -2423,8 +1910,8 @@ void callSwiftAPI(const std::string &stringValue) {
 }
 ```
 
-The same conversion can be made in the opposite direction, going from a
-Swift `String` to a C++ `std::string`:
+也可以进行反方向的转换，即从
+Swift `String` 转换为 C++ `std::string`：
 
 ```c++
 std::string getStringFromSwift() {
@@ -2432,30 +1919,26 @@ std::string getStringFromSwift() {
 }
 ```
 
-The C++ representation of `String` provides access to a number of
-String's methods and properties including:
+`String` 的 C++ 表示提供了对 String 的许多方法和属性的访问，包括：
 
 - `isEmpty`
 - `getCount`
-- `lowercased` and `uppercased`
-- `hasPrefix` and `hasSuffix`
+- `lowercased` 和 `uppercased`
+- `hasPrefix` 和 `hasSuffix`
 - `append`
 
-Several other methods and properties not listed here are also available.
+此外还提供了此处未列出的其他一些方法和属性。
 
-An Objective-C `NSString *` can be
-converted to and from a Swift `String` in Objective-C++ language mode.
+在 Objective-C++ 语言模式下，Objective-C 的 `NSString *` 可以与 Swift `String` 相互转换。
 
-### Using Swift `Array` in C++
+### 在 C++ 中使用 Swift `Array` {#using-swift-array-in-c}
 
-Swift's `Array` type is exposed to C++. C++ represents it using the
-`swift::Array` class template. It must be instantiated with a C++ type that
-represents a Swift type. It can also be instantiated with a native C++ type,
-when a Swift `Array` of such type is used in Swift and is exposed back to C++
-via a public Swift API.
+Swift 的 `Array` 类型会被暴露给 C++。C++ 使用
+`swift::Array` 类模板来表示它。它必须使用表示某个 Swift 类型的
+C++ 类型进行实例化。当某个原生 C++ 类型的 Swift `Array`
+在 Swift 中被使用，并通过公共 Swift API 反向暴露给 C++ 时，它也可以使用该原生 C++ 类型进行实例化。
 
-A Swift `Array` can be traversed using a `for` loop in C++. For example,
-take the `StringsAndNumbers` Swift module interface:
+在 C++ 中可以使用 `for` 循环遍历 Swift `Array`。例如，以 `StringsAndNumbers` Swift 模块接口为例：
 
 ```swift
 // Swift module 'StringsAndNumbers'
@@ -2464,8 +1947,8 @@ public func findTheStrings() -> [String]
 public func processRandomNumbers(_ numbers: [Float])
 ```
 
-A C++ `for` loop can traverse over the `Array` returned
-from `findTheStrings`:
+C++ `for` 循环可以遍历 `findTheStrings` 返回的
+`Array`：
 
 ```c++
 #include <StringsAndNumbers-Swift.h>
@@ -2478,9 +1961,7 @@ void printTheFoundStrings() {
 }
 ```
 
-An empty `Array` can be created in C++, mutated, and then passed to Swift.
-For example, C++ code can create an `Array` that contains some floating point
-numbers and pass it to `processRandomNumbers`:
+可以在 C++ 中创建一个空的 `Array`，对其进行修改，然后传给 Swift。例如，C++ 代码可以创建一个包含一些浮点数的 `Array`，并将其传给 `processRandomNumbers`：
 
 ```c++
 #include <StringsAndNumbers-Swift.h>
@@ -2493,12 +1974,9 @@ void processSomeTrulyUniqueRandomNumbers() {
 }
 ```
 
-Individual elements in the array can be accessed using `operator []` in C++.
-You cannot mutate an array element using `operator []` however. C++ does not
-yet support mutating individual elements in a Swift `Array`.
+在 C++ 中可以使用 `operator []` 访问数组中的单个元素。但是，你不能使用 `operator []` 修改数组元素。C++ 目前尚不支持修改 Swift `Array` 中的单个元素。
 
-The C++ representation of `Array` provides access to a number of
-Array's methods and properties including:
+`Array` 的 C++ 表示提供了对 Array 的许多方法和属性的访问，包括：
 
 - `getCount`
 - `getCapacity`
@@ -2506,19 +1984,16 @@ Array's methods and properties including:
 - `insertAt`
 - `removeAt`
 
-Several other methods and properties not listed here are also available.
+此外还提供了此处未列出的其他一些方法和属性。
 
-### Using Swift `Optional` in C++
+### 在 C++ 中使用 Swift `Optional` {#using-swift-optional-in-c}
 
-Swift's `Optional` type is exposed to C++. C++ represents it using the
-`swift::Optional` class template. It must be instantiated with a C++ type that
-represents a Swift type. It can also be instantiated with a native C++ type,
-when a Swift `Array` of such type is used in Swift and is exposed back to C++
-via a public Swift API.
+Swift 的 `Optional` 类型会被暴露给 C++。C++ 使用
+`swift::Optional` 类模板来表示它。它必须使用表示某个 Swift 类型的
+C++ 类型进行实例化。当某个原生 C++ 类型的 Swift `Array`
+在 Swift 中被使用，并通过公共 Swift API 反向暴露给 C++ 时，它也可以使用该原生 C++ 类型进行实例化。
 
-A value stored in a Swift `Optional` can be extracted using the `get` member
-function. For example,
-take the `OptionalValues` Swift module interface:
+可以使用 `get` 成员函数提取存储在 Swift `Optional` 中的值。例如，以 `OptionalValues` Swift 模块接口为例：
 
 ```swift
 // Swift module 'OptionalValues'
@@ -2527,8 +2002,8 @@ public func maybeMakeString() -> String?
 public func callMeOnThePhoneMaybe(_ number: UInt64?)
 ```
 
-The C++ `get` member function can be used to extract the `String`
-value returned by `maybeMakeString`:
+可以使用 C++ 的 `get` 成员函数提取 `maybeMakeString`
+返回的 `String` 值：
 
 ```c++
 #include <OptionalValues-Swift.h>
@@ -2543,12 +2018,10 @@ void printAStringOrNone() {
 }
 ```
 
-The `Optional` is implicitly convertible to `bool` in C++. That allows
-you to check if it has a value in an `if` condition, like in the example
-shown above.
+在 C++ 中，`Optional` 可以隐式转换为 `bool`。这让你可以像上面的示例那样，在 `if` 条件中检查它是否有值。
 
-A Swift `Optional` can also be constructed from C++, using the
-`some` or `none` case constructor:
+也可以在 C++ 中使用
+`some` 或 `none` case 构造函数来构造 Swift `Optional`：
 
 ```c++
 #include <OptionalValues-Swift.h>
@@ -2559,56 +2032,55 @@ void callMeOnThePhone() {
 }
 ```
 
-## Appendix
+## 附录 {#appendix}
 
-This section contains additional tables and references for certain topics
-that are outlined in the documentation above.
+本节包含与上文文档中所概述的某些主题相关的附加表格和参考资料。
 
-### List of Customization Macros in `<swift/bridging>`
+### `<swift/bridging>` 中的自定义宏列表 {#list-of-customization-macros-in-swiftbridging}
 
-| Macro                     | Documentation |
+| 宏                     | 文档 |
 | ------------------------- | ------------- |
-| `SWIFT_NAME`                | [Renaming C++ APIs in Swift](#renaming-c-apis-in-swift)       |
-| `SWIFT_COMPUTED_PROPERTY`   | [Mapping Getters and Setters to Computed Properties](#mapping-getters-and-setters-to-computed-properties)        |
-| `SWIFT_CONFORMS_TO_PROTOCOL` | [Conforming Class Template to Swift Protocol](#conforming-class-template-to-swift-protocol)        |
-| `SWIFT_IMMORTAL_REFERENCE` | [Immortal Reference Types](#immortal-reference-types) |
-| `SWIFT_SHARED_REFERENCE` | [Shared Reference Types](#shared-reference-types) |
-| `SWIFT_UNSAFE_REFERENCE` | [Unsafe Reference Types](#unsafe-reference-types) |
-| `SWIFT_RETURNS_RETAINED` | [Calling Conventions when Returning Shared Reference Types from C++ to Swift](#calling-conventions-when-returning-shared-reference-types-from-c-to-swift) |
-| `SWIFT_RETURNS_UNRETAINED` | [Calling Conventions when Returning Shared Reference Types from C++ to Swift](#calling-conventions-when-returning-shared-reference-types-from-c-to-swift) |
-| `SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT` | [Calling Conventions when Returning Shared Reference Types from C++ to Swift](#calling-conventions-when-returning-shared-reference-types-from-c-to-swift) |
-| `SWIFT_REFCOUNTED_PTR` | [Bridging Smart Pointers to Shared Reference Types](#bridging-smart-pointers-to-shared-reference-types) |
-| `SWIFT_RETURNS_INDEPENDENT_VALUE` | [Annotating Methods Returning Independent References or Views](#annotating-methods-returning-independent-references-or-views) |
-| `SWIFT_MUTATING` | [Constant Member Functions Must Not Mutate the Object](#constant-member-functions-must-not-mutate-the-object) |
-| `SWIFT_NONCOPYABLE` | [C++ Structures and Classes are Value Types by Default](#c-structures-and-classes-are-value-types-by-default) |
-| `SWIFT_COPYABLE_IF` | [C++ Structures and Classes are Value Types by Default](#c-structures-and-classes-are-value-types-by-default) |
-| `SWIFT_NONESCAPABLE` | [(Safely Mixing Swift and C/C++) Escapability Annotations in Detail](safe-interop#escapability-annotations-in-detail) |
-| `SWIFT_ESCAPABLE` | [(Safely Mixing Swift and C/C++) Escapability Annotations in Detail](safe-interop#escapability-annotations-in-detail) |
-| `SWIFT_ESCAPABLE_IF` | [(Safely Mixing Swift and C/C++) Escapability Annotations in Detail](safe-interop#escapability-annotations-in-detail) |
-| `SWIFT_SELF_CONTAINED` | [Annotating C++ Structures or Classes as Self Contained](#annotating-c-structures-or-classes-as-self-contained) |
-| `SWIFT_PRIVATE_FILEID` | [Accessing Private C++ Members in Swift](#accessing-private-c-members-in-swift) |
+| `SWIFT_NAME`                | [在 Swift 中重命名 C++ API](#renaming-c-apis-in-swift)       |
+| `SWIFT_COMPUTED_PROPERTY`   | [将 getter 和 setter 映射为计算属性](#mapping-getters-and-setters-to-computed-properties)        |
+| `SWIFT_CONFORMS_TO_PROTOCOL` | [让类模板遵循 Swift 协议](#conforming-class-template-to-swift-protocol)        |
+| `SWIFT_IMMORTAL_REFERENCE` | [永生引用类型](#immortal-reference-types) |
+| `SWIFT_SHARED_REFERENCE` | [共享引用类型](#shared-reference-types) |
+| `SWIFT_UNSAFE_REFERENCE` | [不安全引用类型](#unsafe-reference-types) |
+| `SWIFT_RETURNS_RETAINED` | [从 C++ 向 Swift 返回共享引用类型时的调用约定](#calling-conventions-when-returning-shared-reference-types-from-c-to-swift) |
+| `SWIFT_RETURNS_UNRETAINED` | [从 C++ 向 Swift 返回共享引用类型时的调用约定](#calling-conventions-when-returning-shared-reference-types-from-c-to-swift) |
+| `SWIFT_RETURNED_AS_UNRETAINED_BY_DEFAULT` | [从 C++ 向 Swift 返回共享引用类型时的调用约定](#calling-conventions-when-returning-shared-reference-types-from-c-to-swift) |
+| `SWIFT_REFCOUNTED_PTR` | [将智能指针桥接为共享引用类型](#bridging-smart-pointers-to-shared-reference-types) |
+| `SWIFT_RETURNS_INDEPENDENT_VALUE` | [标注返回独立引用或视图的方法](#annotating-methods-returning-independent-references-or-views) |
+| `SWIFT_MUTATING` | [常量成员函数不得修改对象](#constant-member-functions-must-not-mutate-the-object) |
+| `SWIFT_NONCOPYABLE` | [C++ 结构体和类默认是值类型](#c-structures-and-classes-are-value-types-by-default) |
+| `SWIFT_COPYABLE_IF` | [C++ 结构体和类默认是值类型](#c-structures-and-classes-are-value-types-by-default) |
+| `SWIFT_NONESCAPABLE` | [（安全地混合使用 Swift 与 C/C++）可逃逸性标注详解](safe-interop#escapability-annotations-in-detail) |
+| `SWIFT_ESCAPABLE` | [（安全地混合使用 Swift 与 C/C++）可逃逸性标注详解](safe-interop#escapability-annotations-in-detail) |
+| `SWIFT_ESCAPABLE_IF` | [（安全地混合使用 Swift 与 C/C++）可逃逸性标注详解](safe-interop#escapability-annotations-in-detail) |
+| `SWIFT_SELF_CONTAINED` | [将 C++ 结构体或类标注为自包含的](#annotating-c-structures-or-classes-as-self-contained) |
+| `SWIFT_PRIVATE_FILEID` | [在 Swift 中访问 C++ 私有成员](#accessing-private-c-members-in-swift) |
 
-## Document Revision History
+## 文档修订历史 {#document-revision-history}
 
-This section lists the recent changes made to this reference guide.
+本节列出了对本参考指南所做的近期更改。
 
 **2025-04-07**
 
-- C++ virtual methods of reference types are now available in Swift.
-- `std::unique_ptr` is now supported in Swift.
+- 现在可以在 Swift 中使用引用类型的 C++ 虚方法。
+- Swift 现已支持 `std::unique_ptr`。
 
 **2024-08-12**
 
-- Added several customization macros from `<swift/bridging>` to the list.
+- 在列表中添加了 `<swift/bridging>` 中的若干自定义宏。
 
 **2024-06-11**
 
-- Non-copyable C++ types are now available in Swift.
+- 现在可以在 Swift 中使用不可复制的 C++ 类型。
 
 **2024-03-26**
 
-- Updated the status of C++ templated operator support in Swift.
+- 更新了 Swift 对 C++ 模板运算符支持的状态。
 
 **2023-06-05**
 
-- Published the initial version of the guide that describes how to mix Swift and C++.
+- 发布了介绍如何混合使用 Swift 与 C++ 的指南初始版本。

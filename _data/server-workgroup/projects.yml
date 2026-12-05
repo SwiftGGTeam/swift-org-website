@@ -1,222 +1,222 @@
 - name: SwiftNIO
-  description: Event-driven network application framework.
+  description: 事件驱动的网络应用框架。
   maturity: Graduated
   pitched: N/A
   accepted: 2018-09-07
   url: http://github.com/apple/swift-nio.git
 
 - name: SwiftLog
-  description: Logging API
+  description: 日志 API
   maturity: Graduated
   pitched: 2018-09-10
   accepted: 2019-02-07
   url: http://github.com/apple/swift-log.git
 
 - name: SwiftMetrics
-  description: Metrics API
+  description: 指标 API
   maturity: Graduated
   pitched: 2019-01-08
   accepted: 2019-04-04
   url: http://github.com/apple/swift-metrics.git
 
 - name: PostgresNIO
-  description: PostgreSQL driver
+  description: PostgreSQL 驱动
   maturity: Graduated
   pitched: 2018-11-18
   accepted: 2019-05-16
   url: https://github.com/vapor/postgres-nio.git
 
 - name: RediStack
-  description: Redis driver
+  description: Redis 驱动
   maturity: Sandbox
   pitched: 2019-01-07
   accepted: 2019-06-27
   url: https://github.com/swift-server/RediStack.git
 
 - name: AsyncHTTPClient
-  description: HTTP Client
+  description: HTTP 客户端
   maturity: Graduated
   pitched: 2019-04-18
   accepted: 2019-06-27
   url: https://github.com/swift-server/async-http-client.git
 
 - name: APNSwift
-  description: APNS Client
+  description: APNS 客户端
   maturity: Graduated
   pitched: 2019-02-05
   accepted: 2019-06-27
   url: https://github.com/swift-server-community/APNSwift.git
 
 - name: SwiftStatsdClient
-  description: StatsD driver for the metrics API
+  description: 用于指标 API 的 StatsD 驱动
   maturity: Graduated
   pitched: 2019-06-02
   accepted: 2019-08-11
   url: https://github.com/apple/swift-statsd-client.git
 
 - name: SwiftPrometheus
-  description: Prometheus driver for the metrics API
+  description: 用于指标 API 的 Prometheus 驱动
   maturity: Incubating
   pitched: 2018-11-18
   accepted: 2019-08-11
   url: https://github.com/swift-server/swift-prometheus.git
 
 - name: gRPC Swift
-  description: gRPC client & server framework
+  description: gRPC 客户端与服务器框架
   maturity: Graduated
   pitched: 2019-09-30
   accepted: 2020-02-19
   url: https://github.com/grpc/grpc-swift.git
 
 - name: Swift Crypto
-  description: Open-source implementation of a substantial portion of the API of Apple CryptoKit
+  description: Apple CryptoKit 大部分 API 的开源实现
   maturity: Graduated
   pitched: 2020-02-20
   accepted: 2020-03-04
   url: https://github.com/apple/swift-crypto.git
 
 - name: OpenAPIKit
-  description: OpenAPI client
+  description: OpenAPI 客户端
   maturity: Incubating
   pitched: 2020-01-14
   accepted: 2020-04-29
   url: https://github.com/mattpolzin/OpenAPIKit.git
 
 - name: Swift AWS Lambda Runtime
-  description: Runtime library for AWS Lambda functions in Swift
+  description: 用 Swift 编写 AWS Lambda 函数的运行时库
   maturity: Sandbox
   pitched: N/A
   accepted: 2020-06-24
   url: https://github.com/swift-server/swift-aws-lambda-runtime.git
 
 - name: Service Lifecycle
-  description: Lifecycle management
+  description: 生命周期管理
   maturity: Incubating
   pitched: N/A
   accepted: 2020-09-02
   url: https://github.com/swift-server/swift-service-lifecycle.git
 
 - name: Soto for AWS
-  description: Third-party SDK for AWS
+  description: 第三方 AWS SDK
   maturity: Graduated
   pitched: 2020-10-01
   accepted: 2020-11-12
   url: https://github.com/soto-project/soto.git
 
 - name: MultipartKit
-  description: Multipart parser and serializer with Codable support for Multipart Form Data
+  description: 支持 Codable 的 Multipart 解析器和序列化器，用于 Multipart 表单数据
   maturity: Graduated
   pitched: 2021-03-03
   accepted: 2021-11-11
   url: https://github.com/vapor/multipart-kit.git
 
 - name: MQTT NIO
-  description: A Swift NIO MQTT v3.1.1 and v5.0 Client
+  description: 基于 Swift NIO 的 MQTT v3.1.1 和 v5.0 客户端
   maturity: Sandbox
   pitched: 2021-11-02
   accepted: 2022-01-19
   url: https://github.com/swift-server-community/mqtt-nio.git
 
 - name: GraphQL
-  description: GraphQL query language implementation
+  description: GraphQL 查询语言实现
   maturity: Incubating
   pitched: 2022-08-22
   accepted: 2022-09-15
   url: https://github.com/GraphQLSwift/GraphQL.git
 
 - name: Graphiti
-  description: Library for building GraphQL schemas
+  description: 用于构建 GraphQL schema 的库
   maturity: Incubating
   pitched: 2022-08-22
   accepted: 2022-09-15
   url: https://github.com/GraphQLSwift/Graphiti.git
 
 - name: Swift Distributed Actors
-  description: Peer-to-peer cluster implementation for Swift Distributed Actors
+  description: Swift 分布式 actor 的点对点集群实现
   maturity: Sandbox
   pitched: 2022-10-27
   accepted: 2023-01-03
   url: https://github.com/apple/swift-distributed-actors.git
 
 - name: CassandraClient
-  description: Client library for the Cassandra distributed database
+  description: Cassandra 分布式数据库的客户端库
   maturity: Incubating
   pitched: 2023-01-19
   accepted: 2023-02-02
   url: https://github.com/apple/swift-cassandra-client.git
 
 - name: SQLite NIO
-  description: 🐬 Non-blocking, event-driven Swift client for SQLite
+  description: 🐬 非阻塞、事件驱动的 SQLite Swift 客户端
   maturity: Incubating
   pitched: 2023-08-03
   accepted: 2023-09-28
   url: https://github.com/vapor/sqlite-nio.git
 
 - name: Swift Service Context
-  description: Minimal type-safe context propagation container
+  description: 极简的类型安全上下文传播容器
   maturity: Incubating
   pitched: 2023-09-05
   accepted: 2023-10-03
   url: https://github.com/apple/swift-service-context.git
 
 - name: Swift Distributed Tracing
-  description: A distributed tracing API for Swift
+  description: Swift 的分布式追踪 API
   maturity: Incubating
   pitched: 2023-09-05
   accepted: 2023-10-03
   url: https://github.com/apple/swift-distributed-tracing.git
 
 - name: DiscordBM
-  description: A Swift library for making bots on the Discord API
+  description: 基于 Discord API 构建机器人的 Swift 库
   maturity: Sandbox
   pitched: 2023-05-05
   accepted: 2023-10-04
   url: https://github.com/discordbm/discordbm.git
 
 - name: Swift OpenAPI Generator
-  description: A Swift package plugin that can generate the ceremony code required to make API calls, or implement API servers
+  description: 一个 Swift 包插件，可以生成调用 API 或实现 API 服务器所需的样板代码
   maturity: Incubating
   pitched: 2023-08-04
   accepted: 2023-10-04
   url: https://github.com/apple/swift-openapi-generator.git
 
 - name: MongoKitten
-  description: Native MongoDB driver for Swift, written in Swift
+  description: 用 Swift 编写的 Swift 原生 MongoDB 驱动
   maturity: Incubating
   pitched: 2024-01-03
   accepted: 2024-02-01
   url: https://github.com/orlandos-nl/MongoKitten.git
 
 - name: Oracle NIO
-  description: Native, non-blocking Oracle driver for Swift, written in Swift
+  description: 用 Swift 编写的 Swift 原生非阻塞 Oracle 驱动
   maturity: Sandbox
   pitched: 2024-01-17
   accepted: 2024-02-15
   url: https://github.com/lovetodream/oracle-nio.git
 
 - name: JWTKit
-  description: Native Swift library for signing and verifying JSON Web Tokens
+  description: 用于签名和验证 JSON Web Token 的原生 Swift 库
   maturity: Graduated
   pitched: 2024-03-12
   accepted: 2024-03-26
   url: https://github.com/vapor/jwt-kit.git
 
 - name: Hummingbird
-  description: Lightweight, modular, modern, extensible HTTP server framework written in Swift.
+  description: 用 Swift 编写的轻量、模块化、现代、可扩展的 HTTP 服务器框架。
   maturity: Incubating
   pitched: 2024-03-23
   accepted: 2024-05-01
   url: https://github.com/hummingbird-project/hummingbird.git
 
 - name: Vapor
-  description: Vapor is a framework for building server applications, APIs and backends in Swift.
+  description: Vapor 是一个用 Swift 构建服务器应用、API 和后端的框架。
   maturity: Graduated
   pitched: 2024-03-23
   accepted: 2024-05-01
   url: https://github.com/vapor/vapor.git
 
 - name: SwiftASN1
-  description: A Swift package for encoding and decoding ASN.1 data
+  description: 用于编码和解码 ASN.1 数据的 Swift 包
   maturity: Sandbox
   pitched: 2024-08-20
   accepted: 2025-01-06

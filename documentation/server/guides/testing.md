@@ -17,12 +17,12 @@ Swift 支持特定架构的代码。默认情况下，Foundation 会导入架构
 关于 Linux 测试的一个历史细节是 `Tests/LinuxMain.swift` 文件：
 
 - 在 Swift 5.4 及更高版本中，所有平台都能自动发现测试，无需额外的文件或标志。
-- 在 Swift 5.1 至 5.4 版本之间，可使用`swift test --enable-test-discovery` 标志在 Linux 上自动发现测试。
+- 在 Swift 5.1 至 5.4 版本之间，可使用 `swift test --enable-test-discovery` 标志在 Linux 上自动发现测试。
 
 - 在 Swift 5.1 之前的版本中，`Tests/LinuxMain.swift` 文件为 SwiftPM 提供了所有需要在 Linux 上运行的测试索引。添加新的单元测试后，务必保持该文件的更新。可以通过运行 `swift test --generate-linuxmain` 重新生成此文件。建议将此命令作为持续集成设置的一部分。
 
 
-### 生产环境测试
+### 生产环境测试 {#testing-for-production}
 
 - 对于 Swift 5.1 至 5.4 版本之间，请始终使用 `--enable-test-discovery` 进行测试，以避免在 Linux 上遗漏测试。
 

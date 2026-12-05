@@ -1,44 +1,44 @@
 ---
 layout: page
-title: Android Workgroup
+title: Android 工作组
 ---
 
-The Android workgroup is a team that promotes the use of Swift for developing Android applications.
+Android 工作组是一个致力于推广使用 Swift 开发 Android 应用程序的团队。
 
-## Charter
+## 章程 {#charter}
 
-The main goal of the Android workgroup is to add and maintain Android as an officially supported platform for the Swift language.
+Android 工作组的主要目标是将 Android 添加为 Swift 语言的官方支持平台，并持续维护这一支持。
 
-The Android workgroup will:
+Android 工作组将：
 
-* Improve and maintain Android support for the official Swift distribution, eliminating the need for out-of-tree or downstream patches
-* Recommend enhancements to core Swift packages such as Foundation and Dispatch to work better with Android idioms
-* Work with the Platform Steering Group to officially define platform support levels generally, and then work towards achieving official support of a particular level for Android
-* Determine the range of supported Android API levels and architectures for Swift integration
-* Develop [continuous integration](/documentation/continuous-integration/) for the Swift project that includes Android testing in pull request checks.
-* Identify and recommend best practices for bridging between Swift and Android's Java SDK and packaging Swift libraries with Android apps
-* Develop support for debugging Swift applications on Android
-* Advise and assist with adding support for Android to various community Swift packages
+* 改进并维护官方 Swift 发行版对 Android 的支持，从而不再需要树外（out-of-tree）补丁或下游补丁
+* 为 Foundation 和 Dispatch 等核心 Swift 包提出改进建议，使其更好地契合 Android 的惯用方式
+* 与平台指导小组合作，正式定义通用的平台支持级别，然后努力让 Android 获得特定级别的官方支持
+* 确定 Swift 集成所支持的 Android API 级别和架构范围
+* 为 Swift 项目开发[持续集成](/documentation/continuous-integration/)，在拉取请求检查中加入 Android 测试。
+* 确定并推荐在 Swift 与 Android 的 Java SDK 之间进行桥接，以及将 Swift 库与 Android 应用一起打包的最佳实践
+* 开发在 Android 上调试 Swift 应用程序的支持
+* 为各类社区 Swift 包添加 Android 支持提供建议和协助
 
-## Communication
+## 沟通 {#communication}
 
-The Swift Android workgroup uses the [Swift Android forum](https://forums.swift.org/c/platform/android/115) for general discussions. It can also be contacted privately by messaging [@android-workgroup](https://forums.swift.org/g/android-workgroup) on the Swift Forums.
+Swift Android 工作组使用 [Swift Android 论坛](https://forums.swift.org/c/platform/android/115)进行日常讨论。你也可以在 Swift 论坛上给 [@android-workgroup](https://forums.swift.org/g/android-workgroup) 发送消息，私下联系该工作组。
 
-## Membership
+## 成员资格 {#membership}
 
-Membership in the Android workgroup is open to anyone who wishes to contribute. Members communicate with each other over regular video calls and on the Swift forums. Community members interested in participating in the workgroup should reach out to a current member of the workgroup, or request to be added to the [Android workgroup](https://forums.swift.org/g/android-workgroup) directly.
+Android 工作组向所有希望做出贡献的人开放。成员之间通过定期视频通话和 Swift 论坛进行交流。有兴趣参与工作组的社区成员应联系工作组的现任成员，或直接申请加入 [Android 工作组](https://forums.swift.org/g/android-workgroup)。
 
-The Android workgroup adheres to the Swift code of conduct. If community members have any concerns about the adherence of the workgroup or one of its members to the code of conduct, they should contact a member of the Swift Core Team.
+Android 工作组遵守 Swift 行为准则。如果社区成员对工作组或其某位成员是否遵守行为准则有任何疑虑，应联系 Swift 核心团队的成员。
 
-The Platform Steering Group selects one member of the Android workgroup as the chair. The chair has no special authority over the workgroup, but they are responsible for ensuring its smooth functioning, including by:
+平台指导小组会从 Android 工作组中选择一名成员担任主席。主席对工作组没有特殊权限，但他们负责确保工作组顺利运作，包括：
 
-* organizing and leading regular meetings,
-* ensuring that the workgroup communicates effectively with the community, and
-* coordinating meetings between workgroup representatives and other Swift workgroups or teams when necessary.
+* 组织和主持定期会议；
+* 确保工作组与社区进行有效沟通；以及
+* 必要时协调工作组代表与其他 Swift 工作组或团队之间的会议。
 
-Where the Workgroup is uncertain of or unable to agree on the way forward, members may raise issues to the relevant Steering Group(s) for consideration. Significant decisions should be made following the usual Swift Evolution process to allow for community participation and Steering Group oversight.
+当工作组对前进方向不确定或无法达成一致时，成员可以将问题提交给相关的指导小组考虑。重大决策应遵循常规的 Swift 演进流程做出，以便社区参与并接受指导小组的监督。
 
-The current members of the Android workgroup are:
+Android 工作组的现任成员有：
 
 {% assign people = site.data['android-workgroup'].members | sort: "name" %}
 <ul>
@@ -54,21 +54,21 @@ The current members of the Android workgroup are:
 {% endfor %}
 </ul>
 
-## Meetings
+## 会议 {#meetings}
 
-The Android workgroup meets biweekly on Wednesday at noon ET (US Eastern Time). The meetings take place in the weeks with the [odd week numbers](http://www.whatweekisit.org/).
+Android 工作组每两周在周三中午 ET（美国东部时间）召开一次会议。会议在[奇数周](http://www.whatweekisit.org/)举行。
 
-Workgroup meetings are meant for open discussion and any Swift community member may attend by sending a message to [@android-workgroup](https://forums.swift.org/new-message?groupname=android-workgroup) beforehand to request an invite.
+工作组会议用于公开讨论，任何 Swift 社区成员都可以参加，只需事先给 [@android-workgroup](https://forums.swift.org/new-message?groupname=android-workgroup) 发送消息申请邀请即可。
 
-## Community Participation
+## 社区参与 {#community-participation}
 
-Everyone is welcome to contribute in the following ways:
+欢迎每个人通过以下方式做出贡献：
 
-* Participating in design discussions.
-* Asking or answering questions on the forums.
-* Reporting or triaging bugs.
-* Submitting pull requests to any of the Android support library projects.
-* Discuss ideas on the Swift Forums. You can create new topics in the [Android](https://forums.swift.org/c/development/android/115) category, or add the android tag to any topic.
-* Develop new tools to aid the Android experience or improve existing ones.
-* Provide feedback to the members of the Android workgroup directly by sending a message to [@android-workgroup](https://forums.swift.org/new-message?groupname=android-workgroup) on the Forums. The workgroup chair brings outstanding issues and topics to the workgroup to discuss during regular meetings. The workgroup decides the actions for the issues.
-* Join the Android workgroup’s regular video meetings. Send a message to [@android-workgroup](https://forums.swift.org/new-message?groupname=android-workgroup) to request access.
+* 参与设计讨论。
+* 在论坛上提问或回答问题。
+* 报告或分类处理 bug。
+* 向任意 Android 支持库项目提交拉取请求。
+* 在 Swift 论坛上讨论想法。你可以在 [Android](https://forums.swift.org/c/development/android/115) 类别中创建新主题，或为任意主题添加 android 标签。
+* 开发新工具或改进现有工具，以提升 Android 开发体验。
+* 在论坛上给 [@android-workgroup](https://forums.swift.org/new-message?groupname=android-workgroup) 发送消息，直接向 Android 工作组成员提供反馈。工作组主席会将待解决的问题和议题带到定期会议上供工作组讨论，并由工作组决定针对这些问题采取的行动。
+* 参加 Android 工作组的定期视频会议。给 [@android-workgroup](https://forums.swift.org/new-message?groupname=android-workgroup) 发送消息以申请参会。

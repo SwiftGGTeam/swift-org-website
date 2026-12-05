@@ -1,69 +1,42 @@
 ---
 layout: page
-title: Safely Mixing Swift and C/C++
+title: 安全地混合使用 Swift 与 C/C++
 official_url: https://swift.org/documentation/cxx-interop/safe-interop/
 redirect_from:
 - /documentation/cxx-interop/safe-interop.html
 ---
 
-## Table of Contents
+## 目录 {#table-of-contents}
 {:.no_toc}
 
 * TOC
 {:toc}
 
-## Introduction
+## 简介 {#introduction}
 
-This document describes the additional memory safety features that Swift
-provides when interoperating with C and C++. It describes the ways to make Swift
-aware of certain memory safety aspects of your codebase, as well as how Swift
-uses that knowledge to prevent common memory safety issues in your code.
+本文档介绍 Swift 在与 C 和 C++ 互操作时所提供的额外内存安全特性。它描述了如何让 Swift 了解代码库中与内存安全相关的某些方面，以及 Swift
+如何利用这些信息来防止代码中常见的内存安全问题。
 
 * * *
 
 <div class="info" markdown="1">
-C++ interoperability is an actively evolving feature of Swift.
-Future releases of Swift might change how Swift and C++
-interoperate,
-as the Swift community gathers feedback from real world adoption of C++
-interoperability in mixed Swift and C++ codebases.
-Please provide the feedback that you have on the
-[Swift Forums](https://forums.swift.org/c/development/c-interoperability/), or
-by filing an [issue on GitHub](https://github.com/swiftlang/swift/issues/new/choose).
-Future changes to the design or functionality of C++ interoperability will not
-break code in existing codebases by default.
+C++ 互操作性是 Swift 中一项仍在积极演进的特性。随着 Swift 社区从混合 Swift 和 C++ 代码库中对 C++ 互操作性的实际使用中收集反馈，Swift 的未来版本可能会改变 Swift 与 C++
+的互操作方式。请在 [Swift 论坛](https://forums.swift.org/c/development/c-interoperability/)上，或通过提交 [GitHub issue](https://github.com/swiftlang/swift/issues/new/choose) 提供你的反馈。未来对 C++ 互操作性设计或功能的更改，默认不会破坏现有代码库中的代码。
 </div>
 
-## Overview
+## 概述 {#overview}
 
-Swift provides memory safety with a combination of language affordances and runtime checking.
-However, Swift also deliberately includes some unsafe constructs, such as the `UnsafePointer` and `UnsafeMutablePointer`
-types in the standard library.
-In some cases, Swift needs additional information that is not present in the C++ type and API declarations
-to safely interface with them. This document describes how such code needs to be annotated so that it can be used in strict safety mode.
+Swift 通过语言层面的设计与运行时检查相结合的方式来提供内存安全。然而，Swift 也有意包含了一些不安全的结构，例如标准库中的 `UnsafePointer` 和 `UnsafeMutablePointer`
+类型。在某些情况下，Swift 需要一些 C++ 类型和 API 声明中并不存在的额外信息，才能安全地与它们交互。本文档介绍了需要如何为此类代码添加注解，以便能在严格安全模式下使用它们。
 
-### Annotating Foreign Types
+### 为外部类型添加注解 {#annotating-foreign-types}
 
-Normally, C++ types imported into Swift are assumed to not impact Swift's memory
-safety, and can be used without safety-related restrictions. However, a small
-set of C++ APIs e.g. pointers/references and methods returning pointers will be
-imported as unsafe (section [Working with C++ references and view types in Swift](/documentation/cxx-interop/#working-with-c-references-and-view-types-in-swift)
-explains this in more detail.) Under the strict memory safety mode, the compiler will flip the polarity of its safety assumptions.
-It will treat all types that are not known to be safe as unsafe, and emit diagnostics for usage of unsafe types without the `unsafe` keyword.
-In this section,
-we will show how to annotate unsafe C++ types so that they can be accessed safely and correctly from Swift.
-Note that the features here are agnostic to whether strict safety mode is on or off. When the strict safety
-mode is on, the compiler diagnostics can serve as a guide on how to properly annotate C++ types, and also help ensure
-that the code doesn't use unsafe APIs anywhere. When the strict safety mode is turned off, it is still
-recommended to adopt these annotation wherever appropriate, especially on C++ types that are potentially
-dependent on the lifetimes of other objects.
+通常，导入 Swift 的 C++ 类型被假定不会影响 Swift 的内存安全，可以在没有安全相关限制的情况下使用。然而，一小部分
+C++ API（例如指针/引用以及返回指针的方法）会被作为不安全的 API 导入（[在 Swift 中使用 C++ 引用和视图类型](/documentation/cxx-interop/#working-with-c-references-and-view-types-in-swift)一节对此有更详细的说明）。在严格内存安全模式下，编译器会反转其安全假设的方向。它会将所有不确定是否安全的类型视为不安全类型，并对未使用 `unsafe` 关键字而使用不安全类型的地方发出诊断。在本节中，我们将展示如何为不安全的 C++ 类型添加注解，以便能够从 Swift 中安全且正确地访问它们。请注意，这里介绍的特性与严格安全模式是否开启无关。当严格安全模式开启时，编译器诊断可以作为如何正确为 C++ 类型添加注解的指引，还可以帮助确保代码没有在任何地方使用不安全的 API。当严格安全模式关闭时，仍然建议在适当的地方采用这些注解，尤其是对于可能依赖其他对象生命周期的 C++ 类型。
 
-Under the strict safety mode, built-in numeric types like `int`, some standard library types like `std::string`,
-and aggregate types built from other safe types are considered safe. All other unannotated types
-are considered unsafe.
+在严格安全模式下，像 `int` 这样的内置数值类型、`std::string` 等部分标准库类型，以及由其他安全类型构成的聚合类型都被视为安全的。所有其他未添加注解的类型都被视为不安全的。
 
-Let's see what happens when we are trying to use an unannotated type in
-strict safety mode. Consider the following C++ type and APIs:
+让我们看看在严格安全模式下尝试使用一个未添加注解的类型时会发生什么。请看以下 C++ 类型和 API：
 
 ```c++
 struct StringRef {
@@ -79,7 +52,7 @@ std::string normalize(const std::string &path);
 StringRef fileName(const std::string &normalizedPath);
 ```
 
-Let's try to use them from Swift with strict memory safety enabled:
+让我们在启用严格内存安全的情况下，尝试从 Swift 中使用它们：
 
 ```swift
 func getFileName(_ path: borrowing std.string) -> StringRef {
@@ -88,45 +61,35 @@ func getFileName(_ path: borrowing std.string) -> StringRef {
 }
 ```
 
-Building this code will emit a warning that the `fileName` call is unsafe because
-it references the unsafe type `StringRef`. Swift considers `StringRef` unsafe because
-it has a pointer member. Pointers in types like `StringRef` can dangle, so we need to take extra
-care that the buffer they point to outlives the `StringRef` object they are encapsulated by.
+构建这段代码时会发出一个警告，指出 `fileName` 调用是不安全的，因为它引用了不安全的类型 `StringRef`。Swift 认为 `StringRef` 不安全，是因为它有一个指针成员。像 `StringRef` 这样的类型中的指针可能会悬垂，因此我们需要格外小心，确保它们所指向的缓冲区比封装它们的 `StringRef` 对象存活得更久。
 
-Swift's [non-escapable types](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0446-non-escapable.md)
-can have lifetime dependencies. The Swift compiler can track these dependencies
-and enforce safety at compile time. To import `StringRef` as a safe type, we
-need to mark it as a non-escapable type by annotating the class definition:
+Swift 的[不可逃逸类型（non-escapable types）](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0446-non-escapable.md)
+可以具有生命周期依赖。Swift 编译器可以跟踪这些依赖，并在编译时强制保证安全。要将 `StringRef` 作为安全类型导入，我们需要为类定义添加注解，将其标记为不可逃逸类型：
 
 ```c++
 struct SWIFT_NONESCAPABLE StringRef { ... };
 ```
 
-Now the Swift compiler imports `StringRef` as a safe type and no longer
-emits a warning about using an unsafe type.
+现在，Swift 编译器会将 `StringRef` 作为安全类型导入，不再发出关于使用不安全类型的警告。
 
 <div class="info" markdown="1">
-Some containers and protocols do not yet support non-escapable types in Swift 6.2.
+在 Swift 6.2 中，部分容器和协议尚不支持不可逃逸类型。
 </div>
 
-### Annotating C++ APIs
+### 为 C++ API 添加注解 {#annotating-c-apis}
 
-Building the code again will emit a new diagnostic for the `fileName` function about
-missing lifetime annotations. C and C++ functions that return non-escapable types need annotations
-to describe their lifetime contracts via [lifetimebound](https://clang.llvm.org/docs/AttributeReference.html#lifetimebound)
-and [lifetime_capture_by](https://clang.llvm.org/docs/AttributeReference.html#lifetime-capture-by) annotations.
-Not all versions of C and C++ support the `[[clang::lifetimebound]]` attribute syntax. Convenience macros for
-lifetime annotations using the GNU style attribute syntax are available in the `lifetimebound.h` header, and we'll
-be using them throughout this document.
+再次构建代码时，会针对 `fileName` 函数发出一个新的诊断，指出缺少生命周期注解。返回不可逃逸类型的 C 和 C++ 函数需要通过
+[lifetimebound](https://clang.llvm.org/docs/AttributeReference.html#lifetimebound)
+和 [lifetime_capture_by](https://clang.llvm.org/docs/AttributeReference.html#lifetime-capture-by) 注解来描述它们的生命周期约定。并非所有版本的 C 和 C++ 都支持 `[[clang::lifetimebound]]` 特性语法。`lifetimebound.h` 头文件中提供了使用 GNU 风格特性语法编写的生命周期注解便捷宏，本文档将始终使用这些宏。
 
 ```c++
 StringRef fileName(const std::string &normalizedPath __lifetimebound);
 ```
 
-Adding this annotation to `fileName` indicates that the returned `StringRef` value has the
-same lifetime as the argument of the `fileName` function.
+为 `fileName` 添加此注解表示返回的 `StringRef` 值与
+`fileName` 函数的参数具有相同的生命周期。
 
-Building the project again reveals a lifetime error in the Swift function that calls `fileName`:
+再次构建项目时，会在调用 `fileName` 的 Swift 函数中发现一个生命周期错误：
 
 ```swift
 func getFileName(_ path: borrowing std.string) -> StringRef {
@@ -137,9 +100,8 @@ func getFileName(_ path: borrowing std.string) -> StringRef {
 }
 ```
 
-The value returned by `fileName` will dangle after the lifetime of
-`normalizedPath` ends. We can fix this error by making the caller of
-`getFileName` normalize the path prior to calling `getFileName`:
+在 `normalizedPath` 的生命周期结束后，`fileName` 返回的值将会悬垂。我们可以通过让 `getFileName` 的调用者在调用 `getFileName`
+之前先规范化路径来修复这个错误：
 
 ```swift
 // Path needs to be normalized.
@@ -148,8 +110,8 @@ func getFileName(_ normalizedPath: borrowing std.string) -> StringRef {
 }
 ```
 
-Alternatively, we could construct and return an `Escapable` value of type such
-as `std.string` instead of a dangling `StringRef`:
+或者，我们也可以构造并返回一个 `Escapable` 类型的值（例如
+`std.string`），而不是一个悬垂的 `StringRef`：
 
 ```swift
 func getFileName(_ path: borrowing std.string) -> std.string {
@@ -159,18 +121,13 @@ func getFileName(_ path: borrowing std.string) -> std.string {
 }
 ```
 
-After annotating the C++ code, the Swift compiler can enforce those lifetime
-contracts and help us to write code that is free of memory safety errors.
+为 C++ 代码添加注解之后，Swift 编译器就可以强制执行这些生命周期约定，帮助我们编写没有内存安全错误的代码。
 
-## Escapability Annotations in Detail
+## 可逃逸性注解详解 {#escapability-annotations-in-detail}
 
-Under the strict safety mode, even though compiler warns us when importing
-unannotated types, they are still imported as if they are `Escapable` to
-maintain backward compatibility. This behavior might change in the future under
-a new interoperability version.
+在严格安全模式下，尽管编译器会在导入未添加注解的类型时向我们发出警告，但为了保持向后兼容性，这些类型仍会被当作 `Escapable` 类型导入。在未来新的互操作性版本中，这一行为可能会发生变化。
 
-We have already seen that we can import a type as `~Escapable` to Swift by adding
-the `SWIFT_NONESCAPABLE` annotation:
+我们已经看到，可以通过添加 `SWIFT_NONESCAPABLE` 注解将一个类型作为 `~Escapable` 导入 Swift：
 
 ```c++
 struct SWIFT_NONESCAPABLE View {
@@ -180,18 +137,15 @@ private:
 };
 ```
 
-Moreover, we can explicitly mark types as `Escapable` using the `SWIFT_ESCAPABLE`
-annotation to express that they are not lifetime dependent on any other values:
+此外，我们可以使用 `SWIFT_ESCAPABLE` 注解将类型显式标记为 `Escapable`，以表明它们的生命周期不依赖于任何其他值：
 
 ```c++
 struct SWIFT_ESCAPABLE Owner { ... }; 
 ```
 
-The main reason for explicitly annotating a type as `SWIFT_ESCAPABLE` is to make sure
-it is considered a safe type when used from Swift. Functions returning escapable
-types do not need lifetime annotations.
+将类型显式注解为 `SWIFT_ESCAPABLE` 的主要原因是确保从 Swift 中使用它时，它会被视为安全类型。返回可逃逸类型的函数不需要生命周期注解。
 
-Escapability annotations can also be attached to types via [API Notes](https://clang.llvm.org/docs/APINotes.html):
+也可以通过 [API Notes](https://clang.llvm.org/docs/APINotes.html) 为类型附加可逃逸性注解：
 
 ```yaml
 Tags:
@@ -201,17 +155,15 @@ Tags:
   SwiftEscapable: true
 ```
 
-In case of template instantiations the escapability of a type can depend on the
-template arguments:
+对于模板实例化，类型的可逃逸性可能取决于模板参数：
 
 ```c++
 MyList<View> f();
 MyList<Owner> g();
 ```
 
-In this example, `MyList<View>` should be imported as `~Escapable` while `MyList<Owner>`
-should be imported as `Escapable`. This can be achieved via conditional escapability
-annotations:
+在这个例子中，`MyList<View>` 应该作为 `~Escapable` 导入，而 `MyList<Owner>`
+应该作为 `Escapable` 导入。这可以通过条件可逃逸性注解来实现：
 
 ```c++
 template<typename T>
@@ -220,10 +172,9 @@ struct SWIFT_ESCAPABLE_IF(T) MyList {
 };
 ```
 
-Here, instantiations of `MyList` are imported as `Escapable` when `T` is substituted
-with an `Escapable` type.
+在这里，当 `T` 被替换为 `Escapable` 类型时，`MyList` 的实例化会作为 `Escapable` 导入。
 
-The `SWIFT_ESCAPABLE_IF` macro can take multiple template parameters:
+`SWIFT_ESCAPABLE_IF` 宏可以接受多个模板参数：
 
 ```c++
 template<typename F, typename S>
@@ -233,11 +184,9 @@ struct SWIFT_ESCAPABLE_IF(F, S) MyPair {
 };
 ```
 
-`MyPair` instantiations are only imported as `Escapable` if both template arguments
-are `Escapable`.
+只有当两个模板参数都是 `Escapable` 时，`MyPair` 的实例化才会作为 `Escapable` 导入。
 
-`Escapable` types cannot have `~Escapable` fields. The following code snippet will
-trigger a compiler error:
+`Escapable` 类型不能拥有 `~Escapable` 字段。以下代码片段会触发编译器错误：
 
 ```c++
 struct SWIFT_NONESCAPABLE View { ... };
@@ -246,17 +195,13 @@ struct SWIFT_ESCAPABLE Owner {
 }; 
 ```
 
-Escapability annotations will not only help the Swift compiler to import C++ types
-safely, it will also help discover missing lifetime annotations as all `~Escapable`
-parameters and return values need to be annotated in an API to make its use safe in
-Swift.
+可逃逸性注解不仅能帮助 Swift 编译器安全地导入 C++ 类型，还能帮助发现缺失的生命周期注解，因为一个 API 中所有 `~Escapable`
+参数和返回值都需要添加注解，才能在 Swift 中安全地使用该
+API。
 
-## Lifetime Annotations in Detail
+## 生命周期注解详解 {#lifetime-annotations-in-detail}
 
-The `lifetimebound` attribute on a function parameter or implicit object parameter
-indicates that the returned object's lifetime could end when any of the `lifetimebound`
-annotated parameters' lifetime ended.
-Annotating the parameters of a constructor describes the lifetime of the created object:
+函数参数或隐式对象参数上的 `lifetimebound` 特性表示，当任何一个带有 `lifetimebound` 注解的参数的生命周期结束时，返回对象的生命周期也可能随之结束。为构造器的参数添加注解，可以描述所创建对象的生命周期：
 
 ```c++
 struct SWIFT_NONESCAPABLE View {
@@ -265,11 +210,10 @@ struct SWIFT_NONESCAPABLE View {
 };
 ```
 
-In this example, the object initialized by the `View` constructor has the same
-lifetime as the argument `p` of the constructor.
+在这个例子中，由 `View` 构造器初始化的对象与构造器的参数 `p`
+具有相同的生命周期。
 
-When the attribute is written after the method signature, the returned object has
-the same lifetime as the implicit `this` parameter.
+当该特性写在方法签名之后时，返回的对象与隐式的 `this` 参数具有相同的生命周期。
 
 ```c++
 struct Owner {
@@ -281,14 +225,13 @@ struct Owner {
 };
 ```
 
-For a call site like:
+对于如下调用点：
 ```c++
 View v = o.handOutView()
 ```
-the `v` object has the same lifetime as `o`.
+`v` 对象与 `o` 具有相同的生命周期。
 
-In case the attribute is applied to a subset of the parameters, the return
-value might depend on the corresponding arguments:
+如果该特性只应用于部分参数，则返回值可能依赖于相应的实参：
 
 ```c++
 View getOneOfTheViews(const Owner &owner1 __lifetimebound,
@@ -304,11 +247,9 @@ View getOneOfTheViews(const Owner &owner1 __lifetimebound,
 }
 ```
 
-Here, the returned `View`'s lifetime depends on `owner`, `view1`, and `view2` but not on `owner2`.
+在这里，返回的 `View` 的生命周期依赖于 `owner`、`view1` 和 `view2`，但不依赖于 `owner2`。
 
-Occasionally, a function might return a non-escapable type that has no dependency on any other values.
-These types might point to static data or might represent an empty sequence or lack of data.
-Such functions need to be annotated with `SWIFT_RETURNS_INDEPENDENT_VALUE`:
+有时，函数可能会返回一个不依赖于任何其他值的不可逃逸类型。这些类型可能指向静态数据，或者可能表示一个空序列或数据的缺失。此类函数需要使用 `SWIFT_RETURNS_INDEPENDENT_VALUE` 进行注解：
 
 ```c++
 View returnsEmpty() SWIFT_RETURNS_INDEPENDENT_VALUE {
@@ -316,9 +257,9 @@ View returnsEmpty() SWIFT_RETURNS_INDEPENDENT_VALUE {
 }
 ```
 
-Notably, the default constructor of a type is always assumed to create an independent value.
+值得注意的是，类型的默认构造器总是被假定为创建一个独立的值。
 
-We can also attach `lifetimebound` annotations to C and C++ APIs using [API Notes](https://clang.llvm.org/docs/APINotes.html). The `-1` index represents the `this` position.
+我们还可以使用 [API Notes](https://clang.llvm.org/docs/APINotes.html) 为 C 和 C++ API 附加 `lifetimebound` 注解。索引 `-1` 表示 `this` 的位置。
 
 ```yaml
 Tags:
@@ -334,12 +275,10 @@ Tags:
           Lifetimebound: true
 ```
 
-Note that API Notes have some limitations around C++, they do not support overloaded functions.
+请注意，API Notes 在 C++ 方面存在一些限制，它们不支持重载函数。
 
-While `lifetimebound` always describes the lifetime dependencies of the return value (or
-the constructed object in case of constructors), we can use can use the [`lifetime_capture_by`](https://clang.llvm.org/docs/AttributeReference.html#lifetime-capture-by)
-annotation to describe the lifetime of other output values, like output/inout arguments
-or globals.
+`lifetimebound` 始终描述的是返回值（或者对于构造器而言，是所构造的对象）的生命周期依赖，而我们可以使用 [`lifetime_capture_by`](https://clang.llvm.org/docs/AttributeReference.html#lifetime-capture-by)
+注解来描述其他输出值的生命周期，例如输出/inout 参数或全局变量。
 
 ```c++
 void copyView(View view1 __lifetime_capture_by(view2), View &view2) {
@@ -347,10 +286,9 @@ void copyView(View view1 __lifetime_capture_by(view2), View &view2) {
 }
 ```
 
-Here, `view2` inherits the lifetime dependencies of `view1`, so callers of `copyView` must ensure that whatever they pass as `view2` does not outlive `view1`.
+在这里，`view2` 继承了 `view1` 的生命周期依赖，因此 `copyView` 的调用者必须确保作为 `view2` 传入的任何值的存活时间都不超过 `view1`。
 
-We can use this annotation to specify that a parameter's lifetime dependencies are captured by the implicit `this` object, or
-conversely, that an inout argument captures the lifetime dependencies of `this`:
+我们可以使用此注解来指定某个参数的生命周期依赖被隐式的 `this` 对象捕获，或者反过来，指定某个 inout 参数捕获了 `this` 的生命周期依赖：
 
 ```c++
 struct SWIFT_NONESCAPABLE CaptureView {
@@ -368,94 +306,67 @@ public:
 };
 ```
 
-All of the non-escapable arguments need lifetime annotations for a function to be
-considered safe. If an input never escapes from the called function we can use
-the `noescape` annotation:
+一个函数的所有不可逃逸参数都需要生命周期注解，该函数才会被视为安全的。如果某个输入永远不会从被调用的函数中逃逸，我们可以使用
+`noescape` 注解：
 
 ```c++
 void is_palindrome(std::span<int> s __noescape);
 ```
 
-The lifetime annotations presented in this sections are powerful,
-but there are still lifetime contracts that they cannot express.
-APIs with such contracts can still be used from Swift,
-but they are imported as unsafe APIs, so that developers are aware
-that they need to take extra care when using these APIs to avoid memory safety violations.
+本节介绍的生命周期注解功能强大，但仍有一些生命周期约定是它们无法表达的。具有此类约定的 API 仍然可以在 Swift 中使用，但它们会作为不安全的 API 导入，以便开发者意识到在使用这些 API 时需要格外小心，以避免违反内存安全。
 
-## Safe Overloads for Annotated Spans and Pointers
+## 带注解的 Span 和指针的安全重载 {#safe-overloads-for-annotated-spans-and-pointers}
 
-C and C++ APIs often feature parameters that denote a span of memory.
-For example, some might have two parameters where one points to a memory buffer
-and the other designates the buffer's size; others might use the
-[`std::span`](https://en.cppreference.com/w/cpp/container/span) type from the
-C++ standard library. When such APIs are appropriately annotated, the Swift
-compiler can bridge those span-like parameters to Swift's
+C 和 C++ API 中经常会有表示一段内存范围的参数。例如，有些 API 可能有两个参数，其中一个指向内存缓冲区，另一个指定缓冲区的大小；另一些 API 则可能使用 C++ 标准库中的
+[`std::span`](https://en.cppreference.com/w/cpp/container/span) 类型。当此类 API 添加了适当的注解时，Swift
+编译器可以将这些类似 span 的参数桥接为 Swift 的
 [`Span`](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0447-span-access-shared-contiguous-storage.md)
-and [`MutableSpan`](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0467-MutableSpan.md)
-types, and provide the user with a safe and convenient interface to those imported APIs.
-These interfaces are *in addition to* the interfaces generated without annotations:
-adding additional annotations to C or C++ APIs will not affect Swift code currently
-relying on the plain interface. Adding additional information may alter the signature
-of any existing safe overload however, since only 1 safe overload per imported function is generated.
+和 [`MutableSpan`](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0467-MutableSpan.md)
+类型，为用户提供访问这些导入 API 的安全且便捷的接口。这些接口是在没有注解时所生成的接口*之外额外*提供的：为 C 或 C++ API 添加额外的注解不会影响当前依赖普通接口的 Swift 代码。不过，添加额外的信息可能会改变现有安全重载的签名，因为每个导入的函数只会生成 1 个安全重载。
 
 <div class="info" markdown="1">
-At the time of writing, the features described in this section
-are behind an experimental feature flag on the Swift 6.2 release branch.
-To enable these features, pass `-enable-experimental-feature SafeInteropWrappers`
-to the Swift compiler.
+在撰写本文时，本节所述的特性在 Swift 6.2 发布分支上仍处于实验性特性标志之后。要启用这些特性，请向 Swift 编译器传递 `-enable-experimental-feature SafeInteropWrappers`。
 </div>
 
-### Safe Overloads for C++ `std::span`
+### C++ `std::span` 的安全重载 {#safe-overloads-for-c-stdspan}
 
-APIs taking or returning C++'s `std::span` with sufficient lifetime
-annotations will automatically get safe overloads that take or return Swift
-`Span` and `MutableSpan` types.
+接受或返回 C++ `std::span` 且具有足够生命周期注解的 API，会自动获得接受或返回 Swift
+`Span` 和 `MutableSpan` 类型的安全重载。
 
-The following table summarizes the generated convenience overloads:
+下表总结了所生成的便捷重载：
 
 ```c++
 using IntSpan = std::span<const int>;
 using IntVec = std::vector<int>;
 ```
 
-| C++ API                                                   | Generated Swift overload                                             |
+| C++ API                                                   | 生成的 Swift 重载                                             |
 | --------------------------------------------------------- | -------------------------------------------------------------------- |
 | `void takeSpan(IntSpan x __noescape);`           | `func takeSpan(_ x: Span<Int32>)`                                    |
 | `IntSpan changeSpan(IntSpan x __lifetimebound);` | `@lifetime(x) func changeSpan(_ x: Span<Int32>) -> Span<Int32>`      |
 | `IntSpan changeSpan(IntVec &x __lifetimebound);` | `@lifetime(x) func changeSpan(_ x: borrowing IntVec) -> Span<Int32>` |
 | `IntSpan Owner::getSpan() __lifetimebound;`      | `@lifetime(self) func getSpan() -> Span<Int32>`                      |
 
-These transformations only support top-level `std::span`s. The compiler
-currently does not transform nested `std::span`s. A `std::span<T>` of a non-const
-type `T` is transformed to `MutableSpan<T>` on the Swift side.
+这些转换仅支持顶层的 `std::span`。编译器目前不会转换嵌套的 `std::span`。非 const
+类型 `T` 的 `std::span<T>` 在 Swift 一侧会被转换为 `MutableSpan<T>`。
 
-### Safe Overloads for Pointers
+### 指针的安全重载 {#safe-overloads-for-pointers}
 
-If an API uses raw pointers rather than `std::span` - perhaps because it's written in C or Objective-C,
-or because it's an older C++ API that doesn't want to break backwards compatibility -
-it can still receive the same interop safety as `std::span`. This added bounds safety doesn't break
-source compatibility, nor does it affect ABI. Instead it leverages bounds annotations to express the
-pointer bounds in terms of other parameters in the function signature.
+如果某个 API 使用的是原始指针而不是 `std::span`——可能是因为它是用 C 或 Objective-C 编写的，或者因为它是一个不希望破坏向后兼容性的旧 C++ API——
+它仍然可以获得与 `std::span` 相同的互操作安全性。这种额外的边界安全既不会破坏源代码兼容性，也不会影响 ABI。它利用边界注解，根据函数签名中的其他参数来表达指针的边界。
 
-#### Annotating Pointers with Bounds Annotations
+#### 使用边界注解为指针添加注解 {#annotating-pointers-with-bounds-annotations}
 
-The most common bounds annotation is `__counted_by`. You can apply `__counted_by` to pointer parameters
-and return values to indicate the number of elements that the pointer points to, like this:
+最常见的边界注解是 `__counted_by`。你可以将 `__counted_by` 应用于指针参数和返回值，以表明指针所指向的元素数量，如下所示：
 
 ```c
 int calculate_sum(const int * __counted_by(len) values __noescape, int len);
 ```
 
-In this example, the function signature on the C side hasn't changed, but the `__counted_by(len)`
-annotation communicates that the `values` and `len` parameters are related - specifically, `values`
-should point to a buffer of at least `len` `int` values. When you annotate a function with a bounds
-annotation like this, the compiler will generate a bounds safe overload: in addition to the imported
-`func calculate_sum(_ values: UnsafePointer<CInt>, _ len: CInt) -> CInt` signature, you will also
-get the an overload with the `func calculate_sum(_ values: Span<CInt>) -> CInt` signature.
-Note that, like for `std::span`, the `__noescape` annotation is necessary to get a safe wrapper using `Span`.
-This signature is not only more ergonomic to work with - since the generated overload does the unpacking
-of base pointer and count for you - but it's also bounds safe. For example, if your API contains parameters
-that share a count, the bounds safe overload will check that they all correspond.
+在这个例子中，C 一侧的函数签名没有改变，但 `__counted_by(len)`
+注解表明了 `values` 和 `len` 参数之间的关联——具体来说，`values`
+应该指向一个至少包含 `len` 个 `int` 值的缓冲区。当你像这样使用边界注解为函数添加注解时，编译器会生成一个边界安全的重载：除了导入的
+`func calculate_sum(_ values: UnsafePointer<CInt>, _ len: CInt) -> CInt` 签名之外，你还会得到一个签名为 `func calculate_sum(_ values: Span<CInt>) -> CInt` 的重载。请注意，与 `std::span` 一样，需要 `__noescape` 注解才能获得使用 `Span` 的安全封装。这个签名不仅使用起来更符合人体工程学——因为生成的重载会为你完成基址指针和计数的拆解——而且是边界安全的。例如，如果你的 API 包含共享同一计数的参数，边界安全的重载会检查它们是否全部一致。
 
 ```c
 void sum_vectors(const int * __counted_by(len) a __noescape,
@@ -463,49 +374,40 @@ void sum_vectors(const int * __counted_by(len) a __noescape,
                  int * __counted_by(len) out __noescape,
                  int len);
 ```
-This safe overload will trap if `a.count != b.count || b.count != out.count`:
+如果 `a.count != b.count || b.count != out.count`，这个安全重载将会触发陷阱（trap）：
 ```swift
 func sum_vectors(_ a: Span<CInt>,
                  _ b: Span<CInt>,
                  _ out: MutableSpan<CInt>)
 ```
 
-If the count of the `Span` parameters is larger than the C function expects and you intentionally want to use
-only a part of it, you can create a slice using `extracting(_:)`.
+如果 `Span` 参数的元素数量大于 C 函数所预期的数量，而你有意只使用其中一部分，可以使用 `extracting(_:)` 创建一个切片。
 
-If your API has more complex bounds you can express those with an arithmetic expression, like so:
+如果你的 API 具有更复杂的边界，可以使用算术表达式来表达，如下所示：
 
 ```c
 int transpose_matrix(int * __counted_by(columns * rows) values __noescape, int columns, int rows);
 ```
 
-In this case the `columns` and `rows` parameters can't be elided:
+在这种情况下，`columns` 和 `rows` 参数无法省略：
 ```swift
 func transpose_matrix(_ values: MutableSpan<CInt>, _ columns: CInt, _ rows: CInt)
 ```
-This is because there's no way to factor out `columns` and `rows` given only `values.count`.
-Instead a bounds check is inserted to verify that `columns * rows == values.count`.
+这是因为仅凭 `values.count` 无法推算出 `columns` 和 `rows`。取而代之的是，会插入一个边界检查来验证 `columns * rows == values.count`。
 
-When your C/C++ API uses opaque pointers, void pointers or otherwise pointers to unsized types,
-the buffer size can't be described in terms of the number of elements. Instead you can annotate
-these pointers with `__sized_by`. This bounds annotation behaves like `__counted_by`, but takes
-a parameter describing the *number of bytes* in the buffer rather than the *number of elements*.
-Where `__counted_by` maps to `Span<T>`, `__sized_by` will map to
-`RawSpan` instead.
+当你的 C/C++ API 使用不透明指针、void 指针或其他指向无固定大小类型的指针时，缓冲区大小无法用元素数量来描述。此时，你可以使用 `__sized_by` 为这些指针添加注解。这个边界注解的行为与 `__counted_by` 类似，但它接受的参数描述的是缓冲区中的*字节数*，而不是*元素数量*。
+`__counted_by` 会映射为 `Span<T>`，而 `__sized_by` 则会映射为
+`RawSpan`。
 
-You can access the `__counted_by` and `__sized_by` macro definitions by including the `ptrcheck.h` header.
-For more information about these annotations, see Clang's [bounds safety documentation](https://clang.llvm.org/docs/BoundsSafety.html).
-If the C code base is compiled with `-fbounds-safety`, bounds safety is enforced on the C side as well -
-otherwise it is only enforced at the interop boundary.
+你可以通过包含 `ptrcheck.h` 头文件来使用 `__counted_by` 和 `__sized_by` 宏定义。有关这些注解的更多信息，请参阅 Clang 的[边界安全文档](https://clang.llvm.org/docs/BoundsSafety.html)。如果 C 代码库使用 `-fbounds-safety` 编译，那么 C 一侧也会强制执行边界安全——
+否则，边界安全只会在互操作边界上强制执行。
 
-#### Lifetime Annotations for Pointers
+#### 指针的生命周期注解 {#lifetime-annotations-for-pointers}
 
-Like with `std::span`, pointers with bounds annotations can have their safe overloads map to
-`Span`/`MutableSpan` when annotated with the appropriate lifetime annotations from the `lifetimebound.h` header.
-Unlike `std::span`, pointers with bounds annotations also get a bounds safe overload when they lack lifetime annotations:
+与 `std::span` 一样，带有边界注解的指针在使用 `lifetimebound.h` 头文件中适当的生命周期注解进行注解后，其安全重载可以映射为 `Span`/`MutableSpan`。与 `std::span` 不同的是，带有边界注解的指针即使缺少生命周期注解，也会获得边界安全的重载：
 
 <table>
-<tr><td> C API </td> <td> Generated Swift overload </td></tr>
+<tr><td> C API </td> <td> 生成的 Swift 重载 </td></tr>
 
 <tr>
 <td markdown=1>
@@ -577,28 +479,19 @@ func change_ptr(_ x: UnsafeBufferPointer<Int32>)
 
 </table>
 
-The `UnsafeBufferPointer` overloads provide the same bounds safety as their `Span` equivalents,
-but without lifetime safety. Note that while `UnsafeBufferPointer` itself is not bounds checked on memory
-access in release builds, the generated `UnsafeBufferPointer` overloads contain bounds checks in the same
-cases as the `Span` overloads, *even in release builds*.
+`UnsafeBufferPointer` 重载提供与其对应的 `Span` 版本相同的边界安全，但不提供生命周期安全。请注意，虽然 `UnsafeBufferPointer` 本身在发布构建中访问内存时不会进行边界检查，但所生成的 `UnsafeBufferPointer` 重载在与
+`Span` 重载相同的情况下都包含边界检查，*即使在发布构建中也是如此*。
 
-If lifetime information is available, the generated bounds-safe overload will always
-use `Span` — no `UnsafeBufferPointer` overload will be generated in this case. This means
-that existing callers are not affected by annotating an API with `__counted_by`, but callers using the
-bounds-safe overload after adding `__counted_by` *will* be affected if `__noescape` is also added later on, or
-if another parameter is then also annotated with `__counted_by`.
-To prevent source breaking changes, make sure to fully annotate the bounds and lifetimes of an API when
-adding any bounds or lifetime annotations.
+如果有可用的生命周期信息，所生成的边界安全重载将始终使用 `Span`——在这种情况下不会生成 `UnsafeBufferPointer` 重载。这意味着为 API 添加 `__counted_by` 注解不会影响现有的调用者，但如果在添加 `__counted_by` 之后，又添加了 `__noescape`，或者又为另一个参数添加了 `__counted_by` 注解，那么使用边界安全重载的调用者*将会*受到影响。为了避免破坏源代码的更改，在为 API 添加任何边界或生命周期注解时，请确保完整地为其边界和生命周期添加注解。
 
-#### Bounds Annotations using API Notes
+#### 使用 API Notes 添加边界注解 {#bounds-annotations-using-api-notes}
 
-In cases where you don't want to modify the imported headers, bounds annotations can be applied using [API Notes](https://clang.llvm.org/docs/APINotes.html).
-Given the following header:
+如果你不想修改导入的头文件，可以使用 [API Notes](https://clang.llvm.org/docs/APINotes.html) 来应用边界注解。给定以下头文件：
 ```c
 void foo(int *p, int len);
 void *bar(int size);
 ```
-We can provide bounds annotations in our API note file like this:
+我们可以像这样在 API Notes 文件中提供边界注解：
 ```yaml
 Functions:
   - Name:              foo
@@ -613,14 +506,13 @@ Functions:
         BoundedBy:     "size"
 ```
 
-#### Limitations
-Bounds annotations are not supported for nested pointers: only the outermost pointer can be transformed.
+#### 局限性 {#limitations}
+嵌套指针不支持边界注解：只有最外层的指针可以被转换。
 
-[`lifetime_capture_by`](https://clang.llvm.org/docs/AttributeReference.html#lifetime-capture-by)
-is currently not taken into account when generating safe overloads.
+目前在生成安全重载时，不会考虑
+[`lifetime_capture_by`](https://clang.llvm.org/docs/AttributeReference.html#lifetime-capture-by)。
 
-Bounds annotations on global variables or struct fields are ignored: only parameters and return values
-are considered.
+全局变量或结构体字段上的边界注解会被忽略：只有参数和返回值会被考虑。
 
-Bounds annotations, while supported in Objective-C code bases, are not currently supported in Objective-C
-class method signatures.
+虽然 Objective-C 代码库支持边界注解，但目前 Objective-C
+类方法签名中尚不支持边界注解。

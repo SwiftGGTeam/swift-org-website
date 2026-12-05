@@ -1,4 +1,4 @@
-## 旧版 Swift 发行版的安装说明
+## 旧版 Swift 发行版的安装说明 {#installation-of-old-swift-releases}
 
 <div class="warning" markdown="1">
 本页面介绍了 Swift 5.9 或更早版本的手动安装过程。后续版本已更新了依赖项并有[简化的安装流程](/install/windows/manual)。
@@ -34,7 +34,7 @@
 
 0. 运行安装包安装程序。
 
-### 支持文件
+### 支持文件 {#support-files}
 
 <div class="info" markdown="1">
 这仅适用于 5.4.2 之前的版本。
@@ -42,8 +42,7 @@
 
 <div class="warning" markdown="1">
 你必须以管理员身份使用 `x64 Native Tools for VS2019 Command Prompt` 运行以下命令。
-`x64 Native Tools for VS2019 Command Prompt` 设置了查找系统头文件所需的环境变量。
-修改 Visual Studio 安装需要管理员权限。
+`x64 Native Tools for VS2019 Command Prompt` 设置了查找系统头文件所需的环境变量。修改 Visual Studio 安装需要管理员权限。
 </div>
 
 为了使 Windows SDK 能被 Swift 访问，需要将一些文件部署到 Windows SDK 中。
@@ -57,7 +56,7 @@ copy /Y %SDKROOT%\usr\share\winsdk.modulemap "%UniversalCRTSdkDir%\Include\%UCRT
 
 由于 Windows SDK 通常作为 Visual Studio 的一部分安装，每次更新 Visual Studio 时可能都需要重新复制这些文件。
 
-### Visual Studio 更新后的修复
+### Visual Studio 更新后的修复 {#repairing-after-visual-studio-updates}
 
 <div class="info" markdown="1">
 这仅适用于 5.9.0 之前的版本。
@@ -65,7 +64,7 @@ copy /Y %SDKROOT%\usr\share\winsdk.modulemap "%UniversalCRTSdkDir%\Include\%UCRT
 
 如果更新了 Visual Studio，你可能需要修复安装。对于 5.4.2 之前的版本，需要[按上述说明](#support-files)重新安装支持文件。对于较新版本，请参阅 Microsoft 的[说明](https://support.microsoft.com/windows/repair-apps-and-programs-in-windows-10-e90eefe4-d0a2-7c1b-dd59-949a9030f317)来修复已安装的程序。
 
-### Windows 上的代码签名
+### Windows 上的代码签名 {#code-signing-on-windows}
 
 <div class="warning" markdown="1">
 以下命令必须在 PowerShell 中运行。
@@ -122,7 +121,7 @@ copy /Y %SDKROOT%\usr\share\winsdk.modulemap "%UniversalCRTSdkDir%\Include\%UCRT
    此警告表示在信任网络中，此密钥与你之间没有路径。只要你按照上述步骤从可信来源获取密钥，此警告就是无害的。
 
 <div class="warning" markdown="1">
-  如果 `gpg` 验证失败并报告"BAD signature"，请不要运行下载的安装程序。请发送电子邮件至 <swift-infrastructure@forums.swift.org>，并提供尽可能多的详细信息，以便我们调查问题。
+  如果 `gpg` 验证失败并报告“BAD signature”，请不要运行下载的安装程序。请发送电子邮件至 <swift-infrastructure@forums.swift.org>，并提供尽可能多的详细信息，以便我们调查问题。
 </div>
 
 <hr>

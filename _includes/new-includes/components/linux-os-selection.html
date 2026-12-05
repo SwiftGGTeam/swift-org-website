@@ -1,9 +1,9 @@
 <div class="os-selection-navigation">
-  <h2>Alternate Install Options</h2>
+  <h2>其他安装方式</h2>
 
   {% assign platforms = site.data.new-data.install.linux.os-names %} {% assign
   url_parts = page.url | split: '/' %} {% assign selected_os = url_parts[3] %}
-  <label>Select Linux platform:</label>
+  <label>选择 Linux 平台：</label>
   {% include new-includes/components/tab-nav.html tabs=platforms class="os"
   selected=selected_os %} {% assign selected_platform = platforms | where:
   "slug", selected_os | first %} {% assign selected_version = url_parts[3] |

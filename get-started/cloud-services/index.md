@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: Cloud Services
+title: 云服务
 ---
 
 <div class="get-started">

@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: How we work
+title: 我们如何运作
 ---
 
 <div class="get-started governance" id="governance-page">

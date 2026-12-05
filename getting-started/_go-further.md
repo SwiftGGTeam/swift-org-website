@@ -1,4 +1,4 @@
-## 深入学习
+## 深入学习 {#go-further}
 
 准备深入了解更多？这里是一些精选的资源，涵盖了各种 Swift 特性。
 
@@ -34,4 +34,4 @@
   {% endfor %}
 </ul>
 
-想要了解更多？在[文档](/documentation/)中，您可以找到与 Swift 项目相关的资源、参考和指南，包括 [API 设计指南](/documentation/api-design-guidelines/)。
+想要了解更多？在[文档](/documentation/)中，你可以找到与 Swift 项目相关的资源、参考和指南，包括 [API 设计指南](/documentation/api-design-guidelines/)。

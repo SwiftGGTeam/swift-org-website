@@ -1,267 +1,263 @@
 ---
 redirect_from: "/gsoc2020/"
 layout: page
-title: Google Summer of Code 2020
+title: Google 编程之夏 2020
 ---
 
-Swift participated in Google Summer of Code 2020 with four accepted projects, focused on tracing, debugging, LTO and diagnostics. Here are the accepted projects and the project ideas we offered that year. Browse the other years on the [GSoC page](/community/gsoc/).
+Swift 参加了 Google 编程之夏（Google Summer of Code）2020，有四个项目被接受，重点是追踪、调试、LTO 和诊断。以下是当年入选项目以及我们提供的项目创意。你可以在 [GSoC 页面](/community/gsoc/)浏览其他年份。
 
-Discussions from this year are tagged [`gsoc-2020`](https://forums.swift.org/tag/gsoc-2020) on the Swift forums.
+当年的讨论在 Swift 论坛上带有 [`gsoc-2020`](https://forums.swift.org/tag/gsoc-2020) 标签。
 
-## Accepted projects
+## 入选项目 {#accepted-projects}
 
-Projects accepted for Swift in Google Summer of Code 2020, as [announced on the Swift forums](https://forums.swift.org/t/36147).
+Swift 在 Google 编程之夏 2020 中入选项目，详见 [Swift 论坛上的公告](https://forums.swift.org/t/36147)。
 
-### Improving Swift's debugger experience on Linux
+### 改进 Linux 上的 Swift 调试器体验 {#improving-swifts-debugger-experience-on-linux}
 
-**Contributor**: Augusto Noronha
+**贡献者**：Augusto Noronha
 
-**Mentors**: Vedant Kumar, Adrian Prantl
+**导师**：Vedant Kumar, Adrian Prantl
 
-**Results**: [Google Summer of Code "Improving Swift’s Debugger experience on Linux" Final Report](https://forums.swift.org/t/39893)
+**成果**：[Google Summer of Code "Improving Swift’s Debugger experience on Linux" Final Report](https://forums.swift.org/t/39893)
 
-### Swift (Server) Distributed Tracing
+### Swift（服务端）分布式追踪 {#swift-server-distributed-tracing}
 
-**Contributor**: Moritz Lang
+**贡献者**：Moritz Lang
 
-**Mentors**: Konrad Malawski, Tom Doron
+**导师**：Konrad Malawski, Tom Doron
 
-**Results**: [Current state of Swift Tracing](https://forums.swift.org/t/39830)
+**成果**：[Current state of Swift Tracing](https://forums.swift.org/t/39830)
 
-### Localization of Compiler Diagnostic Messages
+### 编译器诊断信息的本地化 {#localization-of-compiler-diagnostic-messages}
 
-**Contributor**: Hassan ElDesouky
+**贡献者**：Hassan ElDesouky
 
-**Mentor**: Pavel Yaskevich
+**导师**：Pavel Yaskevich
 
-**Results**: [Localization of Compiler Diagnostic Messages](https://forums.swift.org/t/36412/41), [My GSoC Experience](https://forums.swift.org/t/45698)
+**成果**：[Localization of Compiler Diagnostic Messages](https://forums.swift.org/t/36412/41)、[My GSoC Experience](https://forums.swift.org/t/45698)
 
-### LTO support for Swift
+### Swift 的 LTO 支持 {#lto-support-for-swift}
 
-**Contributor**: Yuta Saito
+**贡献者**：Yuta Saito
 
-**Mentor**: Saleem Abdulrasool
+**导师**：Saleem Abdulrasool
 
-**Results**: [LTO support progress report](https://forums.swift.org/t/37149)
+**成果**：[LTO support progress report](https://forums.swift.org/t/37149)
 
-## Project ideas
+## 项目创意 {#project-ideas}
 
-### Localization of Compiler Diagnostic Messages
+### 编译器诊断信息的本地化 {#localization-of-compiler-diagnostic-messages-1}
 
-**Description**
+**描述**
 
-Diagnostics play a very important role in a programming language experience. It’s vital for developer productivity that the compiler can produce proper guidance in any situation, especially incomplete or invalid code.
+诊断信息在编程语言的使用体验中扮演着非常重要的角色。编译器能够在任何情况下（尤其是面对不完整或无效的代码时）给出恰当的指引，这对开发者的生产力至关重要。
 
-Currently diagnostic messages are only available in English which limits their usefulness to anybody who is proficient enough with the language. We’d like for people from any background to be able to learn and be productive with Swift programming language, so as a step towards this goal, compiler should be able to produce diagnostic messages in any language familiar to the user.
+目前诊断信息只有英文版本，这限制了它们只对精通英语的人有用。我们希望来自任何背景的人都能学习 Swift 编程语言并高效地使用它，因此作为迈向这一目标的一步，编译器应该能够以用户熟悉的任何语言生成诊断信息。
 
-**Expected outcomes/benefits/deliverables**
+**预期成果/收益/交付物**
 
-* Extend existing diagnostic engine to be able to accept preferred locale (e.g. via compiler flag and/or configuration file)
-* Implement a new storage format for diagnostic messages which easily extends to support different languages
-* Allow to modify diagnostic messages without having to re-build the compiler (as an added benefit this allows to extend the scope of non-code contributions to the project)
+* 扩展现有的诊断引擎，使其能够接受首选的区域设置（例如通过编译器标志和/或配置文件）
+* 为诊断信息实现一种新的存储格式，使其易于扩展以支持不同的语言
+* 允许在无需重新构建编译器的情况下修改诊断信息（附带的好处是，这可以扩大项目中非代码贡献的范围）
 
 
-**Skills required**
+**所需技能**
 
-Knowledge of C++
+掌握 C++
 
-**Potential mentors**
+**潜在导师**
 
 Pavel Yaskevich
 
-**Expected difficulty**
+**预期难度**
 
-Easy/Medium
+简单/中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/development/compiler/9), with tag `gsoc-2020`, for more information
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/development/compiler/9)发帖，并带上 `gsoc-2020` 标签
 
-### Swift Module Explorer
+### Swift 模块浏览器 {#swift-module-explorer}
 
-**Description**
+**描述**
 
-Today, the `.swiftmodule` format is fairly opaque, and the best insight our tooling can provide is a complete dump of the entire module with `llvm-bc-analyzer`. Providing a native tool that allows for exploring the contents of a Swift module would be an incredible debugging aid and teaching tool. It would also expose the student to a very central component of the Swift compiler.
+目前，`.swiftmodule` 格式相当不透明，我们的工具所能提供的最佳洞察，就是用 `llvm-bc-analyzer` 完整转储整个模块。提供一个可以浏览 Swift 模块内容的原生工具，将会是非常棒的调试辅助工具和教学工具。它还能让学生接触到 Swift 编译器中一个非常核心的组件。
 
-**Expected outcomes/benefits/deliverables**
+**预期成果/收益/交付物**
 
-* Additional insight into the serialization mechanism, especially when and why it fails.
-* Deliver a command line/GUI tool for visualizing the contents of a swift module
+* 对序列化机制有更深入的了解，尤其是它何时失败以及为什么失败。
+* 交付一个用于可视化 swift 模块内容的命令行/GUI 工具
 
 
-**Skills required**
+**所需技能**
 
-Cursory knowledge of C++
-Familiarity with Swift
+粗略了解 C++
+熟悉 Swift
 
-**Potential mentors**
+**潜在导师**
 
 Robert Widmann, Alexis Laferriere
 
-**Expected difficulty**
+**预期难度**
 
-Medium
+中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/development/compiler/9), with tag `gsoc-2020`, for more information
-
-
-### Tracking for Typechecker's Type Inference
-
-**Description**
-
-Swift uses compile-time type inference to achieve clear and concise syntax. Sometimes, it’s not obvious to the programmer why Swift inferred a particular type in their source code. A tool to explore the source of type inference would clear up confusion when the type checker inferred a type that the programmer didn’t expect, and it would greatly enhance their understanding of the language.
-
-**Expected outcomes/benefits/deliverables**
-
-* Gain insight into how Swift’s constraint system for type inference works.
-* Implement tracking of constraints that caused the solver to infer a type, along with a compiler flag for writing the solution with detailed type inference sources to a file.
-* Deliver an interactive command-line tool for visualizing the source of type inference. This will be a separate command-line tool that reads in the detailed type inference information and allows the user to query the source of type inference for a particular type in the solution.
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/development/compiler/9)发帖，并带上 `gsoc-2020` 标签
 
 
-**Skills required**
+### 追踪类型检查器的类型推断 {#tracking-for-typecheckers-type-inference}
 
-Familiarity with the concept of static type checking
+**描述**
 
-**Potential mentors**
+Swift 使用编译期类型推断来实现清晰简洁的语法。有时，程序员并不清楚 Swift 为什么会在他们的源代码中推断出某个特定类型。一个能够探究类型推断来源的工具，可以在类型检查器推断出程序员意料之外的类型时消除困惑，并大大加深他们对这门语言的理解。
+
+**预期成果/收益/交付物**
+
+* 深入了解 Swift 用于类型推断的约束系统是如何工作的。
+* 实现对导致求解器推断出某个类型的约束的追踪，并提供一个编译器标志，用于将带有详细类型推断来源的解写入文件。
+* 交付一个用于可视化类型推断来源的交互式命令行工具。这将是一个独立的命令行工具，它读取详细的类型推断信息，并允许用户查询解中某个特定类型的推断来源。
+
+
+**所需技能**
+
+熟悉静态类型检查的概念
+
+**潜在导师**
 
 Holly Borla
 
-**Expected difficulty**
+**预期难度**
 
-Medium
+中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/development/compiler/9), with tag `gsoc-2020`, for more information
-
-
-### LTO Support for Swift
-
-**Description**
-
-Swift supports multiple levels of optimizations, including whole module
-optimization which allows for optimizations across source files.  Extending
-support for optimizations to enable LTO optimizations would allow more
-aggressive inlining, dead code stripping, and outlining optimizations.
-
-**Expected outcomes/benefits/deliverables**
-
-* Gain insight into the Swift compiler pipeline
-* Implement an `lld` plugin to allow link time optimizations
-	* The lld plugin would deserialize the LLVM IR emitted by the compiler, invoke the Swift LTO pipeline, and perform at least one optimization pass over the unified LLVM module.
-* Integrate the LTO optimizations into the compilation pipeline under a flag
-* Benchmark results for Linux or Windows build with LTO on the standard library
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/development/compiler/9)发帖，并带上 `gsoc-2020` 标签
 
 
-**Skills required**
+### Swift 的 LTO 支持 {#lto-support-for-swift-1}
 
-C++ experience is required as this will involve working with large C++
-codebases.
+**描述**
 
-**Potential mentors**
+Swift 支持多个级别的优化，包括允许跨源文件进行优化的全模块优化（whole module optimization）。扩展优化支持以启用 LTO 优化，将允许更激进的内联、死代码剥离和外联（outlining）优化。
+
+**预期成果/收益/交付物**
+
+* 深入了解 Swift 编译器流水线
+* 实现一个 `lld` 插件以支持链接时优化
+	* 该 lld 插件将反序列化编译器生成的 LLVM IR，调用 Swift LTO 流水线，并对统一后的 LLVM 模块至少执行一个优化 pass。
+* 通过一个标志将 LTO 优化集成到编译流水线中
+* 在 Linux 或 Windows 上对标准库启用 LTO 构建的基准测试结果
+
+
+**所需技能**
+
+需要 C++ 经验，因为这将涉及在大型 C++ 代码库中工作。
+
+**潜在导师**
 
 Saleem Abdulrasool
 
-**Expected difficulty**
+**预期难度**
 
-Medium
+中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/development/compiler/9), with tag `gsoc-2020`, for more information
-
-
-### Implement Semantic Highlighting for SourceKit-LSP
-
-**Description**
-
-[SourceKit-LSP](https://github.com/swiftlang/sourcekit-lsp) is an implementation of the Language Server Protocol for Swift and C-based languages. There is a [proposal](https://github.com/microsoft/vscode-languageserver-node/blob/324d1039fef2b9622a9784c5cc49d9f6dfc11b65/protocol/src/protocol.sematicTokens.proposed.ts) to add semantic highlighting support to the protocol.  The project is to implement the new semantic highlighting API  in SourceKit-LSP using the semantic highlighting support from sourcekitd for Swift.
-
-**Expected outcomes/benefits/deliverables**
-
-* Implement proposed semantic highlighting LSP API for Swift with an eye to performance and robustness
-* Ensure SourceKit-LSP’s semantic highlighting functionality works well when used from within Visual Studio Code.
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/development/compiler/9)发帖，并带上 `gsoc-2020` 标签
 
 
-**Skills required**
+### 为 SourceKit-LSP 实现语义高亮 {#implement-semantic-highlighting-for-sourcekit-lsp}
 
-* Swift (familiar)
+**描述**
 
-**Potential mentors**
+[SourceKit-LSP](https://github.com/swiftlang/sourcekit-lsp) 是面向 Swift 和基于 C 的语言的语言服务器协议（Language Server Protocol）实现。目前有一个为该协议添加语义高亮支持的[提案](https://github.com/microsoft/vscode-languageserver-node/blob/324d1039fef2b9622a9784c5cc49d9f6dfc11b65/protocol/src/protocol.sematicTokens.proposed.ts)。该项目是利用 sourcekitd 对 Swift 的语义高亮支持，在 SourceKit-LSP 中实现新的语义高亮 API。
+
+**预期成果/收益/交付物**
+
+* 为 Swift 实现所提议的语义高亮 LSP API，并兼顾性能和健壮性
+* 确保 SourceKit-LSP 的语义高亮功能在 Visual Studio Code 中使用时运行良好。
+
+
+**所需技能**
+
+* Swift（熟悉）
+
+**潜在导师**
 
 Ben Langmuir
 
-**Expected difficulty**
+**预期难度**
 
-Easy/Medium
+简单/中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/development/sourcekit-lsp/47), with tag `gsoc-2020`, for more information
-
-
-### Swift debugging support on Linux
-
-**Description**
-
-LLDB is the debugger of choice for Swift. Debuggers depend more on the underlying platform than compilers, and as a consequence it’s more challenging to maintain parity of implementation among operating systems. The meta-goal of the project is that of delivering the same debugging experience on Linux that we have on macOS.
-
-**Expected outcomes/benefits/deliverables**
-
-* Several tests are disabled on Linux (for historical reasons, or because the original author of the commit didn’t have time to investigate), those should be audited and reenabled.
-* LLDB uses Swift Remote Mirrors (stdlib/Reflection) for aspects of dynamic type resolution. This works well on macOS, but it requires some work to be fully functional on Linux. That would help simplifying/make more robust a critical codepath and fully supporting Library Evolution (resilience) on Linux.
-* Many data structures in Foundation differ between Linux and macOS. We could write data formatters (pretty printers) for them.
-* Ubuntu is the only fully supported operating system right now. People have reported successes in running swift-lldb on other distributions, it would be nice if we could fix bugs due to difference in libraries, etc..
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/development/sourcekit-lsp/47)发帖，并带上 `gsoc-2020` 标签
 
 
-**Skills required**
+### Linux 上的 Swift 调试支持 {#swift-debugging-support-on-linux}
 
-Knowledge of C++. Knowledge of how debuggers work is a plus. Knowledge of swift object memory layout is a plus, but can be gained during the bonding period.
+**描述**
 
-**Potential mentors**
+LLDB 是 Swift 的首选调试器。与编译器相比，调试器更依赖底层平台，因此要在不同操作系统之间保持实现上的一致更具挑战性。该项目的总体目标是在 Linux 上提供与 macOS 相同的调试体验。
+
+**预期成果/收益/交付物**
+
+* 有一些测试在 Linux 上被禁用了（出于历史原因，或者因为提交的原作者没有时间去调查），应当对这些测试进行审查并重新启用。
+* LLDB 在动态类型解析的某些方面使用了 Swift Remote Mirrors（stdlib/Reflection）。它在 macOS 上运行良好，但要在 Linux 上完全可用还需要一些工作。这将有助于简化一条关键代码路径或使其更健壮，并在 Linux 上全面支持库演进（Library Evolution，即弹性）。
+* Foundation 中的许多数据结构在 Linux 和 macOS 之间存在差异。我们可以为它们编写数据格式化器（pretty printer）。
+* 目前 Ubuntu 是唯一完全受支持的操作系统。有人报告成功在其他发行版上运行了 swift-lldb，如果我们能修复由库的差异等原因导致的 bug 就好了。
+
+
+**所需技能**
+
+掌握 C++。了解调试器的工作原理是加分项。了解 swift 对象的内存布局是加分项，但也可以在熟悉期（bonding period）中学习。
+
+**潜在导师**
 
 Davide Italiano/Adrian Prantl
 
-**Expected difficulty**
+**预期难度**
 
-Easy/Medium
+简单/中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/development/lldb/13), with tag `gsoc-2020`, for more information
-
-
-### Server Distributed Tracing in Swift
-
-**Description**
-
-Building large scale distributed systems in Swift requires solutions that are quite different from those of traditional Swift programs designed to run on iOS or macOS. Server systems must scale to handle millions of concurrent requests, and the team is designing libraries and tools that allow users to write and inspect such highly concurrent systems in an expressive and safe manner.
-
-**Expected outcomes/benefits/deliverables**
-
-* Implement distributed tracing library based on the [OpenTracing specification](https://github.com/opentracing/specification/blob/master/specification.md).
-* Demonstrate the implementations can be used in the context of [Dispatch](https://developer.apple.com/documentation/DISPATCH) and [SwifNIO](https://github.com/apple/swift-nio).
-* Demonstrate exporting data emitted by the library to observability tools e.g. [Zipkin](https://zipkin.io/).
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/development/lldb/13)发帖，并带上 `gsoc-2020` 标签
 
 
-**Skills required**
+### Swift 中的服务端分布式追踪 {#server-distributed-tracing-in-swift}
 
-* Knowledge of concurrency models and distributed systems.
-* Familiarity with Swift.
-* Familiarity with OpenTracing or other observability specifications.
-* Experience with distributed tracing systems like Zipkin or Honeycomb is a plus.
+**描述**
+
+用 Swift 构建大规模分布式系统所需的解决方案，与那些设计为在 iOS 或 macOS 上运行的传统 Swift 程序截然不同。服务端系统必须能够扩展到处理数百万个并发请求，团队正在设计各种库和工具，让用户能够以富有表现力且安全的方式编写和检查此类高并发系统。
+
+**预期成果/收益/交付物**
+
+* 基于 [OpenTracing 规范](https://github.com/opentracing/specification/blob/master/specification.md)实现分布式追踪库。
+* 演示这些实现可以在 [Dispatch](https://developer.apple.com/documentation/DISPATCH) 和 [SwifNIO](https://github.com/apple/swift-nio) 的上下文中使用。
+* 演示将该库产生的数据导出到可观测性工具，例如 [Zipkin](https://zipkin.io/)。
 
 
-**Potential mentors**
+**所需技能**
+
+* 了解并发模型和分布式系统。
+* 熟悉 Swift。
+* 熟悉 OpenTracing 或其他可观测性规范。
+* 有使用 Zipkin 或 Honeycomb 等分布式追踪系统的经验者优先。
+
+
+**潜在导师**
 
 Konrad Malawski, Tom Doron
 
-**Expected difficulty**
+**预期难度**
 
-Medium
+中等
 
-**Contact**
+**联系方式**
 
-Post in the [swift forums](https://forums.swift.org/c/server/serverdev/14), with tag `gsoc-2020`, for more information
+如需了解更多信息，请在 [Swift 论坛](https://forums.swift.org/c/server/serverdev/14)发帖，并带上 `gsoc-2020` 标签

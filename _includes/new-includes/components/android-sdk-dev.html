@@ -10,7 +10,7 @@
             {% assign base_url = "https://download.swift.org/development/android-sdk/" | append: android_sdk_dev_builds.first.dir | append: "/" | append: android_sdk_dev_builds.first.download %}
             {% assign command = "swift sdk install " | append: base_url | append: " --checksum " | append: android_sdk_dev_builds.first.checksum %}
             <button data-copy-text="{{ command | escape }}">
-                Copy install command
+                复制安装命令
             </button>
             </p>
             <div class="link-wrapper">
@@ -31,7 +31,7 @@
             {% assign base_url = "https://download.swift.org/swift-6.4.x-branch/android-sdk/" | append: android_sdk_6_4_x_dev_builds.first.dir | append: "/" | append: android_sdk_6_4_x_dev_builds.first.download %}
             {% assign command = "swift sdk install " | append: base_url | append: " --checksum " | append: android_sdk_6_4_x_dev_builds.first.checksum %}
             <button data-copy-text="{{ command | escape }}">
-                Copy install command
+                复制安装命令
             </button>
             </p>
             <div class="link-wrapper">

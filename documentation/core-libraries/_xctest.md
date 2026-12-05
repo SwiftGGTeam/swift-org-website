@@ -1,11 +1,11 @@
-## XCTest
+## XCTest {#xctest}
 
-The XCTest library provides a common framework for writing unit tests in Swift, for Swift packages and applications.
+XCTest 库为在 Swift 中编写单元测试提供了一个通用框架，适用于 Swift 包和应用程序。
 
-This version of XCTest uses the same API as the XCTest you may be familiar with from Xcode. Our goal is to enable your project's tests to run on all Swift platforms without having to rewrite them.
+此版本的 XCTest 使用与你在 Xcode 中熟悉的 XCTest 相同的 API。我们的目标是让你项目中的测试无需重写即可在所有 Swift 平台上运行。
 
-While XCTest remains supported, [Swift Testing](https://github.com/swiftlang/swift-testing) is the recommended framework for writing new tests. Swift Testing offers a modern, expressive, and extensible approach to testing in Swift, and represents the direction of future development.
+虽然 XCTest 仍然受支持，但编写新测试时推荐使用 [Swift Testing](https://github.com/swiftlang/swift-testing) 框架。Swift Testing 为 Swift 测试提供了一种现代、富有表现力且可扩展的方式，代表了未来的发展方向。
 
-If you already have tests written using XCTest, you can run them side-by-side with newer tests written using Swift Testing.
+如果你已经有使用 XCTest 编写的测试，可以让它们与使用 Swift Testing 编写的新测试并行运行。
 
-More information about XCTest on Linux is available on our [GitHub project page](http://www.github.com/swiftlang/swift-corelibs-xctest).
+关于 Linux 上的 XCTest 的更多信息，请访问我们的 [GitHub 项目页面](http://www.github.com/swiftlang/swift-corelibs-xctest)。

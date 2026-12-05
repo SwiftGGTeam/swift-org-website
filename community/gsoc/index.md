@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: Google Summer of Code
+title: Google 编程之夏
 ---
 
 <div class="get-started governance" id="governance-page">

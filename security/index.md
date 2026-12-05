@@ -1,39 +1,34 @@
 ---
 layout: page
-title: Swift.org security
+title: Swift.org 安全
 redirect_from:
   - "/support/security.html"
 ---
-## Report a security vulnerability
+## 报告安全漏洞 {#report-a-security-vulnerability}
 
-### How to report a security vulnerability
+### 如何报告安全漏洞 {#how-to-report-a-security-vulnerability}
 
-This document outlines security procedures and general policies for the Swift project.
+本文档概述了 Swift 项目的安全流程和一般政策。
 
-The Swift project prioritizes the security of its open source projects and values the contributions of the security research community.
-If you believe that you have discovered a security vulnerability in our open source software, please report it to us using the [GitHub private vulnerability feature](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/privately-reporting-a-security-vulnerability).
+Swift 项目高度重视其开源项目的安全性，并珍视安全研究社区的贡献。如果你认为自己在我们的开源软件中发现了安全漏洞，请使用 [GitHub 私密漏洞报告功能](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/privately-reporting-a-security-vulnerability) 向我们报告。
 
-This can be done by navigating to the "Security" tab of the specific repository where you found the issue.
+你可以在发现问题的具体仓库中，进入“Security”标签页进行报告。
 
-Reports should include specific software version(s) that you believe are affected; a technical description of the behavior that you observed and the behavior that you expected; the steps required to reproduce the issue; and a proof of concept or exploit.
+报告应包含：你认为受影响的具体软件版本；对你观察到的行为和你预期的行为的技术描述；复现该问题所需的步骤；以及概念验证（proof of concept）或漏洞利用代码（exploit）。
 
-### How these reports are handled
+### 这些报告如何处理 {#how-these-reports-are-handled}
 
-Our goal is to confirm all security reports. This is neither an acceptance nor a rejection of the report.
-We may follow up with further questions while working through the details of your report.
-We may prioritize vulnerability remediation, and resolution times may vary according to several factors, such as complexity, severity, and active maintenance of a project.
+我们的目标是确认所有安全报告。确认既不代表接受报告，也不代表拒绝报告。在处理你的报告细节时，我们可能会进一步向你提问。我们可能会对漏洞修复进行优先级排序，解决时间可能因多种因素而有所不同，例如项目的复杂性、问题的严重程度以及项目是否处于活跃维护状态。
 
-For the development of secure product and the protection of our users, the project will not disclose or discuss security issues until the investigation is complete and any necessary updates are generally available, unless required by law.
-After updates are made available, reports will be published as GitHub Security Advisories.
+为了开发安全的产品并保护我们的用户，除非法律要求，否则在调查完成且所有必要的更新普遍可用之前，项目不会披露或讨论安全问题。更新发布后，报告将以 GitHub 安全公告（GitHub Security Advisories）的形式发布。
 
-Some projects have additional security pages with further details or aggregated findings - consult project specific documentation for details.
+部分项目另有安全页面，提供更多细节或汇总的发现——详情请查阅各项目的专门文档。
 
-### Additional guidelines
+### 附加指南 {#additional-guidelines}
 
-Output from automated security scans or fuzzers must include additional context demonstrating the vulnerability with a proof of concept or working exploit.
-Please include enough information to allow us to reproduce the issue. We will credit you in the public advisory if the report is accepted.
+自动化安全扫描或模糊测试工具（fuzzer）的输出必须附带额外的上下文，并通过概念验证或可用的漏洞利用代码来证明漏洞的存在。请提供足够的信息，以便我们能够复现该问题。如果报告被接受，我们会在公开的安全公告中注明你的贡献。
 
-### Security Updates
+### 安全更新 {#security-updates}
 
 {% assign cve_list = site.data.security.cve | sort: "date" %}
 

@@ -1,11 +1,9 @@
-{{ include.editor_name }} provides tasks as a way to run external tools. See the
+{{ include.editor_name }} 提供了任务（task）机制，用于运行外部工具。要了解更多信息，请参阅
 [Integrate with External Tools via Tasks](https://code.visualstudio.com/docs/editor/tasks)
-documentation to learn more.
+文档。
 
-The Swift extension provides some built-in tasks that you can use to build your project via
-the Swift Package Manager. You can also configure custom tasks by creating a
-`tasks.json` file in the root folder of your project. For example, this
-`tasks.json` builds your Swift targets in release mode:
+Swift 扩展提供了一些内置任务，你可以使用它们通过 Swift 包管理器构建项目。你也可以在项目根目录中创建 `tasks.json` 文件来配置自定义任务。例如，下面这个
+`tasks.json` 会以 release 模式构建你的 Swift target：
 
 ```json
 {
@@ -24,12 +22,9 @@ the Swift Package Manager. You can also configure custom tasks by creating a
 }
 ```
 
-The above task is configured to be in the `build` group. This means it will
-appear in the `run build tasks` menu that can be opened with ⇧⌘B
-on macOS or `Ctrl + Shift + B` on other platforms:
+上面的任务被配置在 `build` 组中。这意味着它会出现在
+`run build tasks` 菜单中；在 macOS 上可以通过 ⇧⌘B 打开该菜单，在其他平台上则使用 `Ctrl + Shift + B`：
 
-![Run build task menu](/assets/images/getting-started-with-vscode-swift/tasks/build-tasks.png)
+![运行构建任务菜单](/assets/images/getting-started-with-vscode-swift/tasks/build-tasks.png)
 
-Any errors that occur during a build appear in the editor as diagnostics
-alongside those provided by SourceKit-LSP. Running another build task clears the
-diagnostics from the previous build task.
+构建过程中出现的任何错误都会以诊断信息的形式显示在编辑器中，与 SourceKit-LSP 提供的诊断信息并列显示。运行另一个构建任务会清除上一个构建任务产生的诊断信息。

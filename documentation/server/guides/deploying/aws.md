@@ -1,71 +1,71 @@
 ---
 redirect_from: "server/guides/deploying/aws"
 layout: page
-title: Deploying to AWS on Amazon Linux 2
+title: 在 Amazon Linux 2 上部署到 AWS
 ---
 
-This guide describes how to launch an AWS instance running Amazon Linux 2 and configure it to run Swift. The approach taken here is a step by step approach through the console. This is a great way to learn, but for a more mature approach we recommend using Infrastructure as Code tools such as AWS Cloudformation, and the instances are created and managed through automated tools such as Autoscaling Groups. For one approach using those tools see this blog article: https://aws.amazon.com/blogs/opensource/continuous-delivery-with-server-side-swift-on-amazon-linux-2/
+本指南介绍如何启动一个运行 Amazon Linux 2 的 AWS 实例，并将其配置为可以运行 Swift。这里采用的是通过控制台逐步操作的方式。这是一种很好的学习方式，但对于更成熟的做法，我们建议使用 AWS Cloudformation 等基础设施即代码（Infrastructure as Code）工具，并通过 Autoscaling Groups 等自动化工具来创建和管理实例。关于使用这些工具的一种方式，请参阅这篇博客文章：https://aws.amazon.com/blogs/opensource/continuous-delivery-with-server-side-swift-on-amazon-linux-2/
 
-## Launch AWS Instance
+## 启动 AWS 实例 {#launch-aws-instance}
 
-Use the Service menu to select the EC2 service.
+使用 Service 菜单选择 EC2 服务。
 
-![Select EC2 service](/assets/images/server-guides/aws/services.png)
+![选择 EC2 服务](/assets/images/server-guides/aws/services.png)
 
-Click on "Instances" in the "Instances" menu
+点击 “Instances” 菜单中的 “Instances”
 
-![Select Instances](/assets/images/server-guides/aws/ec2.png)
+![选择 Instances](/assets/images/server-guides/aws/ec2.png)
 
-Click on "Launch Instance", either on the top of the screen, or if this is the first instance you have created in the region, in the main section of the screen.
+点击 “Launch Instance”，它位于屏幕顶部；如果这是你在该区域创建的第一个实例，则位于屏幕的主区域中。
 
-![Launch instance](/assets/images/server-guides/aws/launch-0.png)
+![启动实例](/assets/images/server-guides/aws/launch-0.png)
 
-Choose an Amazon Machine Image (AMI). In this case the guide is assuming that we will be using Amazon Linux 2, so select that AMI type.
+选择一个 Amazon 系统映像（AMI）。本指南假设我们将使用 Amazon Linux 2，因此请选择该 AMI 类型。
 
-![Choose AMI](/assets/images/server-guides/aws/launch-1.png)
+![选择 AMI](/assets/images/server-guides/aws/launch-1.png)
 
-Choose an instance type. Larger instances types will have more memory and CPU, but will be more expensive. A smaller instance type will be sufficient to experiment. In this case I have a `t2.micro` instance type selected.
+选择一个实例类型。较大的实例类型拥有更多的内存和 CPU，但价格也更高。较小的实例类型就足以用于实验。这里我选择了 `t2.micro` 实例类型。
 
-![Choose Instance type](/assets/images/server-guides/aws/launch-2.png)
+![选择实例类型](/assets/images/server-guides/aws/launch-2.png)
 
-Configure instance details. If you want to access this instance directly to the internet, ensure that the subnet that you select is auto-assigns a public IP. It is assumed that the VPC has internet connectivity, which means that it needs to have a Internet Gateway (IGW) and the correct networking rules, but this is the case for the default VPC. If you wish to set this instance up in a private (non-internet accessible) VPC you will need to set up a bastion host, AWS Systems Manager Session Manager, or some other mechanism to connect to the instance.
+配置实例详细信息。如果你希望直接从互联网访问此实例，请确保所选的子网会自动分配公有 IP。这里假设 VPC 具有互联网连接，这意味着它需要有一个互联网网关（IGW）和正确的网络规则，默认 VPC 就满足这些条件。如果你希望在私有（无法访问互联网的）VPC 中设置此实例，则需要设置堡垒主机、AWS Systems Manager Session Manager 或其他某种机制来连接到该实例。
 
-![Choose Instance details](/assets/images/server-guides/aws/launch-3.png)
+![选择实例详细信息](/assets/images/server-guides/aws/launch-3.png)
 
-Add storage. The AWS EC2 launch wizard will suggest some form of storage by default. For our testing purposes this should be fine, but if you know that you need more storage, or a different storage performance requirements, then you can change the size and volume type here.
+添加存储。AWS EC2 启动向导默认会建议某种形式的存储。对于我们的测试目的来说，这应该就够了；但如果你知道需要更多存储，或者有不同的存储性能要求，可以在这里更改大小和卷类型。
 
-![Choose Instance storage](/assets/images/server-guides/aws/launch-4.png)
+![选择实例存储](/assets/images/server-guides/aws/launch-4.png)
 
-Add tags. It is recommended you add as many tags as you need to correctly identify this server later. Especially if you have many servers, it can be difficult to remember which one was used for which purpose. At a very minimum, add a `Name` tag with something memorable.
+添加标签。建议你根据需要添加足够多的标签，以便日后能够正确识别此服务器。尤其是当你有很多服务器时，可能很难记住哪台服务器用于什么目的。至少要添加一个 `Name` 标签，并取一个容易记住的名字。
 
-![Add tags](/assets/images/server-guides/aws/launch-5.png)
+![添加标签](/assets/images/server-guides/aws/launch-5.png)
 
-Configure security group. The security group is a stateful firewall that limits the traffic that is accepted by your instance. It is recommended to limit this as much as possible. In this case we are configuring it to only allow traffic on port 22 (ssh). It is recommended to restrict the source as well. To limit it to your workstation's current IP, click on the dropdown under "Source" and select "My IP".
+配置安全组。安全组是一个有状态的防火墙，用于限制你的实例所接受的流量。建议尽可能地限制流量。这里我们将其配置为仅允许 22 端口（ssh）上的流量。同样建议限制来源。要将其限制为你工作站当前的 IP，请点击 “Source” 下的下拉菜单并选择 “My IP”。
 
-![Configure security group](/assets/images/server-guides/aws/launch-6.png)
+![配置安全组](/assets/images/server-guides/aws/launch-6.png)
 
-Launch instance. Click on "Launch", and select a key pair that you will use to connect to the instance. If you already have a keypair that you have used previously, you can reuse it here by selecting "Choose an existing key pair". Otherwise you can create a keypair now by selecting "Create a new key pair".
+启动实例。点击 “Launch”，然后选择用于连接到实例的密钥对。如果你已经有之前使用过的密钥对，可以选择 “Choose an existing key pair” 在这里重复使用它。否则，你可以选择 “Create a new key pair” 立即创建一个密钥对。
 
-![Launch instance](/assets/images/server-guides/aws/launch-7.png)
+![启动实例](/assets/images/server-guides/aws/launch-7.png)
 
-Wait for instance to launch. When it is ready it will show as "running" under "Instance state", and "2/2 checks pass" under "Status Checks". Click on the instance to view the details on the bottom pane of the window, and look for the "IPv4 Public IP".
+等待实例启动。准备就绪后，“Instance state” 下会显示 “running”，“Status Checks” 下会显示 “2/2 checks pass”。点击该实例，在窗口底部的面板中查看详细信息，并找到 “IPv4 Public IP”。
 
-![Wait for instance launch and view details](/assets/images/server-guides/aws/ec2-list.png)
+![等待实例启动并查看详细信息](/assets/images/server-guides/aws/ec2-list.png)
 
-Connect to instance. Using the keypair that you used or created in the launch step and the IP in the previous step, run ssh. Be sure to use the `-A` option with ssh so that in a future step we will be able to use the same key to connect to a second instance.
+连接到实例。使用你在启动步骤中使用或创建的密钥对，以及上一步中的 IP，运行 ssh。请务必在 ssh 中使用 `-A` 选项，以便在后续步骤中我们可以使用同一个密钥连接到第二个实例。
 
-![Connect to instance](/assets/images/server-guides/aws/ssh-0.png)
+![连接到实例](/assets/images/server-guides/aws/ssh-0.png)
 
-We have two options to compile the binary: either directly on the instance or using Docker. We will go through both options here.
+我们有两种编译二进制文件的方式：直接在实例上编译，或者使用 Docker 编译。这里我们将介绍这两种方式。
 
-## Compile on instance
-There are two alternative ways to compile code on the instance, either by:
+## 在实例上编译 {#compile-on-instance}
+在实例上编译代码有两种可选的方式：
 
-- [downloading and using the toolchain directly on the instance](#compile-using-a-downloaded-toolchain),
-- or by [using docker, and compiling inside a docker container](#compile-with-docker)
+- [直接在实例上下载并使用工具链](#compile-using-a-downloaded-toolchain)，
+- 或者[使用 docker，在 docker 容器内编译](#compile-with-docker)
 
-### Compile using a downloaded toolchain
-Run the following command in the SSH terminal. Note that there may be a more up to date version of the swift toolchain. Check the [Linux installation page](/install/linux/) for the latest available toolchain url for Amazon Linux 2.
+### 使用下载的工具链编译 {#compile-using-a-downloaded-toolchain}
+在 SSH 终端中运行以下命令。请注意，可能有更新版本的 swift 工具链。请查看 [Linux 安装页面](/install/linux/)，获取适用于 Amazon Linux 2 的最新工具链 url。
 
 ```
 SwiftToolchainUrl="https://swift.org/builds/swift-5.4.1-release/amazonlinux2/swift-5.4.1-RELEASE/swift-5.4.1-RELEASE-amazonlinux2.tar.gz"
@@ -75,11 +75,11 @@ wget ${SwiftToolchainUrl} -O swift.tar.gz
 gunzip < swift.tar.gz | sudo tar -C / -xv --strip-components 1
 ```
 
-Finally, check that Swift is correctly installed by running the Swift REPL: `swift`.
+最后，运行 Swift REPL：`swift`，检查 Swift 是否已正确安装。
 
-![Invoke REPL](/assets/images/server-guides/aws/repl.png)
+![调用 REPL](/assets/images/server-guides/aws/repl.png)
 
-Let's now download and build an test application. We will use the `--static-swift-stdlib` option so that it can be deployed to a different server without the Swift toolchain installed. These examples will deploy SwiftNIO's [example HTTP server](https://github.com/apple/swift-nio/tree/master/Sources/NIOHTTP1Server), but you can test with your own project.
+现在我们来下载并构建一个测试应用程序。我们将使用 `--static-swift-stdlib` 选项，这样它就可以部署到没有安装 Swift 工具链的其他服务器上。这些示例将部署 SwiftNIO 的[示例 HTTP 服务器](https://github.com/apple/swift-nio/tree/master/Sources/NIOHTTP1Server)，但你也可以用自己的项目进行测试。
 
 ```
 git clone https://github.com/apple/swift-nio.git
@@ -87,9 +87,9 @@ cd swift-nio
 swift build -v --static-swift-stdlib -c release
 ```
 
-## Compile with Docker
+## 使用 Docker 编译 {#compile-with-docker}
 
-Ensure that Docker and git are installed on the instance:
+确保实例上已安装 Docker 和 git：
 
 ```
 sudo yum install docker git
@@ -97,31 +97,31 @@ sudo usermod -a -G docker ec2-user
 sudo systemctl start docker
 ```
 
-You may have to log out and log back in to be able to use Docker. Check by running `docker ps`, and ensure that it runs without errors.
+你可能需要注销并重新登录才能使用 Docker。运行 `docker ps` 进行检查，并确保它运行时没有错误。
 
-Download and compile SwiftNIO's [example HTTP server](https://github.com/apple/swift-nio/tree/master/Sources/NIOHTTP1Server):
+下载并编译 SwiftNIO 的[示例 HTTP 服务器](https://github.com/apple/swift-nio/tree/master/Sources/NIOHTTP1Server)：
 
 ```
 docker run --rm  -v "$PWD:/workspace"  -w /workspace swift:5.4-amazonlinux2   /bin/bash -cl ' \
      swift build -v --static-swift-stdlib -c release
 ```
-## Test binary
-Using the same steps as above, launch a second instance (but don't run any of the bash commands above!). Be sure to use the same SSH keypair.
+## 测试二进制文件 {#test-binary}
+按照与上面相同的步骤，启动第二个实例（但不要运行上面的任何 bash 命令！）。请务必使用相同的 SSH 密钥对。
 
-From within the AWS management console, navigate to the EC2 service and find the instance that you just launched. Click on the instance to see the details, and find the internal IP. In my example, the internal IP is `172.31.3.29`
+在 AWS 管理控制台中，进入 EC2 服务，找到你刚刚启动的实例。点击该实例查看详细信息，并找到内部 IP。在我的示例中，内部 IP 是 `172.31.3.29`
 
-From the original build instance, copy the binary to the new server instance:
+在最初用于构建的实例上，将二进制文件复制到新的服务器实例：
 ```scp .build/release/NIOHTTP1Server ec2-user@172.31.3.29```
 
-Now connect to the new instance:
+现在连接到新实例：
 ```ssh ec2-user@172.31.3.29```
 
-From within the new instance, test the Swift binary:
+在新实例中，测试 Swift 二进制文件：
 ```
 NIOHTTP1Server localhost 8080 &
 curl localhost:8080
 ```
 
-From here, options are endless and will depend on your application of Swift. If you wish to run a web service be sure to open the Security Group to the correct port and from the correct source. When you are done testing Swift, shut down the instance to avoid paying for unneeded compute. From the EC2 dashboard, select both instances, select "Actions" from the menu, then select "Instance state" and then finally "terminate".
+从这里开始，你有无数种选择，具体取决于你使用 Swift 的方式。如果你希望运行 Web 服务，请务必在安全组中为正确的来源开放正确的端口。完成 Swift 测试后，请关闭实例，以免为不需要的计算资源付费。在 EC2 仪表板中，选中这两个实例，从菜单中选择 “Actions”，然后选择 “Instance state”，最后选择 “terminate”。
 
-![Terminate Instance](/assets/images/server-guides/aws/terminate.png)
+![终止实例](/assets/images/server-guides/aws/terminate.png)

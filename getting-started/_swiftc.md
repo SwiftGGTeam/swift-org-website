@@ -1,4 +1,4 @@
-## 使用 `swiftc` 命令进行编译
+## 使用 `swiftc` 命令进行编译 {#compiling-with-the-swiftc-command}
 
 `swiftc` 命令用于将 Swift 代码编译成操作系统可以运行的程序。
 

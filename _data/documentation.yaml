@@ -1,105 +1,105 @@
-- header: Overview
+- header: 概述
   pages:
-    - title: Language Reference
+    - title: 语言参考
       url: /documentation/tspl/
       description: |
-        The Swift Programming Language (TSPL) book is the authoritative reference for Swift,
-        offering a guided tour, a comprehensive guide, and a formal reference of the language.
-    - title: API Design Guidelines
+        《Swift 编程语言》（TSPL）是 Swift 的权威参考书籍，
+        提供了语言的导览、综合指南和正式参考。
+    - title: API 设计指南
       url: /documentation/api-design-guidelines/
       description: |
-        Delivering a clear, consistent developer experience when writing Swift code is largely defined by the names and idioms that appear in APIs.
-        These design guidelines explain how to make sure that your code feels like a part of the larger Swift ecosystem.
-    - title: Standard Library
+        编写 Swift 代码时，能否提供清晰一致的开发者体验，很大程度上取决于 API 中出现的命名和惯用法。
+        这些设计指南说明了如何确保你的代码融入更大的 Swift 生态系统。
+    - title: 标准库
       url: /documentation/standard-library/
       description: |
-        The Swift standard library defines a base layer of functionality for writing Swift programs.
-    - title: Core Libraries
+        Swift 标准库为编写 Swift 程序定义了基础功能层。
+    - title: 核心库
       url: /documentation/core-libraries/
       description: |
-        The Swift Core Libraries project provides higher-level functionality than the Swift standard library.
-        These libraries provide powerful tools that developers can depend upon across all the platforms Swift supports.
-    - title: Package Manager
+        Swift 核心库项目提供了比 Swift 标准库更高层次的功能。
+        这些库为开发者提供了可以在 Swift 支持的所有平台上依赖的强大工具。
+    - title: 包管理器
       url: /documentation/package-manager/
       description: |
-        The Swift Package Manager is a tool for managing the distribution and use of "packages" of Swift code.
-        It's integrated with the Swift build system to automate the process of downloading, compiling, and linking dependencies into target products.
-    - title: REPL &  Debugger
+        Swift 包管理器是一个用于管理 Swift 代码“包”的分发和使用的工具。
+        它与 Swift 构建系统集成，可以自动完成下载、编译依赖项并将其链接到目标产品的过程。
+    - title: REPL 和调试器
       url: /documentation/lldb/
       description: |
-        The LLDB debugger provides a rich REPL as well as the debugging environment for the Swift Language.
-    - title: About Swift
+        LLDB 调试器为 Swift 语言提供了功能丰富的 REPL 以及调试环境。
+    - title: 关于 Swift
       url: /about/
       description: |
-        A summary of the core features of Swift, supported platforms, and open source projects.
-- header: Articles
+        Swift 核心特性、支持平台和开源项目的概述。
+- header: 文章
   pages:
-    - title: Swift on Server
+    - title: 服务器端 Swift
       url: /documentation/server/
       description: |
-        Swift is a general-purpose programming language with unique characteristics that make it specifically suitable for Server applications.
-    - title: Mixing Swift and C++
+        Swift 是一门通用编程语言，其独特的特性使它特别适合用于服务器应用程序。
+    - title: 混合使用 Swift 和 C++
       url: /documentation/cxx-interop/
       description: |
-        Swift has support for bidirectional interoperability with C++.
-        A great variety of C++ APIs can be called directly from Swift, and select Swift APIs can be used from C++.
-    - title: Value and Reference types
+        Swift 支持与 C++ 的双向互操作性。
+        大量 C++ API 可以直接从 Swift 调用，部分 Swift API 也可以在 C++ 中使用。
+    - title: 值类型和引用类型
       url: /documentation/articles/value-and-reference-types.html
       description: |
-        Types in Swift are grouped in two categories: value types and reference types.
-        Each behave differently and understanding the difference is an important part of understanding Swift.
+        Swift 中的类型分为两类：值类型和引用类型。
+        它们的行为各不相同，理解它们之间的差异是理解 Swift 的重要组成部分。
     - title: DocC
-      url: /documentation/docc/
+      url: https://www.swift.org/documentation/docc/
       description: |
-        DocC is a documentation compiler that makes it easy for you to produce documentation for your Swift frameworks and packages.
-        The compiler builds your documentation by combining the comments you write in source with extension files, articles, and tutorials that live alongside your package's source code.
-    - title: Enabling Complete Concurrency Checking
+        DocC 是一个文档编译器，让你可以轻松地为 Swift 框架和包生成文档。
+        编译器会将你在源代码中编写的注释，与存放在包源代码旁边的扩展文件、文章和教程结合起来，构建出你的文档。
+    - title: 启用完整并发检查
       url: /documentation/concurrency/
       description: |
-          Prepare for Swift 6 by enabling complete concurrency checking in your SwiftPM packages, Xcode projects, and CI scripts.
-    - title: Getting Started with the Static Linux SDK
+          通过在 SwiftPM 包、Xcode 项目和 CI 脚本中启用完整并发检查，为 Swift 6 做好准备。
+    - title: 静态 Linux SDK 入门
       url: /documentation/articles/static-linux-getting-started.html
       description: |
-        Learn how to get started building binaries for Linux with no system dependencies (not even the Swift runtime or C library).
-        Even better, you can do this from any system with a Swift toolchain, allowing you to develop on macOS or Windows and easily deploy to Linux when you go to production.
-    - title: Getting Started with the Swift SDK for Android
+        了解如何开始构建没有任何系统依赖（甚至不依赖 Swift 运行时或 C 库）的 Linux 二进制文件。
+        更棒的是，你可以在任何安装了 Swift 工具链的系统上完成这项工作，从而可以在 macOS 或 Windows 上开发，并在投入生产时轻松部署到 Linux。
+    - title: Android 版 Swift SDK 入门
       url: /documentation/articles/swift-sdk-for-android-getting-started.html
       description: |
-        Learn how to get started cross-compiling Swift packages for Android.
-    - title: Getting Started with Swift SDKs for WebAssembly
+        了解如何开始为 Android 交叉编译 Swift 包。
+    - title: WebAssembly 版 Swift SDK 入门
       url: /documentation/articles/wasm-getting-started.html
       description: |
-        Learn how to get started building Swift packages for WebAssembly (Wasm).
-    - title: Getting Started with Swift on VS Code
+        了解如何开始为 WebAssembly（Wasm）构建 Swift 包。
+    - title: 在 VS Code 中使用 Swift 入门
       url: /documentation/articles/getting-started-with-vscode-swift.html
       description: |
-         Learn how to get started with the Swift extension for VS Code.
-- header: Contributing
+         了解如何开始使用 VS Code 的 Swift 扩展。
+- header: 贡献
   pages:
-    - title: Swift Evolution
+    - title: Swift 演进
       url: /swift-evolution/
       description: |
-        Swift evolution governs how changes are introduced to the Swift language.
-        The process details how ideas are proposed, discussed, reviewed, and eventually accepted into upcoming releases.
-    - title: Source Code
+        Swift 演进管理着如何向 Swift 语言引入变更。
+        该流程详细说明了想法如何被提出、讨论、审查，并最终被纳入即将发布的版本。
+    - title: 源代码
       url: /documentation/source-code/
       description: |
-        The code for the Swift project is divided into several open-source repositories, all hosted on GitHub.com.
-    - title: Continuous Integration
+        Swift 项目的代码分布在多个开源仓库中，全部托管在 GitHub.com 上。
+    - title: 持续集成
       url: /documentation/continuous-integration/
       description: |
-        Swift.org CI system produces the snapshot builds posted on swift.org, and runs tests against active branches.
-        It is also used as part of the review process to run tests against pull requests before committing them.
-    - title: Source Compatibility
+        Swift.org CI 系统生成发布在 swift.org 上的快照构建，并针对活跃分支运行测试。
+        它也是审查流程的一部分，用于在合并拉取请求之前对其运行测试。
+    - title: 源代码兼容性
       url: /documentation/source-compatibility/
       description: |
-        Source compatibility test suite is a community owned resource designed to test for regressions
-        in the compiler by building against a corpus of Swift source code.
-    - title: Compiler Architecture
+        源代码兼容性测试套件是一个由社区拥有的资源，
+        旨在通过针对一批 Swift 源代码进行构建来测试编译器中的回归问题。
+    - title: 编译器架构
       url: /documentation/swift-compiler/
       description: |
-       Overview of the Swift compiler architecture.
-    - title: Monthly Non-Darwin Swift Releases
+       Swift 编译器架构概述。
+    - title: 每月非 Darwin Swift 发布版本
       url: /documentation/monthly-non-darwin-release/
       description: |
-         Overview of the Swift monthly non-Darwin release process.
+         Swift 每月非 Darwin 平台发布流程概述。

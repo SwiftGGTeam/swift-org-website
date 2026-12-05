@@ -1,61 +1,54 @@
-**This is a legacy document for Xcode 8 and migrating from Swift 2.**
+**这是一份适用于 Xcode 8 以及从 Swift 2 迁移的旧版文档。**
 
-Xcode 8.0 comes with a Swift Migrator tool that helps you migrate your project to Swift 3, or update it to work with Swift 2.3 and the new SDKs.
+Xcode 8.0 附带了一个 Swift 迁移工具（Swift Migrator），它可以帮助你将项目迁移到 Swift 3，或者将项目更新为可以使用 Swift 2.3 和新的 SDK。
 
-## Pre-Migration Preparation
+## 迁移前的准备 {#pre-migration-preparation}
 
-To get the most effective migration, make sure that the project that you intend to migrate builds successfully, and all its tests pass, when using Xcode 7.3[.1].
-Also make sure that the project is managed under source control. This will allow you to easily review the changes that were applied via the migration assistant and to discard them and re-try the migration if needed.
+为了获得最有效的迁移效果，请确保在使用 Xcode 7.3[.1] 时，你打算迁移的项目能够成功构建，并且所有测试都能通过。同时请确保项目已纳入源代码管理。这样你就可以轻松查看通过迁移助手所应用的更改，并在需要时丢弃这些更改、重新尝试迁移。
 
-If you have multiple schemes that build different independent products (or the same product for different platforms) it is important to create one scheme that builds everything in your project and for all the platforms you need, including your unit test targets. The migration assistant does a migrator "build" to gather the changes, using the scheme you have selected, so the targets that will get processed are the ones that are included in the scheme.
-To review and modify what is included in the scheme, invoke the *"Edit Scheme..."* sheet and select the *"Build"* tab from the column on the left, and make sure all your targets and their unit tests are included.
+如果你有多个 scheme 用于构建不同的独立产品（或为不同平台构建同一产品），那么创建一个能够构建项目中所有内容、覆盖你所需的所有平台（包括单元测试 target）的 scheme 就非常重要。迁移助手会使用你选择的 scheme 执行一次迁移“构建”来收集更改，因此被处理的 target 就是包含在该 scheme 中的那些 target。要查看和修改 scheme 中包含的内容，请打开 *"Edit Scheme..."* 面板，在左侧栏中选择 *"Build"* 选项卡，并确保你所有的 target 及其单元测试都已包含在内。
 
-If your project depends on other open-source projects that are provided by Carthage or CocoaPods, consult the [Using Carthage/CocoaPods Projects](#using-carthagecocoapods-projects) section.
+如果你的项目依赖于通过 Carthage 或 CocoaPods 提供的其他开源项目，请参阅[使用 Carthage/CocoaPods 项目](#using-carthagecocoapods-projects)一节。
 
-## Swift Migration Assistant
-When you open your project with Xcode 8.0 for the first time, you will be prompted via the migration assistant to do a migration pass. The assistant can also be invoked manually from the menu *Edit -> Convert -> To Current Swift Syntax...*
+## Swift 迁移助手 {#swift-migration-assistant}
+当你第一次用 Xcode 8.0 打开项目时，迁移助手会提示你执行一次迁移。你也可以通过菜单 *Edit -> Convert -> To Current Swift Syntax...* 手动调用迁移助手。
 
-You can choose from two kinds of migration to perform:
+你可以从两种迁移方式中进行选择：
 
-- **Use Swift 2.3** Modifies your project to enable the *Use Legacy Swift* build setting and provides source changes to be able to build against the new SDKs.
-- **Use Swift 3** This is recommended. You will get source changes to be able to build your project using Swift 3 and take advantage of all the new features in Xcode 8.0.
+- **Use Swift 2.3** 修改你的项目以启用 *Use Legacy Swift* 构建设置，并提供源代码更改，使项目能够基于新的 SDK 进行构建。
+- **Use Swift 3** 这是推荐的方式。你将获得源代码更改，使项目能够使用 Swift 3 进行构建，并充分利用 Xcode 8.0 中的所有新功能。
 
-Optionally, you can move to Swift 2.3 now and invoke the migration assistant again later to update to Swift 3.
+你也可以选择现在先迁移到 Swift 2.3，以后再次调用迁移助手更新到 Swift 3。
 
-After you invoke the migration assistant and you select *"Use Swift 2.3"* or *"Use Swift 3"*, you will be presented with a list of targets to migrate. Targets that do not contain any Swift code will not be selected.
+在调用迁移助手并选择 *"Use Swift 2.3"* 或 *"Use Swift 3"* 之后，你会看到一个待迁移 target 的列表。不包含任何 Swift 代码的 target 不会被选中。
 
-Clicking *'Next'* will bring up the *'Generate Preview'* sheet and the assistant will initiate a migration 'build' to get source changes. When this is done, you will be presented with all the changes that will be applied once you click on 'Save'.
-Note that in the diff view, the original source (before conversion) is on the right and the changes are on the left. Clicking *'Save'* will apply the source changes to the original files. If you chose to move to Swift 2.3, the targets will have the *"Use Legacy Swift"* build setting set.
+点击 *'Next'* 将打开 *'Generate Preview'* 面板，迁移助手会启动一次迁移“构建”来获取源代码更改。完成后，你将看到点击 'Save' 后将要应用的所有更改。请注意，在差异视图中，原始源代码（转换前）位于右侧，更改位于左侧。点击 *'Save'* 会将源代码更改应用到原始文件。如果你选择了迁移到 Swift 2.3，这些 target 将会设置 *"Use Legacy Swift"* 构建设置。
 
-There may have been issues with processing the targets, that will negatively impact the migration process. Switch to the *"Report Navigator"* and select the *'Convert'* entry that was added; this is the conversion build log. Check the log for errors that may have showed up.
+在处理 target 时可能出现了一些问题，这会对迁移过程产生不利影响。切换到 *"Report Navigator"*，选择新增的 *'Convert'* 条目，这就是转换的构建日志。请检查日志中是否出现了错误。
 
-If you see errors about not being able to code-sign the target, try disabling code-signing from the build settings of the target.
-If you see other errors, please file a bug report at https://bugreport.apple.com and include the details.
+如果你看到无法对 target 进行代码签名的错误，请尝试在该 target 的构建设置中禁用代码签名。如果你看到其他错误，请在 https://bugreport.apple.com 提交 bug 报告并附上详细信息。
 
-If you need to apply any workarounds, discard the changes that you accepted from the migration assistant earlier, apply the workarounds, and invoke the assistant manually to re-try the conversion from the start.
+如果你需要应用某些变通方法，请丢弃之前从迁移助手接受的更改，应用变通方法，然后手动调用迁移助手，从头重新尝试转换。
 
-## Swift 3 Migration Changes Overview
+## Swift 3 迁移更改概览 {#swift-3-migration-changes-overview}
 
-There have been many significant changes for Swift 3, which the migrator will help you with. You can see an overview of the Swift 3 evolution proposals here: [https://github.com/swiftlang/swift-evolution](https://github.com/swiftlang/swift-evolution)
+Swift 3 有许多重大变化，迁移工具会帮助你处理这些变化。你可以在这里查看 Swift 3 演进提案的概览：[https://github.com/swiftlang/swift-evolution](https://github.com/swiftlang/swift-evolution)
 
-Here is a brief overview of the more impactful source-breaking changes:
+以下是对影响较大的破坏源代码兼容性的更改的简要概述：
 
-### API Design Guidelines
+### API 设计指南 {#api-design-guidelines}
 
-The Objective-C APIs are imported into Swift 3 according to the new [Swift API design guidelines](/documentation/api-design-guidelines). This affects both how the SDKs are imported and the Objective-C user frameworks. The Swift Standard Library also has many changes for adhering to the guidelines. For more details you can refer to proposal [SE-0005 - Better Translation of Objective-C APIs Into Swift](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0005-objective-c-name-translation.md).
-The migrator is lowercasing enums declared by the user, to match them with the new guidelines.
+Objective-C API 会按照新的 [Swift API 设计指南](/documentation/api-design-guidelines)导入到 Swift 3 中。这既影响 SDK 的导入方式，也影响 Objective-C 用户框架。Swift 标准库也为遵循该指南而做了许多更改。更多细节可以参阅提案 [SE-0005 - Better Translation of Objective-C APIs Into Swift](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0005-objective-c-name-translation.md)。迁移工具会将用户声明的枚举改为小写，以符合新的指南。
 
-### SDK
+### SDK {#sdk}
 
-Certain frameworks like CoreGraphics and Dispatch, and other types from Foundation, are no longer getting imported as a set of global functions and variables but as member functions and properties on the respective Swift types.
-For details see proposals [SE-0044 - Import as member](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0044-import-as-member.md), [SE-0088 - Modernize libdispatch for Swift 3 naming conventions](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0088-libdispatch-for-swift3.md).
+某些框架（如 CoreGraphics 和 Dispatch）以及 Foundation 中的其他类型，不再以一组全局函数和变量的形式导入，而是作为相应 Swift 类型上的成员函数和属性导入。详情请参阅提案 [SE-0044 - Import as member](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0044-import-as-member.md)、[SE-0088 - Modernize libdispatch for Swift 3 naming conventions](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0088-libdispatch-for-swift3.md)。
 
-The 'NS' prefix from key Foundation types is getting removed in Swift 3, see [SE-0086 - Drop NS Prefix in Swift Foundation](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0086-drop-foundation-ns.md).
+在 Swift 3 中，Foundation 关键类型的 'NS' 前缀被移除了，请参阅 [SE-0086 - Drop NS Prefix in Swift Foundation](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0086-drop-foundation-ns.md)。
 
-### Swift Standard Library
+### Swift 标准库 {#swift-standard-library}
 
-The Collection indexing model has changed dramatically in Swift 3, for more details see [SE-0065 - A New Model for Collections and Indices](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0065-collections-move-indices.md).
-The most visible change is that indexes no longer have `successor()`, `predecessor()`, `advancedBy(_:)`, `advancedBy(_:limit:)`, or `distanceTo(_:)` methods. Instead, those operations are moved to the collection, which is now responsible for incrementing and decrementing its indices.
+集合的索引模型在 Swift 3 中发生了巨大变化，更多细节请参阅 [SE-0065 - A New Model for Collections and Indices](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0065-collections-move-indices.md)。最明显的变化是，索引不再拥有 `successor()`、`predecessor()`、`advancedBy(_:)`、`advancedBy(_:limit:)` 或 `distanceTo(_:)` 方法。这些操作被移到了集合上，现在由集合负责递增和递减它的索引。
 
 ~~~
 myIndex.successor()  =>  myCollection.index(after: myIndex)
@@ -63,53 +56,51 @@ myIndex.predecessor()  =>  myCollection.index(before: myIndex)
 myIndex.advance(by: …) => myCollection.index(myIndex, offsetBy: …)
 ~~~
 
-If the migrator does not know the collection responsible for the indices, it will insert an editor placeholder that you must fill with your collection.
+如果迁移工具不知道负责这些索引的是哪个集合，它会插入一个编辑器占位符，你必须用你的集合来填充它。
 
-In support of the collections changes, Range types also had some changes.  Previously `x..<y` and `x...y` produced the same type, `Range<T>`.  Now these expressions can produce one of the four types: `Range`, `CountableRange`, `ClosedRange`, `CountableClosedRange`. We split `Range` into `Range` and `ClosedRange` types to allow closed ranges that include the maximum value of the type (for example, `0...Int8.max` works now).
-The plain range types and their ~Countable counterparts differ in the capabilities:
+为了配合集合的变化，Range 类型也有一些变化。以前 `x..<y` 和 `x...y` 产生的是同一种类型 `Range<T>`。现在这些表达式可以产生以下四种类型之一：`Range`、`CountableRange`、`ClosedRange`、`CountableClosedRange`。我们将 `Range` 拆分为 `Range` 和 `ClosedRange` 两种类型，以支持包含该类型最大值的闭区间（例如，`0...Int8.max` 现在可以正常工作了）。普通的区间类型与对应的 ~Countable 类型在能力上有所不同：
 
-- `Range<Bound>` and `ClosedRange<Bound>` now only require `Comparable` for the bound.  This allows you to create a `Range<String>`.
-- `Range` and `ClosedRange` can’t be iterated over (they are not collections anymore), since a value that is merely `Comparable` cannot be incremented.
-- `CountableRange` and `CountableClosedRange` require `Strideabe` from their bound and they conform to `Collection` so that you can iterate over them.
+- `Range<Bound>` 和 `ClosedRange<Bound>` 现在只要求边界类型满足 `Comparable`。这让你可以创建 `Range<String>`。
+- `Range` 和 `ClosedRange` 不能被迭代（它们不再是集合），因为仅满足 `Comparable` 的值无法递增。
+- `CountableRange` 和 `CountableClosedRange` 要求其边界类型满足 `Strideabe`，并且它们遵循 `Collection`，因此你可以对它们进行迭代。
 
-The `..<` and `...` operators try to do the right thing and return the most capable range, so that code like `for i in 1..<10` infers a `CountableRange` and continues to work. If you have a variable that is typed as one range type, and you need to pass it to an API that accepts a different type, use the initializers on range types to convert:
+`..<` 和 `...` 运算符会尽量做出正确的选择，返回能力最强的区间类型，因此像 `for i in 1..<10` 这样的代码会推断出 `CountableRange`，并能继续正常工作。如果你有一个类型为某种区间类型的变量，而需要将其传递给接受另一种类型的 API，请使用区间类型上的构造器进行转换：
 
 ~~~
 var r = 0..<10 // CountableRange<Int>
 Range(r) // converts to Range<Int>
 ~~~
 
-### Language
-- **Consistent first argument labels**
-The first argument label in functions is now considered API by default, see [SE-0046 - Establish consistent label behavior across all parameters including first labels](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0046-first-label.md).
-The migrator adds underscore labels to preserve the existing APIs:
+### 语言 {#language}
+- **一致的第一个参数标签**
+函数中的第一个参数标签现在默认被视为 API 的一部分，请参阅 [SE-0046 - Establish consistent label behavior across all parameters including first labels](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0046-first-label.md)。迁移工具会添加下划线标签来保留现有的 API：
 
         func foo(bar: Int) => func foo(_ bar: Int)
-- **Changes with handling of UnsafePointer\<T\>**
-In Swift 3, the nullability of non-object pointer types is now represented explicitly using optionals, such as `UnsafePointer<Int>?`, see [SE-0055 - Make unsafe pointer nullability explicit using Optional](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0055-optional-unsafe-pointers.md). This means that the types `UnsafePointer`, `UnsafeMutablePointer`, `AutoreleasingUnsafeMutablePointer`, `OpaquePointer`, `Selector`, and `NSZone` now represent non-nullable pointers, i.e. pointers that are never `nil`. Code working with these types may have to make several changes:
+- **UnsafePointer\<T\> 处理方式的变化**
+在 Swift 3 中，非对象指针类型的可空性现在使用可选类型显式表示，例如 `UnsafePointer<Int>?`，请参阅 [SE-0055 - Make unsafe pointer nullability explicit using Optional](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0055-optional-unsafe-pointers.md)。这意味着 `UnsafePointer`、`UnsafeMutablePointer`、`AutoreleasingUnsafeMutablePointer`、`OpaquePointer`、`Selector` 和 `NSZone` 这些类型现在表示不可为空的指针，即永远不会为 `nil` 的指针。使用这些类型的代码可能需要做以下几处修改：
 
-    - To set a pointer to `nil`, it must be optional. The migrator will handle some simple cases here, but in general you must decide whether your pointers should be optional just like your object references.
-    - Results from C functions that return nullable pointers must be explicitly unwrapped before accessing the `pointee` property (formerly `memory`) or subscript elements. Optional chaining syntax works well here, e.g. `result?.pointee = sum`.
-    - Callbacks (C functions or blocks) that take or return pointer types must match the original declaration in using or omitting `Optional`.
-    - Due to compiler limitations, passing a pointer through a function that uses C variadics (such as NSLog) is not allowed. As a workaround, please use the following idiom to pass it as a pointer-sized integer value instead: `Int(bitPattern: nullablePointer)`.
+    - 要将指针设为 `nil`，它必须是可选类型。迁移工具会处理一些简单的情况，但一般来说，你必须像对待对象引用一样，自行决定你的指针是否应该是可选类型。
+    - 返回可空指针的 C 函数的结果，在访问 `pointee` 属性（以前叫 `memory`）或下标元素之前，必须显式解包。可选链语法在这里很好用，例如 `result?.pointee = sum`。
+    - 接受或返回指针类型的回调（C 函数或 block）在使用或省略 `Optional` 方面必须与原始声明保持一致。
+    - 由于编译器的限制，不允许通过使用 C 可变参数的函数（例如 NSLog）传递指针。作为变通方法，请使用以下惯用法将其作为指针大小的整数值传递：`Int(bitPattern: nullablePointer)`。
 
-- **Objective-C lightweight generic classes are now imported as generic types**
+- **Objective-C 轻量级泛型类现在作为泛型类型导入**
 [SE-0057 - Importing Objective-C Lightweight Generics](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0057-importing-objc-generics.md)
-Because Objective-C generics are not represented at runtime,  there are some limitations on what can be done with them in Swift:
-  - If an Objective-C generic class is used in a checked `as?`, `as!`, or `is` cast, the generic parameters are not checked at runtime. The cast succeeds if the operand is an instance of the Objective-C class, regardless of parameters.
+由于 Objective-C 泛型在运行时没有表示形式，因此在 Swift 中使用它们会受到一些限制：
+  - 如果在已检查的 `as?`、`as!` 或 `is` 类型转换中使用 Objective-C 泛型类，泛型参数不会在运行时被检查。只要操作数是该 Objective-C 类的实例，无论参数是什么，类型转换都会成功。
 
         let x = NSFoo<NSNumber>(value: NSNumber(integer: 0))
         let y: AnyObject = x
         let z = y as! NSFoo<NSString> // Succeeds
 
-  - Swift subclasses can only inherit an Objective-C generic class if its generic parameters are fully specified.
+  - 只有在泛型参数被完全指定时，Swift 子类才能继承 Objective-C 泛型类。
 
         // Error: Can't inherit Objective-C generic class with unbound parameter T
         class SwiftFoo1<T>: NSFoo<T> { }
         // OK: Can inherit Objective-C generic class with specific parameters
         class SwiftFoo2<T>: NSFoo<NSString> { }
 
-  - Swift can extend Objective-C generic classes, but the extensions cannot be constrained, and definitions inside the extension do not have access to the class's generic parameters.
+  - Swift 可以扩展 Objective-C 泛型类，但扩展不能带有约束，并且扩展内部的定义无法访问该类的泛型参数。
 
         extension NSFoo {
           // Error: Can't access generic param T
@@ -122,85 +113,81 @@ Because Objective-C generics are not represented at runtime,  there are some lim
         extension NSFoo where T: NSString {
         }
 
-  - Foundation container classes `NS[Mutable]Array`, `NS[Mutable]Set`, and  `NS[Mutable]Dictionary` are still imported as nongeneric classes for the time being.
+  - Foundation 容器类 `NS[Mutable]Array`、`NS[Mutable]Set` 和 `NS[Mutable]Dictionary` 目前仍作为非泛型类导入。
 
-- **Objective-C id is imported as Swift Any type**
+- **Objective-C 的 id 作为 Swift 的 Any 类型导入**
 [SE-0116 - Import Objective-C id as Swift Any type](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0116-id-as-any.md)
-Objective-C interfaces that use `id` and untyped collections will be imported into Swift as taking the `Any` type instead of `AnyObject`.
+使用 `id` 和无类型集合的 Objective-C 接口在导入 Swift 时，将接受 `Any` 类型，而不是 `AnyObject`。
 
-- **Changes with handling of ImplicitlyUnwrappedOptional**
+- **ImplicitlyUnwrappedOptional 处理方式的变化**
 [SE-0054 - Abolish ImplicitlyUnwrappedOptional type](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0054-abolish-iuo.md)
-Variable bindings which previously had inferred type `T!` from their binding on the right-hand side will now have type `T?`. The compiler will emit an error at sites where those bound variables are used in a context that demands a non-optional type and suggest that the value be forced with the `!` operator.
-Explicitly written nested IUO types (like `[Int!]`) will have to be rewritten to use the corresponding optional type (`[Int?]`) or non-optional type (`[Int]`) depending on what's more appropriate for the context. However, most declarations with non-nested IUO type will continue to work as they did before.
-Unsugared use of the `ImplicitlyUnwrappedOptional` type will have to be replaced with the postfix `!` notation.
+以前根据右侧绑定推断出类型为 `T!` 的变量绑定，现在类型将变为 `T?`。如果这些被绑定的变量用在要求非可选类型的上下文中，编译器会在这些位置报错，并建议使用 `!` 运算符强制解包该值。显式书写的嵌套隐式解包可选类型（如 `[Int!]`）需要根据上下文改写为对应的可选类型（`[Int?]`）或非可选类型（`[Int]`）。不过，大多数使用非嵌套隐式解包可选类型的声明仍将像以前一样正常工作。未使用语法糖的 `ImplicitlyUnwrappedOptional` 类型需要替换为后缀 `!` 写法。
 
-- **Closures are non-escaping by default**
+- **闭包默认为非逃逸**
 [SE-0103 - Make non-escaping closures the default](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0103-make-noescape-default.md)
-The default for closures was switched and they require an `@escaping` annotation if a closure argument can escape the function body.
+闭包的默认行为发生了变化，如果闭包参数可能逃逸出函数体，则需要添加 `@escaping` 标注。
 
-- **UnsafeRawPointer type was introduced to enforce type safety with respect to unsafe pointer conversion.**
+- **引入了 UnsafeRawPointer 类型，以在不安全指针转换方面强制保证类型安全。**
 [SE-0107 - UnsafeRawPointer API](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0107-unsaferawpointer.md)
-An `Unsafe[Mutable]RawPointer` type has been introduced. It replaces `Unsafe[Mutable]Pointer<Void>`. Conversion from `UnsafePointer<T>` to `UnsafePointer<U>` has been disallowed. `Unsafe[Mutable]RawPointer` provides an API for untyped memory access and an API for binding memory to a type. Binding memory allows for safe conversion between pointer types.
-For detailed instructions on how to migrate your code to the new API refer to the [UnsafeRawPointer migration guide](/migration-guide-swift3/se-0107-migrate.html).
+引入了 `Unsafe[Mutable]RawPointer` 类型，它取代了 `Unsafe[Mutable]Pointer<Void>`。从 `UnsafePointer<T>` 到 `UnsafePointer<U>` 的转换已被禁止。`Unsafe[Mutable]RawPointer` 提供了用于无类型内存访问的 API，以及用于将内存绑定到某个类型的 API。绑定内存使得指针类型之间可以进行安全的转换。关于如何将代码迁移到新 API 的详细说明，请参阅 [UnsafeRawPointer 迁移指南](/migration-guide-swift3/se-0107-migrate.html)。
 
-## After Migration
+## 迁移之后 {#after-migration}
 
-While the migrator will take care of many mechanical changes for you, it is likely that you will need to make more manual changes to be able to build the project after applying the migrator changes.
+虽然迁移工具会为你处理许多机械性的更改，但在应用迁移工具的更改之后，你很可能还需要进行更多手动修改，才能成功构建项目。
 
-You may see compiler errors that have associated fixits; while the migrator is designed to incorporate fixits that the Swift 3 compiler provides, it is a known limitation that this is not guaranteed to work 100% (particularly when you have inter-dependencies between targets) and some fixits may be missed.
+你可能会看到带有相关修复建议（fix-it）的编译器错误。虽然迁移工具的设计目标是吸收 Swift 3 编译器提供的修复建议，但已知的局限是它无法保证 100% 有效（尤其是在 target 之间存在相互依赖的情况下），可能会遗漏某些修复建议。
 
-Even if it compiles fine, the code that the migrator provided may not be 'ideal', for example you may see casts to 'NS' prefixed types (`url as NSRL`), that would be better if the code was restructured to use related APIs on the new `URL` value type instead.
-You may also see new comments that the migrator added (`/*Migrator FIXME: ...*/`) where it provides a hint on how to convert the code better.
+即使代码可以正常编译，迁移工具生成的代码也可能并不“理想”，例如你可能会看到转换为带有 'NS' 前缀类型的类型转换（`url as NSRL`），如果重构代码，改用新的 `URL` 值类型上的相关 API，效果会更好。你还可能会看到迁移工具新添加的注释（`/*Migrator FIXME: ...*/`），它们提供了关于如何更好地转换代码的提示。
 
-See [Known Migration Issues](#known-migration-issues) section, for a list of issues that you may encounter while trying to migrate your project.
+有关在尝试迁移项目时可能遇到的问题列表，请参阅[已知的迁移问题](#known-migration-issues)一节。
 
-## Using Carthage/CocoaPods Projects
+## 使用 Carthage/CocoaPods 项目 {#using-carthagecocoapods-projects}
 
-If you are using binary Swift modules from other projects that are not built along with your project in your Xcode workspace, you can choose from one of the following migration strategies:
+如果你正在使用来自其他项目的二进制 Swift 模块，而这些项目没有在你的 Xcode 工作区中与你的项目一起构建，你可以从以下迁移策略中选择一种：
 
-- **Include the source code of the project in your Xcode workspace**
-With this approach you will build and migrate the open-source project along with your own project. Use Xcode 7.3[.1] to make the necessary changes and validate that the project builds and links everything correctly. Include the other Xcode project files in your workspace and setup your scheme for building the targets that your project depends on. If you have setup framework search paths for finding the binary Swift modules inside Carthage's build folder, either remove the search paths or clean the build folder, so that you are sure that you are only using the Swift modules that are built from your Xcode workspace.
+- **将该项目的源代码包含到你的 Xcode 工作区中**
+使用这种方法，你将把开源项目与你自己的项目一起构建和迁移。使用 Xcode 7.3[.1] 进行必要的修改，并确认项目能够正确构建和链接所有内容。将其他 Xcode 项目文件包含到你的工作区中，并设置 scheme 来构建你的项目所依赖的 target。如果你设置了框架搜索路径来查找 Carthage 构建文件夹中的二进制 Swift 模块，请移除这些搜索路径或清理构建文件夹，以确保你只使用从 Xcode 工作区构建出的 Swift 模块。
 
-- **Wait until the upstream open-source project updates to Swift 2.3 or Swift 3**
-You can follow this workflow for migrating your project:
-	- Keep your project as it is building with Xcode 7.3
-	- Invoke the migration assistant and apply the source changes that are suggested for your own project only (for Swift 2.3 or Swift 3)
-	- Before trying to build, modify the Carthage/CocoaPods dependency file and specify the specific tag/branch of the project that is migrated to Swift 2.3 or Swift 3; update your dependencies and try to build your project with the updated dependencies and the source changes that you got from the migrator.
+- **等待上游开源项目更新到 Swift 2.3 或 Swift 3**
+你可以按照以下工作流程迁移你的项目：
+	- 保持你的项目使用 Xcode 7.3 构建的现状
+	- 调用迁移助手，仅对你自己的项目应用建议的源代码更改（针对 Swift 2.3 或 Swift 3）
+	- 在尝试构建之前，修改 Carthage/CocoaPods 依赖文件，指定已迁移到 Swift 2.3 或 Swift 3 的项目的特定 tag/分支；更新依赖，然后使用更新后的依赖以及从迁移工具获得的源代码更改尝试构建你的项目。
 
 
-## Known Migration Issues
+## 已知的迁移问题 {#known-migration-issues}
 
-### Swift Standard Library
+### Swift 标准库 {#swift-standard-library-1}
 
-- The migrator may fail to migrate uses of the indexing methods on `SetIndex` and `DictionaryIndex`.
-	- Workaround: Manually migrate the indexing methods to their collection counterparts. Roughly:
-		- `index.successor()` migrates to `Collection.index(after: index)`
-		- `index.predecessor()` migrates to `Collection.index(before: index)`
-		- `index.advancedBy(delta)` migrates to `Collection.index(index, offsetBy: delta)`
-		- `index.advancedBy(delta, limit: otherIndex)` migrates to `Collection.index(index, offsetBy: delta, limitedBy: otherIndex)`
-		- `index.distanceTo(otherIndex)` migrates to `Collection.distance(from: index, to: otherIndex)`
-- In Swift 2.2 the `Unmanaged` type had a static method `fromOpaque(_:)` and an instance method `toOpaque()`, which converted the unmanaged reference from and to the `COpaquePointer` type. In Swift 3 these have been changed to convert from an `UnsafePointer<Void>` and to an `UnsafeMutablePointer<Void>` to match the common use of being passed as the "context pointer" for a C API. In most cases, you will be able to simply remove uses of `COpaquePointer` (now renamed to `OpaquePointer`).
-- If you have any user-defined Collection types, you may see the compiler error *"‘MyCollection’ does not conform to protocol 'Collection'"*.
-	- Collections are now responsible for incrementing/decrementing their indices. To make your type conform to `Collection`, implement the method `func index(after: Index) -> Index`. For a `BidirectionalCollection`, also implement `func index(before: Index) -> Index`.
-	- For `RandomAccessCollection`, you should also implement `func index(_: Index, offsetBy: Int) -> Index` and `func distance(from: Index, to: Index) -> IndexDistance`.
-- If you have a variable of type `Range` formed from the half-open range operator (e.g. `1..<2`) that is used as `Sequence` (e.g. in a `for-in` loop), you might see an error like **"type 'Range<Int>' does not conform to protocol 'Sequence'"**
-	- The fix is to switch to `CountableRange`.
-- Users may need to manually rename `Collection.Index.Distance` to `Collection.IndexDistance` (no dot)
-- Users may need to manually rename the tuple element `index` to `offset` when accessing the result of `Collection.enumerated()`
-- If you see an error that `Range<Index>` does not conform to protocol `Sequence` after migrating a range of indices, use the collection's `indices` property.
-	- E.g. `for _ in str.startIndex..<someIndex {}` --> `for _ in str.indices[str.startIndex..<someIndex] {}`
-- The initializer `Zip2Sequence(_:_:)` has been removed; use the free function `zip(_:_:)` instead.
-- Using `min`/`max` inside extensions to `Collection` can cause collisions with `Collection`'s native methods; add `Swift`. before `min`/`max` to resolve the issue.
-- `Selector()` should be migrated to `nil`.
-- `Range<>.reversed` got removed; to simulate its functionality, users can call `<Collection>[<Range>].indices.reversed()`.
-- The migrator does not rewrite generic constraints for types that don’t exist in Swift 3.&24868384
-	- For example, `func foo<C: CollectionType where C.Index: BidirectionalIndexType>() {}` should migrate to `func foo<C: BidirectionalCollection>() {}` but instead it migrates to `func foo<C: Collection where C.Index: BidirectionalIndex>() {}`
+- 迁移工具可能无法迁移对 `SetIndex` 和 `DictionaryIndex` 上索引方法的使用。
+	- 变通方法：手动将索引方法迁移到对应的集合方法。大致如下：
+		- `index.successor()` 迁移为 `Collection.index(after: index)`
+		- `index.predecessor()` 迁移为 `Collection.index(before: index)`
+		- `index.advancedBy(delta)` 迁移为 `Collection.index(index, offsetBy: delta)`
+		- `index.advancedBy(delta, limit: otherIndex)` 迁移为 `Collection.index(index, offsetBy: delta, limitedBy: otherIndex)`
+		- `index.distanceTo(otherIndex)` 迁移为 `Collection.distance(from: index, to: otherIndex)`
+- 在 Swift 2.2 中，`Unmanaged` 类型有一个静态方法 `fromOpaque(_:)` 和一个实例方法 `toOpaque()`，用于在非托管引用与 `COpaquePointer` 类型之间进行转换。在 Swift 3 中，它们已改为从 `UnsafePointer<Void>` 转换以及转换为 `UnsafeMutablePointer<Void>`，以符合它们通常被作为 C API 的“上下文指针”传递的用法。在大多数情况下，你只需移除对 `COpaquePointer`（现已重命名为 `OpaquePointer`）的使用即可。
+- 如果你有任何用户自定义的集合类型，可能会看到编译器错误 *"‘MyCollection’ does not conform to protocol 'Collection'"*。
+	- 现在由集合负责递增/递减它的索引。要让你的类型遵循 `Collection`，请实现方法 `func index(after: Index) -> Index`。对于 `BidirectionalCollection`，还需实现 `func index(before: Index) -> Index`。
+	- 对于 `RandomAccessCollection`，你还应该实现 `func index(_: Index, offsetBy: Int) -> Index` 和 `func distance(from: Index, to: Index) -> IndexDistance`。
+- 如果你有一个由半开区间运算符（例如 `1..<2`）构成的 `Range` 类型变量被用作 `Sequence`（例如在 `for-in` 循环中），你可能会看到类似 **"type 'Range<Int>' does not conform to protocol 'Sequence'"** 的错误
+	- 解决方法是改用 `CountableRange`。
+- 用户可能需要手动将 `Collection.Index.Distance` 重命名为 `Collection.IndexDistance`（没有点号）
+- 在访问 `Collection.enumerated()` 的结果时，用户可能需要手动将元组元素 `index` 重命名为 `offset`
+- 如果在迁移索引区间之后看到 `Range<Index>` 不遵循 `Sequence` 协议的错误，请使用集合的 `indices` 属性。
+	- 例如 `for _ in str.startIndex..<someIndex {}` --> `for _ in str.indices[str.startIndex..<someIndex] {}`
+- 构造器 `Zip2Sequence(_:_:)` 已被移除；请改用全局函数 `zip(_:_:)`。
+- 在 `Collection` 的扩展中使用 `min`/`max` 可能会与 `Collection` 的原生方法发生冲突；在 `min`/`max` 前加上 `Swift`. 即可解决这个问题。
+- `Selector()` 应迁移为 `nil`。
+- `Range<>.reversed` 已被移除；要模拟它的功能，用户可以调用 `<Collection>[<Range>].indices.reversed()`。
+- 对于 Swift 3 中已不存在的类型，迁移工具不会重写其泛型约束。&24868384
+	- 例如，`func foo<C: CollectionType where C.Index: BidirectionalIndexType>() {}` 应该迁移为 `func foo<C: BidirectionalCollection>() {}`，但实际上它被迁移成了 `func foo<C: Collection where C.Index: BidirectionalIndex>() {}`
 
-### SDK
+### SDK {#sdk-1}
 
-- Some protocols gained new required methods in new SDK releases. The migrator will not currently add implementations of those methods into your code.
-	- Workaround: Manually add implementations for new protocol requirements.
-- In Swift 3, many of Foundation's "stringly-typed" APIs have been changed to use struct "wrapper types", such as the new `Notification.Name` type. Since, it's common for notification names and other string constants to be declared globally or as static members, the best way to take advantage of these new types is usually to construct the wrapper at the point of declaration:
+- 某些协议在新的 SDK 版本中新增了必需方法。迁移工具目前不会在你的代码中添加这些方法的实现。
+	- 变通方法：手动为新的协议要求添加实现。
+- 在 Swift 3 中，Foundation 的许多“字符串类型化”（stringly-typed）API 已改为使用结构体“包装类型”，例如新的 `Notification.Name` 类型。由于通知名称和其他字符串常量通常被声明为全局常量或静态成员，因此利用这些新类型的最佳方式通常是在声明处构造包装类型：
 
 ~~~
 static let MyGreatNotification = Notification.Name("MyGreatNotification")
@@ -209,64 +196,63 @@ static let MyGreatNotification = Notification.Name("MyGreatNotification")
 NotificationCenter.default().post(name: MyController.MyGreatNotification, object: self)'
 ~~~
 
-- `FileAttributeKey` is another of the "stringly-typed" APIs that have been changed to use struct "wrapper types". When such types are used with dictionaries (such as the result of `FileManager`'s `attributesOfItem(atPath:)` method), the string value will usually need to be extracted with the `rawValue` property.
+- `FileAttributeKey` 是另一个已改为使用结构体“包装类型”的“字符串类型化” API。当这类类型与字典一起使用时（例如 `FileManager` 的 `attributesOfItem(atPath:)` 方法的结果），通常需要通过 `rawValue` 属性提取字符串值。
 	- `let mtime = try FileManager.default().attributesOfItem(atPath: "/")[FileAttributeKey.size.rawValue] as? NSNumber`
-- The migrator will convert most uses of `NSURL` to the new value type `URL`. However, there are certain methods on `NSURL`, like `checkResourceIsReachableAndReturnError`, that produce errors through an out-parameter instead of using Swift's error-handling mechanism. The corresponding method on `URL`, `checkResourceIsReachable`, uses the error-handling mechanism as expected.&26613405
-	- The Swift 3 migrator is conservative and will continue using the `NSURL` methods; you will need to manually update your code if you want to use the new APIs on the `URL` value type. For the common pattern of treating an error as unreachable, you can use `try?`: `let isReachable = (try? resourceURL.checkResourceIsReachable()) ?? false)`
-    	- (Note that for this particular API it's recommended you switch to URL's `resourceValues(forKeys:)`, which handles the casting for you.)
-	- The `port` property on `NSURL` produces an optional `NSNumber`, while the  corresponding property on `URL` is an optional `Int`. The Swift 3 migrator is conservative and will continue using the `NSURL` property; you will need to manually update your code if you want to use the new API.
-- The migrator will convert most uses of `NSData` to the new value type `Data`. However, there are certain methods on `NSData` that operate on `UnsafeMutablePointer<Void>`, while the corresponding methods on `Data` use `UnsafeMutablePointer<UInt8>`. (For example, `NSData.getBytes(_:length:)` is more accepting than `Data.copyBytes(_:length:)`.) As a reminder, the in-memory layout of Swift types is not guaranteed.
-	- The migrator is conservative and will continue using the `NSData` methods; you will need to manually update your code if you want to use the new APIs.
-	- `NSData(contentsOfMappedFile: x)` can be changed to `Data(contentsOf: x, options: .mappedAlways)`
-	- `NSData(data: x)` can be changed to `x`
-- The migrator is conservative but there are some uses of `NSDate` that have better representations in Swift 3:
-	- `(x as NSDate).earlierDate(y)` can be changed to `x < y ? x : y`
-	- `(x as NSDate).laterDate(y)` can be changed to `x < y ? y : x`
-- The migrator will not add cases to switch statements that have gained cases in newer SDKs.
-	- Workaround: Add the cases manually to switch statements, adding the appropriate availability checks.
+- 迁移工具会将大部分 `NSURL` 的使用转换为新的值类型 `URL`。不过，`NSURL` 上的某些方法（例如 `checkResourceIsReachableAndReturnError`）通过输出参数而不是 Swift 的错误处理机制来产生错误。`URL` 上对应的方法 `checkResourceIsReachable` 则如预期那样使用错误处理机制。&26613405
+	- Swift 3 迁移工具比较保守，会继续使用 `NSURL` 的方法；如果你想使用 `URL` 值类型上的新 API，需要手动更新代码。对于将错误视为不可达的常见模式，你可以使用 `try?`：`let isReachable = (try? resourceURL.checkResourceIsReachable()) ?? false)`
+    	- （请注意，对于这个特定的 API，建议你改用 URL 的 `resourceValues(forKeys:)`，它会为你处理类型转换。）
+	- `NSURL` 上的 `port` 属性产生的是可选的 `NSNumber`，而 `URL` 上对应的属性是可选的 `Int`。Swift 3 迁移工具比较保守，会继续使用 `NSURL` 的属性；如果你想使用新的 API，需要手动更新代码。
+- 迁移工具会将大部分 `NSData` 的使用转换为新的值类型 `Data`。不过，`NSData` 上的某些方法操作的是 `UnsafeMutablePointer<Void>`，而 `Data` 上对应的方法使用的是 `UnsafeMutablePointer<UInt8>`。（例如，`NSData.getBytes(_:length:)` 比 `Data.copyBytes(_:length:)` 接受的参数更宽松。）需要提醒的是，Swift 类型在内存中的布局是不保证的。
+	- 迁移工具比较保守，会继续使用 `NSData` 的方法；如果你想使用新的 API，需要手动更新代码。
+	- `NSData(contentsOfMappedFile: x)` 可以改为 `Data(contentsOf: x, options: .mappedAlways)`
+	- `NSData(data: x)` 可以改为 `x`
+- 迁移工具比较保守，但 `NSDate` 的某些用法在 Swift 3 中有更好的表示方式：
+	- `(x as NSDate).earlierDate(y)` 可以改为 `x < y ? x : y`
+	- `(x as NSDate).laterDate(y)` 可以改为 `x < y ? y : x`
+- 对于在较新 SDK 中新增了 case 的 switch 语句，迁移工具不会为其添加 case。
+	- 变通方法：手动向 switch 语句中添加这些 case，并添加适当的可用性检查。
 - *error: downcast from* `CALayer?` *to* `CALayer` *only unwraps optionals; did you mean to use '!'?*
-	- Remove `as! CALayer` and replace with `!`
-- The migrator will migrate global constants to namespaces enum cases, but may not add the appropriate `.rawValue` call when passed into functions that accept the raw value instead of the new enum type.
-- Some types are now generic (e.g. `NSCache` -> `Cache<Key,Value>`, `NSMapTable` -> `MapTable<Key,Value>`).  After migrating to Swift 3 you may need to add appropriate generic parameters for them.
-- If you implement an optional Objective-C protocol requirement in a subclass of a class that declares conformance, you'll see a warning, *"Instance method '...' nearly matches optional requirement '...' of protocol '...'"*
-	- Workaround: Add an `@objc(objectiveC:name:)` attribute before the implementation of the optional requirement with the original Objective-C selector inside.
-- Using literals as an option may now require invoking the corresponding constructor of that option, e.g.  `NSWindowStyleMask(rawValue: 8345)`.
-- The migrator does not modify uses of `NSMutable*` types that have value type equivalents (e.g. `NSMutableData` -> `Data`, `NSMutableURLSession` -> `URLSession`), but most SDK functions now expect the new value types.
-	- Change these to their value type equivalents, being careful to account for the change from reference to value semantics.  For a quick workaround, you can cast them at the point they are used (e.g. `as Data`), but this may cause additional copies.
-- After migration to Swift 3, you may see an error like *"Extension of a generic Objective-C class cannot access the class's generic parameters at runtime"*.
-	- When trying to use methods from a generic Objective-C class that have generic parameters in their signature, from inside an extension.  You can avoid this by calling the API through a variable that erases the specific type of `self` e.g.: `let typeErasedSelf = self as! MyObjCType<AnyObject>`
-- When migrating functions like `Pasteboard.￼readObjects(forClasses:options:`), the migrator may aggressively rename the first argument, e.g. `NSURL.self` to `URL.self`, this causes compiler errors; to solve the issue, users can discard the migrator’s changes.
-- The migrator will not change the deallocator type when migrating `NSData(bytes:length:deallocator:)`.
-	- Workaround: Change the type from `(UnsafeMutablePointer<Void>, Int) -> Void` to `(UnsafeMutablePointer<Int8>, Int) -> Void`
-- Certain methods have been marked unavailable for watchOS, but are still required for iOS.  If you get errors that you cannot override these unavailable methods, please enclose them in and `#if os(iOS)` block.
-- Users may need to manually migrate calls to `String(contentsOfURL:usedEncoding:)` to `String(contentsOf:usedEncoding:)` which now accepts an `inout String.Encoding` instead of an `UnsafeMutablePointer` for the `usedEncoding` argument.
-- After migrator’s automatic changes, some values’ types may change from `NSURL` to `URL`, leading to compiler errors of unavailable members. To solve this issue, users may need to manually add cast, in the `URL` example, something like `x as NSURL`.
-- Users may want to manually simplify option sets by using inferred types, e.g. changing from `DispatchQueue.global(attributes: DispatchQueue.GlobalAttributes.qosDefault)` to `DispatchQueue.global(attributes: .qosDefault)`.
+	- 移除 `as! CALayer` 并替换为 `!`
+- 迁移工具会将全局常量迁移为带命名空间的枚举 case，但当它们被传入接受原始值而非新枚举类型的函数时，迁移工具可能不会添加相应的 `.rawValue` 调用。
+- 某些类型现在是泛型的（例如 `NSCache` -> `Cache<Key,Value>`、`NSMapTable` -> `MapTable<Key,Value>`）。迁移到 Swift 3 之后，你可能需要为它们添加适当的泛型参数。
+- 如果你在一个声明遵循某个 Objective-C 协议的类的子类中实现了该协议的可选要求，你会看到一条警告：*"Instance method '...' nearly matches optional requirement '...' of protocol '...'"*
+	- 变通方法：在该可选要求的实现之前添加 `@objc(objectiveC:name:)` 特性，并在其中填入原始的 Objective-C 选择器。
+- 现在将字面量用作选项时，可能需要调用该选项对应的构造器，例如 `NSWindowStyleMask(rawValue: 8345)`。
+- 迁移工具不会修改那些有对应值类型的 `NSMutable*` 类型的用法（例如 `NSMutableData` -> `Data`、`NSMutableURLSession` -> `URLSession`），但大多数 SDK 函数现在期望的是新的值类型。
+	- 将它们改为对应的值类型，并注意考虑从引用语义到值语义的变化。作为快速的变通方法，你可以在使用处对它们进行类型转换（例如 `as Data`），但这可能会产生额外的复制。
+- 迁移到 Swift 3 之后，你可能会看到类似 *"Extension of a generic Objective-C class cannot access the class's generic parameters at runtime"* 的错误。
+	- 这发生在扩展内部尝试使用 Objective-C 泛型类中签名带有泛型参数的方法时。你可以通过一个擦除了 `self` 具体类型的变量来调用该 API，从而避免这个问题，例如：`let typeErasedSelf = self as! MyObjCType<AnyObject>`
+- 在迁移 `Pasteboard.￼readObjects(forClasses:options:`) 之类的函数时，迁移工具可能会激进地重命名第一个参数，例如将 `NSURL.self` 改为 `URL.self`，这会导致编译器错误；要解决这个问题，用户可以丢弃迁移工具所做的更改。
+- 在迁移 `NSData(bytes:length:deallocator:)` 时，迁移工具不会更改释放器（deallocator）的类型。
+	- 变通方法：将类型从 `(UnsafeMutablePointer<Void>, Int) -> Void` 改为 `(UnsafeMutablePointer<Int8>, Int) -> Void`
+- 某些方法已被标记为在 watchOS 上不可用，但在 iOS 上仍然是必需的。如果你遇到无法重写这些不可用方法的错误，请将它们包含在 `#if os(iOS)` 代码块中。
+- 用户可能需要手动将对 `String(contentsOfURL:usedEncoding:)` 的调用迁移为 `String(contentsOf:usedEncoding:)`，后者的 `usedEncoding` 参数现在接受 `inout String.Encoding`，而不是 `UnsafeMutablePointer`。
+- 在迁移工具自动修改之后，某些值的类型可能会从 `NSURL` 变为 `URL`，从而导致成员不可用的编译器错误。要解决这个问题，用户可能需要手动添加类型转换，以 `URL` 为例，类似于 `x as NSURL`。
+- 用户可能希望利用类型推断手动简化选项集合，例如将 `DispatchQueue.global(attributes: DispatchQueue.GlobalAttributes.qosDefault)` 改为 `DispatchQueue.global(attributes: .qosDefault)`。
 - **Dispatch**
-	- The free function `dispatch_once` is no longer available in Swift.  In Swift, you can use lazily initialized globals or static properties and get the same thread-safety and called-once guarantees as `dispatch_once` provided.
-	Example:
+	- 全局函数 `dispatch_once` 在 Swift 中已不再可用。在 Swift 中，你可以使用延迟初始化的全局变量或静态属性，获得与 `dispatch_once` 相同的线程安全和只调用一次的保证。示例：
 
             let myGlobal = { … global contains initialization in a call to a closure … }()
             _ = myGlobal  // using myGlobal will invoke the initialization code only the first time it is used.
-	- There are now specific protocols for each of the `DispatchSource` types.  You should change `dispatch_source_t` to one of these specific protocols, such as `DispatchSourceTimer`, `DispatchSourceProcess`, etc. as appropriate.
-	- The Dispatch queue APIs now use the `DispatchAttributes` `OptionSet`.  If you previously used `dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_DEFAULT, 0))`, you should now use use the option set, as in `DispatchQueue(label: name, attributes: [.serial, .qosDefault])`
-	- `dispatch_get_specific` no longer takes an `UnsafeMutablePointer<Void>`, and it does not add the required argument label.
-		- Workaround: Replace your `UnsafeMutablePointer<Void>` keys with `DispatchSpecificKey<T>` , and add the missing `key:` label.
+	- 现在每种 `DispatchSource` 类型都有对应的特定协议。你应该根据情况将 `dispatch_source_t` 改为这些特定协议之一，例如 `DispatchSourceTimer`、`DispatchSourceProcess` 等。
+	- Dispatch 队列 API 现在使用 `DispatchAttributes` `OptionSet`。如果你以前使用的是 `dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_DEFAULT, 0))`，现在应该使用选项集合，例如 `DispatchQueue(label: name, attributes: [.serial, .qosDefault])`
+	- `dispatch_get_specific` 不再接受 `UnsafeMutablePointer<Void>`，并且不会添加所需的参数标签。
+		- 变通方法：将你的 `UnsafeMutablePointer<Void>` 键替换为 `DispatchSpecificKey<T>`，并添加缺失的 `key:` 标签。
 
-###  Swift 3 Language
-- The migrator may not fully migrate closures that take `ImplicitlyUnwrappedOptional`s.
-	- Workaround: Promote them to use regular optionals.
-- The migrator may incorrectly insert `?` after values of implicitly unwrapped optional type where `!` would be more appropriate.  This can allow a nil value to be silently propagated instead of deterministically trapping.
-	- Workaround: Use `!` instead of `?` in these cases when you desire nil values to trap.
-- The migrator will not migrate `if let` statements which no longer return optional.
-	- Workaround: Remove the statement from the `if let` statement. If you need to keep a lexical scope, bring the binding inside a `do` statement.
-- The migrator does not add leading dots to enum cases. This can cause conflicts when the migrator lowercases them.
-	- Workaround: Manually add leading dots to enum cases that don't already have them.
-- Properties whose name conflicts with Foundation types after removing their NS prefix will lead to module-qualified type names. For example, if there is a `var URL: NSURL`, it will be rewritten as `var URL: Foundation.URL`
-	- Workaround: Rename these properties before migration, so they don't conflict. The Swift API guidelines suggest they should be lowercased.
-- Enums whose raw types are String may require manual renaming to follow the new Swift naming guideline.
-- The migrator may add unnecessary Swift module qualifications to SequenceType conformances, e.g. `struct MySequence: SequenceType` => `struct MySequence: Swift.Sequence`.
-	- Workaround: Remove the leading `Swift.`
+###  Swift 3 语言 {#swift-3-language}
+- 迁移工具可能无法完全迁移接受 `ImplicitlyUnwrappedOptional` 的闭包。
+	- 变通方法：将它们改为使用普通的可选类型。
+- 迁移工具可能会在隐式解包可选类型的值后面错误地插入 `?`，而实际上使用 `!` 更合适。这可能导致 nil 值被悄无声息地传播，而不是确定性地触发陷阱（trap）。
+	- 变通方法：当你希望 nil 值触发陷阱时，在这些情况下使用 `!` 而不是 `?`。
+- 迁移工具不会迁移那些不再返回可选类型的 `if let` 语句。
+	- 变通方法：将该语句从 `if let` 语句中移出。如果你需要保留词法作用域，可以将该绑定放到 `do` 语句中。
+- 迁移工具不会为枚举 case 添加前导点号。当迁移工具将它们改为小写时，这可能会导致冲突。
+	- 变通方法：手动为尚未带有前导点号的枚举 case 添加前导点号。
+- 如果属性的名称与去掉 NS 前缀后的 Foundation 类型名称冲突，将会导致使用带模块限定的类型名。例如，如果有 `var URL: NSURL`，它会被改写为 `var URL: Foundation.URL`
+	- 变通方法：在迁移之前重命名这些属性，使它们不再冲突。Swift API 指南建议这些属性名应使用小写。
+- 原始值类型为 String 的枚举可能需要手动重命名，以遵循新的 Swift 命名指南。
+- 迁移工具可能会为 SequenceType 的遵循声明添加不必要的 Swift 模块限定，例如 `struct MySequence: SequenceType` => `struct MySequence: Swift.Sequence`。
+	- 变通方法：移除前导的 `Swift.`
 
-### Miscellaneous
-- If you have multiple schemes in your project that cover different targets, you will only get notified that you need to migrate one of them.  You will need to manually select the new scheme, then run *Edit -> Convert -> To Current Swift Syntax* to migrate the remaining schemes. Or you can create a scheme that includes all the targets from your project, and have it selected before running the migration assistant.
+### 其他 {#miscellaneous}
+- 如果你的项目中有多个 scheme 覆盖不同的 target，你只会收到需要迁移其中一个 scheme 的通知。你需要手动选择新的 scheme，然后运行 *Edit -> Convert -> To Current Swift Syntax* 来迁移其余的 scheme。或者，你可以创建一个包含项目中所有 target 的 scheme，并在运行迁移助手之前选中它。

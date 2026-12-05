@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: Blog
+title: 博客
 ---
 
 <div class="blog">

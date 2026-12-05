@@ -14,18 +14,18 @@ layout: base
 
   <footer>
     {% if page.author %}
-      <p>Written by</p>
+      <p>作者</p>
       {% include authors.html authors=page.author %}
     {% endif %}
 
     {% if page.previous or page.next %}
     <nav>
       {% if page.previous %}
-      <a href="{{ page.previous.url }}" rel="prev" title="Previous: {{ page.previous.title | escape }}">{{ page.previous.title }}</a>
+      <a href="{{ page.previous.url }}" rel="prev" title="上一篇：{{ page.previous.title | escape }}">{{ page.previous.title }}</a>
       {% endif %}
 
       {% if page.next %}
-      <a href="{{ page.next.url }}" rel="next" title="Next: {{ page.next.title | escape }}">{{ page.next.title }}</a>
+      <a href="{{ page.next.url }}" rel="next" title="下一篇：{{ page.next.title | escape }}">{{ page.next.title }}</a>
       {% endif %}
     </nav>
     {% endif %}
@@ -34,7 +34,7 @@ layout: base
 </main>
 
 {% capture licenseinfo %}
-  <p>Except where otherwise noted, all content on this blog is licensed<br /> under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a>.</p>
+  <p>除非另有说明，本博客的所有内容均采用<br /><a href="https://creativecommons.org/licenses/by/4.0/">知识共享署名 4.0 国际许可协议（Creative Commons Attribution 4.0 International license）</a>进行许可。</p>
 {% endcapture %}
 
 {% include new-includes/footer/footer.html licenseinfo=licenseinfo %}

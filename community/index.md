@@ -1,6 +1,6 @@
 ---
 layout: new-layouts/base
-title: Community
+title: 社区
 ---
 
 <div class="community">

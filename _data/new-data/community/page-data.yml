@@ -1,97 +1,97 @@
-headline: Community
-read-more: Read more
-text: Swift is developed in the open by a global community of developers, working together to shape the future of Swift and its ecosystem.
+headline: 社区
+read-more: 阅读更多
+text: Swift 由全球开发者社区以开放的方式开发，大家携手塑造 Swift 及其生态系统的未来。
 hero-cards:
   - image:
       light: /assets/images/community/community-hero.png
       dark: /assets/images/community/community-hero-dark.png
-    alt: Community Hero image
+    alt: 社区主视觉图片
   - image:
       light: /assets/images/community/community-showcase@2x.png
       dark: /assets/images/community/community-showcase-dark@2x.png
-    alt: Community Showcase image
-    label: Community Showcase
-    text: Swift content, conferences, projects, and products shared on the forums by community members.
+    alt: 社区展示图片
+    label: 社区展示
+    text: 社区成员在论坛上分享的 Swift 内容、会议、项目和产品。
     link:
-      text: Read more
+      text: 阅读更多
       url: https://forums.swift.org/c/community-showcase/66
   - image:
       light: /assets/images/community/featured-packages@2x.png
       dark: /assets/images/community/featured-packages-dark@2x.png
-    alt: Featured Packages image
-    label: Featured Packages
-    text: New and interesting Swift packages, curated by the Swift Website Workgroup.
+    alt: 精选软件包图片
+    label: 精选软件包
+    text: 由 Swift 网站工作组精心挑选的新颖有趣的 Swift 包。
     link:
-      text: Read more
+      text: 阅读更多
       url: /packages/
 section2:
-  headline: Explore the forums
-  text: "The <a href=\"https://forums.swift.org\" class=\"card-link\" target=\"_blank\">Swift forums</a> are the official discussion channel for the Swift community. Whether you’re just getting started with Swift or want to participate in shaping the language’s future, the forums are the best place to connect with other Swift developers. Check out these topics:"
+  headline: 探索论坛
+  text: "<a href=\"https://forums.swift.org\" class=\"card-link\" target=\"_blank\">Swift 论坛</a>是 Swift 社区的官方讨论渠道。无论你是刚开始接触 Swift，还是希望参与塑造这门语言的未来，论坛都是与其他 Swift 开发者交流的最佳场所。看看这些主题吧："
   cards:
-    - title: Using Swift
-      text: Beginner questions are welcome in this space devoted to helping you use Swift.
+    - title: 使用 Swift
+      text: 这个版块致力于帮助你使用 Swift，欢迎提出入门问题。
       link: https://forums.swift.org/c/swift-users/15
-    - title: Announcements
-      text: Follow general announcements related to the Swift project and Swift releases.
+    - title: 公告
+      text: 关注与 Swift 项目和 Swift 版本发布相关的一般公告。
       link: https://forums.swift.org/c/general-announce/24
-    - title: Development and Tooling
-      text: Discuss the implementation of core parts of Swift and related tooling.
+    - title: 开发与工具
+      text: 讨论 Swift 核心部分及相关工具的实现。
       link: https://forums.swift.org/c/development/16
-    - title: Related Projects
-      text: All about Swift ecosystem projects outside the governance of swift.org.
+    - title: 相关项目
+      text: 关于 swift.org 治理范围之外的 Swift 生态系统项目的一切。
       link: https://forums.swift.org/c/related-projects/25
 section3:
-  headline: How we work
-  body: "Swift relies on community processes to evolve the language, groups to organize how the project gets work done, and a Code of Conduct that guides everything we do."
+  headline: 我们的工作方式
+  body: "Swift 依靠社区流程来推动语言演进，依靠各个小组来组织项目的工作开展方式，并以一套行为准则指导我们所做的一切。"
   link:
-    copy: Read more
+    copy: 阅读更多
     href: /community/how-we-work
 section4:
-  headline: Contribute to Swift
-  text: "As an open source project, Swift is open to contributions! There are many ways to contribute, including through code and non-code contributions. Here are some ways to get involved:"
+  headline: 为 Swift 做贡献
+  text: "作为一个开源项目，Swift 欢迎各种贡献！贡献的方式有很多，包括代码贡献和非代码贡献。以下是一些参与方式："
   cards:
-    - title: Reporting and triaging bugs
-      text: If something doesn't work as intended, let the community know.
+    - title: 报告和分类 Bug
+      text: 如果某些功能没有按预期工作，请告知社区。
       link: /contributing/#reporting-bugs
-    - title: Good first issues
-      text: Tasks and areas where contributions are accessible to new contributors.
+    - title: 适合新手的议题
+      text: 适合新贡献者上手的任务和领域。
       link: /contributing/#good-first-issues
-    - title: Contributing code
-      text: Contributions are welcome and we've written a contributor guide with info to get started.
+    - title: 贡献代码
+      text: 我们欢迎各种贡献，并编写了一份贡献者指南，其中包含入门所需的信息。
       link: /contributing/#contributing-code
-    - title: Participate in language design
-      text: Shape future language features and direction through a community-driven review process.
+    - title: 参与语言设计
+      text: 通过社区驱动的审查流程，塑造未来的语言特性和发展方向。
       link: https://forums.swift.org/c/evolution/18
 section5:
-  headline: Follow Swift
+  headline: 关注 Swift
   links:
     - image:
         light: /assets/images/community/bluesky.png
         dark: /assets/images/community/bluesky-dark.png
       label: Bluesky
       link: https://bsky.app/profile/swift.org
-      alt: Bluesky icon
+      alt: Bluesky 图标
     - image:
         light: /assets/images/community/mastodon.png
         dark: /assets/images/community/mastodon-dark.png
       label: Mastodon
       link: https://mastodon.social/@swiftlang
-      alt: Mastodon icon
+      alt: Mastodon 图标
     - image:
         light: /assets/images/community/x.png
         dark: /assets/images/community/x-dark.png
       label: X
       link: https://x.com/swiftlang
-      alt: X icon
+      alt: X 图标
     - image:
         light: /assets/images/community/swift-blog.png
         dark: /assets/images/community/swift-blog-dark.png
-      label: Swift blog
+      label: Swift 博客
       link: /blog
-      alt: Swift blog icon
+      alt: Swift 博客图标
     - image:
         light: /assets/images/community/github.png
         dark: /assets/images/community/github-dark.png
       label: GitHub
       link: https://github.com/swiftlang
-      alt: GitHub icon
+      alt: GitHub 图标

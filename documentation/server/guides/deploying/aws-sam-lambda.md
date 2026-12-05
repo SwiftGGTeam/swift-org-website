@@ -6,7 +6,7 @@ title: 使用 Serverles 应用程序模型（SAM）部署到 AWS Lambda
 
 本指南说明了如何使用 Serverless 应用程序模型（SAM） 在 AWS 上部署一个服务器端 Swift 工作负载。 [AWS Serverless Application Model (SAM)](https://aws.amazon.com/serverless/sam/) 工具包。该工作负载是一个用于跟踪待办事项列表的 REST API。它使用 AWS Lambda 部署该 API，并通过 Amazon API Gateway 提供访问。 [Amazon API Gateway](https://aws.amazon.com/api-gateway/)。API 方法通过使用 AWS SDK for Swift 将数据存储和检索到[Amazon DynamoDB](https://aws.amazon.com/dynamodb) 数据库中。 [AWS Lambda](https://aws.amazon.com/lambda/) 函数。
 
-## 架构
+## 架构 {#architecture}
 
 ![Architecture](/assets/images/server-guides/aws/aws-lambda-sam-arch.png)
 
@@ -15,20 +15,20 @@ title: 使用 Serverles 应用程序模型（SAM）部署到 AWS Lambda
 - Lambda 函数使用 [AWS SDK for Swift](https://aws.amazon.com/sdk-for-swift/) 和 [Swift AWS Lambda Runtime](https://github.com/swift-server/swift-aws-lambda-runtime) 来从数据库检索和保存数据项。
 
 
-## 先决条件
+## 先决条件 {#prerequisites}
 
-要构建此示例应用程序，您需要：
+要构建此示例应用程序，你需要：
 
 - [AWS Account](https://console.aws.amazon.com/)
-- [AWS Command Line Interface (AWS CLI)](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) - 安装 CLI 并 [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html) 将其配置为使用您的 AWS 账户凭证。
+- [AWS Command Line Interface (AWS CLI)](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) - 安装 CLI 并 [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html) 将其配置为使用你的 AWS 账户凭证。
 - [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-getting-started.html) - 一个用于在 AWS 上创建无服务器工作负载的命令行工具。
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) - 将您的 Swift 代码编译为 Docker 镜像。
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) - 将你的 Swift 代码编译为 Docker 镜像。
 
-## 步骤 1：创建一个新的 SAM 项目 
+## 步骤 1：创建一个新的 SAM 项目 {#step-1-create-a-new-sam-project}
 
-SAM 项目会在您的 AWS 账户中创建资源（Lambda 函数、API Gateway 和 DynamoDB 表）。您需要在 YAML 模板中定义这些资源。
+SAM 项目会在你的 AWS 账户中创建资源（Lambda 函数、API Gateway 和 DynamoDB 表）。你需要在 YAML 模板中定义这些资源。
 
-为您的项目创建一个文件夹，并创建一个新的 **template.yml** 文件。
+为你的项目创建一个文件夹，并创建一个新的 **template.yml** 文件。
 
 ```
 mkdir swift-lambda-api && cd swift-lambda-api
@@ -115,12 +115,12 @@ Outputs:
     Description: "DynamoDB Table Name"
     Value: !Ref SwiftAPITable
 ```
-## 步骤 2：使用 SwiftPM 初始化 Lambda 函数
+## 步骤 2：使用 SwiftPM 初始化 Lambda 函数 {#step-2-initialize-lambda-functions-with-swiftpm}
 
 用 Swift 编写的 Lambda 函数用于处理 API 事件。 *PutItem* 函数处理 *POST* 请求，将项目添加到数据库。
 GetItems 函数处理 *GET* 请求，从数据库检索项目。
 
-使用 Swift Package Manager 为每个函数初始化一个项目，并为每个文件夹添加一个 *Dockerfile* 文件。
+使用 Swift 包管理器为每个函数初始化一个项目，并为每个文件夹添加一个 *Dockerfile* 文件。
 
 ```bash
 mkdir -p src/put-item
@@ -136,9 +136,9 @@ swift package init --type executable
 touch Dockerfile
 ```
 
-## Step 3: 更新 Dockerfile 文件
+## 步骤 3：更新 Dockerfile 文件 {#step-3-update-the-dockerfile}
 
-Docker 用于编译您的 Swift 代码并将镜像部署到 Lambda。将以下代码复制到您在每个函数文件夹中创建的 *Dockerfile* 中。
+Docker 用于编译你的 Swift 代码并将镜像部署到 Lambda。将以下代码复制到你在每个函数文件夹中创建的 *Dockerfile* 中。
 
 ```Dockerfile
 # 用于编译 Swift 代码的镜像
@@ -170,14 +170,14 @@ WORKDIR /var/task
 CMD ["/var/task/lambdaExec"]
 ```
 
-## 步骤 4：更新 Swift 依赖项
+## 步骤 4：更新 Swift 依赖项 {#step-4-update-the-swift-dependencies}
 
-您的项目需要 3 个库
+你的项目需要 3 个库
 - swift-aws-lambda-runtime
 - swift-aws-lambda-events
 - aws-sdk-swift
 
-您可以在 *Package.swift* 文件中定义它们。将每个函数文件夹中的 *Package.swift* 文件内容替换为以下代码。
+你可以在 *Package.swift* 文件中定义它们。将每个函数文件夹中的 *Package.swift* 文件内容替换为以下代码。
 
 **src/put-item/Sources/put-item/Package.swift**
 ```swift
@@ -239,7 +239,7 @@ let package = Package(
 )
 ```
 
-## 步骤 5：更新 Lambda 函数的源代码
+## 步骤 5：更新 Lambda 函数的源代码 {#step-5-update-the-lambda-function-source-code}
 
 将每个 Swift 项目主代码文件的内容替换为以下代码。
 
@@ -354,7 +354,7 @@ struct GetItemsFunction: SimpleLambdaHandler {
 }
 ```
 
-## 步骤 6：构建 SAM 项目
+## 步骤 6：构建 SAM 项目 {#step-6-build-the-sam-project}
 
 构建 SAM 项目需要使用你机器上的 Docker 将 Swift 代码编译为 Docker 镜像。在项目的根文件夹 *(swift-lambda-api)* 中运行以下命令。
 
@@ -362,7 +362,7 @@ struct GetItemsFunction: SimpleLambdaHandler {
 sam build
 ```
 
-## 部署 SAM 项目
+## 部署 SAM 项目 {#step-7-deploy-the-sam-project}
 
 部署你的 SAM 项目会在你的 AWS 账户中创建 Lambda 函数、API Gateway 和 DynamoDB 数据库。
 
@@ -377,10 +377,10 @@ PutItemFunction may not have authorization defined, Is this okay? [y/N]: y
 GetItemsFunction may not have authorization defined, Is this okay? [y/N]: y
 ```
 
-该项目会创建一个公开可访问的 API 端点。这些警告是为了告知您该 API 没有授权。如果您有兴趣为 API 添加授权，请参考以下内容： [SAM Documentation](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-httpapi.html)。
+该项目会创建一个公开可访问的 API 端点。这些警告是为了告知你该 API 没有授权。如果你有兴趣为 API 添加授权，请参考以下内容： [SAM Documentation](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-httpapi.html)。
 
 
-## 第 8 步：使用你的 API
+## 第 8 步：使用你的 API {#step-8-use-your-api}
 
 在部署结束时，SAM 会显示你 API Gateway 的端点：
 
@@ -393,7 +393,7 @@ Value               https://[your-api-id].execute-api.[your-aws-region].amazonaw
 ----------------------------------------------------------------------------------------
 ```
 
-使用 cURL 或类似的工具，如 [Postman](https://www.postman.com/) ，与您的 API 进行交互。将 **[your-api-endpoint]** 替换为部署输出中的 SwiftAPIEndpoint 值。
+使用 cURL 或类似的工具，如 [Postman](https://www.postman.com/) ，与你的 API 进行交互。将 **[your-api-endpoint]** 替换为部署输出中的 SwiftAPIEndpoint 值。
 
 添加一个待办事项项
 
@@ -407,9 +407,9 @@ curl --request POST 'https://[your-api-endpoint]/item' --header 'Content-Type: a
 curl https://[your-api-endpoint]/items
 ```
 
-## 清理
+## 清理 {#cleanup}
 
-完成应用程序后，使用 SAM 将其从您的 AWS 账户中删除。对所有提示回答 **Yes (y)**。
+完成应用程序后，使用 SAM 将其从你的 AWS 账户中删除。对所有提示回答 **Yes (y)**。
 
 ```bash
 sam delete

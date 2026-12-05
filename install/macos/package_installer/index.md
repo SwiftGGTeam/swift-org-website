@@ -3,8 +3,7 @@ layout: page
 title: macOS 软件包安装器
 ---
 
-Xcode 包含了一个由 Apple 官方支持的 Swift 版本。
-你可以从[下载页面](/install/macos)获取开发中的版本来尝试最新特性。
+Xcode 包含了一个由 Apple 官方支持的 Swift 版本。你可以从[下载页面](/install/macos)获取开发中的版本来尝试最新特性。
 
 <div class="warning" markdown="1">
 注意：如果要向 App Store 提交应用，你必须使用 Xcode 内置的 Swift 版本来构建你的应用。
@@ -16,31 +15,24 @@ Xcode 包含了一个由 Apple 官方支持的 Swift 版本。
 
 0. 下载最新的 Swift 发行版
    ([{{ site.data.builds.swift_releases.last.name }}](/install/macos))
-   或开发版本的[快照包](/install/macos/#development-snapshots)。
-   请确保你的系统满足上述包的要求。
+   或开发版本的[快照包](/install/macos/#development-snapshots)。请确保你的系统满足上述包的要求。
 
-0. Run the package installer,
-   which will install an Xcode toolchain into
-   `~/Library/Developer/Toolchains/`:
+0. 运行软件包安装器，它会将 Xcode 工具链安装到
+   `~/Library/Developer/Toolchains/` 中：
 
     ~~~ shell
     installer -target CurrentUserHomeDirectory -pkg ~/Downloads/swift-DEVELOPMENT-SNAPSHOT-2025-02-26-a-osx.pkg
     ~~~
 
-   An Xcode toolchain (`.xctoolchain`) includes a copy of the compiler, LLDB,
-   and other related tools needed to provide a cohesive development experience
-   for working in a specific version of Swift.
+   Xcode 工具链（`.xctoolchain`）包含编译器、LLDB
+   以及其他相关工具的副本，用于在特定 Swift 版本下提供一致的开发体验。
 
-* To select the installed toolchain in Xcode, navigate to `Xcode > Toolchains`.
+* 要在 Xcode 中选择已安装的工具链，请前往 `Xcode > Toolchains`。
 
-  Xcode uses the selected toolchain for building Swift code, debugging, and
-  even code completion and syntax coloring. You'll see a new toolchain
-  indicator in Xcode's toolbar when Xcode is using an installed toolchain.
-  Select the default toolchain to go back to Xcode's built-in tools.
+  Xcode 会使用所选的工具链来构建 Swift 代码、进行调试，甚至用于代码补全和语法着色。当 Xcode 使用已安装的工具链时，你会在 Xcode 的工具栏中看到一个新的工具链指示器。选择默认工具链即可切换回 Xcode 的内置工具。
 
-* Selecting a toolchain in Xcode affects the IDE only. To use the installed
-  toolchain with
-  * `xcrun`, pass the `--toolchain swift` option. For example:
+* 在 Xcode 中选择工具链只会影响 IDE。若要在以下工具中使用已安装的工具链：
+  * 对于 `xcrun`，传入 `--toolchain swift` 选项。例如：
 
     ~~~ shell
     xcrun --toolchain swift swift --version
@@ -55,22 +47,12 @@ Xcode 包含了一个由 Apple 官方支持的 Swift 版本。
   ~~~
 
 
-### macOS 上的代码签名
+### macOS 上的代码签名 {#code-signing-on-macos}
 
-macOS 的 `.pkg` 文件由 Swift 开源项目的开发者 ID 进行数字签名，
-以验证它们未被篡改。包中的所有二进制文件也都经过签名。
+macOS 的 `.pkg` 文件由 Swift 开源项目的开发者 ID 进行数字签名，以验证它们未被篡改。包中的所有二进制文件也都经过签名。
 
-macOS 上的 Swift 工具链安装器
-应在标题栏右侧显示一个锁定图标。
-点击锁定图标可以查看签名的详细信息。
-签名应由 `Developer ID Installer: Swift Open Source (V9AUD2URP3)` 生成。
+macOS 上的 Swift 工具链安装器应在标题栏右侧显示一个锁定图标。点击锁定图标可以查看签名的详细信息。签名应由 `Developer ID Installer: Swift Open Source (V9AUD2URP3)` 生成。
 
 <div class="warning" markdown="1">
-  如果没有显示锁定图标，
-  或者签名不是由 Swift 开源开发者 ID 生成的，
-  请不要继续安装。
-  请退出安装程序，
-  并发送邮件至 <swift-infrastructure@forums.swift.org>，
-  提供尽可能详细的信息，
-  以便我们调查问题。
+  如果没有显示锁定图标，或者签名不是由 Swift 开源开发者 ID 生成的，请不要继续安装。请退出安装程序，并发送邮件至 <swift-infrastructure@forums.swift.org>，提供尽可能详细的信息，以便我们调查问题。
 </div>

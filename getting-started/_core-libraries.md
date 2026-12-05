@@ -1,3 +1,3 @@
-## 核心库
+## 核心库 {#core-libraries}
 
     // TODO

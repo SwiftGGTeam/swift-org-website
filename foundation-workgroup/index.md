@@ -29,7 +29,7 @@ Foundation 工作组的现任成员包括：
 </ul>
 
 
-## 章程
+## 章程 {#charter}
 
 Foundation 项目的目标是提供最好的基础数据类型和国际化功能，并使其对所有 Swift 开发者可用。它利用语言中新增的特性，使库和应用程序开发者能够自信地构建更高层次的 API。
 
@@ -37,11 +37,11 @@ Foundation 项目的目标是提供最好的基础数据类型和国际化功能
 
 工作组每季度召开一次会议，并在审查期结束时召开会议以接受或退回需要修改的提案。
 
-### 演进流程
+### 演进流程 {#evolution-process}
 
 Foundation 工作组遵循[Foundation GitHub 仓库](https://github.com/swiftlang/swift-foundation/blob/main/Evolution.md)中记录的演进流程。
 
-### 成员资格
+### 成员资格 {#membership}
 
 Foundation 工作组成员按照上述章程为 Foundation 项目提供管理。工作组成员由具有不同背景的 Swift 社区成员组成。
 
@@ -53,15 +53,15 @@ Foundation 工作组成员按照上述章程为 Foundation 项目提供管理。
 
 工作组成员将尽可能独立通过共识做出决定，并在就重要决定达成共识遇到特殊挑战时向核心团队提出问题。
 
-## 沟通
+## 沟通 {#communication}
 
 Foundation 工作组通过[论坛](https://forums.swift.org/c/related-projects/foundation/99)与更广泛的 Swift 社区进行一般性讨论。
 
 也可以通过在 Swift 论坛上向 [@foundation-workgroup](https://forums.swift.org/new-message?groupname=foundation-workgroup) 发送消息与工作组进行私下联系。
 
-## 社区参与
+## 社区参与 {#community-participation}
 
-Foundation 欢迎来自社区的贡献，包括错误修复、测试、文档和对新平台的移植。请查看 [`CONTRIBUTING`](https://github.com/apple/swift-foundation/blob/main/CONTRIBUTING.md) 文档了解更多信息，包括在 Foundation 中接受社区贡献新 API 的流程。我们也非常欢迎您在上述社区 API 审批流程和演进流程中提供评论和审查。
+Foundation 欢迎来自社区的贡献，包括错误修复、测试、文档和对新平台的移植。请查看 [`CONTRIBUTING`](https://github.com/apple/swift-foundation/blob/main/CONTRIBUTING.md) 文档了解更多信息，包括在 Foundation 中接受社区贡献新 API 的流程。我们也非常欢迎你在上述社区 API 审批流程和演进流程中提供评论和审查。
 
-与代码无关的一般性主题讨论在[论坛](https://forums.swift.org/c/related-projects/foundation/99)上进行。您也可以通过向 [@foundation-workgroup](https://forums.swift.org/new-message?groupname=foundation-workgroup) 发送消息来联系工作组。主席会在定期工作组会议期间向工作组提交未解决的问题和主题列表。工作组将决定这些问题的处理方案。 
+与代码无关的一般性主题讨论在[论坛](https://forums.swift.org/c/related-projects/foundation/99)上进行。你也可以通过向 [@foundation-workgroup](https://forums.swift.org/new-message?groupname=foundation-workgroup) 发送消息来联系工作组。主席会在定期工作组会议期间向工作组提交未解决的问题和主题列表。工作组将决定这些问题的处理方案。 
 

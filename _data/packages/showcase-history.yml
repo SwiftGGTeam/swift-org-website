@@ -5,10 +5,7 @@ years:
         slug: september
         packages:
           - name: Probing
-            description: Probing provides breakpoints for testing Swift code, enabling precise
-              control and observation of state transitions in asynchronous functions, addressing
-              challenges like unobservable states, non-determinism, and limited runtime
-              control.
+            description: "Probing 为测试 Swift 代码提供断点，能够精确控制和观察异步函数中的状态转换，解决不可观察状态、不确定性和运行时控制受限等难题。"
             owner: Kamil Strzelecki
             swift_compatibility: 6.1+
             platform_compatibility:
@@ -16,27 +13,22 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/NSFatalError/Probing
-            note: Discussed on [Episode 58 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/58-people-used-to-hand-code-assembly){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 58 集](https://swiftpackageindexing.transistor.fm/episodes/58-people-used-to-hand-code-assembly){:target='_blank'}中讨论。"
           - name: TranslateKit
-            description: TranslateKit SDK simplifies app localization by providing 2000+
-              pre-localized strings and semantic key generation. It enhances translation
-              accuracy and consistency using Apple's translations and smart key management.
+            description: "TranslateKit SDK 通过提供 2000 多个预先本地化的字符串和语义化键生成来简化应用本地化。它借助 Apple 的翻译和智能键管理来提升翻译的准确性和一致性。"
             owner: FlineDev
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/FlineDev/TranslateKitSDK
-            note: Discussed on [Episode 59 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/59-at-least-mine-was-related-to-swift){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 59 集](https://swiftpackageindexing.transistor.fm/episodes/59-at-least-mine-was-related-to-swift){:target='_blank'}中讨论。"
           - name: EmailValidator
-            description: Swift Email Validator performs robust, RFC-compliant email validation
-              with WordPress-inspired logic, supporting major providers and offering Swift-native
-              APIs for high-performance email handling and processing.
+            description: "Swift Email Validator 借鉴 WordPress 的逻辑，执行健壮且符合 RFC 的电子邮件校验，支持主流邮件服务商，并提供 Swift 原生 API 以实现高性能的电子邮件处理。"
             owner: David Michael
             swift_compatibility: 6.1+
             platform_compatibility:
@@ -44,30 +36,25 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: No license
             url: https://swiftpackageindex.com/arraypress/swift-email-validator
-            note: Discussed on [Episode 60 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/60-filename-suffixes-in-swift-package-prefixes){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 60 集](https://swiftpackageindexing.transistor.fm/episodes/60-filename-suffixes-in-swift-package-prefixes){:target='_blank'}中讨论。"
           - name: swift-mocking
-            description: Swift Mocking generates mock dependencies using macros, supporting
-              various property and method types, concurrency, and protocol conformance,
-              including actors and associated types.
+            description: "Swift Mocking 使用宏生成模拟依赖，支持各种属性和方法类型、并发以及协议遵循，包括 actor 和关联类型。"
             owner: Fetch
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/fetch-rewards/swift-mocking
-            note: Discussed on [Episode 57 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/57-how-many-of-the-same-packages-can-we-pick){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 57 集](https://swiftpackageindexing.transistor.fm/episodes/57-how-many-of-the-same-packages-can-we-pick){:target='_blank'}中讨论。"
       - month: August
         slug: august
         packages:
           - name: Equatable
-            description: Provides macros to generate `Equatable` conformances for structs,
-              optimizing SwiftUI diffing and performance by eliminating boilerplate code
-              and preventing unnecessary re-renders. Ideal for large app scalability.
+            description: "提供用于为结构体生成 `Equatable` 遵循的宏，通过消除样板代码、避免不必要的重新渲染来优化 SwiftUI 的差异比较和性能。非常适合大型应用的可扩展性需求。"
             owner: Ordo One
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -75,138 +62,116 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS), Linux,
-              Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS), Linux, Wasm 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/ordo-one/equatable
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/148){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/148){:target='_blank'}提名。"
           - name: TextDiffing
-            description: Highlights differences between texts using `AttributedString` or
-              `NSAttributedString`. Supports customization of appearance, word- and character-level
-              diffing, and is lightweight.
+            description: "使用 `AttributedString` 或 `NSAttributedString` 高亮显示文本之间的差异。支持自定义外观、单词级和字符级差异比较，并且十分轻量。"
             owner: "Simon B. St\xF8vring"
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS)"
             license: MIT
             url: https://swiftpackageindex.com/simonbs/TextDiffing
-            note: Discussed on [Episode 59 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/59-at-least-mine-was-related-to-swift){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 59 集](https://swiftpackageindexing.transistor.fm/episodes/59-at-least-mine-was-related-to-swift){:target='_blank'}中讨论。"
           - name: Objects2XLSX
-            description: Converts Swift objects to Excel (.xlsx) files with a type-safe,
-              declarative API. Supports styling, multiple worksheets, async data fetching,
-              and real-time progress tracking for professional spreadsheet creation.
+            description: "通过类型安全的声明式 API 将 Swift 对象转换为 Excel（.xlsx）文件。支持样式设置、多工作表、异步数据获取和实时进度跟踪，用于创建专业的电子表格。"
             owner: "Fatbobman(\u4E1C\u5761\u8098\u5B50)"
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/fatbobman/Objects2XLSX
-            note: Discussed on [Episode 59 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/59-at-least-mine-was-related-to-swift){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 59 集](https://swiftpackageindexing.transistor.fm/episodes/59-at-least-mine-was-related-to-swift){:target='_blank'}中讨论。"
           - name: vault-courier
-            description: Swift client for securely retrieving and provisioning secrets with
-              Hashicorp Vault and OpenBao. Supports key/value storage, credential generation,
-              and AppRole/Token authentication.
+            description: "用于通过 Hashicorp Vault 和 OpenBao 安全地获取和配置密钥的 Swift 客户端。支持键值存储、凭据生成以及 AppRole/Token 身份验证。"
             owner: Vault Courier
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (macOS), Linux, and Android
+            platform_compatibility_tooltip: "Apple (macOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/vault-courier/vault-courier
-            note: Discussed on [Episode 57 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/57-how-many-of-the-same-packages-can-we-pick){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 57 集](https://swiftpackageindexing.transistor.fm/episodes/57-how-many-of-the-same-packages-can-we-pick){:target='_blank'}中讨论。"
       - month: July
         slug: july
         packages:
           - name: swift-snapshot-testing-macros
-            description: "`SnapshotTestingMacros` provides a macro-based approach for generating
-              snapshot tests, using annotations to mark functions for Swift views. It supports
-              customization through traits like device sizes and themes."
+            description: "`SnapshotTestingMacros` 提供了一种基于宏的快照测试生成方式，使用注解来标记 Swift 视图的函数。它支持通过设备尺寸和主题等 trait 进行自定义。"
             owner: Adam Carter
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS)"
             license: MIT
             url: https://swiftpackageindex.com/adammcarter/swift-snapshot-testing-macros
-            note: Discussed on [Episode 56 of Swift Package Indexing](https://share.transistor.fm/s/135e7db3){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 56 集](https://share.transistor.fm/s/135e7db3){:target='_blank'}中讨论。"
           - name: TextReplacements
-            description: Enhances SwiftUI `Text` view with customizable text replacements
-              and components, enabling styled text and links.
+            description: "通过可自定义的文本替换和组件增强 SwiftUI 的 `Text` 视图，支持带样式的文本和链接。"
             owner: Daniel Saidi
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/danielsaidi/TextReplacements
-            note: Discussed on [Episode 56 of Swift Package Indexing](https://share.transistor.fm/s/135e7db3){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 56 集](https://share.transistor.fm/s/135e7db3){:target='_blank'}中讨论。"
           - name: Yams
-            description: Yams is a Swift-based YAML parser utilizing LibYAML. It supports
-              conversion between YAML and `Codable`, Swift Standard Library types, and Yams-native
-              Node representations, minimizing computational overhead.
+            description: "Yams 是一个基于 LibYAML 的 Swift YAML 解析器。它支持在 YAML 与 `Codable`、Swift 标准库类型以及 Yams 原生 Node 表示之间进行转换，并尽量减少计算开销。"
             owner: JP Simard
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, watchOS, tvOS), Linux, and
-              Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/jpsim/Yams
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/143){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/143){:target='_blank'}提名。"
           - name: Swift-TTS
-            description: Text-to-speech and speech-to-speech library utilizing Apple's MLX
-              framework for efficient speech synthesis. Features include multi-language
-              support, voice customization, adjustable speed, web interface, and REST API.
+            description: "利用 Apple 的 MLX 框架实现高效语音合成的文本转语音和语音转语音库。功能包括多语言支持、声音自定义、语速调节、Web 界面和 REST API。"
             owner: Prince Canuma
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS)"
             license: MIT
             url: https://swiftpackageindex.com/Blaizzy/mlx-audio
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/144){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/144){:target='_blank'}提名。"
       - month: June
         slug: june
         packages:
           - name: package-swift-lsp
-            description: Provides a Language Server Protocol (LSP) implementation for smart
-              code completion and contextual information in SwiftPM's `Package.swift` manifest
-              files.
+            description: "为 SwiftPM 的 `Package.swift` 清单文件提供语言服务器协议（LSP）实现，以支持智能代码补全和上下文信息。"
             owner: Vasiliy Kattouf
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/kattouf/package-swift-lsp
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/136){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/136){:target='_blank'}提名。"
           - name: Harmonize
-            description: Harmonize enhances Swift codebase consistency by allowing developers
-              to write custom linter rules as unit tests, focusing on architectural and
-              structural guidelines over style conventions.
+            description: "Harmonize 允许开发者以单元测试的形式编写自定义 lint 规则，侧重于架构和结构准则而非风格约定，从而提升 Swift 代码库的一致性。"
             owner: Perry Street Software, Inc
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/perrystreetsoftware/Harmonize
-            note: Discussed on [Episode 57 of Swift Package Indexing](https://share.transistor.fm/s/32b618c5){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 57 集](https://share.transistor.fm/s/32b618c5){:target='_blank'}中讨论。"
           - name: HasLazyServer
-            description: Handles JSON type inconsistencies by providing Codable types that
-              normalize and log type mismatches, aiding in decoding unpredictable data.
+            description: "通过提供可对类型不匹配进行规范化和记录的 Codable 类型来处理 JSON 类型不一致的问题，有助于解码不可预测的数据。"
             owner: southkin
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -214,273 +179,231 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/southkin/HasLazyServer
-            note: Discussed on [Episode 56 of Swift Package Indexing](https://share.transistor.fm/s/135e7db3){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 56 集](https://share.transistor.fm/s/135e7db3){:target='_blank'}中讨论。"
           - name: Redline
-            description: Visualize and debug SwiftUI layouts by inspecting positions, sizes,
-              spacings, and alignment guides to ensure implementations match design specifications.
+            description: "通过检查位置、尺寸、间距和对齐参考线来可视化和调试 SwiftUI 布局，确保实现与设计规范一致。"
             owner: "Robb B\xF6hnke"
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/robb/Redline
-            note: Discussed on [Episode 57 of Swift Package Indexing](https://share.transistor.fm/s/32b618c5){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 57 集](https://share.transistor.fm/s/32b618c5){:target='_blank'}中讨论。"
       - month: May
         slug: may
         packages:
           - name: Anodize
-            description: Adds type safety to Metal shaders, enabling Swift to interact with
-              Metal kernels without managing binding indices. Enhances code safety and simplifies
-              GPU kernel integration.
+            description: "为 Metal 着色器添加类型安全，使 Swift 无需管理绑定索引即可与 Metal 内核交互。提升代码安全性并简化 GPU 内核集成。"
             owner: Audulus LLC
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/audulus/Anodize
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/123){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/123){:target='_blank'}提名。"
           - name: Noora
-            description: Enhances terminal aesthetics for Swift CLIs with a customizable
-              design system, improving consistency and readability in command-line interfaces.
+            description: "通过可自定义的设计系统美化 Swift 命令行工具的终端界面，提升命令行界面的一致性和可读性。"
             owner: Tuist
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS, visionOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS, visionOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/tuist/Noora
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/120){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/120){:target='_blank'}提名。"
           - name: swift-aws-lambda-runtime
-            description: Facilitates building serverless functions in Swift for AWS Lambda,
-              offering features like JSON handling, response streaming, and background tasks,
-              while emphasizing performance, safety, and developer control.
+            description: "便于用 Swift 为 AWS Lambda 构建无服务器函数，提供 JSON 处理、响应流式传输和后台任务等功能，同时注重性能、安全性和开发者的控制力。"
             owner: Amazon Web Services - Labs
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS) 和 Linux"
             license: Apache 2.0
             url: https://swiftpackageindex.com/awslabs/swift-aws-lambda-runtime
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}提名。"
           - name: swift-package-registry-service
-            description: An implementation of the Swift Package Registry Service which proxies
-              the Github API.
+            description: "Swift Package Registry Service 的一个实现，用于代理 Github API。"
             owner: CrowdStrike
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS, visionOS)
+            platform_compatibility_tooltip: "Apple (macOS, visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/CrowdStrike/swift-package-registry-service
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/128){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/128){:target='_blank'}提名。"
       - month: April
         slug: april
         packages:
           - name: grpc-swift
-            description: gRPC is a high performance, open source universal RPC framework.
-              This package is a Swift language implementation of gRPC.
+            description: "gRPC 是一个高性能、开源的通用 RPC 框架。这个包是 gRPC 的 Swift 语言实现。"
             owner: grpc
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/grpc/grpc-swift
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}提名。"
           - name: Spices
-            description: Spices facilitates creating in-app debug menus by generating native
-              UI from Swift. It uses the `@Spice` property wrapper and `SpiceStore` protocol
-              to store settings and manage environment configurations.
+            description: "Spices 通过从 Swift 生成原生 UI 来简化应用内调试菜单的创建。它使用 `@Spice` 属性包装器和 `SpiceStore` 协议来存储设置并管理环境配置。"
             owner: Shape ApS
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, visionOS)
+            platform_compatibility_tooltip: "Apple (iOS, visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/shapehq/spices
-            note: Discussed on [Episode 54 of Swift Package Indexing](https://share.transistor.fm/s/a176e767){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 54 集](https://share.transistor.fm/s/a176e767){:target='_blank'}中讨论。"
           - name: swift-otel
-            description: swift-otel is a client for server-side Swift, implementing OpenTelemetry
-              for tracing and metrics. Demonstrates usage with examples like a counter service
-              and HTTP server for distributed tracing.
+            description: "swift-otel 是一个面向服务器端 Swift 的客户端，实现了用于追踪和指标的 OpenTelemetry。它通过计数器服务和用于分布式追踪的 HTTP 服务器等示例演示用法。"
             owner: Swift OTel
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/swift-otel/swift-otel
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/127){:target='_blank'}提名。"
           - name: sharing-grdb
-            description: SharingGRDB offers a fast, lightweight alternative to SwiftData,
-              utilizing SQLite for data management. It supports SwiftUI and UIKit, providing
-              property wrappers for data fetching and observation.
+            description: "SharingGRDB 提供了一个快速、轻量的 SwiftData 替代方案，使用 SQLite 管理数据。它支持 SwiftUI 和 UIKit，并提供用于数据获取和观察的属性包装器。"
             owner: Point-Free
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/pointfreeco/sharing-grdb
-            note: Discussed on [Episode 54 of Swift Package Indexing](https://share.transistor.fm/s/a176e767){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 54 集](https://share.transistor.fm/s/a176e767){:target='_blank'}中讨论。"
       - month: March
         slug: march
         packages:
           - name: FileMonitor
-            description: FileMonitor provides a unified API to detect file changes in a
-              directory on Linux and macOS. It detects file creations, modifications, and
-              deletions and then propagates events through a delegate function.
+            description: "FileMonitor 提供统一的 API，用于在 Linux 和 macOS 上检测目录中的文件变化。它可以检测文件的创建、修改和删除，并通过委托函数传递事件。"
             owner: aus der Technik - Simon & Simon GbR
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/aus-der-Technik/FileMonitor
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/125){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/125){:target='_blank'}提名。"
           - name: Versionator
-            description: A plugin to gathers version information and embeds it into a package/executable,
-              allowing retrieval at runtime. Generates `Version.swift`, `Info.plist`, and
-              a header file.
+            description: "一个收集版本信息并将其嵌入到包或可执行文件中的插件，以便在运行时读取。它会生成 `Version.swift`、`Info.plist` 和一个头文件。"
             owner: Elegant Chaos
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/elegantchaos/Versionator
-            note: Discussed on [Episode 49 of Swift Package Indexing](https://share.transistor.fm/s/c3ea4e1a){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 49 集](https://share.transistor.fm/s/c3ea4e1a){:target='_blank'}中讨论。"
           - name: Numerix
-            description: Provides Complex, Vector, Matrix, and ShapedArray structures for
-              linear algebra and numerical computations using the Accelerate framework for
-              high-performance calculations.
+            description: "提供 Complex、Vector、Matrix 和 ShapedArray 结构，借助 Accelerate 框架进行高性能的线性代数和数值计算。"
             owner: Gavin Wiggins
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/wigging/numerix
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/119){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/119){:target='_blank'}提名。"
           - name: swift-zip-archive
-            description: A library for reading and editing zip archives. Supports reading
-              and writing standard or password protected zip files from disk and memory
-              buffers.
+            description: "一个用于读取和编辑 zip 压缩包的库。支持从磁盘和内存缓冲区读写标准或受密码保护的 zip 文件。"
             owner: Adam Fowler
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS), Linux, and
-              Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/adam-fowler/swift-zip-archive
-            note: Discussed on [Episode 53 of Swift Package Indexing](https://share.transistor.fm/s/56a29e9f){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 53 集](https://share.transistor.fm/s/56a29e9f){:target='_blank'}中讨论。"
       - month: February
         slug: february
         packages:
           - name: CodableWrappers
-            description: Simplify serialization with Property Wrappers. Customize encoding
-              and decoding for Codable types with annotations.
+            description: "使用属性包装器简化序列化。通过注解自定义 Codable 类型的编码和解码。"
             owner: GottaGetSwifty
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
-              and Linux
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux"
             license: Apache 2.0
             url: https://swiftpackageindex.com/GottaGetSwifty/CodableWrappers
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/116){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/116){:target='_blank'}提名。"
           - name: Forked
-            description: Manages shared data by preventing data races and race conditions,
-              using a decentralized model for branching and merging. Supports custom data
-              types, advanced merging, and iCloud synchronization.
+            description: "通过去中心化的分支与合并模型管理共享数据，防止数据竞争和竞态条件。支持自定义数据类型、高级合并和 iCloud 同步。"
             owner: Drew McCormack
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/drewmccormack/Forked
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/119){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/119){:target='_blank'}提名。"
           - name: SwiftSessions
-            description: Swift Sessions provides session types for structured communication
-              in concurrent systems, featuring session type inference, binary branches,
-              dynamic linearity checking, and client/server architecture support.
+            description: "Swift Sessions 为并发系统中的结构化通信提供会话类型，具有会话类型推断、二元分支、动态线性检查以及客户端/服务器架构支持等特性。"
             owner: Alessio Rubicini
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/alessiorubicini/SwiftSessions
-            note: Discussed on [Episode 46 of Swift Package Indexing](https://share.transistor.fm/s/08c0a3f9){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 46 集](https://share.transistor.fm/s/08c0a3f9){:target='_blank'}中讨论。"
           - name: ControlKit
-            description: ControlKit enables media playback control and device volume adjustment.
-              It supports Spotify integration with authentication through a custom URL scheme
-              and requires a Spotify client ID.
+            description: "ControlKit 支持媒体播放控制和设备音量调节。它通过自定义 URL scheme 进行身份验证以支持 Spotify 集成，并需要一个 Spotify 客户端 ID。"
             owner: Ryan
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS)
+            platform_compatibility_tooltip: "Apple (iOS)"
             license: MIT
             url: https://swiftpackageindex.com/superturboryan/ControlKit
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/95){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/95){:target='_blank'}提名。"
           - name: Scipio
-            description: Scipio facilitates dependency management by converting Swift packages
-              into XCFrameworks, ensuring efficient caching and portability. Inspired by
-              Carthage, it merges SwiftPM and XCFramework benefits.
+            description: "Scipio 通过将 Swift 包转换为 XCFramework 来简化依赖管理，确保高效缓存和可移植性。它受 Carthage 启发，结合了 SwiftPM 和 XCFramework 的优势。"
             owner: Kohki Miki
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/giginet/Scipio
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/118){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/118){:target='_blank'}提名。"
           - name: SwiftUIFX
-            description: Enhances Final Cut Pro by integrating SwiftUI views as video overlays,
-              allowing dynamic visual content creation and manipulation through a Swift
-              package.
+            description: "通过将 SwiftUI 视图集成为视频叠加层来增强 Final Cut Pro，可借助一个 Swift 包创建和操控动态视觉内容。"
             owner: Finn Voorhees
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: CC Zero 1.0
             url: https://swiftpackageindex.com/finnvoor/SwiftUIFX
-            note: Linked to in [Issue 688 of iOS Dev Weekly](https://iosdevweekly.com/issues/688#4ItU5lq){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 688 期](https://iosdevweekly.com/issues/688#4ItU5lq){:target='_blank'}中被提及。"
       - month: January
         slug: january
         packages:
           - name: Queue
-            description: Exposes `AsyncQueue` for managing asynchronous tasks in Swift,
-              ensuring ordered execution without explicit dependencies, and handling errors
-              through an `errorSequence` property.
+            description: "提供用于在 Swift 中管理异步任务的 `AsyncQueue`，无需显式依赖即可保证有序执行，并通过 `errorSequence` 属性处理错误。"
             owner: Matt Massicotte
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -488,40 +411,33 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: BSD 3-Clause
             url: https://swiftpackageindex.com/mattmassicotte/Queue
-            note: Discussed on [Episode 52 of Swift Package Indexing](https://share.transistor.fm/s/687d1170){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 52 集](https://share.transistor.fm/s/687d1170){:target='_blank'}中讨论。"
           - name: SwiftCommand
-            description: Wrapper for `Foundation.Process`, inspired by Rust's `std::process::Command`.
-              Facilitates command line program execution and I/O handling using synchronous
-              or `async`/`await` APIs.
+            description: "`Foundation.Process` 的包装器，受 Rust 的 `std::process::Command` 启发。通过同步或 `async`/`await` API 简化命令行程序的执行和 I/O 处理。"
             owner: Josef Zoller
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/Zollerboy1/SwiftCommand
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/110){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/110){:target='_blank'}提名。"
           - name: SoulverCore
-            description: SoulverCore provides a natural language math engine for calculations,
-              unit conversions, currency rates, and custom functions, with high performance
-              and extensibility.
+            description: "SoulverCore 提供一个自然语言数学引擎，可用于计算、单位换算、汇率和自定义函数，具有高性能和可扩展性。"
             owner: Soulver
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS)"
             license: Unknown license
             url: https://swiftpackageindex.com/soulverteam/SoulverCore
-            note: Discussed on [Episode 52 of Swift Package Indexing](https://share.transistor.fm/s/687d1170){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 52 集](https://share.transistor.fm/s/687d1170){:target='_blank'}中讨论。"
           - name: swift-mustache
-            description: Swift-Mustache enables rendering of Mustache templates, a logic-less
-              templating language. It supports standard Mustache tags, template inheritance,
-              and custom features like transforms, excluding Lambda support.
+            description: "Swift-Mustache 用于渲染 Mustache 模板（一种无逻辑的模板语言）。它支持标准 Mustache 标签、模板继承以及 transform 等自定义功能，但不支持 Lambda。"
             owner: Hummingbird
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -529,57 +445,47 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/hummingbird-project/swift-mustache
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/107){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/107){:target='_blank'}提名。"
           - name: ColorToolbox
-            description: ColorToolbox provides Swift color utilities for UIKit, AppKit,
-              and SwiftUI. It includes features such as converting from and to hex strings,
-              calculating relative luminance and WCAG contrast ratio, and lightening/darkening
-              colors.
+            description: "ColorToolbox 为 UIKit、AppKit 和 SwiftUI 提供 Swift 颜色工具，功能包括与十六进制字符串之间的相互转换、计算相对亮度和 WCAG 对比度，以及调亮/调暗颜色。"
             owner: Ramon Torres
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/raymondjavaxx/ColorToolbox
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/114){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/114){:target='_blank'}提名。"
           - name: Orb
-            description: SwiftUI component for creating customizable animated orbs with
-              effects like glowing, particles, and dynamic animations, inspired by Siri
-              animations. Ideal for interactive and visually appealing UI designs.
+            description: "用于创建可自定义动画光球的 SwiftUI 组件，带有发光、粒子和动态动画等效果，灵感来自 Siri 动画。非常适合交互性强、视觉吸引人的 UI 设计。"
             owner: Siddhant Mehta
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/metasidd/Orb
-            note: Discussed on [Episode 52 of Swift Package Indexing](https://share.transistor.fm/s/687d1170){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 52 集](https://share.transistor.fm/s/687d1170){:target='_blank'}中讨论。"
   - year: 2024
     months:
       - month: December
         slug: december
         packages:
           - name: GestureButton
-            description: GestureButton enables multiple gesture-specific actions using a
-              single SwiftUI button. Customize actions for gestures like tap, long press,
-              and drag, with flexible delays and timeouts.
+            description: "GestureButton 让单个 SwiftUI 按钮可以响应多种手势并执行不同操作。可为轻点、长按和拖动等手势自定义操作，并灵活设置延迟和超时。"
             owner: Daniel Saidi
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/danielsaidi/GestureButton
-            note: Discussed on [Episode 51 of Swift Package Indexing](https://share.transistor.fm/s/257bd1fa){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 51 集](https://share.transistor.fm/s/257bd1fa){:target='_blank'}中讨论。"
           - name: JSONPatch
-            description: "Swift \u03BC-framework for creating RFC6902-compliant JSON patch
-              objects, supporting operations like add, remove, replace, move, copy, and
-              test using keypaths."
+            description: "用于创建符合 RFC6902 的 JSON patch 对象的 Swift 微框架，支持使用 keypath 进行 add、remove、replace、move、copy 和 test 等操作。"
             owner: Peter Ringset
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -587,31 +493,24 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS), Linux, Wasm, and
-              Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/peterringset/JSONPatch
-            note: Discussed on [Episode 51 of Swift Package Indexing](https://share.transistor.fm/s/257bd1fa){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 51 集](https://share.transistor.fm/s/257bd1fa){:target='_blank'}中讨论。"
           - name: xctest-dynamic-overlay
-            description: Swift Issue Reporting enables reporting issues in code as runtime
-              warnings, breakpoints, or assertions, and converts them into test failures,
-              aiding debugging and ensuring test coverage.
+            description: "Swift Issue Reporting 可以将代码中的问题以运行时警告、断点或断言的形式报告出来，并将其转换为测试失败，有助于调试并确保测试覆盖率。"
             owner: Point-Free
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/pointfreeco/swift-issue-reporting
-            note: Linked to in [Issue 671 of iOS Dev Weekly](https://iosdevweekly.com/issues/671#gpHvv6S){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 671 期](https://iosdevweekly.com/issues/671#gpHvv6S){:target='_blank'}中被提及。"
           - name: BijectiveDictionary
-            description: Swift Bijective Dictionary provides efficient bidirectional key-value
-              access with O(1) complexity, suitable for scenarios requiring fast reverse
-              lookups. It mirrors standard dictionary functionality with additional memory
-              usage.
+            description: "Swift Bijective Dictionary 以 O(1) 复杂度提供高效的双向键值访问，适用于需要快速反向查找的场景。它与标准字典的功能一致，但会占用额外内存。"
             owner: Jacob Gelman
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -619,86 +518,70 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/ladvoc/BijectiveDictionary
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/90){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/90){:target='_blank'}提名。"
           - name: SwiftClaude
-            description: SwiftClaude enables communication with Anthropic's Claude API,
-              supporting conversations, tool use, vision integration, and prompt caching
-              in Swift applications. It offers async and observable APIs for handling messages.
+            description: "SwiftClaude 支持在 Swift 应用程序中与 Anthropic 的 Claude API 通信，支持对话、工具使用、视觉集成和提示词缓存。它提供用于处理消息的异步 API 和可观察 API。"
             owner: George Lyon
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/GeorgeLyon/SwiftClaude
-            note: Discussed on [Episode 51 of Swift Package Indexing](https://share.transistor.fm/s/257bd1fa){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 51 集](https://share.transistor.fm/s/257bd1fa){:target='_blank'}中讨论。"
           - name: SwiftTranslate
-            description: Facilitates app localization by translating string catalogs using
-              OpenAI's GPT models or Google Cloud Translate. Supports multiple languages,
-              complex string variations, and offers a CLI tool and Swift Package Plugin.
+            description: "使用 OpenAI 的 GPT 模型或 Google Cloud Translate 翻译字符串目录，从而简化应用本地化。支持多种语言和复杂的字符串变体，并提供命令行工具和 Swift 包插件。"
             owner: Hidden Spectrum
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/hidden-spectrum/swift-translate
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/76){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/76){:target='_blank'}提名。"
       - month: November
         slug: november
         packages:
           - name: swift-crypto
-            description: Swift Crypto is an open-source implementation of a substantial
-              portion of the API of Apple CryptoKit suitable for use on Linux platforms.
-              It enables cross-platform or server applications with the advantages of CryptoKit.
+            description: "Swift Crypto 是 Apple CryptoKit 大部分 API 的开源实现，适用于 Linux 平台。它使跨平台或服务器应用程序能够获得 CryptoKit 的优势。"
             owner: Apple
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/apple/swift-crypto
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/93){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/93){:target='_blank'}提名。"
           - name: Recap
-            description: Displays "What's New" screens for apps, supporting flexible release
-              history, customization, and semantic versioning. Utilizes Markdown for release
-              notes and offers modifiers for design customization.
+            description: "为应用程序显示“新功能”界面，支持灵活的发布历史、自定义和语义版本控制。使用 Markdown 编写发布说明，并提供设计自定义修饰符。"
             owner: Joe Fabisevich
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS)
+            platform_compatibility_tooltip: "Apple (iOS)"
             license: MIT
             url: https://swiftpackageindex.com/mergesort/Recap
-            note: Discussed on [Episode 50 of Swift Package Indexing](https://share.transistor.fm/s/333d2750){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 50 集](https://share.transistor.fm/s/333d2750){:target='_blank'}中讨论。"
           - name: package-frostflake
-            description: High-performance unique ID generator for distributed systems, inspired
-              by Snowflake. Each identifier is half the size of a UUID and is suitable for
-              use as a database key.
+            description: "受 Snowflake 启发的高性能分布式系统唯一 ID 生成器。每个标识符的大小是 UUID 的一半，适合用作数据库键。"
             owner: Ordo One
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
-              and Linux
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux"
             license: Apache 2.0
             url: https://swiftpackageindex.com/ordo-one/package-frostflake
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/89){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/89){:target='_blank'}提名。"
           - name: swift-async-operations
-            description: Enhances Swift concurrency by providing async operations like `asyncMap`,
-              enabling sequential or parallel execution of closures on sequences while preserving
-              order using Ordered Task Group.
+            description: "通过提供 `asyncMap` 等异步操作增强 Swift 并发功能，使用 Ordered Task Group 实现序列上闭包的顺序或并行执行，同时保持顺序。"
             owner: matsuji
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -706,27 +589,22 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/mtj0928/swift-async-operations
-            note: Discussed on [Episode 50 of Swift Package Indexing](https://share.transistor.fm/s/333d2750){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 50 集](https://share.transistor.fm/s/333d2750){:target='_blank'}中讨论。"
           - name: TinyStorage
-            description: TinyStorage replaces `UserDefaults` with a lightweight, reliable
-              storage solution supporting Swift `Codable` types. It's ideal for storing
-              small, non-sensitive data but is not secure for sensitive information.
+            description: "TinyStorage 用轻量级、可靠的存储解决方案替代 `UserDefaults`，支持 Swift `Codable` 类型。它适合存储小型、非敏感数据，但不适合存储敏感信息。"
             owner: Christian Selig
             swift_compatibility: 6.1+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/christianselig/TinyStorage
-            note: Discussed on [Episode 50 of Swift Package Indexing](https://share.transistor.fm/s/333d2750){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 50 集](https://share.transistor.fm/s/333d2750){:target='_blank'}中讨论。"
           - name: Graphs
-            description: Provides a composable, extensible foundation for working with abstract
-              graphs, supporting various types, algorithms, and traversal strategies. Ideal
-              for constructing, analyzing, and optimizing complex graph structures.
+            description: "为处理抽象图提供可组合、可扩展的基础，支持各种类型、算法和遍历策略。适用于构建、分析和优化复杂的图结构。"
             owner: Laszlo Teveli
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -734,30 +612,25 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/tevelee/swift-graphs
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/91){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/91){:target='_blank'}提名。"
       - month: October
         slug: october
         packages:
           - name: Chip8iEmulationCore
-            description: Emulates the CHIP-8 system from the 1970s, running programs, processing
-              operations, handling input, and subscribing to screen output and sound updates
-              for frontend applications.
+            description: "模拟 20 世纪 70 年代的 CHIP-8 系统，可运行程序、处理操作、处理输入，并为前端应用订阅屏幕输出和声音更新。"
             owner: Danijel Stracenski
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/danijelLoc/Chip8iEmulationCore
-            note: Discussed on [Episode 49 of Swift Package Indexing](https://share.transistor.fm/s/c3ea4e1a){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 49 集](https://share.transistor.fm/s/c3ea4e1a){:target='_blank'}中讨论。"
           - name: elementary
-            description: HTML rendering library inspired by SwiftUI for web development.
-              Utilizes Swift's generics for type-safe, efficient HTML streaming without
-              dependencies. Supports async rendering and environment values.
+            description: "受 SwiftUI 启发、用于 Web 开发的 HTML 渲染库。利用 Swift 的泛型实现类型安全、高效的 HTML 流式输出，且无任何依赖。支持异步渲染和环境值。"
             owner: Simon Leeb
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -765,69 +638,60 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/sliemeobn/elementary
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/82){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/82){:target='_blank'}提名。"
           - name: swift-openapi-generator
-            description: Generate Swift client and server code from an OpenAPI document.
-              Includes multiple repositories for extensibility and supports various transports.
+            description: "从 OpenAPI 文档生成 Swift 客户端和服务器代码。包括多个用于扩展的仓库，并支持各种传输。"
             owner: Apple
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (macOS), Linux, and Android
+            platform_compatibility_tooltip: "Apple (macOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/apple/swift-openapi-generator
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/84){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/84){:target='_blank'}提名。"
           - name: swift-export
-            description: Command-line tool for generating signed and notarized macOS installer
-              packages from Swift projects, with support for configuration files, sandboxing,
-              entitlements, and additional payloads.
+            description: "用于从 Swift 项目生成已签名并经过公证的 macOS 安装包的命令行工具，支持配置文件、沙盒、权限（entitlements）和附加负载。"
             owner: Frank Lefebvre
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (macOS), Linux, and Android
+            platform_compatibility_tooltip: "Apple (macOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/franklefebvre/swift-export
-            note: Linked to in [Issue 679 of iOS Dev Weekly](https://iosdevweekly.com/issues/679#DXo4Uf9){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 679 期](https://iosdevweekly.com/issues/679#DXo4Uf9){:target='_blank'}中被提及。"
           - name: SpectreKit
-            description: Facilitates the creation of aesthetically pleasing terminal applications
-              in Swift, inspired by Spectre.Console and Python's Rich, currently under development.
+            description: "便于用 Swift 创建美观的终端应用程序，灵感来自 Spectre.Console 和 Python 的 Rich，目前仍在开发中。"
             owner: Patrik Svensson
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
-              and Linux
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/patriksvensson/spectre-kit
-            note: Discussed on [Episode 49 of Swift Package Indexing](https://share.transistor.fm/s/c3ea4e1a){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 49 集](https://share.transistor.fm/s/c3ea4e1a){:target='_blank'}中讨论。"
           - name: DeclarativeTextKit
-            description: Swift DSL for modifying text buffers declaratively, supporting
-              undo operations and changes across multiple buffers without UI rendering.
+            description: "以声明式方式修改文本缓冲区的 Swift DSL，支持撤销操作以及跨多个缓冲区的修改，且无需 UI 渲染。"
             owner: Clean Cocoa
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/CleanCocoa/DeclarativeTextKit
-            note: Discussed on [Episode 49 of Swift Package Indexing](https://share.transistor.fm/s/53ee9157){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 49 集](https://share.transistor.fm/s/53ee9157){:target='_blank'}中讨论。"
       - month: September
         slug: september
         packages:
           - name: swift-glob
-            description: Native Swift implementation for glob pattern matching and file
-              filtering. Features include fast matching, concurrent directory searching,
-              customizable behavior, and an ergonomic API.
+            description: "原生 Swift 实现的 glob 模式匹配和文件过滤。功能包括快速匹配、并发目录搜索、可自定义的行为以及符合人体工学的 API。"
             owner: David Beck
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -835,91 +699,77 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/davbeck/swift-glob
-            note: Discussed on [Episode 44 of Swift Package Indexing](https://share.transistor.fm/s/cbb0c6ad){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 44 集](https://share.transistor.fm/s/cbb0c6ad){:target='_blank'}中讨论。"
           - name: Easing
-            description: Easing provides a comprehensive set of easing functions for interactive
-              transitions and time-based calculations. Features include a swifty API, cubic
-              bezier based easings, interpolation for common types, and an interactive demo
-              app.
+            description: "Easing 为交互式过渡和基于时间的计算提供了一整套缓动函数。功能包括 Swift 风格的 API、基于三次贝塞尔曲线的缓动、常见类型的插值，以及一个交互式演示应用。"
             owner: Pavel Sharanda
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/psharanda/Easing
-            note: Discussed on [Episode 47 of Swift Package Indexing](https://share.transistor.fm/s/546632e4){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 47 集](https://share.transistor.fm/s/546632e4){:target='_blank'}中讨论。"
           - name: Tabular
-            description: Facilitates data sharing by converting spreadsheet data into structured
-              objects, supporting XLSX via CoreXLSX. Not designed for large tables or high-performance
-              needs.
+            description: "通过将电子表格数据转换为结构化对象来简化数据共享，借助 CoreXLSX 支持 XLSX。不适用于大型表格或对性能要求很高的场景。"
             owner: "Ant\xF3nio Pedro Marques"
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS) and Linux
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS) 和 Linux"
             license: Apache 2.0
             url: https://swiftpackageindex.com/entonio/Tabular
-            note: Discussed on [Episode 46 of Swift Package Indexing](https://share.transistor.fm/s/08c0a3f9){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 46 集](https://share.transistor.fm/s/08c0a3f9){:target='_blank'}中讨论。"
           - name: Meridian
-            description: Enables writing web server endpoints in Swift using a declarative
-              approach.
+            description: "支持以声明式方式用 Swift 编写 Web 服务器端点。"
             owner: Soroush Khanlou
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS, visionOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS, visionOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/khanlou/Meridian
-            note: Linked to in [Issue 667 of iOS Dev Weekly](https://iosdevweekly.com/issues/667#u2UMcBe){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 667 期](https://iosdevweekly.com/issues/667#u2UMcBe){:target='_blank'}中被提及。"
           - name: KeyColor
-            description: Extracts dominant colors from images, supporting both UIImage and
-              NSImage. Adjustable saturation, brightness thresholds, and resolution. Uses
-              PixelColor and AsyncGraphics libraries.
+            description: "从图片中提取主色，同时支持 UIImage 和 NSImage。可调节饱和度、亮度阈值和分辨率。使用 PixelColor 和 AsyncGraphics 库。"
             owner: Anton Heestand
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/heestand-xyz/KeyColor
-            note: Discussed on [Episode 47 of Swift Package Indexing](https://share.transistor.fm/s/546632e4){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 47 集](https://share.transistor.fm/s/546632e4){:target='_blank'}中讨论。"
           - name: Neuron
-            description: Swift library for building and training neural networks with customizable
-              architectures. Supports Classifier, GAN, WGAN, and WGANGP models. Uses Tensors
-              for computations and various optimizers for training.
+            description: "用于构建和训练神经网络的 Swift 库，支持自定义网络架构。支持 Classifier、GAN、WGAN 和 WGANGP 模型。使用 Tensor 进行计算，并提供多种优化器用于训练。"
             owner: William Vabrinskas
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/wvabrinskas/Neuron
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/79){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/79){:target='_blank'}提名。"
       - month: August
         slug: august
         packages:
           - name: DiscordBM
-            description: A multiplatform Discord library, primarily for making bots. It
-              has full support for Swift concurrency and type-safe APIs with abstractions
-              for easier testability.
+            description: "一个多平台 Discord 库，主要用于开发机器人。它全面支持 Swift 并发，并提供带有抽象层的类型安全 API，便于测试。"
             owner: DiscordBM
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: Apache 2.0
             url: https://swiftpackageindex.com/DiscordBM/DiscordBM
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/74){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/74){:target='_blank'}提名。"
           - name: swift-testing-revolutionary
-            description: A tool to convert XCTest cases to swift-testing format. It includes
-              an Xcode plugin, Swift package plugin, and a command line tool.
+            description: "一个将 XCTest 用例转换为 swift-testing 格式的工具。它包含一个 Xcode 插件、一个 Swift 包插件和一个命令行工具。"
             owner: Kohki Miki
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -927,130 +777,111 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (macOS, visionOS), Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (macOS, visionOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/giginet/swift-testing-revolutionary
-            note: Discussed on [Episode 46 of Swift Package Indexing](https://share.transistor.fm/s/08c0a3f9){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 46 集](https://share.transistor.fm/s/08c0a3f9){:target='_blank'}中讨论。"
           - name: swiftly
-            description: Manages Swift toolchain installations, allowing users to easily
-              install, switch between, and update various Swift versions and development
-              snapshots.
+            description: "管理 Swift 工具链的安装，让用户可以轻松安装、切换和更新各种 Swift 版本和开发快照。"
             owner: The Swift Programming Language
             swift_compatibility: 6.2+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: Apache 2.0
             url: https://swiftpackageindex.com/swiftlang/swiftly
-            note: Discussed on [Episode 45 of Swift Package Indexing](https://share.transistor.fm/s/53ee9157){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 45 集](https://share.transistor.fm/s/53ee9157){:target='_blank'}中讨论。"
           - name: SwiftFormats
-            description: Expands `FormatStyle` implementations for various types, enabling
-              advanced formatting and parsing for strings, including extensions for string
-              interpolation.
+            description: "为多种类型扩展 `FormatStyle` 实现，为字符串提供高级的格式化和解析功能，包括字符串插值的扩展。"
             owner: Jonathan Wight
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: BSD 3-Clause
             url: https://swiftpackageindex.com/schwa/SwiftFormats
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/67){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/67){:target='_blank'}提名。"
           - name: WhatsNewKit
-            description: WhatsNewKit enables showcasing new app features with full customization,
-              supporting automatic and manual presentation modes across various platforms
-              and frameworks.
+            description: "WhatsNewKit 支持以完全可自定义的方式展示应用的新功能，支持自动和手动两种展示模式，并适用于多种平台和框架。"
             owner: Sven Tiigi
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/SvenTiigi/WhatsNewKit
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/59){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/59){:target='_blank'}提名。"
           - name: swift-dom
-            description: Generate HTML and related formats using a memory-efficient, cross-platform,
-              efficient, expressive DSL.
+            description: "使用节省内存、跨平台、高效且富有表达力的 DSL 生成 HTML 及相关格式。"
             owner: taylorswift
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Wasm
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Wasm
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Wasm"
             license: Apache 2.0
             url: https://swiftpackageindex.com/tayloraswift/swift-dom
-            note: Nominated in [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/66){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/66){:target='_blank'}提名。"
       - month: July
         slug: july
         packages:
           - name: hummingbird
-            description: Hummingbird is a lightweight, flexible server framework written
-              in Swift. It consists of an HTTP server, a web application framework, and
-              extension modules.
+            description: "Hummingbird 是一个用 Swift 编写的轻量级、灵活的服务器框架。它由 HTTP 服务器、Web 应用程序框架和扩展模块组成。"
             owner: Hummingbird
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS), Linux, and
-              Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/hummingbird-project/hummingbird
-            note: Discussed on [Episode 45 of Swift Package Indexing](https://share.transistor.fm/s/53ee9157){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 45 集](https://share.transistor.fm/s/53ee9157){:target='_blank'}中讨论。"
           - name: ContrastKit
-            description: Colour contrast handling and accessibility helpers by generating
-              colour shades and determining readable contrast colours according to accessibility
-              standards.
+            description: "颜色对比度处理和无障碍辅助工具，可生成颜色色阶，并根据无障碍标准确定易读的对比色。"
             owner: Mark Battistella
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/markbattistella/ContrastKit
-            note: Discussed on [Episode 45 of Swift Package Indexing](https://share.transistor.fm/s/53ee9157){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 45 集](https://share.transistor.fm/s/53ee9157){:target='_blank'}中讨论。"
           - name: node-swift
-            description: Write Swift code that talks to Node.js libraries, and vice versa,
-              targeting cross-platform development with memory safety and idiomatic integration.
+            description: "编写可与 Node.js 库通信的 Swift 代码，反之亦然，面向跨平台开发，具备内存安全和符合语言习惯的集成。"
             owner: Kabir Oberai
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/kabiroberai/node-swift
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/60){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/60){:target='_blank'}提名。"
           - name: AcmeSwift
-            description: Let's Encrypt certificate management handling account creation,
-              order submission, and certificate issuance with ACME v2. Requires external
-              challenge verification.
+            description: "Let's Encrypt 证书管理，使用 ACME v2 处理账户创建、订单提交和证书签发。需要外部完成质询验证。"
             owner: Matthieu Barthelemy
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (macOS, visionOS), Linux, and Android
+            platform_compatibility_tooltip: "Apple (macOS, visionOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/m-barthelemy/AcmeSwift
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/63){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/63){:target='_blank'}提名。"
           - name: BlurHashViews
-            description: Decodes BlurHash strings into SwiftUI views, offering customization
-              like contrast control, detail level, and color space adjustments for native
-              placeholders. Supports animations and custom transitions.
+            description: "将 BlurHash 字符串解码为 SwiftUI 视图，提供对比度控制、细节级别和色彩空间调整等自定义选项，用作原生占位图。支持动画和自定义过渡。"
             owner: Dale Price
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/daprice/BlurHashViews
-            note: Linked to in [Issue 666 of iOS Dev Weekly](https://iosdevweekly.com/issues/666#aCUCaK0){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 666 期](https://iosdevweekly.com/issues/666#aCUCaK0){:target='_blank'}中被提及。"
           - name: CodableDatastore
-            description: Database-like persistent storage for apps, supporting single-write-multiple-read
-              environments, with a focus on Codable structs for data modeling and indexing.
+            description: "面向应用的类数据库持久化存储，支持单写多读环境，专注于使用 Codable 结构体进行数据建模和索引。"
             owner: Mochi Development, Inc.
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -1058,121 +889,104 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/mochidev/CodableDatastore
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/63){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/63){:target='_blank'}提名。"
       - month: June
         slug: june
         packages:
           - name: rabbitmq-nio
-            description: Implements the AMQP 0.9.1 protocol in Swift, providing decoder,
-              encoder, and a non-blocking client for asynchronous messaging operations,
-              with ongoing development for stability and feature enhancements.
+            description: "用 Swift 实现 AMQP 0.9.1 协议，提供解码器、编码器以及用于异步消息操作的非阻塞客户端，目前仍在持续开发以提升稳定性和功能。"
             owner: Krzysztof Majk
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: Apache 2.0
             url: https://swiftpackageindex.com/funcmike/rabbitmq-nio
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/48){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/48){:target='_blank'}提名。"
           - name: Pack
-            description: Serialization and deserialization of binary data, not based on
-              key/value pairs, offering an alternative to `Codable` for efficient storage.
+            description: "不基于键值对的二进制数据序列化与反序列化，为高效存储提供 `Codable` 之外的另一种选择。"
             owner: Matt Cox
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/mattcox/Pack
-            note: Discussed on [Episode 43 of Swift Package Indexing](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 43 集](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}中讨论。"
           - name: HandShadows
-            description: Make better demo videos for your apps by enabling shadows of a
-              hand hovering over the screen performing taps and gestures while using your
-              app.
+            description: "在使用应用时显示一只悬停在屏幕上、执行轻点和手势的手的阴影，帮助你为应用制作更好的演示视频。"
             owner: Adam Wulf
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, visionOS)
+            platform_compatibility_tooltip: "Apple (iOS, visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/adamwulf/HandShadows
-            note: Linked to in [Issue 645 of iOS Dev Weekly](https://iosdevweekly.com/issues/645#AEv9Pwx){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 645 期](https://iosdevweekly.com/issues/645#AEv9Pwx){:target='_blank'}中被提及。"
           - name: WasmKit
-            description: WasmKit enables standalone and embeddable WebAssembly runtime execution,
-              supporting command line use and integration as a library, with partial WebAssembly
-              and WASI spec implementation.
+            description: "WasmKit 支持独立运行和可嵌入的 WebAssembly 运行时，既可在命令行中使用，也可作为库集成，并部分实现了 WebAssembly 和 WASI 规范。"
             owner: SwiftWasm
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/swiftwasm/WasmKit
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/53){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/53){:target='_blank'}提名。"
           - name: Fit
-            description: Automates SwiftUI view layouts into lines with customizable alignments,
-              spacings, and line-breaking without manual grouping or measuring.
+            description: "自动将 SwiftUI 视图排布成多行，支持自定义对齐方式、间距和换行，无需手动分组或测量。"
             owner: Oleh Korchytskyi
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/OlehKorchytskyi/Fit
-            note: Discussed on [Episode 43 of Swift Package Indexing](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 43 集](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}中讨论。"
           - name: swift-security
-            description: Enhances Apple's Security framework usage with compile-time checks
-              and consistent behavior across different platforms, focusing on Keychain,
-              cryptography, and shared web credentials.
+            description: "通过编译时检查和跨平台的一致行为增强对 Apple Security 框架的使用，重点关注钥匙串、加密和共享 Web 凭据。"
             owner: Dmitriy Zharov
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/dm-zharov/swift-security
-            note: Discussed on [Episode 43 of Swift Package Indexing](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 43 集](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}中讨论。"
       - month: May
         slug: may
         packages:
           - name: GodotVision
-            description: Create shared-space experiences in Godot for visionOS, integrating
-              Godot's headless mode with RealityKit for 3D content mirroring.
+            description: "在 Godot 中为 visionOS 创建共享空间体验，将 Godot 的无头模式与 RealityKit 集成以镜像 3D 内容。"
             owner: Kevin Watters
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (visionOS)
+            platform_compatibility_tooltip: "Apple (visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/kevinw/GodotVision
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/28){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/28){:target='_blank'}提名。"
           - name: whisperkit
-            description: Integrates OpenAI's Whisper speech recognition model with CoreML
-              for efficient, local inference on Apple devices.
+            description: "将 OpenAI 的 Whisper 语音识别模型与 CoreML 集成，在 Apple 设备上进行高效的本地推理。"
             owner: Argmax
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS)"
             license: MIT
             url: https://swiftpackageindex.com/argmaxinc/WhisperKit
-            note: Discussed on [Episode 42 of Swift Package Indexing](https://share.transistor.fm/s/c118cc9c){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 42 集](https://share.transistor.fm/s/c118cc9c){:target='_blank'}中讨论。"
           - name: GeoURI
-            description: Implements the geo URI scheme in Swift for identifying RFC 5870
-              compliant physical locations via URI, including CoreLocation integration.
+            description: "用 Swift 实现 geo URI 方案，通过 URI 标识符合 RFC 5870 的物理位置，并集成 CoreLocation。"
             owner: Designed by Clowns
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -1180,14 +994,12 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: The Unlicense
             url: https://swiftpackageindex.com/designedbyclowns/GeoURI
-            note: Discussed on [Episode 43 of Swift Package Indexing](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 43 集](https://share.transistor.fm/s/2d4b1ba7){:target='_blank'}中讨论。"
           - name: swift-perception
-            description: Offers observation tools for earlier versions of Swift, mimicking
-              `@Observable` and providing compatibility with newer Swift observation features.
+            description: "为较早版本的 Swift 提供观察工具，模仿 `@Observable`，并与较新的 Swift 观察特性保持兼容。"
             owner: Point-Free
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -1195,27 +1007,24 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/pointfreeco/swift-perception
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/24){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/24){:target='_blank'}提名。"
           - name: AsyncChannels
-            description: Enables performant, typed communication across Swift async tasks,
-              inspired by Go's channels, including buffered and un-buffered operations.
+            description: "受 Go 语言 channel 启发，支持在 Swift 异步任务之间进行高性能、类型化的通信，包括有缓冲和无缓冲的操作。"
             owner: Brian Floersch
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (macOS, visionOS), Linux, and Android
+            platform_compatibility_tooltip: "Apple (macOS, visionOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/gh123man/Async-Channels
-            note: Discussed on [Episode 42 of Swift Package Indexing](https://share.transistor.fm/s/c118cc9c){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 42 集](https://share.transistor.fm/s/c118cc9c){:target='_blank'}中讨论。"
           - name: ExpectToEventuallyEqual
-            description: Provides an XCTest assertion for testing asynchronous code by repeatedly
-              evaluating conditions until they are met or time out.
+            description: "提供一个用于测试异步代码的 XCTest 断言，它会反复评估条件，直到条件满足或超时。"
             owner: Jon Reid
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -1223,115 +1032,94 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/jonreid/ExpectToEventuallyEqual
-            note: Discussed on [Episode 41 of Swift Package Indexing](https://share.transistor.fm/s/861890bb){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 41 集](https://share.transistor.fm/s/861890bb){:target='_blank'}中讨论。"
       - month: April
         slug: april
         packages:
           - name: Lottie
-            description: Enables real-time rendering of vector-based animations from JSON,
-              designed for cross-platform use, enhancing app visuals without heavy manual
-              coding.
+            description: "支持从 JSON 实时渲染基于矢量的动画，专为跨平台使用而设计，无需大量手工编码即可增强应用的视觉效果。"
             owner: Airbnb
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: Apache 2.0
             url: https://swiftpackageindex.com/airbnb/lottie-ios
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/27){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/27){:target='_blank'}提名。"
           - name: Citadel
-            description: Easy SSH client and server operations, TCP-IP forwarding, command
-              execution, and SFTP functionality with Swift NIOSSH enhancing its capabilities.
+            description: "轻松实现 SSH 客户端和服务器操作、TCP-IP 转发、命令执行和 SFTP 功能，并借助 Swift NIOSSH 增强其能力。"
             owner: Orlandos
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, watchOS, tvOS), Linux, and
-              Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/orlandos-nl/Citadel
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/44){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/44){:target='_blank'}提名。"
           - name: FlyingFox
-            description: FlyingFox enables the creation of lightweight, concurrent HTTP
-              servers with support for WebSockets and static file serving. It uses non blocking
-              BSD sockets to handle each connection with Swift concurrency.
+            description: "FlyingFox 支持创建轻量级、并发的 HTTP 服务器，支持 WebSockets 和静态文件服务。它使用非阻塞 BSD 套接字，通过 Swift 并发处理每个连接。"
             owner: Simon Whitty
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/swhitty/FlyingFox
-            note: Discussed on [Episode 41 of Swift Package Indexing](https://share.transistor.fm/s/861890bb){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 41 集](https://share.transistor.fm/s/861890bb){:target='_blank'}中讨论。"
           - name: AcknowList
-            description: Creates an acknowledgements screen for your app that displays a
-              list of licenses from your CocoaPods or Swift Package Manager dependencies.
+            description: "为你的应用创建一个致谢页面，显示来自 CocoaPods 或 Swift 包管理器依赖项的许可证列表。"
             owner: Vincent Tourraine
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/vtourraine/AcknowList
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/39){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/39){:target='_blank'}提名。"
           - name: swift-markdown-ui
-            description: MarkdownUI is a powerful library for displaying and customizing
-              Markdown text in SwiftUI. It is compatible with GitHub Flavored Markdown and
-              can display images, headings, lists, blockquotes, code blocks, tables, and
-              more.
+            description: "MarkdownUI 是一个功能强大的库，用于在 SwiftUI 中显示和自定义 Markdown 文本。它与 GitHub Flavored Markdown 兼容，可以显示图片、标题、列表、引用块、代码块、表格等。"
             owner: Guille Gonzalez
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/gonzalezreal/swift-markdown-ui
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/24){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/24){:target='_blank'}提名。"
           - name: Threadcrumb
-            description: Threadcrumb enhances traceability by simplifying the process of
-              embedding and logging metadata within threads for improved debugging and diagnostic
-              capabilities.
+            description: "Threadcrumb 简化了在线程中嵌入和记录元数据的过程，从而增强可追溯性，改善调试和诊断能力。"
             owner: Alex Cohen
             swift_compatibility: 6.2+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/naftaly/Threadcrumb
-            note: Discussed on [Episode 41 of Swift Package Indexing](https://share.transistor.fm/s/861890bb){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 41 集](https://share.transistor.fm/s/861890bb){:target='_blank'}中讨论。"
       - month: March
         slug: march
         packages:
           - name: Time
-            description: Time simplifies working with calendars in Swift, providing type-safe
-              APIs for retrieving and formatting time values. It also allows converting
-              between time zones and calculating differences between dates.
+            description: "Time 简化了在 Swift 中处理日历的工作，提供用于获取和格式化时间值的类型安全 API。它还支持时区转换和日期差值计算。"
             owner: Dave DeLong
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/davedelong/time
-            note:
-              Nominated via two posts in the Swift forums ([1](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/7){:target='_blank'},
-              [2](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/35){:target='_blank'}).
+            note: "通过 Swift 论坛中的两个帖子提名（[1](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/7){:target='_blank'}、[2](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/35){:target='_blank'}）。"
           - name: Fork
-            description: Fork allows for parallelizing multiple async functions. It takes
-              a single input and splits it into two separate async functions that return
-              different outputs that can be merged back into a single output.
+            description: "Fork 可以并行执行多个异步函数。它接收单个输入，并将其拆分给两个独立的异步函数，这两个函数返回的不同输出可以再合并为单个输出。"
             owner: Leif
             swift_compatibility: 6.0+
             platform_compatibility:
@@ -1339,55 +1127,45 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/0xLeif/Fork
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/29){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/29){:target='_blank'}提名。"
           - name: Nuke
-            description: Loads and displays images from various sources with advanced processing
-              capabilities and a robust caching system. Optimized for performance, customizable,
-              and extensively tested for reliability.
+            description: "从多种来源加载并显示图片，具备高级处理能力和健壮的缓存系统。针对性能进行了优化，可自定义，并经过广泛测试以确保可靠性。"
             owner: Alex Grebenyuk
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/kean/Nuke
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/27){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/27){:target='_blank'}提名。"
           - name: Prefire
-            description: Prefire automates generation of SwiftUI Preview Playbook views
-              and Snapshot tests, enhancing UI component, screen, and flow visualization
-              and testing.
+            description: "Prefire 自动生成 SwiftUI Preview Playbook 视图和快照测试，增强对 UI 组件、页面和流程的可视化与测试。"
             owner: BarredEwe
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, tvOS)"
             license: Apache 2.0
             url: https://swiftpackageindex.com/BarredEwe/Prefire
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/33){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/33){:target='_blank'}提名。"
           - name: Model3DView
-            description: Enables effortless rendering and manipulation of 3D models within
-              SwiftUI applications, supporting features like glTF, interactive camera controls,
-              and environment-based lighting.
+            description: "支持在 SwiftUI 应用程序中轻松渲染和操作 3D 模型，支持 glTF、交互式相机控制和基于环境的光照等功能。"
             owner: Freek
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS)"
             license: MIT
             url: https://swiftpackageindex.com/frzi/swiftui-model3dview
-            note: Discussed on [Episode 38 of Swift Package Indexing](https://share.transistor.fm/s/f744b457){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 38 集](https://share.transistor.fm/s/f744b457){:target='_blank'}中讨论。"
       - month: February
         slug: february
         packages:
           - name: VersionedCodable
-            description: VersionedCodable allows you to version your Codable types and handle
-              incremental migrations. It provides easy encoding and decoding with support
-              for JSON and property list formats. Suitable for handling complex types in
-              storage.
+            description: "VersionedCodable 允许你为 Codable 类型添加版本并处理增量迁移。它提供简便的编码和解码，支持 JSON 和属性列表格式，适合处理存储中的复杂类型。"
             owner: Jonathan Rothwell
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -1395,104 +1173,87 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/jrothwell/VersionedCodable
-            note: Discussed on [Episode 40 of Swift Package Indexing](https://share.transistor.fm/s/a452cfcd){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 40 集](https://share.transistor.fm/s/a452cfcd){:target='_blank'}中讨论。"
           - name: CalendarKit
-            description: CalendarKit is a Swift calendar UI library for iOS and Mac Catalyst.
-              It looks similar to the Apple Calendar app out-of-the-box, while allowing
-              customization when needed.
+            description: "CalendarKit 是一个面向 iOS 和 Mac Catalyst 的 Swift 日历 UI 库。它开箱即用的外观与 Apple 日历应用类似，同时在需要时支持自定义。"
             owner: Richard Topchii
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/richardtop/CalendarKit
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/6){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/6){:target='_blank'}提名。"
           - name: SQLite.swift
-            description: SQLite.swift is a type-safe, pure-Swift layer over SQLite3. It
-              provides a compile-time confident SQL syntax and intent, with features like
-              type-safe SQL expression builder, query layer, data access, and more.
+            description: "SQLite.swift 是一个基于 SQLite3 的类型安全、纯 Swift 封装层。它让 SQL 语法和意图可在编译时得到保证，并提供类型安全的 SQL 表达式构建器、查询层、数据访问等功能。"
             owner: Stephen Celis
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/stephencelis/SQLite.swift
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/19){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/19){:target='_blank'}提名。"
           - name: swift-markdown-ui
-            description: MarkdownUI is a powerful library for displaying and customizing
-              Markdown text in SwiftUI. It is compatible with GitHub Flavored Markdown and
-              can display images, headings, lists, blockquotes, code blocks, tables, and
-              more.
+            description: "MarkdownUI 是一个功能强大的库，用于在 SwiftUI 中显示和自定义 Markdown 文本。它与 GitHub Flavored Markdown 兼容，可以显示图片、标题、列表、引用块、代码块、表格等。"
             owner: Guille Gonzalez
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/gonzalezreal/swift-markdown-ui
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/24){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/24){:target='_blank'}提名。"
           - name: Vortex
-            description: Vortex is a powerful particle system library for SwiftUI, enabling
-              the creation of various effects like fire, rain, and snow. It supports iOS,
-              macOS, tvOS, watchOS, and visionOS.
+            description: "Vortex 是一个功能强大的 SwiftUI 粒子系统库，可以创建火焰、雨、雪等各种效果。它支持 iOS、macOS、tvOS、watchOS 和 visionOS。"
             owner: Paul Hudson
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/twostraws/Vortex
-            note: Discussed on [Episode 40 of Swift Package Indexing](https://share.transistor.fm/s/a452cfcd){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 40 集](https://share.transistor.fm/s/a452cfcd){:target='_blank'}中讨论。"
           - name: SwiftSummarize
-            description: The easiest way to create a summary from a String. Internally it's
-              a simple wrapper around CoreServices SKSummary.
+            description: "从 String 创建摘要的最简单方式。其内部是对 CoreServices SKSummary 的简单包装。"
             owner: Stef Kors
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/StefKors/SwiftSummarize
-            note: Discussed on [Episode 37 of Swift Package Indexing](https://share.transistor.fm/s/de52cb62){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 37 集](https://share.transistor.fm/s/de52cb62){:target='_blank'}中讨论。"
       - month: January
         slug: january
         packages:
           - name: soto
-            description: Soto for AWS is a Swift language SDK for Amazon Web Services (AWS).
-              It provides access to all AWS services via a direct mapping of the REST APIs
-              Amazon publishes for each of its services.
+            description: "Soto for AWS 是一个面向 Amazon Web Services（AWS）的 Swift 语言 SDK。它通过直接映射 Amazon 为各项服务发布的 REST API，提供对所有 AWS 服务的访问。"
             owner: Soto for AWS
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: Apache 2.0
             url: https://swiftpackageindex.com/soto-project/soto
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/13){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/13){:target='_blank'}提名。"
           - name: Pow
-            description: Pow provides delightful SwiftUI animations and effects for your
-              app. It includes transitions and change effects which can trigger every time
-              a value is updated.
+            description: "Pow 为你的应用提供令人愉悦的 SwiftUI 动画和效果。它包括过渡效果和变化效果，后者可以在每次值更新时触发。"
             owner: Emerge Tools
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/EmergeTools/Pow
-            note: Discussed on [Episode 38 of Swift Package Indexing](https://share.transistor.fm/s/f744b457){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 38 集](https://share.transistor.fm/s/f744b457){:target='_blank'}中讨论。"
           - name: OpenAPIKit
-            description: OpenAPIKit allows encoding and decoding of OpenAPI 3.0.x and 3.1.x
-              documents and their components in Swift.
+            description: "OpenAPIKit 支持在 Swift 中编码和解码 OpenAPI 3.0.x 和 3.1.x 文档及其组件。"
             owner: Mathew Polzin
             swift_compatibility: 5.10+
             platform_compatibility:
@@ -1500,212 +1261,178 @@ years:
               - Linux
               - Wasm
               - Android
-            platform_compatibility_tooltip: Apple (macOS, visionOS), Linux, Wasm, and Android
+            platform_compatibility_tooltip: "Apple (macOS, visionOS), Linux, Wasm 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/mattpolzin/OpenAPIKit
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/12){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/12){:target='_blank'}提名。"
           - name: Benchmark
-            description: Benchmark helps measure and track performance metrics for apps
-              and frameworks. It supports automated regression checks, manual comparisons,
-              and benchmark result exports in multiple formats.
+            description: "Benchmark 帮助测量和跟踪应用与框架的性能指标。它支持自动化回归检查、手动比较，以及以多种格式导出基准测试结果。"
             owner: Ordo One
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (iOS, macOS) and Linux
+            platform_compatibility_tooltip: "Apple (iOS, macOS) 和 Linux"
             license: Apache 2.0
             url: https://swiftpackageindex.com/ordo-one/package-benchmark
-            note: Nominated via [this forum post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/11){:target='_blank'}.
+            note: "通过[这个论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/11){:target='_blank'}提名。"
           - name: Typhoon
-            description: "Typhoon provides retry policies for handling errors in asynchronous
-              operations. It offers three retry strategy options: constant, exponential,
-              and exponential with jitter."
+            description: "Typhoon 提供用于处理异步操作中错误的重试策略。它提供三种重试策略选项：固定间隔、指数退避和带抖动的指数退避。"
             owner: Space Code
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/space-code/typhoon
-            note: Discussed on [Episode 37 of Swift Package Indexing](https://share.transistor.fm/s/de52cb62){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 37 集](https://share.transistor.fm/s/de52cb62){:target='_blank'}中讨论。"
           - name: SwiftUICoreImage
-            description: Provides a convenient way to chain multiple Core Image filters
-              to CIImage instances and render them into SwiftUI or any other context. It
-              can also be used without SwiftUI.
+            description: "提供一种便捷的方式，将多个 Core Image 滤镜链式应用到 CIImage 实例上，并将其渲染到 SwiftUI 或任何其他上下文中。也可以脱离 SwiftUI 使用。"
             owner: Dan Wood
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (visionOS)
+            platform_compatibility_tooltip: "Apple (visionOS)"
             license: MIT
             url: https://swiftpackageindex.com/danwood/SwiftUICoreImage
-            note: Discussed on [Episode 38 of Swift Package Indexing](https://share.transistor.fm/s/f744b457){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 38 集](https://share.transistor.fm/s/f744b457){:target='_blank'}中讨论。"
   - year: 2023
     months:
       - month: December
         slug: december
         packages:
           - name: swift-composable-architecture
-            description: The Composable Architecture is a library for building applications
-              with state management, composition, side effects, and testing in mind. It
-              can be used with SwiftUI, UIKit, and more.
+            description: "Composable Architecture 是一个用于构建应用程序的库，考虑了状态管理、组合、副作用和测试。它可以与 SwiftUI、UIKit 等一起使用。"
             owner: Point-Free
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/pointfreeco/swift-composable-architecture
-            note: Linked from [this Swift forums post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/3){:target='_blank'}.
+            note: "链接自[这个 Swift 论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/3){:target='_blank'}。"
           - name: Time
-            description: Time simplifies working with calendars in Swift, providing type-safe
-              APIs for retrieving and formatting time values. It also allows converting
-              between time zones and calculating differences between dates.
+            description: "Time 简化了在 Swift 中处理日历的工作，提供用于获取和格式化时间值的类型安全 API。它还支持时区转换和日期差值计算。"
             owner: Dave DeLong
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/davedelong/time
-            note: Linked from [this Swift forums post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/7){:target='_blank'}.
+            note: "链接自[这个 Swift 论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/7){:target='_blank'}。"
           - name: BluetoothLinux
-            description: BluetoothLinux makes working with Bluetooth from Swift easier without
-              needing to wrap underlying libraries from other languages.
+            description: "BluetoothLinux 让你更轻松地在 Swift 中使用蓝牙，无需包装其他语言的底层库。"
             owner: PureSwift
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/PureSwift/BluetoothLinux
-            note: Linked from [this Swift forums post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/4){:target='_blank'}.
+            note: "链接自[这个 Swift 论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/4){:target='_blank'}。"
           - name: MemberwiseInit
-            description: MemberwiseInit is a Swift Macro that enhances automatic memberwise
-              initializers, reducing boilerplate code. It supports customizable parameter
-              labels and inferring types from property initialization expressions.
+            description: "MemberwiseInit 是一个 Swift 宏，用于增强自动生成的成员逐一构造器，减少样板代码。它支持自定义参数标签，并能从属性初始化表达式推断类型。"
             owner: "Galen O\u2019Hanlon"
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
               - Android
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS),
-              Linux, and Android
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS), Linux 和 Android"
             license: MIT
             url: https://swiftpackageindex.com/gohanlon/swift-memberwise-init-macro
-            note: Discussed in [Episode 37 of Swift Package Indexing](https://share.transistor.fm/s/de52cb62){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 37 集](https://share.transistor.fm/s/de52cb62){:target='_blank'}中讨论。"
           - name: SwiftyGPIO
-            description: SwiftyGPIO is a Swift library for interacting with external sensors
-              and devices on Linux/ARM boards. It supports GPIOs, SPI, I2C, PWM, UART, and
-              1-Wire interfaces. It is specifically designed for Raspberry Pis and other
-              ARM boards running Linux.
+            description: "SwiftyGPIO 是一个用于在 Linux/ARM 开发板上与外部传感器和设备交互的 Swift 库。它支持 GPIO、SPI、I2C、PWM、UART 和 1-Wire 接口，专为树莓派和其他运行 Linux 的 ARM 开发板设计。"
             owner: uraimo
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (iOS, macOS) and Linux
+            platform_compatibility_tooltip: "Apple (iOS, macOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/uraimo/SwiftyGPIO
-            note: Linked from [this Swift forums post](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/4){:target='_blank'}.
+            note: "链接自[这个 Swift 论坛帖子](https://forums.swift.org/t/nominations-for-the-packages-community-showcase-on-swift-org/68168/4){:target='_blank'}。"
           - name: Variablur
-            description: Variablur creates variable blur effects in a SwiftUI view using
-              a mask. It supports gradient or progressive blurs, vignettes, and more.
+            description: "Variablur 使用遮罩在 SwiftUI 视图中创建可变模糊效果。它支持渐变或渐进式模糊、暗角等效果。"
             owner: Dale Price
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/daprice/Variablur
-            note: Linked in [Issue 637 of iOS Dev Weekly](https://iosdevweekly.com/issues/637#txS8ASr){:target='_blank'}.
+            note: "在 [iOS Dev Weekly 第 637 期](https://iosdevweekly.com/issues/637#txS8ASr){:target='_blank'}中被提及。"
       - month: November
         slug: november
         packages:
           - name: SwiftTUI
-            description: SwiftTUI is a library that brings SwiftUI-like functionality to
-              the terminal, allowing developers to build text-based user interfaces. It
-              supports many features from SwiftUI, such as property wrappers, view builders,
-              and modifiers.
+            description: "SwiftTUI 是一个将类似 SwiftUI 的功能带到终端的库，让开发者可以构建基于文本的用户界面。它支持 SwiftUI 的许多特性，例如属性包装器、视图构建器和修饰符。"
             owner: Rens Breur
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS, visionOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS, visionOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/rensbreur/SwiftTUI
-            note: Discussed on [Episode 163 of the Empower Apps Podcast](https://brightdigit.com/episodes/163-swiftly-tooling-with-pol-piella-abadia/){:target='_blank'}.
+            note: "在 [Empower Apps Podcast 第 163 集](https://brightdigit.com/episodes/163-swiftly-tooling-with-pol-piella-abadia/){:target='_blank'}中讨论。"
           - name: SwiftGodot
-            description: SwiftGodot provides Swift language bindings for the Godot game
-              engine. Developers can use it to build extensions or embed Godot directly
-              into Swift applications.
+            description: "SwiftGodot 为 Godot 游戏引擎提供 Swift 语言绑定。开发者可以用它构建扩展，或将 Godot 直接嵌入到 Swift 应用程序中。"
             owner: Miguel de Icaza
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
               - Linux
-            platform_compatibility_tooltip: Apple (macOS) and Linux
+            platform_compatibility_tooltip: "Apple (macOS) 和 Linux"
             license: MIT
             url: https://swiftpackageindex.com/migueldeicaza/SwiftGodot
-            note:
-              Discussed on [Season 5 Episode 28 of Compile Swift](https://www.compileswift.com/podcast/s05e28/){:target='_blank'}
-              podcast.
+            note: "在 [Compile Swift 播客第 5 季第 28 集](https://www.compileswift.com/podcast/s05e28/){:target='_blank'}中讨论。"
           - name: Automerge
-            description: Automerge-swift is a low-level library that implements the Automerge
-              library of data structures for building collaborative applications in Swift.
+            description: "Automerge-swift 是一个底层库，实现了 Automerge 数据结构库，用于在 Swift 中构建协作式应用程序。"
             owner: Automerge
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
               - Wasm
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS) and Wasm
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS) 和 Wasm"
             license: MIT
             url: https://swiftpackageindex.com/automerge/automerge-swift
-            note: Discussed on [Episode 36 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/36-even-though-the-bug-is-fixed-its-not-over){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 36 集](https://swiftpackageindexing.transistor.fm/episodes/36-even-though-the-bug-is-fixed-its-not-over){:target='_blank'}中讨论。"
           - name: Grape
-            description: Grape enables graph visualization and force simulation in Swift,
-              supporting force-directed graphs and customizable simulations with modules
-              for SwiftUI Views and performance-optimized force calculations.
+            description: "Grape 支持在 Swift 中进行图可视化和力学模拟，支持力导向图和可自定义的模拟，提供用于 SwiftUI 视图的模块以及经过性能优化的力计算。"
             owner: Swift Graphs
             swift_compatibility: 6.0+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS, macOS, visionOS, watchOS, tvOS)
+            platform_compatibility_tooltip: "Apple (iOS, macOS, visionOS, watchOS, tvOS)"
             license: MIT
             url: https://swiftpackageindex.com/SwiftGraphs/Grape
-            note: Discussed on [Episode 36 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/36-even-though-the-bug-is-fixed-its-not-over){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 36 集](https://swiftpackageindexing.transistor.fm/episodes/36-even-though-the-bug-is-fixed-its-not-over){:target='_blank'}中讨论。"
           - name: Firefly
-            description: Firefly is a syntax highlighter for iOS and macOS. It uses regular
-              expressions to detect tokens and color them based on the current theme and
-              supports line numbers, customizable themes, and multiple languages.
+            description: "Firefly 是一个适用于 iOS 和 macOS 的语法高亮工具。它使用正则表达式检测标记，并根据当前主题为其着色，支持行号、可自定义主题和多种语言。"
             owner: Taylor Lineman
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (macOS)
+            platform_compatibility_tooltip: "Apple (macOS)"
             license: MIT
             url: https://swiftpackageindex.com/ActuallyTaylor/Firefly
-            note: Discussed on [Episode 36 of Swift Package Indexing](https://swiftpackageindexing.transistor.fm/episodes/36-even-though-the-bug-is-fixed-its-not-over){:target='_blank'}.
+            note: "在 [Swift Package Indexing 第 36 集](https://swiftpackageindexing.transistor.fm/episodes/36-even-though-the-bug-is-fixed-its-not-over){:target='_blank'}中讨论。"
           - name: Daily
-            description: "An SDK for developing video applications on iOS with Daily\u2019s
-              real-time audio, video, and vision platform."
+            description: "一个用于在 iOS 上开发视频应用的 SDK，基于 Daily 的实时音频、视频和视觉平台。"
             owner: Daily
             swift_compatibility: 5.10+
             platform_compatibility:
               - Apple
-            platform_compatibility_tooltip: Apple (iOS)
+            platform_compatibility_tooltip: "Apple (iOS)"
             license: BSD 2-Clause
             url: https://swiftpackageindex.com/daily-co/daily-client-ios
-            note: Discussed on [Episode 162 of the Empower Apps Podcast](https://brightdigit.com/episodes/162-building-a-video-sdk-with-marc-schwieterman/){:target='_blank'}.
+            note: "在 [Empower Apps Podcast 第 162 集](https://brightdigit.com/episodes/162-building-a-video-sdk-with-marc-schwieterman/){:target='_blank'}中讨论。"

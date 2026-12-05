@@ -1,105 +1,105 @@
 ---
 layout: page
-title: Swift Mentorship Program
+title: Swift 导师计划
 ---
 
-The Swift Mentorship Program is designed to encourage developers to actively participate in the Swift open source community through direct mentorship with experienced developers. The program is open to everyone!
+Swift 导师计划旨在通过经验丰富的开发者的直接指导，鼓励开发者积极参与 Swift 开源社区。该计划对所有人开放！
 
-Each mentee will have the opportunity to connect with and learn from an experienced developer within the Swift community, with the goal of them contributing code directly to an open source project. The mentee can contribute to any open source project written in Swift, or even in the Swift compiler itself, depending on the mentee's learning goals. Mentors and mentees will be matched based on the learning goals of the mentee and the experience of the mentor.
+每位学员都有机会与 Swift 社区中经验丰富的开发者建立联系并向其学习，目标是让他们直接为开源项目贡献代码。学员可以为任何用 Swift 编写的开源项目做出贡献，甚至可以为 Swift 编译器本身做出贡献，这取决于学员的学习目标。导师和学员将根据学员的学习目标和导师的经验进行匹配。
 
-If the mentee has not contributed to the project before, they will first work with their mentor to submit their first patch and overcome any workflow hurdles. The core of the mentorship program is making contributions that work toward the mentee's learning goals. These contributions can range from implementing a small feature within the project, to several independent bug fixes within the same area of the project.
+如果学员之前没有为该项目做出过贡献，他们将首先与导师合作提交自己的第一个补丁，并克服工作流程上的各种障碍。导师计划的核心是做出有助于实现学员学习目标的贡献。这些贡献可以是在项目中实现一个小功能，也可以是在项目的同一领域进行多个独立的 bug 修复。
 
-## Current Program
+## 当前计划 {#current-program}
 
-### 2026 Timeline
+### 2026 年时间表 {#timeline}
 
-| Date             | Event                               |
+| 日期             | 活动                               |
 |:-----------------|:---------------------------------   |
-| **May 18th**       |  Mentor Interest surveys open     |
-| **May 28th** ~~June 8th~~ |  Mentee Interest surveys open (Opened early) |
-| **June 1st**       |  Mentor Interest survey deadline  |
-| **June 15th**      |  Mentee Interest survey deadline  |
-| **June 29th**      |  Mentorship pairings announced    |
-| **July 6th**       |  10-week cohort begins            |
-| **August 10th**    |  Halfway checkpoint               |
-| **September 11th** |  10-week cohort ends              |
-| **September 18th** |  Feedback deadline                |
+| **5 月 18 日**       |  导师兴趣调查开放     |
+| **5 月 28 日** ~~6 月 8 日~~ |  学员兴趣调查开放（提前开放） |
+| **6 月 1 日**       |  导师兴趣调查截止  |
+| **6 月 15 日**      |  学员兴趣调查截止  |
+| **6 月 29 日**      |  公布导师配对结果    |
+| **7 月 6 日**       |  为期 10 周的活动开始            |
+| **8 月 10 日**    |  中期检查点               |
+| **9 月 11 日** |  为期 10 周的活动结束              |
+| **9 月 18 日** |  反馈截止                |
 
-### Participation
+### 参与方式 {#participation}
 
-The 2026 interest surveys are now open. If you'd like to participate, please submit your interest below:
+2026 年的兴趣调查现已开放。如果你想参与，请通过以下方式提交你的意向：
 
-* **Mentors**: Please fill out the [mentor interest survey](https://essentials.applesurveys.com/jfe/form/SV_3K59vexOcyZXP4G).
-* **Mentees**: Please fill out the [mentee interest survey](https://essentials.applesurveys.com/jfe/form/SV_0iAf6ULvMqY3EJU).
+* **导师**：请填写[导师兴趣调查](https://essentials.applesurveys.com/jfe/form/SV_3K59vexOcyZXP4G)。
+* **学员**：请填写[学员兴趣调查](https://essentials.applesurveys.com/jfe/form/SV_0iAf6ULvMqY3EJU)。
 
-The mentee interest survey is not an application; it simply helps the Contributor Experience workgroup understand your technical interests and learning goals to help match you with a suitable mentor. Although the survey won't be evaluated like an application, the workgroup may not be able to match every interested mentee if there aren't enough mentors, or if none of the mentors are equipped to help with your specific learning goals.
+学员兴趣调查并不是申请；它只是帮助贡献者体验工作组了解你的技术兴趣和学习目标，以便为你匹配合适的导师。虽然调查不会像申请那样被评估，但如果导师数量不足，或者没有导师能够帮助你实现特定的学习目标，工作组可能无法为每一位感兴趣的学员找到匹配的导师。
 
-## Frequently Asked Questions
+## 常见问题 {#frequently-asked-questions}
 
-Participation in the Swift Mentorship program is governed by the [Swift Code of Conduct](/code-of-conduct), and participants agree to the Swift Mentorship Program [terms and conditions](/mentorship-tos/). If you have any questions or concerns throughout the program, please reach out to [@contributor-experience-workgroup](https://forums.swift.org/new-message?groupname=contributor-experience-workgroup) on the Swift Forums.
+参与 Swift 导师计划需遵守 [Swift 行为准则](/code-of-conduct)，参与者需同意 Swift 导师计划的[条款和条件](/mentorship-tos/)。如果你在计划期间有任何问题或疑虑，请在 Swift 论坛上联系 [@contributor-experience-workgroup](https://forums.swift.org/new-message?groupname=contributor-experience-workgroup)。
 
 <details class="download">
-  <summary>How are mentor/mentee pairs selected?</summary>
+  <summary>导师/学员配对是如何选择的？</summary>
 
-Mentors and mentees will each fill out an interest survey. The survey is not an application. Instead, it helps the Contributor Experience workgroup understand your interests, experience, learning goals, and more to facilitate matching mentor-mentee pairs. The interest surveys have a parallel set of questions to help evaluate whether the mentor has suitable experience to help the mentee with their learning goals. For example, the mentee questionnaire asks the mentee which specific skills/topics they are interested in working on, and the mentor questionnaire asks which specific skills/topics the mentor has experience with and can help a mentee learn about. A potential mentee will not be matched with a mentor if there are not enough mentors, or if there is not a suitable mentor to help them with their learning goals.
+导师和学员各自填写一份兴趣调查。调查不是申请，而是帮助贡献者体验工作组了解你的兴趣、经验、学习目标等信息，以便促成导师与学员的配对。两份兴趣调查包含一系列相互对应的问题，用于帮助评估导师是否具备合适的经验来帮助学员实现学习目标。例如，学员问卷会询问学员对哪些具体技能/主题感兴趣，而导师问卷会询问导师在哪些具体技能/主题方面有经验并可以帮助学员学习。如果导师数量不足，或者没有合适的导师来帮助其实现学习目标，潜在的学员将不会被匹配到导师。
 </details>
 
 <details class="download">
-  <summary>Are there any necessary qualifications to participate?</summary>
+  <summary>参与需要具备什么资格吗？</summary>
 
-Designed to broaden participation and make the Swift community more inclusive, the program is open to everyone 18 years and older who is eager to learn about Swift. No prior qualifications are needed for mentees! Mentors must be active members of the Swift community, such as workgroup members, contributors, package maintainers, or developers across any platform Swift supports. Prior mentorship experience is a plus, but not required.
+该计划旨在扩大参与范围，让 Swift 社区更具包容性，因此对所有年满 18 岁、渴望学习 Swift 的人开放。学员无需任何先决资格！导师必须是 Swift 社区的活跃成员，例如工作组成员、贡献者、包维护者，或者在 Swift 所支持的任何平台上进行开发的开发者。有导师经验是加分项，但不是必需的。
 </details>
 
 <details class="download">
-  <summary>I'm not a student. Can I still be a mentee?</summary>
+  <summary>我不是学生。我还能成为学员吗？</summary>
 
-Yes! This mentorship program is not limited to students.
+可以！这个导师计划不仅限于学生。
 </details>
 
 <details class="download">
-  <summary>What should I expect from my mentor?</summary>
+  <summary>我可以对导师有什么期望？</summary>
 
-You can expect your mentor to help guide you as you make contributions to an open source project, provide constructive feedback on your work, share their own experiences, and help you navigate the Swift community! You should not expect your mentor to make sure your contributions are accepted or assign work to you. You also should not expect your mentor to directly teach you. Think of your mentor as a teaching assistant rather than a teacher — they may suggest resources to aid your learning, answer questions, and discuss what you've learned, but they are not expected to give you a lecture on a technical concept.
+你可以期望导师在你为开源项目做出贡献时为你提供指导，对你的工作提供建设性反馈，分享他们自己的经验，并帮助你融入 Swift 社区！你不应该期望导师确保你的贡献被接受，或者为你分配工作。你也不应该期望导师直接教你。请把你的导师看作助教而不是老师——他们可能会推荐一些资源来帮助你学习、回答问题并和你讨论所学的内容，但他们并没有义务为你讲解某个技术概念。
 </details>
 
 <details class="download">
-  <summary>What is the expected time commitment?</summary>
+  <summary>预期的时间投入是多少？</summary>
 
-Mentors are expected to allocate at least a half hour per week to meet with their mentees. The mentorship pair can decide how to distribute that time throughout the program. Mentees are expected to spend at least an additional half hour per week working on their contributions.
+导师每周至少需要安排半小时与学员会面。导师和学员可以自行决定如何在整个计划期间分配这些时间。学员每周至少还需要额外投入半小时用于贡献工作。
 </details>
 
 <details class="download">
-  <summary>How will mentors and mentees communicate?</summary>
+  <summary>导师和学员如何沟通？</summary>
 
-Most communication is expected to happen asynchronously on the Swift Forums. The mentorship pair may also decide to meet "face to face" via video chat or similar.
+大多数沟通预计将在 Swift 论坛上异步进行。导师和学员也可以决定通过视频聊天或类似方式进行“面对面”交流。
 </details>
 
 <details class="download">
-  <summary>How long is the program term?</summary>
+  <summary>计划期限是多久？</summary>
 
-10 weeks.
+10 周。
 </details>
 
 <details class="download">
-  <summary>How are open source tasks for mentees identified?</summary>
+  <summary>如何确定学员的开源任务？</summary>
 
-If the mentee does not have any ideas in mind, project maintainers and mentors may identify starter tasks that are suitable for newcomers to the project. For example, a <a href="/contributing/#good-first-issues">good first issue</a>. Beyond the initial contribution, mentors or mentees may suggest small "projects" that are implementable given the expected time commitment. Otherwise, every open source project has an endless supply of issues to be fixed! Participants may rely on the issue tracking system for the open source project to identify these tasks.
+如果学员心中没有任何想法，项目维护者和导师可以挑选适合项目新人的入门任务，例如一个 <a href="/contributing/#good-first-issues">good first issue</a>。在完成最初的贡献之后，导师或学员可以提出一些在预期时间投入内能够完成的小“项目”。除此之外，每个开源项目都有修不完的问题！参与者可以借助开源项目的问题跟踪系统来找到这些任务。
 </details>
 
 <details class="download">
-  <summary>Is there an evaluation at the end of the program?</summary>
+  <summary>计划结束时会有评估吗？</summary>
 
-There is no formal evaluation at the end of the mentorship program. However, there will be an opt-in exit survey for all participants.
+导师计划结束时没有正式的评估。不过，所有参与者都可以自愿参加一份结业调查。
 </details>
 
 <details class="download">
-  <summary>I'm interested in being a mentor! What should I do?</summary>
+  <summary>我有兴趣成为导师！我应该怎么做？</summary>
 
-Please fill out the <a href="https://essentials.applesurveys.com/jfe/form/SV_3K59vexOcyZXP4G">mentor interest survey</a> if you are interested in participating as a mentor.
+如果你有兴趣作为导师参与，请填写<a href="https://essentials.applesurveys.com/jfe/form/SV_3K59vexOcyZXP4G">导师兴趣调查</a>。
 </details>
 
 <details class="download">
-  <summary>I have more questions. What should I do?</summary>
+  <summary>我还有更多问题。我该怎么办？</summary>
 
-Please reach out to <a href="https://forums.swift.org/new-message?groupname=contributor-experience-workgroup">@contributor-experience-workgroup</a> on the Swift Forums with any additional questions you have!
+如果你还有任何其他问题，请在 Swift 论坛上联系 <a href="https://forums.swift.org/new-message?groupname=contributor-experience-workgroup">@contributor-experience-workgroup</a>！
 </details>

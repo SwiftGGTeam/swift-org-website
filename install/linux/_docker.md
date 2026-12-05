@@ -1,10 +1,10 @@
-## 通过 Docker 安装
+## 通过 Docker 安装 {#installation-via-docker}
 
 Swift 官方 Docker 镜像托管在 [hub.docker.com/_/swift](https://hub.docker.com/_/swift/)。
 
 Swift 的 Dockerfile 文件位于 [swift-docker](https://github.com/swiftlang/swift-docker) 代码仓库。
 
-#### 使用 Docker 镜像
+#### 使用 Docker 镜像 {#using-docker-images}
 
 0. 从 [Docker Hub](https://hub.docker.com/_/swift/) 拉取 Docker 镜像：
 

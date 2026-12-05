@@ -1,57 +1,57 @@
 ---
 layout: page
-title: Windows Workgroup
+title: Windows 工作组
 ---
 
-The Windows workgroup is a team that promotes the use of Swift for developing Windows applications.
+Windows 工作组是一个致力于推广使用 Swift 开发 Windows 应用程序的团队。
 
-## Charter
+## 章程 {#charter}
 
-The goal of the Windows workgroup is to maintain Swift support for Windows, allowing users to develop Windows applications using the Swift language and its associated tools.
+Windows 工作组的目标是维护 Swift 对 Windows 的支持，使用户能够使用 Swift 语言及其相关工具开发 Windows 应用程序。
 
-The Windows workgroup will:
+Windows 工作组将会：
 
-* Improve and maintain Windows support for the official Swift distribution.
-* Recommend enhancements to core Swift packages such as Foundation and Dispatch to work better with Windows idioms.
-* Make recommendations to the Swift Project about the direction of future Windows support in Swift.
-* Identify and recommend best practices for bridging between Swift and the Windows API, and for shipping Swift libraries with Windows applications.
-* Improve and maintain support for debugging and profiling Swift applications on Windows.
-* Improve and maintain support for Windows-specific tooling.
-* Advise and assist with adding support for Windows to various community Swift packages.
+* 改进并维护官方 Swift 发行版对 Windows 的支持。
+* 为 Foundation 和 Dispatch 等核心 Swift 包提出改进建议，使其更好地适配 Windows 的惯用方式。
+* 就 Swift 未来对 Windows 支持的方向向 Swift 项目提出建议。
+* 确定并推荐在 Swift 与 Windows API 之间进行桥接、以及随 Windows 应用程序分发 Swift 库的最佳实践。
+* 改进并维护在 Windows 上调试和分析（profiling）Swift 应用程序的支持。
+* 改进并维护对 Windows 专用工具的支持。
+* 为各类社区 Swift 包添加 Windows 支持提供建议和协助。
 
-## Communication
+## 沟通方式 {#communication}
 
-The Swift Windows workgroup uses the [Swift Windows forum](https://forums.swift.org/c/platform/windows/67) for general discussions. It can also be contacted privately by messaging [@windows-workgroup](https://forums.swift.org/g/windows-workgroup) on the Swift Forums.
+Swift Windows 工作组使用 [Swift Windows 论坛](https://forums.swift.org/c/platform/windows/67) 进行一般性讨论。也可以通过在 Swift 论坛上私信 [@windows-workgroup](https://forums.swift.org/g/windows-workgroup) 进行私下联系。
 
-## Membership
+## 成员资格 {#membership}
 
-Membership in the Windows workgroup is open to anyone who wishes to contribute. Members communicate with each other over regular video calls and on the Swift forums.
+Windows 工作组的成员资格对任何希望做出贡献的人开放。成员通过定期视频通话和 Swift 论坛相互交流。
 
-The Windows workgroup adheres to the Swift code of conduct. If community members have any concerns about the adherence of the workgroup or one of its members to the code of conduct, they should contact a member of the Swift Core Team.
+Windows 工作组遵守 Swift 行为准则。如果社区成员对工作组或其成员是否遵守行为准则有任何疑虑，应联系 Swift 核心团队的成员。
 
-The Platform Steering Group selects one member of the Windows workgroup as the chair. The chair has no special authority over the workgroup, but they are responsible for ensuring its smooth functioning, including by:
+平台指导小组会从 Windows 工作组中选出一名成员担任主席。主席对工作组没有特殊权力，但负责确保工作组的顺利运作，包括：
 
-* organizing and leading regular meetings,
-* ensuring that the workgroup communicates effectively with the community, and
-* coordinating meetings between workgroup representatives and other Swift workgroups or teams when necessary.
+* 组织并主持定期会议，
+* 确保工作组与社区进行有效沟通，以及
+* 在必要时协调工作组代表与其他 Swift 工作组或团队之间的会议。
 
-Where the workgroup is uncertain of or unable to agree on the way forward, members may raise issues to the relevant Steering Group(s) for consideration. Significant decisions should be made following the usual Swift Evolution process to allow for community participation and Steering Group oversight.
+当工作组对前进方向不确定或无法达成一致时，成员可以将问题提交给相关的指导小组审议。重大决策应遵循常规的 Swift 演进流程，以便社区参与并接受指导小组的监督。
 
-## Meetings
+## 会议 {#meetings}
 
-The Windows workgroup meets biweekly on Wednesday at 9am PST (U.S. Pacific Time).
+Windows 工作组每两周在周三上午 9 点（美国太平洋时间，PST）召开会议。
 
-Workgroup meetings are meant for open discussion and any Swift community member may attend by sending a message to [@windows-workgroup](https://forums.swift.org/new-message?groupname=windows-workgroup) beforehand to request an invite.
+工作组会议旨在进行开放讨论，任何 Swift 社区成员都可以提前向 [@windows-workgroup](https://forums.swift.org/new-message?groupname=windows-workgroup) 发送消息申请邀请后参加。
 
-## Community Participation
+## 社区参与 {#community-participation}
 
-Everyone is welcome to contribute in the following ways:
+欢迎所有人通过以下方式做出贡献：
 
-* Participating in design discussions.
-* Asking or answering questions on the forums.
-* Reporting or triaging bugs.
-* Submitting pull requests to any of the Windows support library projects.
-* Discussing ideas on the Swift Forums. You can create new topics in the [Windows](https://forums.swift.org/c/platform/windows/67) category, or add the windows tag to any topic.
-* Developing new tools to aid the Windows experience or improve existing ones.
-* Providing feedback to the members of the Windows workgroup directly by sending a message to [@windows-workgroup](https://forums.swift.org/new-message?groupname=windows-workgroup) on the Forums. The workgroup chair brings outstanding issues and topics to the workgroup to discuss during regular meetings. The workgroup decides the actions for the issues.
-* Joining the Windows workgroup’s regular video meetings. Send a message to [@windows-workgroup](https://forums.swift.org/new-message?groupname=windows-workgroup) to request access.
+* 参与设计讨论。
+* 在论坛上提问或回答问题。
+* 报告或分类处理 bug。
+* 向任何 Windows 支持库项目提交拉取请求。
+* 在 Swift 论坛上讨论想法。你可以在 [Windows](https://forums.swift.org/c/platform/windows/67) 分类中创建新主题，或为任何主题添加 windows 标签。
+* 开发新工具来改善 Windows 体验，或改进现有工具。
+* 通过在论坛上向 [@windows-workgroup](https://forums.swift.org/new-message?groupname=windows-workgroup) 发送消息，直接向 Windows 工作组成员提供反馈。工作组主席会将待解决的问题和议题带到工作组的定期会议上讨论，并由工作组决定如何处理这些问题。
+* 参加 Windows 工作组的定期视频会议。请向 [@windows-workgroup](https://forums.swift.org/new-message?groupname=windows-workgroup) 发送消息申请参加。
