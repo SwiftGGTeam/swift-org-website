@@ -13,7 +13,7 @@
   <meta name="description" content="{{ page.excerpt | strip_html | escape }}">
   {% endif %}
   <link rel="license" href="/LICENSE.txt" />
-  <link rel="stylesheet" media="all" href="/assets/stylesheets/application.css" />
+  <link rel="stylesheet" media="all" href="/assets/stylesheets/application.css?v={{ site.time | date: "%s" }}" />
   <link rel="shortcut icon" sizes="16x16 24x24 32x32 48x48 64x64" type="image/vnd.microsoft.icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon-57x57.png" />
@@ -68,10 +68,10 @@
   </a>
 </p>
 {% endif %}
-<script src="/assets/javascripts/color-scheme-toggle.js"></script>
+<script src="/assets/javascripts/color-scheme-toggle.js?v={{ site.time | date: "%s" }}"></script>
 {% include new-includes/header/header.html %}
 {{content}}
-<script src="/assets/javascripts/application.js"></script>
+<script src="/assets/javascripts/application.js?v={{ site.time | date: "%s" }}"></script>
 <!-- metrics -->
 <script>
     /* RSID: */
