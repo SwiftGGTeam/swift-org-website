@@ -52,12 +52,12 @@
     <link
       rel="stylesheet"
       media="all"
-      href="/assets/stylesheets/new-stylesheets/application.css"
+      href="/assets/stylesheets/new-stylesheets/application.css?v={{ site.time | date: "%s" }}"
     />
-    <script src="/assets/javascripts/new-javascripts/color-scheme-toggle.js"></script>
+    <script src="/assets/javascripts/new-javascripts/color-scheme-toggle.js?v={{ site.time | date: "%s" }}"></script>
     {% if page.url == "/" %}
-    <script src="/assets/javascripts/new-javascripts/vendor/anime.iife.min.js"></script>
-    <script src="/assets/javascripts/new-javascripts/hero.js"></script>
+    <script src="/assets/javascripts/new-javascripts/vendor/anime.iife.min.js?v={{ site.time | date: "%s" }}"></script>
+    <script src="/assets/javascripts/new-javascripts/hero.js?v={{ site.time | date: "%s" }}"></script>
     {% endif %}
     <link
       rel="shortcut icon"
@@ -181,11 +181,11 @@
       new-includes/footer/footer.html %}
     </main>
 
-    <script src="/assets/javascripts/new-javascripts/application.js"></script>
+    <script src="/assets/javascripts/new-javascripts/application.js?v={{ site.time | date: "%s" }}"></script>
     {% if page.url == "/" %}
-    <script src="/assets/javascripts/new-javascripts/landing.js"></script>
+    <script src="/assets/javascripts/new-javascripts/landing.js?v={{ site.time | date: "%s" }}"></script>
     {% endif %} {% if page.url == "/blog/" %}
-    <script src="/assets/javascripts/new-javascripts/blog.js"></script>
+    <script src="/assets/javascripts/new-javascripts/blog.js?v={{ site.time | date: "%s" }}"></script>
     {% endif %}
     <!-- metrics -->
     <script>
